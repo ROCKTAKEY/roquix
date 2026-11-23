@@ -67,9 +67,7 @@ on first launch.")
         #:executable "discord"
         ;; The downloaded Electron executable and its helpers use the
         ;; distribution loader path on every launch.
-        #:profile-symlinks '("/lib64=lib" "/lib=lib" "/usr/lib=lib"
-                          "/usr/bin=bin" "/usr/share=share"
-                          "/etc/ssl/certs=etc/ssl/certs")
+        #:emulate-fhs? #t
         #:set-environment '(("LD_LIBRARY_PATH" . "/lib:/lib/nss"))))
 
 (define-public discord
@@ -87,7 +85,7 @@ on first launch.")
                    '("DISPLAY" "WAYLAND_DISPLAY" "XAUTHORITY" "XDG_RUNTIME_DIR"
                      "DBUS_SESSION_BUS_ADDRESS" "PULSE_SERVER" "XDG_CONFIG_HOME"))))
     (inputs
-     (list (list gcc "lib") bash coreutils glibc gtk+ nss nspr alsa-lib
+     (list (list gcc "lib") bash coreutils gtk+ nss nspr alsa-lib
            libx11 libxcb libxcomposite libxdamage libxext libxfixes libxrandr
            libxkbcommon libxtst mesa libdrm libglvnd cups dbus expat pulseaudio
            pipewire eudev fontconfig font-dejavu xdg-utils nss-certs))))
