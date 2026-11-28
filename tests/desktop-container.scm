@@ -30,6 +30,8 @@
 (test-error "portal permissions must be a list" #t
   (portal-proxy-rules #t))
 
+;; The portal sees the proxy's PID namespace. GameMode and Realtime need
+;; the payload's namespace to resolve the process and thread IDs it supplies.
 (for-each
  (lambda (interface)
    (test-error (format #f "~a needs the payload PID namespace" interface) #t

@@ -86,6 +86,8 @@
    #:system "x86_64-linux"
    #:target #f))
 
+;; The host rewrites the shortcut to invoke flatpak run with the app ID.
+;; This package installs the application as a Guix launcher.
 (test-error "DynamicLauncher cannot install a shortcut for a Guix payload" #t
   ((build-system-lower container-launcher-build-system)
    "hello-container"
