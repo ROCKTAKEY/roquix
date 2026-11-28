@@ -169,7 +169,6 @@
     (Camera request)
     (Clipboard session)
     (Documents document-service documents)
-    (DynamicLauncher request)
     (Email request)
     (FileChooser request documents)
     (FileTransfer document-service documents)

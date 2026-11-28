@@ -662,13 +662,14 @@ list is empty. Each entry allows the methods on that interface, including
 methods added by newer host portal versions.
 
 The selectable interfaces are =Account=, =Background=, =Camera=, =Clipboard=,
-=Documents=, =DynamicLauncher=, =Email=, =FileChooser=, =FileTransfer=,
+=Documents=, =Email=, =FileChooser=, =FileTransfer=,
 =GlobalShortcuts=, =Inhibit=, =InputCapture=, =Location=,
 =MemoryMonitor=, =NetworkMonitor=, =Notification=, =OpenURI=,
 =PowerProfileMonitor=, =Print=, =ProxyResolver=, =RemoteDesktop=,
 =ScreenCast=, =Screenshot=, =Secret=, =Settings=, =Trash=, =Usb=, =Wallpaper=,
 and =experimental.Credential=. Availability depends on the host's portal
-version and backend. GameMode and Realtime require translating process IDs in
+version and backend. DynamicLauncher generates shortcuts that invoke Flatpak
+and cannot relaunch a Guix application. GameMode and Realtime require translating process IDs in
 the application's PID namespace and cannot be selected. Request and Session messages are included for interfaces
 that use them. Some workflows require multiple interfaces, for example
 =Clipboard= with =RemoteDesktop=. D-Bus property reads and change signals

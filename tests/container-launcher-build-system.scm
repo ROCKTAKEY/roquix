@@ -86,6 +86,14 @@
    #:system "x86_64-linux"
    #:target #f))
 
+(test-error "DynamicLauncher cannot install a shortcut for a Guix payload" #t
+  ((build-system-lower container-launcher-build-system)
+   "hello-container"
+   #:payload hello #:executable "hello" #:desktop-application "hello"
+   #:desktop-portals '(DynamicLauncher)
+   #:inputs '() #:native-inputs '() #:outputs '("out")
+   #:system "x86_64-linux" #:target #f))
+
 (test-error "portal access requires a desktop application identity" #t
   ((build-system-lower container-launcher-build-system)
    "hello-container"

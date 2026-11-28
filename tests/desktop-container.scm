@@ -6,7 +6,7 @@
 (test-begin "desktop-container")
 
 (define public-interfaces
-  '(Account Background Camera Clipboard Documents DynamicLauncher Email FileChooser
+  '(Account Background Camera Clipboard Documents Email FileChooser
     FileTransfer GlobalShortcuts Inhibit InputCapture Location MemoryMonitor
     NetworkMonitor Notification OpenURI PowerProfileMonitor Print ProxyResolver
     RemoteDesktop ScreenCast Screenshot Secret Settings Trash Usb Wallpaper
