@@ -430,7 +430,7 @@ interface that is loosly modeled on the iproute2 cli.")
 (define-public go-github-com-tailscale-wireguard-go
   (package
     (name "go-github-com-tailscale-wireguard-go")
-    (version "0.0.0-20260928213032-417aef361226")
+    (version "0.0.0-20261106233718-9e0ab45c16ca")
     (source
      (origin
        (method git-fetch)
@@ -439,7 +439,7 @@ interface that is loosly modeled on the iproute2 cli.")
              (commit (go-version->git-ref version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1727x4ccvxm1052va5j67pbjg50phcm1q1rnkbjag7cjv363mr80"))))
+        (base32 "0xbswh23bz1c0c5c8k1fwkw2sf4rr29ygbj2l8534cr5dkniawa2"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -714,7 +714,7 @@ Instance Metadata Service.")
 (define-public go-github-com-tailscale-gliderssh
   (package
     (name "go-github-com-tailscale-gliderssh")
-    (version "0.3.4-0.20260716005906-1a0f895faf28")
+    (version "0.3.4-0.20261026144310-31f7cf365d3a")
     (source
      (origin
        (method git-fetch)
@@ -723,7 +723,7 @@ Instance Metadata Service.")
              (commit (go-version->git-ref version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0j1y721cj6ddy22ymhh2klyr2yzdc1xh895r8mkrv4f3xgf9n6pc"))))
+        (base32 "0jpzl8cyqp5f4700my2p4frxvmjgrdgq4ll2nm76bx7j86fnmn8f"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -743,7 +743,7 @@ Instance Metadata Service.")
 (define-public go-tailscale-com
   (package
     (name "go-tailscale-com")
-    (version "1.104.2")
+    (version "1.104.7")
     (source
      (origin
        (method git-fetch)
@@ -752,7 +752,7 @@ Instance Metadata Service.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1gc9n452qgzv30wca73gjyrcxizrblhndk29147zazxhjha0vjdw"))))
+        (base32 "0zzfypfpmaibvfjgjgh8fbrim83acyp6pzswwl2qdq2qcsjrkc79"))))
     (build-system go-build-system)
     (arguments
      (list
