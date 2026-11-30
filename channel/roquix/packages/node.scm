@@ -1,5 +1,6 @@
 (define-module
   (roquix packages node)
+  #:use-module (roquix build-system container-launcher)
   #:use-module (guix packages)
   #:use-module ((guix licenses)  #:prefix license:)
   #:use-module (guix download)
@@ -7,7 +8,7 @@
   #:use-module (gnu packages gcc)
   #:use-module (gnu packages commencement))
 
-(define-public node-latest
+(define node-latest-payload
   (package
     (name "node")
     (version "22.9.0")
@@ -33,3 +34,16 @@
     (description
      "Node.js is a JavaScript runtime built on Chrome's V8 JavaScript engine.")
     (license license:expat)))
+
+(define-public node-latest
+  (package
+    (inherit node-latest-payload)
+    (source #f)
+    (build-system container-launcher-build-system)
+    (arguments
+     (list #:payload node-latest-payload
+           #:executable "node"
+           #:additional-executables '("npm" "npx" "corepack")
+           #:no-cwd? #f))
+    (inputs '())
+    (native-inputs '())))

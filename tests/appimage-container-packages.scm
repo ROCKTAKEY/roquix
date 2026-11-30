@@ -19,8 +19,10 @@
        (wrapper (appimage-container-package payload))
        (executable (package-name payload)))
   (test-group executable
-    (test-equal "container variant has a distinct installable name"
-      (string-append executable "-container") (package-name wrapper))
+    (test-equal "container retains the installable name"
+      executable (package-name wrapper))
+    (test-equal "only the file chooser portal is enabled"
+      '(FileChooser) (argument-ref wrapper #:desktop-portals '()))
     (test-eq "original AppImage is the payload"
       payload (argument-ref wrapper #:payload #f))
     (test-equal "launcher retains the original command name"

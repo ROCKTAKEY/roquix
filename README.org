@@ -640,6 +640,10 @@ Install the source-built desktop player with =guix install -L channel feishin=.
 * Logseq
 Install the source-built desktop application with =guix install -L channel logseq=.
 
+* Slack
+Install Slack with =guix install -L channel slack=. Its command and desktop
+entry launch the official client in a container with the FileChooser portal.
+
 * AppImage build system
 =roquix= includes =appimage-build-system= for repackaging Type 2 AppImages as
 Guix packages.
