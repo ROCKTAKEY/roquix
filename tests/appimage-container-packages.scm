@@ -17,18 +17,16 @@
 (for-each
  (lambda (spec)
    (let* ((module (resolve-interface (car spec)))
-          (payload (module-ref module (cadr spec)))
-          (binding (module-variable module (caddr spec)))
-          (wrapper (and binding (variable-bound? binding)
-                        (variable-ref binding)))
+          (wrapper (module-ref module (cadr spec)))
+          (payload (argument-ref wrapper #:payload #f))
           (executable (package-name payload)))
      (test-group executable
        (test-assert "container variant is a public package" (package? wrapper))
        (when (package? wrapper)
-         (test-equal "container variant has a distinct installable name"
-           (string-append executable "-container") (package-name wrapper))
-         (test-eq "original AppImage is the payload"
-           payload (argument-ref wrapper #:payload #f))
+         (test-equal "wrapper retains the original installable name"
+           executable (package-name wrapper))
+         (test-equal "private payload uses the AppImage build system"
+           'appimage (build-system-name (package-build-system payload)))
          (test-equal "launcher retains the original command name"
            executable (argument-ref wrapper #:executable #f))
          (test-equal "launcher uses the container build system"
@@ -66,12 +64,14 @@
            (argument-ref wrapper #:desktop-network? #f))
          (test-assert "applications do not share the host network namespace"
            (not (argument-ref wrapper #:network? #f)))
+         (test-equal "only the file chooser portal is enabled"
+           '(FileChooser) (argument-ref wrapper #:desktop-portals '()))
          (test-assert "application audio playback is permitted"
            (argument-ref wrapper #:desktop-audio? #f))
          (test-assert "working directory is hidden"
            (argument-ref wrapper #:no-cwd? #t))))))
 
- '(((roquix packages logseq) logseq logseq-container)))
+ '(((roquix packages logseq) logseq)))
 
 (test-error "non-package payload is rejected at construction" #t
   (appimage-container-package #f))
