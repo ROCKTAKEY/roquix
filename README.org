@@ -600,19 +600,14 @@ environment must include the installed Guix profile's =share= directory in
 * Feishin
 Install the source-built desktop player with =guix install -L channel feishin=.
 
+* Logseq
+Install the source-built desktop application with =guix install -L channel logseq=.
+
 * AppImage build system
 =roquix= includes =appimage-build-system= for repackaging Type 2 AppImages as
 Guix packages.
 
-** Desktop container packages
-=logseq-container= runs Logseq inside a Guix container and provides the
-=logseq= command and desktop entry.
-
-#+BEGIN_SRC sh
-guix install -L channel logseq-container
-logseq
-#+END_SRC
-
+** Desktop container configuration
 Each application has a dedicated persistent home under
 =${XDG_STATE_HOME:-$HOME/.local/state}/roquix/containers/<application>=,
 created with mode =0700=.  That directory is mounted as HOME inside the
@@ -683,14 +678,6 @@ playback monitor, but cannot enumerate the host microphone or other clients'
 audio.  Loading additional modules is disabled.  The host can use PulseAudio
 or PipeWire's PulseAudio compatibility server.  The launcher's runtime inputs
 provide the PulseAudio client library.  Tray integration remains disabled.
-Logseq can keep graphs in its private home.  To grant access to an existing graph, derive a package with
-an explicit =#:share= mapping for that graph directory, for example:
-
-#+BEGIN_SRC scheme
-(arguments
- (substitute-keyword-arguments (package-arguments logseq-container)
-   ((#:share _ '()) '(("/home/user/graphs/work" . "/graphs/work")))))
-#+END_SRC
 
 Display, keyboard, and pointer interaction pass through the private compositor.
 Its protocols operate within the application's own desktop; the payload has

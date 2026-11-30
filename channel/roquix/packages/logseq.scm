@@ -1,161 +1,163 @@
 (define-module (roquix packages logseq)
-  #:use-module (guix packages)
-  #:use-module ((guix licenses) #:prefix license:)
+  #:use-module (guix build-system gnu)
   #:use-module (guix download)
   #:use-module (guix gexp)
-  #:use-module (gnu packages audio)
-  #:use-module (gnu packages commencement)
-  #:use-module (gnu packages compression)
-  #:use-module (gnu packages curl)
-  #:use-module (gnu packages cups)
-  #:use-module (gnu packages gl)
-  #:use-module (gnu packages glib)
-  #:use-module (gnu packages gnome)
-  #:use-module (gnu packages gtk)
-  #:use-module (gnu packages linux)
-  #:use-module (gnu packages nss)
-  #:use-module (gnu packages xdisorg)
-  #:use-module (gnu packages xorg)
-  #:use-module (gnu packages xml)
-  #:use-module (roquix build-system appimage)
-  #:use-module (roquix packages appimage-container))
+  #:use-module ((guix licenses) #:prefix license:)
+  #:use-module (guix packages)
+  #:use-module (gnu packages bash)
+  #:use-module (gnu packages base)
+  #:use-module (gnu packages elf)
+  #:use-module (gnu packages gcc)
+  #:use-module (gnu packages java)
+  #:use-module (gnu packages node)
+  #:use-module (gnu packages python)
+  #:use-module (gnu packages version-control)
+  #:use-module (nongnu packages electron)
+  #:use-module (roquix packages logseq classpath)
+  #:use-module (roquix packages logseq yarn-inputs))
 
-(define %logseq-runpath-inputs
-  '("gcc-toolchain"
-    "zlib"
-    "gtk+"
-    "gtk+-2"
-    "glib"
-    "nspr"
-    ("nss" "/lib/nss")
-    "curl"
-    "dbus"
-    "dbus-glib"
-    "at-spi2-core"
-    "cups"
-    "cairo"
-    "pango"
-    "gdk-pixbuf"
-    "gconf"
-    "libdbusmenu"
-    "libx11"
-    "libxcomposite"
-    "libxdamage"
-    "libxext"
-    "libxfixes"
-    "libxrandr"
-    "mesa"
-    "expat"
-    "libxcb"
-    "libxkbcommon"
-    "eudev"
-    "alsa-lib"))
+(define (archive url name hash)
+  (origin (method url-fetch) (uri url) (file-name name)
+          (sha256 (base32 hash))))
 
-(define %logseq-patchelf-plan
-  `(("Logseq" ,%logseq-runpath-inputs)
-    ("chrome-sandbox" ,%logseq-runpath-inputs)
-    ("chrome_crashpad_handler" ,%logseq-runpath-inputs)
-    ("libEGL.so" ,%logseq-runpath-inputs)
-    ("libGLESv2.so" ,%logseq-runpath-inputs)
-    ("libffmpeg.so" ,%logseq-runpath-inputs)
-    ("libvk_swiftshader.so" ,%logseq-runpath-inputs)
-    ("libvulkan.so.1" ,%logseq-runpath-inputs)
-    ("resources/app/node_modules/dugite/git/bin/git" ,%logseq-runpath-inputs)
-    ("resources/app/node_modules/dugite/git/bin/scalar" ,%logseq-runpath-inputs)
-    ("resources/app/node_modules/dugite/git/libexec/git-core/git"
-     ,%logseq-runpath-inputs)
-    ("resources/app/node_modules/dugite/git/libexec/git-core/git-daemon"
-     ,%logseq-runpath-inputs)
-    ("resources/app/node_modules/dugite/git/libexec/git-core/git-http-backend"
-     ,%logseq-runpath-inputs)
-    ("resources/app/node_modules/dugite/git/libexec/git-core/git-http-fetch"
-     ,%logseq-runpath-inputs)
-    ("resources/app/node_modules/dugite/git/libexec/git-core/git-http-push"
-     ,%logseq-runpath-inputs)
-    ("resources/app/node_modules/dugite/git/libexec/git-core/git-imap-send"
-     ,%logseq-runpath-inputs)
-    ("resources/app/node_modules/dugite/git/libexec/git-core/git-remote-http"
-     ,%logseq-runpath-inputs)
-    ("resources/app/node_modules/dugite/git/libexec/git-core/git-sh-i18n--envsubst"
-     ,%logseq-runpath-inputs)
-    ("resources/app/node_modules/dugite/git/libexec/git-core/git-shell"
-     ,%logseq-runpath-inputs)
-    ("resources/app/node_modules/dugite/git/libexec/git-core/scalar"
-     ,%logseq-runpath-inputs)))
+(define yarn-classic
+  (archive "https://registry.npmjs.org/yarn/-/yarn-1.22.22.tgz"
+           "yarn-1.22.22.tgz"
+           "1jji9dwr886bv2ihg21vkjycdjjq039vycay6yzib4cszfbkfzf1"))
+
+(define cljs-time
+  (archive "https://codeload.github.com/logseq/cljs-time/tar.gz/5704fbf48d3478eedcf24d458c8964b3c2fd59a9"
+           "cljs-time-5704fbf.tar.gz"
+           "0jmspn7b0vprfdzxw082dlbx00akh965r2alq643ff43glbhi4cx"))
+
+(define electron-headers
+  (archive "https://electronjs.org/headers/v38.8.6/node-v38.8.6-headers.tar.gz"
+           "electron-38.8.6-headers.tar.gz"
+           "1z9fvxhm4y15p87q4dldap5sjj1dxjx3sx0znqqxxikdhjd5x2nb"))
+
+(define yarn-mirror
+  (let ((entries
+         (map (lambda (entry)
+                (let* ((path (car entry))
+                       (name (if (string-prefix? "@" path)
+                                 (string-append (car (string-split path #\/))
+                                                "-" (basename path))
+                                 (basename path))))
+                  (list name (archive (string-append "https://registry.npmjs.org/" path)
+                                      (string-trim name #\@) (cadr entry)))))
+              logseq-yarn-inputs)))
+    (computed-file "logseq-yarn-mirror"
+                   #~(begin
+                       (mkdir #$output)
+                       (for-each (lambda (name file)
+                                   (symlink file (string-append #$output "/" name)))
+                                 '(#$@(map car entries))
+                                 (list #$@(map cadr entries)))))))
 
 (define-public logseq
   (package
     (name "logseq")
     (version "0.10.15")
     (source
-     (origin
-       (method url-fetch)
-       (uri (string-append
-             "https://github.com/logseq/logseq/releases/download/"
-             version
-             "/Logseq-linux-x64-"
-             version
-             ".AppImage"))
-       (sha256
-        (base32
-         "1l95gcr89hdv0wk6xv25vh3zcqcq78mrrz6ly1z2rmlnyi9114cb"))))
-    (build-system appimage-build-system)
+     (archive "https://codeload.github.com/logseq/logseq/tar.gz/03bcefbdf87458f87499abb988ac3b9fac2c07d8"
+              (string-append "logseq-" version ".tar.gz")
+              "1i7rjp4zf1phi1qcyx29igaxbksmwjrspf97b3d1v6h0nqaalig0"))
+    (build-system gnu-build-system)
     (arguments
      (list
-      #:patchelf-plan %logseq-patchelf-plan
-      #:ld-library-path-inputs '(("nss" "/lib/nss"))
+      #:tests? #f
       #:phases
       #~(modify-phases %standard-phases
-          (add-after 'install-desktop-file 'install-logseq-launcher-icon
-            (lambda* (#:key outputs appdir launcher-name #:allow-other-keys)
-              (let* ((out (assoc-ref outputs "out"))
-                     (appdir (string-append out "/" appdir))
-                     (source (string-append appdir "/resources/app/icons/logseq.png"))
-                     (desktop (string-append out "/share/applications/"
-                                             launcher-name ".desktop")))
-                (substitute* desktop
-                  (("^Icon=.*")
-                   (string-append "Icon=" source "\n")))))))))
-    (inputs
-     ;; Explicit labels are needed here because the AppImage bundles
-     ;; tray/indicator libraries that use GTK2 in addition to the GTK3
-     ;; dependencies of the main Electron binary.
-     `(("gcc-toolchain" ,gcc-toolchain)
-       ("zlib" ,zlib)
-       ("gtk+" ,gtk+)
-       ("gtk+-2" ,gtk+-2)
-       ("glib" ,glib)
-       ("nspr" ,nspr)
-       ("nss" ,nss)
-       ("curl" ,curl)
-       ("dbus" ,dbus)
-       ("dbus-glib" ,dbus-glib)
-       ("at-spi2-core" ,at-spi2-core)
-       ("cups" ,cups)
-       ("cairo" ,cairo)
-       ("pango" ,pango)
-       ("gdk-pixbuf" ,gdk-pixbuf)
-       ("gconf" ,gconf)
-       ("libdbusmenu" ,libdbusmenu)
-       ("libx11" ,libx11)
-       ("libxcomposite" ,libxcomposite)
-       ("libxdamage" ,libxdamage)
-       ("libxext" ,libxext)
-       ("libxfixes" ,libxfixes)
-       ("libxrandr" ,libxrandr)
-       ("mesa" ,mesa)
-       ("expat" ,expat)
-       ("libxcb" ,libxcb)
-       ("libxkbcommon" ,libxkbcommon)
-       ("eudev" ,eudev)
-       ("alsa-lib" ,alsa-lib)))
+          (delete 'configure)
+          (replace 'build
+            (lambda _
+              (define (extract file directory)
+                (mkdir-p directory)
+                (invoke "tar" "xf" file "-C" directory "--strip-components=1"))
+              (define (install-dependencies directory)
+                (with-directory-excursion directory
+                  (invoke "yarn" "install" "--offline" "--frozen-lockfile"
+                          "--ignore-engines" "--ignore-scripts")))
+              (setenv "HOME" (getcwd))
+              (extract #$yarn-classic ".tools/yarn")
+              (patch-shebang ".tools/yarn/bin/yarn")
+              (patch-shebang ".tools/yarn/bin/yarn.js")
+              (extract #$cljs-time ".tools/cljs-time")
+              (extract #$electron-headers ".tools/headers")
+              (setenv "PATH" (string-append (getcwd) "/.tools/yarn/bin:"
+                                            (getenv "PATH")))
+              (setenv "LD_LIBRARY_PATH" (string-append #$gcc:lib "/lib"))
+              (setenv "RAYON_NUM_THREADS" "4")
+              (setenv "PARCEL_WORKERS" "4")
+              (call-with-output-file ".yarnrc"
+                (lambda (port) (format port "yarn-offline-mirror ~s~%" #$yarn-mirror)))
+              (for-each install-dependencies '("." "tldraw" "packages/amplify"))
+              (with-directory-excursion "tldraw/apps/tldraw-logseq"
+                (invoke "node" "../../node_modules/.bin/tsup")
+                (copy-file "dist/index.js" "../../../src/main/frontend/tldraw-logseq.js"))
+              (with-directory-excursion "packages/amplify"
+                (invoke "node" "node_modules/.bin/parcel" "build" "./src/amplify.ts"
+                        "--no-source-maps"))
+              (setenv "NODE_ENV" "production")
+              (substitute* "gulpfile.js"
+                (("exec\\(`yarn css:build`, \\{\\}\\)")
+                 "utils.promisify(cp.execFile)(process.execPath, ['node_modules/.bin/postcss', 'tailwind.all.css', '-o', 'static/css/style.css', '--verbose', '--env', 'production'])"))
+              (invoke "node" "node_modules/.bin/gulp" "build")
+              (substitute* "shadow-cljs.edn"
+                (("https://asset.logseq.com/static/js") "./js"))
+              (substitute* "src/dev-cljs/shadow/hooks.clj"
+                (("\\(exec \"git\" \"describe\" args\\)") "\"03bcefb\""))
+              (invoke "java" "-Xmx6g" "-XX:ActiveProcessorCount=4" "-cp"
+                      (string-join
+                       (append '("src/dev-cljs" "src/test" "src/electron" "src/main"
+                                 "src/resources" ".tools/cljs-time/src" "deps/common/src"
+                                 "deps/graph-parser/src" "deps/publishing/src" "deps/shui/src"
+                                 "deps/db/src")
+                               (list #$@logseq-classpath-jars)) ":")
+                      "clojure.main" "-m" "shadow.cljs.devtools.cli"
+                      "release" "app" "electron" "publishing")
+              (with-directory-excursion "static"
+                ;; Forge and its makers are for producing upstream installers.
+                ;; The three resolution overrides follow static/yarn.lock, which
+                ;; differs from the ranges in resources/package.json.
+                (invoke "node" "-e"
+                        "const fs=require('fs'),p=require('./package.json'); delete p.devDependencies; Object.assign(p.resolutions, {'string-width':'8.1.0', 'wrap-ansi':'9.0.2', 'strip-ansi':'7.1.2'}); fs.writeFileSync('package.json',JSON.stringify(p))")
+                (install-dependencies ".")
+                (invoke "patchelf" "--set-rpath" (string-append #$glibc "/lib")
+                        "node_modules/@logseq/rsapi-linux-x64-gnu/rsapi.linux-x64-gnu.node")
+                (with-directory-excursion "node_modules/better-sqlite3"
+                  (setenv "CC" "gcc")
+                  (setenv "CXX" "g++")
+                  (invoke "node"
+                          (string-append #$node-lts "/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js")
+                          "rebuild" (string-append "--nodedir=" (getenv "HOME") "/.tools/headers"))
+                  (rename-file "build/Release/better_sqlite3.node" "better_sqlite3.node")
+                  (delete-file-recursively "build")
+                  (mkdir-p "build/Release")
+                  (rename-file "better_sqlite3.node" "build/Release/better_sqlite3.node"))
+                (delete-file "node_modules/.yarn-integrity")
+                (call-with-output-file "VERSION"
+                  (lambda (port) (display #$version port))))))
+          (replace 'install
+            (lambda _
+              (let ((app (string-append #$output "/lib/logseq"))
+                    (bin (string-append #$output "/bin"))
+                    (desktop (string-append #$output "/share/applications")))
+                (copy-recursively "static" app)
+                (mkdir-p bin)
+                (call-with-output-file (string-append bin "/logseq")
+                  (lambda (port)
+                    (format port "#!~a/bin/sh~%export NODE_ENV=production~%export LOCAL_GIT_DIRECTORY=~a~%export LD_LIBRARY_PATH=~a/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}~%exec ~a/bin/electron ~a \"$@\"~%"
+                            #$bash-minimal #$git-minimal #$gcc:lib #$electron-38 app)))
+                (chmod (string-append bin "/logseq") #o755)
+                (mkdir-p desktop)
+                (call-with-output-file (string-append desktop "/logseq.desktop")
+                  (lambda (port)
+                    (format port "[Desktop Entry]~%Type=Application~%Name=Logseq~%Exec=~a/logseq %u~%Icon=~a/icons/logseq.png~%Terminal=false~%StartupWMClass=Logseq~%MimeType=x-scheme-handler/logseq;~%Categories=Utility;~%"
+                            bin app)))))))))
+    (native-inputs (list node-lts openjdk11 patchelf python))
     (supported-systems '("x86_64-linux"))
     (home-page "https://github.com/logseq/logseq")
     (synopsis "Privacy-first knowledge management and collaboration platform")
-    (description
-     "Logseq is a privacy-first, open-source platform for knowledge management
-and collaboration.")
+    (description "Logseq is a privacy-first platform for knowledge management and collaboration.")
     (license license:agpl3)))
-
-(define-public logseq-container
-  (appimage-container-package logseq))
