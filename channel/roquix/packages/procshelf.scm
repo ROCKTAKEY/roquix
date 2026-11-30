@@ -1,4 +1,5 @@
 (define-module (roquix packages procshelf)
+  #:use-module (roquix build-system node)
   #:use-module (guix build-system cargo)
   #:use-module (guix gexp)
   #:use-module (guix git-download)
@@ -7,8 +8,7 @@
   #:use-module (guix utils)
   #:use-module (gnu packages bash)
   #:use-module (gnu packages gcc)
-  #:use-module (gnu packages node)
-  #:use-module (gnu packages nss))
+  #:use-module (gnu packages node))
 
 (define %procshelf-source
   (origin
@@ -19,42 +19,6 @@
     (file-name (git-file-name "procshelf" "0.1.3"))
     (sha256
      (base32 "1svwbs4xrn5zcx60nc95kc0rlp099qgi1q6yam59xcrgm2d4fxbx"))))
-
-(define* (procshelf-node-modules-fetch source hash-algo hash
-                                      #:optional name
-                                      #:key (system (%current-system))
-                                      #:allow-other-keys)
-  (gexp->derivation
-   (or name "procshelf-node-modules")
-   (with-imported-modules '((guix build utils))
-     #~(begin
-         (use-modules (guix build utils))
-         (setenv "PATH" #+(file-append node "/bin"))
-         (setenv "HOME" (getcwd))
-         (setenv "SSL_CERT_FILE"
-                 #+(file-append nss-certs-for-test
-                                "/etc/ssl/certs/ca-certificates.crt"))
-         (setenv "NODE_EXTRA_CA_CERTS" (getenv "SSL_CERT_FILE"))
-         (copy-recursively #+source "source")
-         (with-directory-excursion "source/web"
-           (invoke "npm" "ci" "--ignore-scripts" "--no-audit" "--no-fund")
-           (delete-file "node_modules/.package-lock.json")
-           (copy-recursively "node_modules" #$output))))
-   #:system system
-   #:hash-algo hash-algo
-   #:hash hash
-   #:recursive? #t
-   #:local-build? #t
-   #:leaked-env-vars '("http_proxy" "https_proxy" "HTTP_PROXY" "HTTPS_PROXY"
-                       "no_proxy" "NO_PROXY")))
-
-(define %procshelf-node-modules
-  (origin
-    (method procshelf-node-modules-fetch)
-    (uri %procshelf-source)
-    (file-name "procshelf-node-modules-0.1.3")
-    (sha256
-     (base32 "1b5byzmmdd5y7584py02lzcf9aa2z16162i2xk9qrfh8wlc2ypzl"))))
 
 (define-public procshelf
   (package
@@ -76,9 +40,9 @@
               (substitute* "scripts/service.test.mjs"
                 (("target/debug/procshelf")
                  (string-append #$output "/bin/procshelf")))))
-          (add-before 'build 'build-web
+          (add-before 'build 'install-node-inputs #$node-inputs-phase)
+          (add-after 'install-node-inputs 'build-web
             (lambda* (#:key tests? #:allow-other-keys)
-              (copy-recursively #$%procshelf-node-modules "web/node_modules")
               ;; npm's .bin links must retain the package-relative ESM imports.
               (for-each (lambda (file)
                           (unless (symbolic-link? file)
@@ -100,7 +64,8 @@
             (lambda* (#:key tests? #:allow-other-keys)
               (when tests?
                 (invoke "node" "--test" "scripts/service.test.mjs")))))))
-    (native-inputs (list node bash-minimal))
+    (native-inputs (modify-inputs (node-inputs 'procshelf #:directory "web")
+                     (prepend node bash-minimal)))
     (inputs (cargo-inputs 'procshelf #:module '(roquix packages rust-crates)))
     (home-page "https://github.com/ROCKTAKEY/procshelf")
     (synopsis "Manage commands and child processes through a web interface")

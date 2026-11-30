@@ -1,9 +1,15 @@
 (define-module (roquix packages orca)
+  #:use-module (roquix build-system node)
+  #:use-module ((roquix packages node-xyz)
+                #:select (node-pty-source install-node-pty-runtime))
+  #:use-module ((roquix packages node-sources)
+                #:select (pack-npm-archive archive-file))
   #:use-module (guix build-system gnu)
   #:use-module (guix download)
   #:use-module (gcrypt base16)
   #:use-module (guix gexp)
-  #:use-module ((guix licenses) #:prefix license:)
+  #:use-module ((guix licenses)
+                #:prefix license:)
   #:use-module (guix packages)
   #:use-module (guix utils)
   #:use-module (gnu packages base)
@@ -15,72 +21,30 @@
   #:use-module (gnu packages gcc)
   #:use-module (gnu packages gnome)
   #:use-module (gnu packages node)
-  #:use-module (gnu packages nss)
   #:use-module (gnu packages python)
   #:use-module (gnu packages rust-apps)
   #:use-module (gnu packages version-control)
   #:use-module (gnu packages vulkan)
-  #:use-module ((gnu packages web) #:select (jq))
+  #:use-module ((gnu packages web)
+                #:select (jq))
   #:use-module (gnu packages xorg)
   #:use-module (nongnu packages electron)
-  #:use-module ((roquix packages pnpm) #:prefix roquix:))
-
-(define orca-version "1.4.266")
+  #:use-module ((roquix packages pnpm)
+                #:prefix roquix:))
 
 (define local-agents-patch
-  (local-file (canonicalize-path
-               (search-path %load-path "roquix/packages/orca/local-agents.patch"))))
+  (local-file (canonicalize-path (search-path %load-path
+                                  "roquix/packages/orca/local-agents.patch"))))
 
-(define orca-source
-  (origin
-    (method url-fetch)
-    (uri (string-append "https://codeload.github.com/stablyai/orca/tar.gz/refs/tags/v"
-                        orca-version))
-    (file-name (string-append "orca-" orca-version ".tar.gz"))
-    (sha256 (base32 "00nylrzli0hkc8nfmfggv2pbgfbd42b7mr8vr550v25a4m0ynvlw"))))
-
-;; Only acquisition runs with network access. The tar contains dependency
-;; files and workspace links, without install scripts or build-machine paths.
-(define* (fetch-orca-modules source algorithm hash #:optional name
-                             #:key (system (%current-system)) #:allow-other-keys)
-  (gexp->derivation
-   name
-   (with-imported-modules '((guix build utils))
-     #~(begin
-         (use-modules (guix build utils))
-         (setenv "PATH" (string-append #+node "/bin:" #+tar "/bin:" #+gzip
-                                       "/bin:" #+bash-minimal "/bin"))
-         (setenv "SSL_CERT_FILE" #+(file-append nss-certs "/etc/ssl/certs/ca-certificates.crt"))
-         (setenv "HOME" (getcwd))
-         (setenv "CI" "1")
-         (mkdir "source")
-         (chdir "source")
-         (invoke "tar" "xf" #+source "--strip-components=1")
-         ;; Omit the Claude SDK and unused development tools
-         ;; before fetching the build inputs.
-         (invoke #+(file-append patch "/bin/patch") "-p1" "-i" #+local-agents-patch)
-         (define (install-dependencies)
-           (invoke #+(file-append roquix:pnpm "/bin/pnpm")
-                   "install" "--frozen-lockfile" "--ignore-scripts"
-                   "--store-dir" (string-append (getenv "HOME") "/store")))
-         (install-dependencies)
-         (with-directory-excursion "mobile" (install-dependencies))
-         (invoke "tar" "--sort=name" "--mtime=@0" "--owner=0" "--group=0"
-                 "--mode=u+rwX,go+rX,go-w" "--hard-dereference"
-                 "--exclude=.bin" "--exclude=.modules.yaml"
-                 "--exclude=.pnpm-workspace-state-v1.json"
-                 ;; node-pty ships ConPTY twice in its cross-platform npm archive.
-                 "--exclude=*/node-pty/third_party/conpty"
-                 "--exclude=*/node-pty/prebuilds/win32-*"
-                 "-cf" #$output "node_modules" "mobile/node_modules")))
-   #:system system #:hash-algo algorithm #:hash hash #:local-build? #t))
-
-(define orca-modules
-  (origin
-    (method fetch-orca-modules)
-    (uri orca-source)
-    (file-name (string-append "orca-modules-" orca-version ".tar"))
-    (sha256 (base32 "08la8127c8mkccyz0b6fz5g7ax8pxfldm0f75wn166rlf1vzr0i8"))))
+(define* (orca-node-inputs group #:key (label "node-install") (directory "."))
+  (node-inputs group #:overrides (if (eq? group 'orca)
+                                     (list (cons "https://registry.npmjs.org/node-pty/-/node-pty-1.1.0.tgz"
+                                                 orca-npm-node-pty-1.1.0))
+                                     '())
+               #:label label #:directory directory
+               ;; The reduced workspace can omit versions patched by upstream.
+               #:resolve? (eq? group 'orca)
+               #:install-flags #~'("--config.allow-unused-patches=true")))
 
 (define orca-electron
   (package
@@ -89,24 +53,36 @@
     (source
      (origin
        (method url-fetch/zipbomb)
-       (uri (string-append "https://github.com/electron/electron/releases/download/v"
-                           version "/electron-v" version "-linux-x64.zip"))
-       (sha256 (base16-string->bytevector "657998e8d675aefd16f624b4771e7b9e8f6de34d6c11abfc9cf90d55894adc53"))))))
+       (uri (string-append
+             "https://github.com/electron/electron/releases/download/v"
+             version "/electron-v" version "-linux-x64.zip"))
+       (sha256
+        (base16-string->bytevector
+         "657998e8d675aefd16f624b4771e7b9e8f6de34d6c11abfc9cf90d55894adc53"))))))
 
 (define-public orca-ide
   (package
     (name "orca-ide")
-    (version orca-version)
-    (source orca-source)
-    (build-system gnu-build-system)
+    (version "1.4.266")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (string-append "https://codeload.github.com/stablyai/orca/tar.gz/refs/tags/v"
+                           version))
+       (file-name (string-append "orca-" version ".tar.gz"))
+       (sha256 (base32 "00nylrzli0hkc8nfmfggv2pbgfbd42b7mr8vr550v25a4m0ynvlw"))))
+    (build-system node-lock-build-system)
     (supported-systems '("x86_64-linux"))
-    (native-inputs (list orca-modules jq patchelf python-minimal))
+    (native-inputs
+     (modify-inputs (append (orca-node-inputs 'orca)
+                            (orca-node-inputs 'orca-mobile #:label "node-install-mobile"
+                                         #:directory "mobile"))
+       (prepend roquix:pnpm jq patchelf python-minimal)))
     (inputs (list orca-electron node-lts bash-minimal git ripgrep wayland
                   fontconfig gsettings-desktop-schemas vulkan-loader
                   libx11 libxext libxcb (list gcc "lib")))
     (arguments
      (list
-      #:strip-binaries? #f
       #:phases
       #~(let ()
           (define lib (string-append #$output "/lib/orca-ide"))
@@ -118,12 +94,16 @@
             (mkdir-p (dirname destination))
             (invoke "cp" "-RLT" source destination))
           (modify-phases %standard-phases
+            (delete 'strip)
             ;; The upstream CLI verifier checks the original source shebang.
             (delete 'patch-source-shebangs)
-            (replace 'configure
+            (add-before 'install-node-inputs 'prepare-workspace
               (lambda _
                 (invoke "patch" "-p1" "-i" #+local-agents-patch)
-                (invoke "tar" "xf" #+orca-modules)
+                ;; The node-pty recipe applies this patch before compiling its TS and C++.
+                (substitute* "pnpm-workspace.yaml"
+                  (("^  node-pty@1\\.1\\.0:.*") ""))
+                (setenv "CI" "1")
                 ;; The release archive lacks Git metadata for the bundled skills.
                 (substitute* "config/scripts/build-identity/build-source-commit.mjs"
                   (("commit = execFileSync.*\\.trim\\(\\)")
@@ -149,13 +129,6 @@
                             "config/scripts/build/mobile-web-app/verify-mobile-web-app-bundle.mjs"))))
             (add-after 'build 'build-native-modules
               (lambda _
-                (invoke "node" "node_modules/node-gyp/bin/node-gyp.js" "rebuild"
-                        "--directory=node_modules/@parcel/watcher"
-                        (string-append "--nodedir=" #$node-lts))
-                (invoke "g++" "-shared" "-fPIC" "-O2" "-std=c++20" "-DNAPI_CPP_EXCEPTIONS"
-                        (string-append "-I" #$(file-append node-lts "/include/node"))
-                        "-Inode_modules/node-pty/../node-addon-api"
-                        "node_modules/node-pty/src/unix/pty.cc" "-lutil" "-pthread" "-o" "pty.node")
                 (invoke "gcc" "-O2" "native/provider-exec/provider-exec.c" "-o" "orca-provider-exec")
                 (invoke "gcc" "-O2" "native/journal-file-lock/main.c" "-o" "journal-file-lock")
                 (invoke "gcc" "-O2" "native/wayland-clipboard/wayland-clipboard.c"
@@ -226,10 +199,8 @@ Categories=Development;IDE;
                        (lambda (name)
                          (cond
                           ((member name '("node_modules" "prebuilds")) #t)
-                          ((and (string=? target "node_modules/@parcel/watcher")
-                                (string=? name "build"))
-                           (copy-to (string-append source "/build/Release/watcher.node")
-                                    (string-append dest "/build/Release/watcher.node")))
+                          ((and (string=? target "node_modules/node-pty")
+                                (string=? name "third_party")) #t)
                           (else (copy-to (string-append source "/" name)
                                          (string-append dest "/" name)))))
                        (if (string=? target "node_modules/@orca/process-host")
@@ -249,7 +220,6 @@ require('./config/packaged-transcribe-cpp.cjs').copyPackagedTranscribeCpp(
                         (apply install-module (string-split line #\tab))
                         (loop ((@ (ice-9 rdelim) read-line) port))))))
                 (let ((pty (string-append resources "/node_modules/node-pty/build/Release")))
-                  (install-file "pty.node" pty)
                   (symlink (string-append resources "/bin/journal-file-lock")
                            (string-append pty "/journal-file-lock")))
                 (let ((emoji "node_modules/emojibase-data/en/shortcodes/emojibase.json"))
@@ -274,7 +244,6 @@ require('./config/packaged-transcribe-cpp.cjs').copyPackagedTranscribeCpp(
                                               "/lib/libX11.so.6" "/lib/libXext.so.6"
                                               "/lib/libxcb.so.1" "/lib/libvulkan.so.1")))
                                  ":")))
-                  (delete-file-recursively (string-append ffi "/musl_x64"))
                   (for-each (lambda (file)
                               (chmod file #o755)
                               (invoke "patchelf" "--set-rpath" runpath file))
@@ -301,3 +270,48 @@ require('./config/packaged-transcribe-cpp.cjs').copyPackagedTranscribeCpp(
      "Orca manages coding agents, terminal sessions, Git worktrees, and bots.
 This package builds the desktop application and CLI for local agents.")
     (license license:expat)))
+
+(define-public orca-node-pty
+  (package
+    (name "orca-node-pty")
+    (version "1.1.0")
+    (source
+     (origin
+       (inherit node-pty-source)
+       (modules '((guix build utils)))
+       (snippet
+        #~(let ((file (string-append "orca-" #$(package-version orca-ide)
+                                     "/config/patches/node-pty@1.1.0.patch")))
+            (invoke #+(file-append tar "/bin/tar") "-I" #+(file-append gzip "/bin/gzip")
+                    "-xf" #$(package-source orca-ide) file)
+            ;; JavaScript in lib/ is generated from the patched TypeScript.
+            (invoke #$(file-append git "/bin/git") "apply" "--exclude=lib/*" file)
+            (delete-file-recursively (string-append "orca-" #$(package-version orca-ide)))))))
+    (build-system gnu-build-system)
+    (arguments
+     (list #:tests? #f
+           #:phases
+           #~(modify-phases %standard-phases
+               (delete 'configure)
+               (replace 'build
+                 (lambda _
+                   (#$unpack-node-archive #$(node-archive 'orca "node-addon-api-7.1.1.tgz")
+                                         "headers")
+                (invoke "g++" "-shared" "-fPIC" "-O2" "-std=c++20" "-DNAPI_CPP_EXCEPTIONS"
+                        (string-append "-I" #$(file-append node-lts "/include/node"))
+                        "-Iheaders"
+                        "src/unix/pty.cc" "-lutil" "-pthread" "-o" "pty.node")))
+               (add-after 'install 'install-node-pty-runtime #$install-node-pty-runtime)
+               (replace 'install
+                 (lambda _
+                   (install-file "pty.node" #$output))))))
+    (home-page "https://github.com/microsoft/node-pty")
+    (synopsis "Native pseudo-terminal binding for Orca")
+    (description "This Node addon provides Orca's patched Unix PTY implementation.")
+    (license license:expat)))
+
+(define-public orca-npm-node-pty-1.1.0
+  (pack-npm-archive
+   #:archive-name "node-pty-1.1.0.tgz"
+   #:directory (file-append orca-node-pty "/npm")
+   #:built-files (list (file-append orca-node-pty "/npm/build/Release/pty.node"))))

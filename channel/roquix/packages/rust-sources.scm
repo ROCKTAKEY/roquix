@@ -254,3 +254,27 @@ versioned Cargo crates from its pinned upstream Git revision.")
         "This package provides the SQLx workspace members used by Codex as
 versioned Cargo crates from its pinned upstream Git revision.")
        (license (list license:expat license:asl2.0))))))
+
+(define-public rust-rolldown-workspace-b9c75dd
+  (origin
+    (method url-fetch)
+    (uri
+     "https://codeload.github.com/rolldown/rolldown/tar.gz/b9c75ddc8bd50f2c1a4c7be0b548bdab5cba85ab")
+    (file-name "vite-plus-rolldown.tar.gz")
+    (sha256 (base32 "0jdm73y3fpzfy5c6f1mm76c82p4wwd07vmy998ci003dz1ik1c23"))))
+
+(define-public rust-vite-task-workspace-6a23096
+  (origin
+    (method url-fetch)
+    (uri
+     "https://codeload.github.com/voidzero-dev/vite-task/tar.gz/6a23096aa2f04eb59225c6467b15c2965ee6ae33")
+    (file-name "vite-task.tar.gz")
+    (sha256 (base32 "1s8yjpa5kci6al522934as775401521y82sml78jxybch1adpfdz"))))
+
+(define-public rust-oxc-node-workspace-16c0f34
+  (origin
+    (method url-fetch)
+    (uri
+     "https://codeload.github.com/oxc-project/oxc-node/tar.gz/16c0f340aebd927b72d941b693e51dd6f5264f17")
+    (file-name "oxc-node.tar.gz")
+    (sha256 (base32 "1m8xl33ikamq3jvpag2pz3vzgpg6n9rsg9g149wl58bpamiik3vn"))))

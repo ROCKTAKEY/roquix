@@ -8,17 +8,17 @@
 
 (test-equal "qcms uses a WASM sysroot matching its Rust compiler"
   (package-version
-   (cadr (memq #:rust (package-arguments t3code-qcms-wasm))))
+   (cadr (memq #:rust (package-arguments qcms-wasm))))
   (package-version
    (car (filter (lambda (package)
                   (string-prefix? "rust" (package-name package)))
-                (map cadr (package-native-inputs t3code-qcms-wasm))))))
+                (map cadr (package-native-inputs qcms-wasm))))))
 
 (define changed-quickjs
   (package (inherit pdfjs-quickjs-wasm) (version "test-update")))
 (define rewrite
   (package-input-rewriting (list (cons pdfjs-quickjs-wasm changed-quickjs))))
-(define changed-pdfjs (rewrite t3code-pdfjs-wasm))
+(define changed-pdfjs (rewrite pdfjs-wasm))
 
 (define (input package label)
   (cadr (assoc label (package-native-inputs package))))
@@ -29,14 +29,14 @@
   (for-each
    (lambda (label)
      (test-equal "a QuickJS update reuses independently built codecs"
-       (drv (input t3code-pdfjs-wasm label))
+       (drv (input pdfjs-wasm label))
        (drv (input changed-pdfjs label))))
    '("openjpeg" "jbig2" "qcms"))
   (test-assert "a QuickJS update rebuilds its bindings"
-    (not (equal? (drv (input t3code-pdfjs-wasm "quickjs"))
+    (not (equal? (drv (input pdfjs-wasm "quickjs"))
                  (drv (input changed-pdfjs "quickjs")))))
   (test-assert "the PDF worker rebuilds against updated bindings"
-    (not (equal? (drv t3code-pdfjs-wasm) (drv changed-pdfjs)))))
+    (not (equal? (drv pdfjs-wasm) (drv changed-pdfjs)))))
 
 (let ((runner (test-runner-current)))
   (test-end "pdfjs-package")

@@ -1,4 +1,6 @@
 (define-module (roquix packages pnpm)
+  #:use-module (guix build-system copy)
+  #:use-module (roquix build-system node)
   #:use-module (guix build-system cargo)
   #:use-module (guix download)
   #:use-module (guix gexp)
@@ -13,14 +15,6 @@
   #:use-module (gnu packages tls)
   #:use-module (gnu packages web)
   #:use-module (gnu packages version-control))
-
-(define (npm-source name version hash)
-  (origin
-    (method url-fetch)
-    (uri (string-append "https://registry.npmjs.org/" name "/-/"
-                        name "-" version ".tgz"))
-    (file-name (string-append name "-" version ".tgz"))
-    (sha256 (base32 hash))))
 
 (define-public pnpm
   (package
@@ -65,27 +59,16 @@
               (substitute* "guix-vendor/rust-tree-sitter-iter-1.29.0.tar.gz/Cargo.toml"
                 (("rust-version = \"1.97.0\"")
                  "rust-version = \"1.96.0\""))))
-          (add-before 'build 'bundle-store-loader
+          (add-before 'build 'prepare-loader
             (lambda _
-              ;; Rust embeds this loader; generate it with the options from
-              ;; pnpm/esm-loader/scripts/bundle-runtime.mjs.
-              (for-each
-               (lambda (input)
-                 (let ((directory (string-append "node_modules/" (car input))))
-                   (mkdir-p directory)
-                   (invoke "tar" "xf" (cadr input)
-                           "-C" directory "--strip-components=1")))
-               (list
-                (list "enhanced-resolve"
-                      #$(npm-source "enhanced-resolve" "5.26.0"
-                                    "1sw7qvsvjk9a1x2v9h0n7zqbccww6jmk9rhq44acqy8mzbb5b8w1"))
-                (list "graceful-fs"
-                      #$(npm-source "graceful-fs" "4.2.11"
-                                    "1709vla02prpbf34xqsvkqngvsmp5ypnljvg1pcgxrk1l553fq9r"))
-                (list "tapable"
-                      #$(npm-source "tapable" "2.3.3"
-                                    "1kcj2yyxxqfy5784s8vq5s3d6313s8sqaqnfi36hx0lrha6w8mss"))))
-              (invoke "patch" "-p1" "-d" "node_modules/graceful-fs"
+              (with-directory-excursion "pnpm/esm-loader"
+                ;; npm resolves the runtime against the imported loader catalog.
+                (invoke "npm" "pkg" "set" "dependencies.enhanced-resolve=*")
+                (invoke "npm" "pkg" "delete" "devDependencies"))))
+          (add-after 'prepare-loader 'install-node-inputs #$node-inputs-phase)
+          (add-after 'install-node-inputs 'bundle-store-loader
+            (lambda _
+              (invoke "patch" "-p1" "-d" "pnpm/esm-loader/node_modules/graceful-fs"
                       "-i" (string-append (getcwd)
                                           "/__patches__/graceful-fs@4.2.11.patch"))
               (invoke "esbuild" "pnpm/esm-loader/install-register.mjs"
@@ -110,7 +93,11 @@
                         "--package" "pnpm-cli" "--lib" "--no-fail-fast"
                         "--build-jobs" (number->string (parallel-job-count))
                         "--test-threads" (number->string (parallel-job-count)))))))))
-    (native-inputs (list cargo-nextest pkg-config node esbuild git-minimal))
+    (native-inputs
+     (append (node-inputs 'pnpm-loader #:directory "pnpm/esm-loader"
+                          #:lockfile "package-lock.json")
+             (list (list "cargo-nextest" cargo-nextest) (list "pkg-config" pkg-config)
+                   (list "node" node) (list "esbuild" esbuild) (list "git" git-minimal))))
     (inputs (append (list openssl sqlite-next)
                     (cargo-inputs 'pnpm #:module '(roquix packages rust-crates))))
     (home-page "https://pnpm.io")
@@ -119,4 +106,37 @@
      "pnpm manages JavaScript dependencies using a content-addressable store
 and a lockfile.  It supports workspaces and shares package files between
 projects.")
+    (license license:expat)))
+
+(define-public pnpm-10
+  (package
+    (name "pnpm")
+    (version "10.32.1")
+    (source (origin
+              (method url-fetch)
+              (uri (string-append "https://registry.npmjs.org/pnpm/-/pnpm-" version ".tgz"))
+              (sha256 (base32 "1qrky9ari1nyvi2akr59c0g0jswfad5y9n5ajfwyymcgpja3p54v"))
+              (modules '((guix build utils)))
+              (snippet #~(for-each delete-file (find-files "." "\\.(exe|node)$")))))
+    (build-system copy-build-system)
+    (arguments
+     (list #:install-plan #~'(("." "lib/node_modules/pnpm/"))
+           #:phases
+           #~(modify-phases %standard-phases
+               (add-before 'install 'disable-update-notifier
+                 (lambda _
+                   (call-with-output-file "dist/pnpmrc"
+                     (lambda (port) (display "update-notifier=false\n" port)))))
+               (add-after 'install 'install-commands
+                 (lambda _
+                   (mkdir-p (string-append #$output "/bin"))
+                   (for-each
+                    (lambda (command)
+                      (symlink (string-append "../lib/node_modules/pnpm/bin/" command ".cjs")
+                               (string-append #$output "/bin/" command)))
+                    '("pnpm" "pnpx")))))))
+    (inputs (list node))
+    (home-page "https://pnpm.io")
+    (synopsis "Package manager for Node.js")
+    (description "pnpm installs Node.js packages and runs package scripts.")
     (license license:expat)))

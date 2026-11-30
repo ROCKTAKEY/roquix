@@ -1,4 +1,5 @@
 (define-module (roquix packages t3code)
+  #:use-module (roquix build-system node)
   #:use-module (guix download)
   #:use-module (guix gexp)
   #:use-module (guix git-download)
@@ -36,14 +37,13 @@
   #:use-module (srfi srfi-9)
   #:use-module (guix utils)
   #:use-module (guix build-system cargo)
-  #:use-module (guix build-system gnu)
   #:use-module (gnu packages node)
   #:use-module (gnu packages pkg-config)
   #:use-module (gnu packages rust)
   #:use-module (gnu packages zig)
   #:use-module (nongnu packages electron)
   #:use-module (roquix packages node-xyz)
-  #:use-module (roquix packages t3code-wasm)
+  #:use-module (roquix packages node-wasm)
   #:use-module (roquix packages pdfjs)
   #:use-module ((roquix packages pnpm) #:prefix package:))
 
@@ -73,210 +73,6 @@
     (patches (list %t3code-exclude-proprietary-providers-patch
                    %t3code-disable-agent-feedback-patch))
     (patch-flags #~("-p1" "--fuzz=0"))))
-
-;; Match npm's gitHead, rather than assuming the Git tag includes the npm release.
-;; https://registry.npmjs.org/@ff-labs/fff-node/0.11.0
-(define t3code-fff-native
-  (native-library "t3code-fff-native"
-                  "0.11.0"
-                  "dmtrKovalenko/fff"
-                  "95fd777c2529fc7b4d7572dabff64cc07268f2c5"
-                  "0r3cx85k1k3q42r91wn0d3lz0x7rjq5jll3b8wiinmvjqiy6vnfj"
-                  "."
-                  "fff-c"
-                  "libfff_c.so"
-                  "libfff_c.so"
-                  #:tests? #t))
-
-(define t3code-ffi-native
-  (let ((library (native-library "t3code-ffi-native"
-                  "1.3.2"
-                  "zhangyuang/node-ffi-rs"
-                  "9c5ba3452d8cedbb0b30c7ce4dd0138135bd06ea"
-                  "0ai108349k7p4if4ss9n3i37q38dz8llcnj7ddj7hcjc210yyjmb"
-                  "."
-                  "ffi-rs"
-                  "libffi_rs.so"
-                  "ffi-rs.linux-x64-gnu.node"
-                  #:features '("libffi-sys/system"))))
-    (package
-      (inherit library)
-      ;; Use Guix's source-built libffi rather than the crate's FHS configure script.
-      (inputs (cons (list "libffi" libffi)
-                    (package-inputs library))))))
-
-(define t3code-keyring-native
-  (native-library "t3code-keyring-native"
-                  "1.3.0"
-                  "Brooooooklyn/keyring-node"
-                  "e46be75c3ba8d5fde6b88a17c6153b87ffe4b946"
-                  "0s52pmbg6swqc3wa8l80xmd50qzjd5hl3sybzs74nlalzaj3pvxb"
-                  "."
-                  "napi-keyring"
-                  "libnapi_keyring.so"
-                  "keyring.linux-x64-gnu.node"))
-
-(define t3code-xa11y-native
-  (let ((library (native-library "t3code-xa11y-native"
-                  "0.15.4"
-                  "xa11y/xa11y"
-                  "16c66b73b1e5dc946ff0f6d05051f7f988872f1a"
-                  "0flwp4as5mf4jnrzxy0hcbl7hg8xv2c7b5hsfbhcdfzm21bhs28y"
-                  "xa11y-js"
-                  "xa11y-js"
-                  "libxa11y_js.so"
-                  "xa11y.linux-x64-gnu.node")))
-    (package
-      (inherit library)
-      (native-inputs (list pkg-config))
-      (inputs (cons (list "libxkbcommon" libxkbcommon)
-                    (package-inputs library))))))
-
-(define %rolldown-source
-  (origin
-    (method url-fetch)
-    (uri
-     "https://codeload.github.com/rolldown/rolldown/tar.gz/b9c75ddc8bd50f2c1a4c7be0b548bdab5cba85ab")
-    (file-name "t3code-vite-plus-rolldown.tar.gz")
-    (sha256 (base32 "0jdm73y3fpzfy5c6f1mm76c82p4wwd07vmy998ci003dz1ik1c23"))))
-
-(define %vite-task-source
-  (origin
-    (method url-fetch)
-    (uri
-     "https://codeload.github.com/voidzero-dev/vite-task/tar.gz/6a23096aa2f04eb59225c6467b15c2965ee6ae33")
-    (file-name "t3code-vite-task.tar.gz")
-    (sha256 (base32 "1s8yjpa5kci6al522934as775401521y82sml78jxybch1adpfdz"))))
-
-(define %oxc-node-source
-  (origin
-    (method url-fetch)
-    (uri
-     "https://codeload.github.com/oxc-project/oxc-node/tar.gz/16c0f340aebd927b72d941b693e51dd6f5264f17")
-    (file-name "t3code-oxc-node.tar.gz")
-    (sha256 (base32 "1m8xl33ikamq3jvpag2pz3vzgpg6n9rsg9g149wl58bpamiik3vn"))))
-
-(define t3code-vite-plus-native
-  (let ((library (native-library "t3code-vite-plus-native"
-                  "1.8.0"
-                  "voidzero-dev/vite-plus"
-                  "v1.8.0"
-                  "1kh4r5r8vx2657i6n5h33zmxy90ysv7jr7yj1fzd4ccbx753mvgl"
-                  "."
-                  "vite-plus-cli"
-                  "libvite_plus_cli.so"
-                  "vite-plus.linux-x64-gnu.node"
-                  #:rust rust-1.96
-                  #:features '("rolldown" "oxc-node"))))
-    (package
-      (inherit library)
-      (arguments
-       (substitute-keyword-arguments (package-arguments library)
-         ;; Oxc's consumed code builds with Guix's compiler using the API
-         ;; feature gates and C-variadic adaptation below.
-         ((#:cargo-build-flags flags)
-          `(append ,flags
-                   '("--ignore-rust-version")))
-         ((#:phases phases)
-          #~(modify-phases #$phases
-              (add-after 'unpack 'prepare-component-sources
-                (lambda* (#:key inputs #:allow-other-keys)
-                  ;; Vite Task's unpublished members omit version requirements,
-                  ;; so cargo package cannot normalize them into registry crates.
-                  ;; Keep its workspace separate to preserve inherited manifests.
-                  ;; https://github.com/voidzero-dev/vite-task/blob/6a23096aa2f04eb59225c6467b15c2965ee6ae33/crates/fspy/Cargo.toml
-                  (mkdir "rolldown")
-                  (invoke "tar"
-                          "xf"
-                          (assoc-ref inputs "rolldown-source")
-                          "--strip-components=1"
-                          "-C"
-                          "rolldown")
-                  (mkdir "../vite-task")
-                  (invoke "tar"
-                          "xf"
-                          (assoc-ref inputs "vite-task-source")
-                          "--strip-components=1"
-                          "-C"
-                          "../vite-task")
-                  (mkdir "oxc-node")
-                  (invoke "tar"
-                          "xf"
-                          (assoc-ref inputs "oxc-node-source")
-                          "--strip-components=1"
-                          "-C"
-                          "oxc-node")
-                  (invoke "node" "packages/tools/src/patch-oxc-node.ts")
-                  (substitute* "Cargo.toml"
-                    (("^([a-z_]+) = \\{ git = \"https://github.com/voidzero-dev/vite-task.git\", rev = \"[^\"]+\" \\}"
-                      _ name)
-                     (string-append name " = { path = \"../vite-task/crates/"
-                                    name "\" }")))
-                  (substitute* "../vite-task/Cargo.toml"
-                    (("git = \"https://github.com/polachok/passfd\", rev = \"[^\"]+\"")
-                     "version = \"0.2.0\"")
-                    (("git = \"https://github.com/rust-vmm/seccompiler\", rev = \"[^\"]+\"")
-                     "version = \"0.5.0\""))
-                  ;; Rust 1.96 exposes C variadics behind a feature gate and
-                  ;; names VaList's extraction method arg instead of next_arg.
-                  ;; https://github.com/rust-lang/rust/blob/1.96.0/library/core/src/ffi/va_list.rs
-                  (let ((preload "../vite-task/crates/fspy_preload_unix/src"))
-                    (substitute* (string-append preload "/lib.rs")
-                      (("^// Compile")
-                       "#![feature(c_variadic)]\n\n// Compile"))
-                    (substitute* (find-files preload "\\.rs$")
-                      (("\\.next_arg")
-                       ".arg")))
-                  ;; Artifact dependencies and tracked proc-macro inputs still
-                  ;; require gated features, as in upstream's nightly build.
-                  (setenv "RUSTC_BOOTSTRAP" "1")
-                  (setenv "WORKSPACE_DIR"
-                          (string-append (getcwd) "/rolldown"))
-                  (setenv "RUSTFLAGS"
-                          "--cfg tokio_unstable -Zcrate-attr=feature(isolate_most_least_significant_one)")))
-              (add-after 'unpack-rust-crates 'exclude-component-workspaces
-                (lambda _
-                  ;; Cargo's registry directory accepts individual crates,
-                  ;; whereas these component archives contain workspaces.
-                  (delete-file-recursively
-                   "guix-vendor/t3code-vite-task.tar.gz")
-                  (delete-file-recursively
-                   "guix-vendor/t3code-vite-plus-rolldown.tar.gz")
-                  (delete-file-recursively
-                   "guix-vendor/t3code-oxc-node.tar.gz")))
-              (add-after 'unpack-rust-crates 'enable-integer-bit-width
-                (lambda _
-                  ;; Oxc uses an API still gated in Guix's Rust 1.96.
-                  ;; https://github.com/rust-lang/rust/issues/142326
-                  (substitute* "guix-vendor/rust-oxc-ecmascript-0.156.0.tar.gz/src/lib.rs"
-                    (("^//! Methods defined")
-                     "#![feature(uint_bit_width)]\n//! Methods defined"))))
-              (add-after 'configure 'enable-artifact-dependencies
-                (lambda _
-                  (let ((port (open-file ".cargo/config" "a")))
-                    (display "\n[unstable]\nbindeps = true\n" port)
-                    (close-port port))))))))
-      (native-inputs (list (list "cmake" cmake-minimal)
-                           (list "node" node)
-                           (list "pkg-config" pkg-config)
-                           (list "rolldown-source" %rolldown-source)
-                           (list "oxc-node-source" %oxc-node-source)
-                           (list "vite-task-source" %vite-task-source)))
-      (inputs (append (list (list "zstd" zstd "lib")
-                            (list "sqlite" sqlite))
-                      (package-inputs library))))))
-
-(define t3code-oxc-transform-react-native
-  (native-library "t3code-oxc-transform-react-native"
-                  "0.152.0"
-                  "oxc-project/oxc"
-                  "dfbc0d1ea752f021ba4a68e4703b3a9031082a46"
-                  "0l97v2ssl7pcp0avbyfsk37jiqzfdqf3izma80xc295m5348bi7h"
-                  "."
-                  "oxc_transform_react_napi"
-                  "liboxc_transform_react_napi.so"
-                  "transform-react.linux-x64-gnu.node"
-                  #:rust rust-1.96))
 
 (define electron-for-t3code
   (package
@@ -315,123 +111,6 @@
   (make-t3code-dependency-reference source) t3code-dependency-reference?
   (source t3code-dependency-reference-source))
 
-;; Only dependency acquisition has network access.  The application is built
-;; in a regular Guix derivation from these content-addressed caches.
-(define %t3code-cache-helpers
-  #~(begin
-      (define (unpack-source source)
-        (mkdir "source")
-        (invoke "tar"
-                "xf"
-                source
-                "--strip-components=1"
-                "-C"
-                "source"))
-      (define (copy-cache source destination)
-        ;; Listing every dependency file hides the package manager's useful output.
-        (call-with-output-file "/dev/null"
-          (lambda (port)
-            (copy-recursively source destination
-                              #:log port))))))
-
-(define (t3code-node-modules-builder source)
-  (with-imported-modules '((guix build utils))
-    #~(begin
-        (use-modules (guix build utils)
-                     (ice-9 ftw)
-                     (ice-9 regex)
-                     (ice-9 textual-ports)
-                     (srfi srfi-1)
-                     (srfi srfi-13))
-        #$%t3code-cache-helpers
-
-        (define (fetch-node-modules source output pnpm-command)
-          (setenv "HOME"
-                  (string-append (getcwd) "/home"))
-          (mkdir-p (getenv "HOME"))
-          (unpack-source source)
-          (with-directory-excursion "source"
-            (invoke pnpm-command
-                    "--filter" "@t3tools/desktop..."
-                    "--filter" "t3..."
-                    "--filter" "@t3tools/scripts..."
-                    "--filter" "@t3tools/monorepo"
-                    "install" "--frozen-lockfile" "--ignore-scripts"
-                    "--store-dir" "../store")
-            (mkdir-p output)
-            (copy-cache "node_modules"
-                        (string-append output "/node_modules"))
-            (copy-cache "scripts/node_modules"
-                        (string-append output "/scripts/node_modules"))
-            (for-each (lambda (parent)
-                        (for-each (lambda (child)
-                                    (let ((directory (string-append parent "/"
-                                                      child "/node_modules")))
-                                      (when (file-exists? directory)
-                                        (copy-cache directory
-                                                    (string-append output "/"
-                                                                   directory)))))
-                                  (scandir parent
-                                           (lambda (file)
-                                             (not (member file
-                                                          '("." "..")))))))
-                      '("apps" "packages" "infra"))
-            ;; Keep build paths out of the fixed-output hash.  The application
-            ;; build restores the source root and patches the shell shebangs.
-            (for-each (lambda (file)
-                        (when (string-contains file "/.bin/")
-                          (substitute* file
-                            (("^#!/gnu/store/[^/]+/bin/sh") "#!/bin/sh")
-                            (((regexp-quote (getcwd)))
-                             "@T3CODE_SOURCE_ROOT@"))))
-                      (find-files output ".*"))
-            ;; Install-manager records contain paths and timestamps; the compiler
-            ;; consumes the actual module graph instead.
-            (for-each (lambda (name)
-                        (delete-file (string-append output "/node_modules/" name)))
-                      '(".modules.yaml" ".pnpm-workspace-state-v1.json"))))
-
-        (setenv "PATH"
-                (string-append #+node
-                               "/bin:"
-                               #+tar
-                               "/bin:"
-                               #+zstd
-                               "/bin:"
-                               #+bash-minimal
-                               "/bin"))
-        (setenv "SSL_CERT_FILE"
-                #+(file-append nss-certs-for-test
-                               "/etc/ssl/certs/ca-certificates.crt"))
-        (fetch-node-modules
-         #+source #$output
-         #+(file-append package:pnpm "/bin/pnpm")))))
-
-(define* (t3code-node-modules-fetch ref
-                                    hash-algo
-                                    hash
-                                    #:optional name
-                                    #:key (system (%current-system))
-                                    #:allow-other-keys)
-  (let ((source (t3code-dependency-reference-source ref)))
-    (gexp->derivation (or name "t3code-node-modules")
-                      (t3code-node-modules-builder source)
-                      #:system system
-                      #:hash-algo hash-algo
-                      #:hash hash
-                      #:recursive? #t
-                      #:local-build? #t
-                      #:leaked-env-vars '("http_proxy" "https_proxy"
-                                          "HTTP_PROXY" "HTTPS_PROXY"
-                                          "no_proxy" "NO_PROXY"))))
-
-(define %t3code-node-modules
-  (origin
-    (method t3code-node-modules-fetch)
-    (uri (make-t3code-dependency-reference %t3code-source))
-    (file-name (string-append "t3code-node-modules-" %t3code-version))
-    (sha256 (base32 "0kg4xdd8n9qnj35sq6nl6jbm991dhcirgdj6h6ijksqjq4fw5657"))))
-
 (define (ghostty-dependencies-builder source)
   (with-imported-modules '((guix build utils))
     #~(begin
@@ -441,7 +120,20 @@
                      (ice-9 textual-ports)
                      (srfi srfi-1)
                      (srfi srfi-13))
-        #$%t3code-cache-helpers
+        (define (unpack-source source)
+          (mkdir "source")
+          (invoke "tar"
+                  "xf"
+                  source
+                  "--strip-components=1"
+                  "-C"
+                  "source"))
+        (define (copy-cache source destination)
+          ;; Listing every cache file hides the build output.
+          (call-with-output-file "/dev/null"
+            (lambda (port)
+              (copy-recursively source destination
+                                #:log port))))
 
         (define (dependency-urls file)
           (let ((text (call-with-input-file file
@@ -547,7 +239,7 @@
     (file-name "t3code-ghostty-dependencies")
     (sha256 (base32 "1dijcqj9cw582pya9lrksaa7afw6q7gq3jfb5cq28br5ja2kwwry"))))
 
-(define (t3code-native-helper name directory)
+(define* (t3code-native-helper name directory #:key (native-inputs '()))
   (package
     (name name)
     (version %t3code-version)
@@ -563,6 +255,7 @@
           (add-after 'unpack 'enter-helper
             (lambda _
               (chdir #$(string-append "native/" directory)))))))
+    (native-inputs native-inputs)
     (inputs (cargo-inputs (string->symbol name)
                           #:module '(roquix packages rust-crates)))
     (home-page "https://github.com/pingdotgg/t3code")
@@ -575,10 +268,8 @@
 (define t3-hyprland-snap-shot
   (t3code-native-helper "t3-hyprland-snap-shot" "hyprland-snap-shot"))
 (define t3-kde-snap-shot
-  (let ((helper (t3code-native-helper "t3-kde-snap-shot" "kde-snap-shot")))
-    (package
-      (inherit helper)
-      (native-inputs (list dbus)))))
+  (t3code-native-helper "t3-kde-snap-shot" "kde-snap-shot"
+                      #:native-inputs (list dbus)))
 
 (define %t3code-dependency-selector
   (local-file (canonicalize-path (search-path %load-path
@@ -670,128 +361,20 @@
                                      (elf-file? file)))
                               (find-files directory ".*")))))
 
-        (define (replace-native-dependencies inputs)
-          ;; npm's loaders need their platform package layout, but all executable
-          ;; code comes from ordinary Guix source-build derivations.
-          (let ((replacements (map (lambda (addon)
-                                     (let* ((filename (car addon))
-                                            (source (string-append (assoc-ref
-                                                                    inputs
-                                                                    (cdr addon))
-                                                                   "/lib/"
-                                                                   filename))
-                                            (targets (find-files "node_modules"
-                                                                 (string-append
-                                                                  "^"
-                                                                  (regexp-quote
-                                                                   filename) "$"))))
-                                       (unless (pair? targets)
-                                         (error
-                                          "native dependency absent from locked npm packages"
-                                          filename))
-                                       (cons source targets)))
-                                   (filter (lambda (addon)
-                                             (assoc-ref inputs (cdr addon)))
-                                           '(("libfff_c.so" . "t3code-fff-native")
-                                             ("ffi-rs.linux-x64-gnu.node" . "t3code-ffi-native")
-                                             ("keyring.linux-x64-gnu.node" . "t3code-keyring-native")
-                                             ("xa11y.linux-x64-gnu.node" . "t3code-xa11y-native")
-                                             ("vite-plus.linux-x64-gnu.node" . "t3code-vite-plus-native")
-                                             ("transform-react.linux-x64-gnu.node" . "t3code-oxc-transform-react-native")
-                                             ("tailwindcss-oxide.linux-x64-gnu.node" . "tailwindcss-oxide")
-                                             ("lightningcss.linux-x64-gnu.node" . "lightningcss-native"))))))
-            ;; Drop unused native tools and optional accelerators too: a transitive
-            ;; loader must never silently select an npm prebuild as a fallback.
-            (for-each delete-file
-                      ;; Directory symlinks in node_modules also reach this scan.
-                      ;; elf-file? reads their contents and catches EISDIR, leaving
-                      ;; ports for GC; repeated probes can exhaust file descriptors.
-                      ;; Restrict probes to regular files so they close normally.
-                      (filter (lambda (file)
-                                (and (eq? 'regular (stat:type (stat file)))
-                                     (elf-file? file)))
-                              (find-files "node_modules" ".*")))
-            (for-each (lambda (replacement)
-                        (for-each (lambda (target)
-                                    (copy-file (car replacement) target)
-                                    (chmod target #o755))
-                                  (cdr replacement))) replacements)))
-
-        (define (stage-wasm-dependencies)
-          (let ((packages
-                 (map (lambda (file)
-                        (cons (assoc-ref (call-with-input-file file json->scm) "name")
-                              (dirname file)))
-                      (find-files "node_modules"
-                                  (lambda (file stat)
-                                    (and (eq? (stat:type stat) 'regular)
-                                         (string=? (basename file) "package.json")))
-                                  #:fail-on-error? #t))))
-            ;; pnpm can install a package in multiple dependency contexts.
-            ;; Replace every matching directory so no consumer retains bundled WASM.
-            (define (for-each-package-directory name replace-files)
-              (let ((targets (filter (lambda (entry) (equal? (car entry) name))
-                                     packages)))
-                (when (null? targets)
-                  (error "Missing locked WASM dependency" name))
-                (for-each (lambda (entry) (replace-files (cdr entry))) targets)))
-            (for-each
-             (lambda (entry)
-               (for-each-package-directory (string-append "@betteroffice/" (car entry))
-                 (lambda (target)
-                   (stage-office-sources target (cdr entry)))))
-             (list (cons "docx" #$(file-append t3code-betteroffice-wasm "/docx"))
-                   (cons "pptx" #$(file-append t3code-betteroffice-wasm "/pptx"))
-                   (cons "xlsx" #$(file-append t3code-betteroffice-wasm "/xlsx"))))
-            ;; Playwright inlines the Emscripten glue into coreBundle.js.
-            ;; It must load the glue generated alongside our WASM: replacing only
-            ;; the WASM can leave incompatible imports or memory accessors.
-            ;; https://github.com/microsoft/playwright/tree/v1.64.1/utils/libwebp-wasm
-            (for-each-package-directory "playwright-core"
-              (lambda (target)
-                (let ((lib (string-append target "/lib")))
-                  (copy-recursively #$t3code-playwright-webp-wasm lib)
-                  (let* ((bundle (string-append lib "/coreBundle.js"))
-                         (text (call-with-input-file bundle get-string-all))
-                         (start (string-contains text "// packages/utils/webp/webp_codec.js"))
-                         (end (string-contains text "// packages/utils/webp/webp.ts")))
-                    (unless (and start end) (error "Missing Playwright WebP binding"))
-                    (call-with-output-file bundle
-                      (lambda (port)
-                        (display (substring text 0 start) port)
-                        (display "var require_webp_codec = () => require('./webp_codec.js');\n" port)
-                        (display (substring text end) port)))))))
-            (for-each-package-directory "sql.js"
-              (lambda (target)
-                (let ((dist (string-append target "/dist")))
-                  (delete-file-recursively dist)
-                  (copy-recursively #$t3code-sql-wasm dist))))
-            (for-each-package-directory "pdfjs-dist"
-              (lambda (target)
-                (for-each (lambda (name)
-                            (let ((directory (string-append target "/" name)))
-                              (when (file-exists? directory)
-                                (delete-file-recursively directory))))
-                          '("build" "legacy" "wasm"))
-                (copy-recursively #$t3code-pdfjs-wasm target)))))
-
         (define* (configure-application #:key inputs #:allow-other-keys)
-          (copy-recursively (assoc-ref inputs "node-modules") ".")
-          (invoke "chmod" "-R" "u+w" ".")
-          (for-each (lambda (file)
-                      (when (string-contains file "/.bin/")
-                        (substitute* file
-                          (("@T3CODE_SOURCE_ROOT@")
-                           (getcwd)))))
-                    (find-files "node_modules" ".*"))
           (setenv "HOME"
                   (string-append (getcwd) "/.home"))
           (mkdir-p (getenv "HOME"))
           (setenv "PATH"
                   (string-append (getcwd) "/node_modules/.bin:"
                                  (getenv "PATH")))
-          (replace-native-dependencies inputs)
-          (stage-wasm-dependencies)
+          ;; Some optional platform packages in the lock contain unused binaries.
+          (let ((built? #$(node-built-file? 't3code)))
+            (for-each delete-file
+                      (find-files "node_modules"
+                                  (lambda (file stat)
+                                    (and (eq? 'regular (stat:type stat))
+                                         (elf-file? file) (not (built? file)))))))
           (patch-native-files "node_modules" inputs)
           (mkdir "spdx")
           (invoke "tar"
@@ -1120,10 +703,10 @@
                 (invoke "node"
                         #$(file-append %t3code-installed-tests "/check-wasm.mjs")
                         (assoc-ref outputs "out")
-                        #$t3code-betteroffice-wasm
-                        #$t3code-playwright-webp-wasm
-                        #$t3code-sql-wasm
-                        #$t3code-pdfjs-wasm
+                        #$betteroffice-wasm
+                        #$playwright-webp-wasm
+                        #$sql-js-wasm
+                        #$pdfjs-wasm
                         "apps/web/src/terminal/ghostty/vendor"))))
           (add-after 'validate-runpath 'check-proprietary-provider-exclusion
             (lambda* (#:key tests? outputs #:allow-other-keys)
@@ -1170,9 +753,9 @@
                             "    });")
                            chromium chromium))))))
           (delete 'bootstrap)
-          (replace 'configure
+          (add-after 'install-node-inputs 'configure-application
             configure-application)
-          (add-after 'configure 'use-toolchain-vite
+          (add-after 'configure-application 'use-toolchain-vite
             (lambda _
               ;; Vitest's auto-installed peer bypasses the workspace's Vite alias.
               ;; Loading its config must use the same source-built toolchain as
@@ -1214,10 +797,11 @@
     (version %t3code-version)
     (source
      %t3code-source)
-    (build-system gnu-build-system)
+    (build-system node-lock-build-system)
     (arguments
      (list
-      #:modules '((guix build gnu-build-system)
+      #:node node
+      #:modules '((roquix build node-lock-build-system)
                   (guix build utils)
                   (roquix build t3code staging)
                   (guix elf)
@@ -1228,23 +812,22 @@
                   (rnrs io ports)
                   (srfi srfi-1)
                   (srfi srfi-13))
-      #:imported-modules `(,@%default-gnu-imported-modules
+      #:imported-modules `(,@%node-lock-build-system-modules
                            (guix build syscalls)
                            (roquix build t3code staging)
                            (guix elf))
       #:phases (t3code-build-phases version %ghostty-revision
                                     %t3code-dependency-selector)))
-    (native-inputs `(("t3code-vite-plus-native" ,t3code-vite-plus-native)
-                     ("xvfb-run" ,xvfb-run)
+    (native-inputs `(("xvfb-run" ,xvfb-run)
                      ("hicolor-icon-theme" ,hicolor-icon-theme)
                      ("imagemagick" ,imagemagick)
-                     ("t3code-oxc-transform-react-native" ,t3code-oxc-transform-react-native)
-                     ("tailwindcss-oxide" ,tailwindcss-oxide)
-                     ("lightningcss-native" ,lightningcss-native)
                      ("pkg-config" ,pkg-config)
                      ("patchelf" ,patchelf)
                      ("zig" ,zig-0.15)
-                     ("node-modules" ,%t3code-node-modules)
+                     ,@(node-inputs 't3code
+                                    #:workspaces '("@t3tools/desktop..." "t3..."
+                                                   "@t3tools/scripts..." "@t3tools/monorepo"))
+                     ("pnpm" ,package:pnpm)
                      ("ghostty-source" ,%ghostty-source)
                      ("ghostty-dependencies" ,%ghostty-dependencies)
                      ("spdx-licenses" ,%spdx-licenses)))
@@ -1252,10 +835,6 @@
     (inputs (list node
                   ungoogled-chromium
                   electron-for-t3code
-                  t3code-fff-native
-                  t3code-ffi-native
-                  t3code-keyring-native
-                  t3code-xa11y-native
                   t3-resource-monitor
                   t3-hyprland-snap-shot
                   t3-kde-snap-shot
@@ -1320,9 +899,6 @@ Electron runtime.")
                              #:desktop? #f))))
     (inputs (list (list "node" node)
                   (list "ungoogled-chromium" ungoogled-chromium)
-                  (list "t3code-fff-native" t3code-fff-native)
-                  (list "t3code-ffi-native" t3code-ffi-native)
-                  (list "t3code-keyring-native" t3code-keyring-native)
                   (list "bash-minimal" bash-minimal)
                   (list "coreutils-minimal" coreutils-minimal)
                   (list "git-minimal" git-minimal)

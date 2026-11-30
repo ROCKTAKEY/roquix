@@ -60,24 +60,18 @@ for channel verification.
   these origins use `url-fetch`, not a recursive checkout hash.
 - Match Electron to the desktop manifest and verify its release archive hash.
   The Electron origin uses `url-fetch/zipbomb`; retain that origin method.
-- Regenerate `%t3code-node-modules` through the package's fixed-output builder.
-  It performs a filtered pnpm install with `--frozen-lockfile --ignore-scripts`
-  and normalizes generated paths. A deliberately incorrect temporary hash can
-  reveal the actual recursive hash; replace it and successfully rebuild the
-  origin before committing. Do not hash an ordinary local `node_modules`
-  directory as a substitute for this builder.
-- Generate or verify the variant's dependency cache against its rebased
-  source. Share a cache only when the actual dependency inputs and generated
-  output agree. A matching lockfile alone does not establish equality when
-  workspace manifests or patches differ. Keep distinct origins when needed,
-  and do not carry an old cache hash forward without verifying it.
+- Import the patched release lock with
+  `guix shell -L channel guix-with-node-import -- guix import -i channel/roquix/packages/node-packages.scm node-lock -f /path/to/pnpm-lock.yaml t3code`.
+  Each variant installs the selected workspaces offline in its own build directory.
+- Compare the rebased fork's workspace manifests, lockfile and patches before
+  sharing this dependency group. Give the fork its own group if
+  its dependency inputs differ.
 - Compare the native helper Cargo locks and native addon versions with
   `rust-crates.scm`. Use `package-rust-for-guix` when native Rust inputs or
   packaging need changes. Preserve source-built addons and the offline
   application build; npm prebuilt native binaries must not bypass them.
 - Match document dependency versions to the source pins in
-  `channel/roquix/packages/t3code-wasm.scm` (Office and SQL) and
-  `channel/roquix/packages/pdfjs.scm` (PDF.js and its codecs). Shared Emscripten,
+  `channel/roquix/packages/node-sources.scm` (Office, SQL, PDF.js and its codecs). Shared Emscripten,
   wasm-bindgen, and Rust WASM sysroots live in
   `channel/roquix/packages/wasm.scm`. Betteroffice module settings use the
   validated `wasm-module` constructor. Betteroffice needs its matching
@@ -113,17 +107,6 @@ for channel verification.
   Chromium preview service and test-toolchain Vite resolution. Keep the Guix
   package version authoritative for application version output because the
   release tag can be newer than workspace manifest versions.
-
-Example dependency-cache build:
-
-```sh
-guix build -L channel \
-  -e '(@@ (roquix packages t3code) %t3code-node-modules)' \
-  > /tmp/t3code-dependencies.log 2>&1
-```
-
-pnpm itself can require a substantial Rust build and test run before this
-cache is generated. Distinguish that prerequisite from application failures.
 
 ## Verification
 

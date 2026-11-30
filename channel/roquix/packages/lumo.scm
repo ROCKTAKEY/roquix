@@ -1,4 +1,5 @@
 (define-module (roquix packages lumo)
+  #:use-module (roquix build-system node)
   #:use-module (gnu packages cmake)
   #:use-module (gnu packages compression)
   #:use-module (gnu packages debian)
@@ -17,18 +18,10 @@
   #:use-module (gnu packages xorg)
   #:use-module (gnu packages rust-crates)
   #:use-module (guix build-system cargo)
-  #:use-module (guix download)
   #:use-module (guix gexp)
   #:use-module (guix git-download)
   #:use-module ((guix licenses) #:prefix license:)
   #:use-module (guix packages))
-
-(define (tauri-js name version hash)
-  (origin
-    (method url-fetch)
-    (uri (string-append "https://registry.npmjs.org/@tauri-apps/" name
-                        "/-/" name "-" version ".tgz"))
-    (sha256 (base32 hash))))
 
 (define tauri-cli
   (package
@@ -66,20 +59,9 @@ executables, resources, icons and launchers for distribution.")
       #:cargo-test-flags ''("--features" "test-utils")
       #:phases
       #~(modify-phases %standard-phases
-          (add-after 'unpack 'prepare-webview
+          (add-after 'unpack 'install-node-inputs #$node-inputs-phase)
+          (add-after 'install-node-inputs 'prepare-webview
             (lambda _
-              ;; Seed the offline npm install with the archives in package-lock.json.
-              (setenv "npm_config_offline" "true")
-              (setenv "npm_config_cache" (string-append (getcwd) "/npm-cache"))
-              (setenv "npm_config_script_shell" (which "sh"))
-              (invoke "npm" "cache" "add"
-                      #$(tauri-js "api" "2.11.1"
-                                 "02lyjd57kaaij334m2xsrv38bn6bp9xp2nkiqarqiqzvpzyxx9kh")
-                      #$(tauri-js "plugin-log" "2.9.1"
-                                 "0ig1v7n2qlw2dw5pxxfswccqivbkllm9k75kpjq2f2isiymf3n49")
-                      #$(tauri-js "plugin-autostart" "2.5.1"
-                                 "04x7r1859hf636p9wsil2q16phqxk9gggwjzbjb9z83ycccx1xr7"))
-              (invoke "npm" "ci" "--omit=dev" "--ignore-scripts" "--no-audit" "--no-fund")
               (symlink #$(file-append node-esbuild "/lib/node_modules/esbuild")
                        "node_modules/esbuild")
               (mkdir-p "node_modules/.bin")
@@ -114,7 +96,8 @@ executables, resources, icons and launchers for distribution.")
               ;; The tray uses dlopen, so the linker omits this runtime path.
               (invoke "patchelf" "--add-rpath" #$(file-append libappindicator "/lib")
                       (string-append #$output "/bin/lumo-desktop")))))))
-    (native-inputs (list cmake-minimal dpkg node patchelf perl pkg-config procps))
+    (native-inputs (modify-inputs (node-inputs 'lumo #:omit-dev? #t)
+                     (prepend cmake-minimal dpkg node patchelf perl pkg-config procps)))
     (inputs (cons* dbus gtk+ libappindicator libx11 openssl webkitgtk-for-gtk3
                    (cargo-inputs 'lumo-desktop #:module '(roquix packages rust-crates))))
     (home-page "https://proton.me/lumo")

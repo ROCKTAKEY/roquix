@@ -1,4 +1,4 @@
-(use-modules (roquix packages t3code wasm-module)
+(use-modules (roquix packages wasm-module)
              (srfi srfi-64))
 
 (test-begin "t3code-wasm-module")

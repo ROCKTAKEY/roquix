@@ -40,9 +40,8 @@ inputs with =placement=fixed= to generate launchers, distribution metadata,
 the source-binding =.pth= file, and the runtime manifest.  Guix wraps the
 commands listed in that manifest with its runtime environment.
 
-The npm acquisition derivation runs with network access and verifies the
-upstream lock.  It removes native binaries and precompiled WASM from the
-acquired tree.  Offline builders supply source-built esbuild, Rolldown,
+Guix fetches the npm archives pinned by the =hermes= group. The offline
+workspace install removes native binaries and precompiled WASM from the tree.  Offline builders supply source-built esbuild, Rolldown,
 Tailwind, and Lightning CSS.  Shared native dependencies and their Cargo
 package constructor live in =(roquix packages node-xyz)= so applications
 can reuse them without importing one another's package definitions.  Yoga and es-module-lexer compile their WASM
@@ -115,6 +114,7 @@ The =#:cargo-group= argument in the definition names that dependency group.  Pre
 
 Update the application source and Electron/header pins in =../hermes.scm=,
 Python source in =interpreter.scm=, and native Node tools in
-=node.scm=, =../node-xyz.scm=, and =wasm.scm= together.  The npm source-cache hash includes binary removal
-and Shiki configuration.  Verify the installed CLI and both GUI variants,
+=node.scm=, =../node-xyz.scm=, and =wasm.scm= together.  From the repository root, run
+=guix shell -L channel guix-with-node-import -- guix import -i channel/roquix/packages/node-packages.scm node-lock -f /path/to/package-lock.json hermes=
+using the updated release lock.  Verify the installed CLI and both GUI variants,
 and run a temporary =guix pull= to check the channel-owned helper paths.

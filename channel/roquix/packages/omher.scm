@@ -1,4 +1,5 @@
 (define-module (roquix packages omher)
+  #:use-module (roquix build-system node)
   #:use-module (gnu packages base)
   #:use-module (gnu packages bash)
   #:use-module (gnu packages compression)
@@ -7,23 +8,21 @@
   #:use-module (gnu packages freedesktop)
   #:use-module (gnu packages glib)
   #:use-module (gnu packages gtk)
-  #:use-module (roquix packages omher image-addon)
   #:use-module (gnu packages node)
-  #:use-module (gnu packages nss)
   #:use-module (gnu packages perl)
   #:use-module (gnu packages pkg-config)
   #:use-module (gnu packages ssh)
   #:use-module (gnu packages tls)
   #:use-module (gnu packages webkit)
   #:use-module (guix build-system cargo)
-  #:use-module (guix download)
   #:use-module (guix gexp)
   #:use-module (guix git-download)
   #:use-module ((guix licenses) #:prefix license:)
   #:use-module (guix packages)
   #:use-module (guix utils)
   #:use-module (gnu packages rust-crates)
-  #:use-module ((roquix packages hermes) #:select (hermes))
+  #:use-module ((roquix packages pnpm) #:select (pnpm-10))
+  #:autoload (roquix packages hermes) (hermes)
   #:use-module ((roquix packages hermes interpreter) #:select (hermes-python)))
 
 (define omher-source
@@ -34,49 +33,6 @@
           (commit "4726fe83e279bbca05892bc7551fc93aede5cbfb")))
     (file-name (git-file-name "omher" "1.1.2"))
     (sha256 (base32 "0wxg1rrm9zn5y71jg86niqx46193d6d0pkpji8jzsqvvsjpaz0rm"))))
-
-(define pnpm-source
-  (origin
-    (method url-fetch)
-    (uri "https://registry.npmjs.org/pnpm/-/pnpm-10.32.1.tgz")
-    (sha256 (base32 "1qrky9ari1nyvi2akr59c0g0jswfad5y9n5ajfwyymcgpja3p54v"))))
-
-(define* (fetch-web-inputs uri hash-algo hash #:optional name
-                           #:key system guile #:allow-other-keys)
-  (gexp->derivation
-   name
-   (with-imported-modules '((guix build utils))
-     #~(begin
-         (use-modules (guix build utils))
-         (setenv "PATH" (string-append #+node "/bin:" #+tar "/bin:" #+gzip "/bin:"
-                                       #+bash-minimal "/bin:" #+coreutils "/bin"))
-         (setenv "HOME" (getcwd))
-         (setenv "CI" "true")
-         (setenv "NODE_EXTRA_CA_CERTS"
-                 #+(file-append nss-certs-for-test "/etc/ssl/certs/ca-certificates.crt"))
-         (invoke "tar" "xf" #+pnpm-source)
-         (mkdir "app")
-         (for-each (lambda (file)
-                     (copy-file (string-append #+omher-source "/apps/omher/" file)
-                                (string-append "app/" file)))
-                   '("pnpm-lock.yaml" "package.json" "pnpm-workspace.yaml"))
-         (with-directory-excursion "app"
-           (invoke "node" "../package/bin/pnpm.cjs" "install"
-                   "--frozen-lockfile" "--ignore-scripts" "--config.node-linker=hoisted")
-           ;; pnpm's install bookkeeping and launchers contain build-directory paths.
-           (for-each delete-file (find-files "node_modules" "^\\.modules\\.yaml$|^\\.pnpm-workspace-state-v1\\.json$"))
-           (for-each delete-file-recursively
-                     (find-files "node_modules" "^\\.bin$" #:directories? #t))
-           (copy-recursively "node_modules" #$output #:log (%make-void-port "w")))))
-   #:system system #:guile-for-build guile
-   #:hash-algo hash-algo #:hash hash #:recursive? #t))
-
-(define web-inputs
-  (origin
-    (method fetch-web-inputs)
-    (uri "omher-node-modules")
-    (file-name "omher-1.1.2-node-modules")
-    (sha256 (base32 "067gx9w0gx3zzlg9yx8jvxbsscnsmgxd5vqdffj7n00z92wyl4il"))))
 
 (define-public omher
   (package
@@ -91,12 +47,10 @@
            #:cargo-test-flags ''("--release" "--features" "tauri/custom-protocol" "--tests")
            #:phases
            #~(modify-phases %standard-phases
-               (add-after 'unpack 'build-frontend
+               (add-after 'unpack 'install-node-inputs #$node-inputs-phase)
+               (add-after 'install-node-inputs 'build-frontend
                  (lambda _
                    (chdir "apps/omher")
-                   (copy-recursively #$web-inputs "node_modules")
-                   (delete-file-recursively "node_modules/@xterm/addon-image")
-                   (copy-recursively #$image-addon "node_modules/@xterm/addon-image")
                    (invoke "node" "node_modules/typescript/bin/tsc" "-b")
                    (invoke "node" "node_modules/vite/bin/vite.js" "build")
                    (chdir "src-tauri")
@@ -163,7 +117,11 @@
                     #:icon (string-append #$output "/share/pixmaps/omher/icon.png")
                     #:mime-type '("x-scheme-handler/omher")
                     #:categories '("Development")))))))
-    (native-inputs (list curl node patchelf perl pkg-config))
+    (native-inputs
+     (modify-inputs (node-inputs 'omher #:directory "apps/omher"
+                                 #:manager #~(list #$(file-append pnpm-10 "/bin/pnpm"))
+                                 #:install-flags #~'("--config.node-linker=hoisted"))
+       (prepend curl node patchelf perl pkg-config)))
     (inputs (cons* hermes openssh gtk+ openssl webkitgtk-for-gtk3 libappindicator dbus
                    (cargo-inputs 'omher #:module '(roquix packages rust-crates))))
     (home-page "https://omher.app/")

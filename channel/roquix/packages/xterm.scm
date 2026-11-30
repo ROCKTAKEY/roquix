@@ -1,15 +1,18 @@
-(define-module (roquix packages omher image-addon)
-  #:use-module (gnu packages bash)
-  #:use-module (gnu packages node)
-  #:use-module (gnu packages web)
-  #:use-module (gnu packages nss)
-  #:use-module (guix build-system gnu)
-  #:use-module (guix gexp)
-  #:use-module (guix git-download)
-  #:use-module ((guix licenses) #:prefix license:)
+(define-module (roquix packages xterm)
   #:use-module (guix packages)
+  #:use-module (guix gexp)
+  #:use-module (guix download)
+  #:use-module (guix git-download)
+  #:use-module (guix utils)
+  #:use-module (guix build-system gnu)
+  #:use-module (guix build-system cargo)
+  #:use-module (roquix build-system node)
   #:use-module (roquix packages wasm)
-  #:export (image-addon))
+  #:use-module (gnu packages node)
+  #:use-module (gnu packages base)
+  #:use-module (gnu packages web)
+  #:use-module (srfi srfi-1)
+  #:use-module ((guix licenses) #:prefix license:))
 
 (define (github-source repository commit hash)
   (origin
@@ -28,51 +31,24 @@
   (github-source "jerch/node-sixel" "35f542f8b1b9a8867fab133aea5d43cb3da6108a"
                  "1jszzpx1i07aixvy8fdz3vgbx1wkw8lv61fj2rw7q5gqz6ix4wz9"))
 
-(define* (fetch-codec-inputs uri hash-algo hash #:optional name
-                             #:key system guile #:allow-other-keys)
-  (gexp->derivation
-   name
-   (with-imported-modules '((guix build utils))
-     #~(begin
-         (use-modules (guix build utils))
-         (setenv "PATH" (string-append #+node "/bin:" #+bash-minimal "/bin"))
-         (setenv "HOME" (getcwd))
-         (setenv "NODE_EXTRA_CA_CERTS"
-                 #+(file-append nss-certs-for-test "/etc/ssl/certs/ca-certificates.crt"))
-         (for-each
-          (lambda (source project)
-            (mkdir project)
-            (with-directory-excursion project
-              (for-each (lambda (file) (copy-file (string-append source "/" file) file))
-                        '("package.json" "package-lock.json"))
-              (invoke "npm" "ci" "--ignore-scripts" "--no-audit" "--no-fund")
-              (copy-recursively "node_modules" (string-append #$output "/" project)
-                                #:log (%make-void-port "w"))))
-          (list #+xterm-wasm-parts #+node-sixel) '("parts" "sixel"))))
-   #:system system #:guile-for-build guile #:hash-algo hash-algo #:hash hash
-   #:recursive? #t))
-
-(define codec-inputs
-  (origin
-    (method fetch-codec-inputs)
-    (uri "omher-image-codec-inputs")
-    (file-name "omher-image-codec-inputs")
-    (sha256 (base32 "1vhdr5yq2dwhbzjp6ayjh42fpkpcyg1hww8san0gnpi2hk9vpfs6"))))
-
-(define image-addon
+(define-public xterm-addon-image
   (hidden-package
    (package
-     (name "omher-xterm-addon-image")
+     (name "xterm-addon-image")
      (version "0.10.0-beta.333")
      (source
       (github-source "xtermjs/xterm.js" "c9cc4785d24c9fad658627d5a458350d0baf3f1d"
                      "0irs8a2sb8md3j8gdsjhfdnqj67w8szxpsy9pmqhcajd1qr6b7wm"))
-     (build-system gnu-build-system)
+     (build-system node-lock-build-system)
      (arguments
       (list
+       #:node node
        #:phases
        #~(modify-phases %standard-phases
-           (delete 'configure)
+           (add-before 'install-node-inputs 'unpack-workspaces
+             (lambda _
+               (copy-recursively #$xterm-wasm-parts "node_modules/xterm-wasm-parts")
+               (copy-recursively #$node-sixel "node_modules/sixel")))
            (replace 'build
              (lambda _
                (setenv "HOME" (getcwd))
@@ -91,15 +67,11 @@
                (symlink #$(file-append node-esbuild "/lib/node_modules/esbuild")
                         "node_modules/esbuild")
                (for-each
-                (lambda (source project modules)
-                  (let ((dir (string-append "node_modules/" project)))
-                    (copy-recursively source dir)
-                    (with-directory-excursion dir
-                      (copy-recursively modules "node_modules" #:log (%make-void-port "w"))
-                      (for-each (lambda (file) (patch-shebang (canonicalize-path file)))
-                                (find-files "node_modules/.bin" ".*")))))
-                (list #$xterm-wasm-parts #$node-sixel) '("xterm-wasm-parts" "sixel")
-                (list #$(file-append codec-inputs "/parts") #$(file-append codec-inputs "/sixel")))
+                (lambda (dir)
+                  (with-directory-excursion dir
+                    (for-each (lambda (file) (patch-shebang (canonicalize-path file)))
+                              (find-files "node_modules/.bin" ".*"))))
+                '("node_modules/xterm-wasm-parts" "node_modules/sixel"))
                (with-directory-excursion "node_modules/xterm-wasm-parts"
                  ;; Node's execSync defaults to /bin/sh for this lookup.
                  (substitute* "node_modules/inwasm/lib/config.js"
@@ -129,7 +101,11 @@
                  (invoke "npm" "pkg" "set" "main=lib/addon-image.mjs"
                          #$(string-append "version=" version))
                  (install-file "package.json" #$output)))))))
-     (native-inputs (list node emscripten-4))
+     (native-inputs
+      (modify-inputs (append (node-inputs 'xterm #:directory "node_modules/xterm-wasm-parts")
+                             (node-inputs 'sixel #:label "node-install-sixel"
+                                          #:directory "node_modules/sixel"))
+        (prepend emscripten-4)))
      (synopsis "Terminal image support for omher")
      (description "This xterm.js add-on decodes images displayed in omher terminals.")
      (home-page "https://xtermjs.org/")

@@ -1,22 +1,19 @@
 (define-module (roquix packages mattermost)
+  #:use-module (roquix build-system node)
   #:use-module (guix gexp)
   #:use-module (guix packages)
   #:use-module (guix utils)
   #:use-module ((guix licenses)
                 #:prefix license:)
   #:use-module (guix download)
-  #:use-module (guix build-system gnu)
   #:use-module (gnu packages bash)
   #:use-module (gnu packages base)
-  #:use-module (gnu packages cmake)
   #:use-module (gnu packages compression)
   #:use-module (gnu packages freedesktop)
   #:use-module (gnu packages glib)
   #:use-module (gnu packages gnome)
   #:use-module (gnu packages pulseaudio)
   #:use-module (gnu packages node)
-  #:use-module (gnu packages nss)
-  #:use-module (gnu packages version-control)
   #:use-module (nongnu packages electron))
 
 (define %mattermost-version
@@ -45,101 +42,22 @@
        (sha256
         (base32 "074nmymycqkk6ady1wm8myg70h4hgx7gl60kw0lbg1zd2wp5ddak"))))))
 
-;; npm resolves the lockfile with network access only in this fixed-output
-;; derivation.  Lifecycle scripts and native compilation belong to the offline
-;; application build, where their outputs depend on the Guix toolchain.
-(define* (mattermost-dependencies-fetch source
-                                        hash-algo
-                                        hash
-                                        #:optional name
-                                        #:key (system (%current-system))
-                                        #:allow-other-keys)
-  (gexp->derivation (or name "mattermost-dependencies")
-                    (with-imported-modules '((guix build utils))
-                                           #~(begin
-                                               (use-modules (guix build utils))
-                                               (setenv "PATH"
-                                                       (string-append #+node
-                                                                      "/bin:"
-                                                                      #+git-minimal
-                                                                      "/bin:"
-                                                                      #+tar
-                                                                      "/bin:"
-                                                                      #+gzip
-                                                                      "/bin:"
-                                                                      #+bash-minimal
-                                                                      "/bin"))
-                                               (setenv "HOME"
-                                                       (string-append (getcwd)
-                                                                      "/home"))
-                                               (setenv "SSL_CERT_FILE"
-                                                       #+(file-append
-                                                          nss-certs-for-test
-                                                          "/etc/ssl/certs/ca-certificates.crt"))
-                                               (setenv "npm_config_cafile"
-                                                       (getenv "SSL_CERT_FILE"))
-                                               (mkdir-p (getenv "HOME"))
-                                               (mkdir "source")
-                                               (invoke "tar"
-                                                       "xf"
-                                                       #+source
-                                                       "--strip-components=1"
-                                                       "-C"
-                                                       "source")
-                                               (with-directory-excursion "source"
-                                                 (invoke "npm" "ci"
-                                                         "--ignore-scripts"
-                                                         "--no-audit"
-                                                         "--no-fund")
-                                                 ;; Native prebuilds are not inputs to the source build of Koffi.
-                                                 (for-each delete-file
-                                                           (find-files
-                                                            "node_modules"
-                                                            "\\.(node|dll|exe|so|dylib)$"))
-                                                 (for-each delete-file
-                                                           (find-files
-                                                            "node_modules"
-                                                            (lambda (file stat)
-                                                              (elf-file? file))))
-                                                 (delete-file
-                                                  "node_modules/.package-lock.json")
-                                                 (call-with-output-file "/dev/null"
-                                                   (lambda (port)
-                                                     (copy-recursively
-                                                      "node_modules"
-                                                      #$output
-                                                      #:log port))))))
-                    #:system system
-                    #:hash-algo hash-algo
-                    #:hash hash
-                    #:recursive? #t
-                    #:local-build? #t
-                    #:leaked-env-vars '("http_proxy" "https_proxy"
-                                        "HTTP_PROXY" "HTTPS_PROXY" "no_proxy"
-                                        "NO_PROXY")))
-
-(define %mattermost-dependencies
-  (origin
-    (method mattermost-dependencies-fetch)
-    (uri %mattermost-source)
-    (file-name (string-append "mattermost-dependencies-" %mattermost-version))
-    (sha256 (base32 "0lkw4ik48pcfr0mi6mk1bvk5vsqmh5w0r8il0fzzy0333bzs6ai8"))))
-
 (define-public mattermost-desktop
   (package
     (name "mattermost-desktop")
     (version %mattermost-version)
     (source
      %mattermost-source)
-    (build-system gnu-build-system)
+    (build-system node-lock-build-system)
     (arguments
      (list
-      #:modules '((guix build gnu-build-system)
+      #:node node
+      #:modules '((roquix build node-lock-build-system)
                   (guix build utils)
-                  (ice-9 ftw))
+                  (ice-9 ftw)
+                  (ice-9 regex))
       #:phases
       #~(modify-phases %standard-phases
-          (delete 'configure)
           (replace 'validate-runpath
             (lambda* (#:key outputs validate-runpath? #:allow-other-keys)
               ;; Nonguix resolves Electron's libraries through its launcher.
@@ -149,25 +67,15 @@
                #:outputs outputs
                #:validate-runpath? validate-runpath?
                #:elf-directories
-               '("lib/mattermost-desktop/resources/app/node_modules/koffi/build"))))
-          (add-after 'unpack 'prepare-dependencies
+               '("lib/mattermost-desktop/resources/app/node_modules/koffi"))))
+          (add-after 'install-node-inputs 'prepare-dependencies
             (lambda* (#:key inputs #:allow-other-keys)
               (setenv "HOME"
                       (string-append (getcwd) "/home"))
               (mkdir-p (getenv "HOME"))
-              (setenv "npm_config_offline" "true")
-              (setenv "npm_config_script_shell"
-                      (which "sh"))
               (setenv "ELECTRON_SKIP_BINARY_DOWNLOAD" "1")
               (setenv "ELECTRON_OVERRIDE_DIST_PATH"
                       (string-append (assoc-ref inputs "electron") "/bin"))
-              (call-with-output-file "/dev/null"
-                (lambda (port)
-                  (copy-recursively (assoc-ref inputs "node-modules")
-                                    "node_modules"
-                                    #:log port)))
-              (for-each make-file-writable
-                        (find-files "node_modules"))
               (setenv "PATH"
                       (string-append (getcwd) "/node_modules/.bin:"
                                      (getenv "PATH")))
@@ -180,14 +88,6 @@
               (setenv "GITHUB_WORKFLOW" "release")))
           (replace 'build
             (lambda _
-              (with-directory-excursion "node_modules/koffi"
-                (invoke "node"
-                        "cnoke.cjs"
-                        "-P"
-                        "."
-                        "-D"
-                        "src/koffi"
-                        "--release"))
               (invoke "npm" "run" "build-prod")))
           (replace 'check
             (lambda* (#:key tests? #:allow-other-keys)
@@ -219,20 +119,7 @@
                 (substitute* (string-append application "/package.json")
                   (("dist/index.js")
                    "index.js"))
-                (for-each (lambda (file)
-                            (install-file (string-append "node_modules/koffi/"
-                                           file)
-                                          (dirname (string-append application
-                                                    "/node_modules/koffi/"
-                                                    file))))
-                          '("package.json" "index.cjs"
-                            "index.js"
-                            "LICENSE.txt"
-                            "src/koffi/index.cjs"
-                            "src/koffi/index.js"
-                            "src/koffi/src/static.cjs"
-                            "src/koffi/src/static.js"
-                            "build/koffi/linux_x64/koffi.node"))
+                (copy-recursively "node_modules/koffi" (string-append application "/node_modules/koffi"))
                 ;; These imports are external to webpack even on Linux.  Their
                 ;; JavaScript guards defer the platform-specific native loads.
                 ;; https://github.com/mattermost/desktop/blob/v6.3.1/webpack.config.main.js
@@ -240,12 +127,10 @@
                             (let ((destination
                                    (string-append application "/node_modules/" name)))
                               (copy-recursively (string-append "node_modules/" name)
-                                                destination)
-                              ;; Native headers and their tools are build inputs.
-                              (let ((headers (string-append destination
-                                               "/node_modules/node-addon-api")))
-                                (when (file-exists? headers)
-                                  (delete-file-recursively headers)))))
+                                                destination
+                                                #:select? (lambda (file _)
+                                                            (not (or (string-match "\\.(node|dll|exe|so|dylib)$" file)
+                                                                     (string=? (basename file) "node-addon-api")))))))
                           '("cf-prefs" "macos-notification-state"
                             "windows-focus-assist" "registry-js" "bindings"
                             "file-uri-to-path"))
@@ -346,9 +231,7 @@
                          "const {externals} = require('./webpack.config.main.js');"
                          "for (const name of Object.keys(externals)) load(name);"
                          "if (load('koffi').sizeof('int') !== 4) process.exit(1);"))))))))
-    (native-inputs (list (list "node" node)
-                         (list "cmake-minimal" cmake-minimal)
-                         (list "node-modules" %mattermost-dependencies)))
+    (native-inputs (node-inputs 'mattermost))
     (inputs
      (list (list "bash-minimal" bash-minimal)
            (list "electron" electron-for-mattermost)

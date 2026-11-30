@@ -48,11 +48,11 @@ test("Office consumers resolve source code with its newly generated WASM binding
       },
       main: "./dist/core.mjs",
       dependencies: { peer: "1" },
+      peerDependencies: { "@betteroffice/fonts": "workspace:^0" },
     };
-    write("target/package.json", JSON.stringify(manifest));
     write("source/package.json", JSON.stringify(manifest));
-    write("target/dist/core.mjs", "old bundled bindings");
-    write("target/dist/generated/module.wasm", "prebuilt");
+    write("source/LICENSE", "License");
+    write("source/README.md", "Readme");
     write(
       "source/src/core.ts",
       "export { initSync } from './wasm/generated/module.js';",
@@ -77,21 +77,6 @@ test("Office consumers resolve source code with its newly generated WASM binding
       Buffer.from([0, 97, 115, 109, 1, 0, 0, 0]),
     );
     chmodSync(path.join(root, "source/src/yrs"), 0o555);
-    write(
-      "source/package.json",
-      JSON.stringify({ ...manifest, version: "0.0.0" }),
-    );
-    assert.throws(
-      () =>
-        installOfficeSources(
-          path.join(root, "target"),
-          path.join(root, "source"),
-        ),
-      (error) =>
-        error.stderr.toString().includes("Office source identity mismatch"),
-    );
-    assert.ok(!existsSync(path.join(root, "target/src")));
-    write("source/package.json", JSON.stringify(manifest));
     installOfficeSources(path.join(root, "target"), path.join(root, "source"));
     const installed = JSON.parse(
       readFileSync(path.join(root, "target/package.json")),
@@ -103,6 +88,7 @@ test("Office consumers resolve source code with its newly generated WASM binding
     assert.equal(installed.exports["."].import, "./src/core.ts");
     assert.equal(installed.exports["."].types, "./src/core.ts");
     assert.deepEqual(installed.dependencies, { peer: "1" });
+    assert.equal(installed.peerDependencies["@betteroffice/fonts"], "^0");
     assert.equal(
       readFileSync(
         path.join(root, "target/src/wasm/generated/module.js"),

@@ -21,12 +21,12 @@
   (sort (fold-packages
          (lambda (package names) (cons (package-name package) names))
          '()
-         (map resolve-interface
-              '((roquix packages hermes)
-                (roquix packages hermes interpreter)
-                (roquix packages hermes python)
-                (roquix packages hermes node)
-                (roquix packages hermes wasm))))
+         (cons (resolve-interface '(roquix packages node-wasm)
+                                  #:select '(yoga-wasm es-module-lexer-wasm))
+               (map resolve-interface
+                    '((roquix packages hermes)
+                      (roquix packages hermes interpreter)
+                      (roquix packages hermes python)))))
         string<?))
 (test-assert "CLI and both desktop variants are independently installable"
              (every package?
@@ -76,8 +76,8 @@
            (any (lambda (input)
                   (eq? (cadr input) (@ (roquix packages wasm) emscripten-4)))
                 (package-native-inputs p)))
-         (list (@ (roquix packages hermes wasm) hermes-yoga-wasm)
-               (@ (roquix packages hermes wasm) hermes-es-module-lexer-wasm))))
+         (list (@ (roquix packages node-wasm) yoga-wasm)
+               (@ (roquix packages node-wasm) es-module-lexer-wasm))))
 (test-assert "Hermes modules do not import T3 Code modules"
   (let visit ((module (resolve-module '(roquix packages hermes)))
               (seen '()))

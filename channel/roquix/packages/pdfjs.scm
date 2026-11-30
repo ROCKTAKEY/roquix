@@ -1,26 +1,29 @@
 (define-module (roquix packages pdfjs)
-  #:use-module (roquix packages wasm)
-  #:use-module (srfi srfi-1)
-  #:use-module (srfi srfi-13)
   #:use-module (guix packages)
-  #:use-module (guix download)
   #:use-module (guix gexp)
+  #:use-module (guix download)
+  #:use-module (guix git-download)
+  #:use-module (guix utils)
   #:use-module (guix build-system gnu)
+  #:use-module ((roquix packages rust-crates) #:select ())
   #:use-module (guix build-system cargo)
-  #:use-module (gnu packages bash)
-  #:use-module (gnu packages nss)
-  #:use-module (gnu packages base)
-  #:use-module (gnu packages compression)
+  #:use-module (roquix build-system node)
+  #:use-module (roquix packages wasm)
   #:use-module (gnu packages cmake)
-  #:use-module (gnu packages llvm)
   #:use-module (gnu packages node)
+  #:use-module ((gnu packages node-xyz) #:select (node-terser))
   #:use-module (gnu packages rust)
+  #:use-module (gnu packages llvm)
+  #:use-module (gnu packages base)
   #:use-module (gnu packages web)
-  #:use-module ((guix licenses)
-                #:prefix license:))
+  #:use-module (srfi srfi-1)
+  #:use-module ((guix licenses) #:prefix license:))
 
+;; PDF.js consumes generated JS and WASM as a pair.  Keeping each codec in
+;; its own derivation lets a codec update reuse the other compiled codecs.
 (define %pdfjs-version
   "6.4.299")
+
 (define %pdfjs-commit
   "d0991a0d53f3bb3a7307e3b83f279c1d117aafb3")
 
@@ -32,63 +35,9 @@
     (file-name (string-append "pdfjs-" %pdfjs-version ".tar.gz"))
     (sha256 (base32 "0rb2ylnjhd4nhwnfn13l4mpl99rl2bw82gcy5s2playapmg09m5c"))))
 
-(define* (pdfjs-node-modules-fetch uri
-                                   hash-algo
-                                   hash
-                                   #:optional name
-                                   #:key system
-                                   guile
-                                   #:allow-other-keys)
-  (gexp->derivation (or name "pdfjs-node-modules")
-                    (with-imported-modules '((guix build utils))
-                                           #~(begin
-                                               (use-modules (guix build utils))
-                                               (setenv "PATH"
-                                                       (string-append #+node
-                                                                      "/bin:"
-                                                                      #+tar
-                                                                      "/bin:"
-                                                                      #+gzip
-                                                                      "/bin:"
-                                                                      #+bash-minimal
-                                                                      "/bin"))
-                                               (setenv "HOME"
-                                                       (getcwd))
-                                               (setenv "SSL_CERT_FILE"
-                                                       #+(file-append
-                                                          nss-certs-for-test
-                                                          "/etc/ssl/certs/ca-certificates.crt"))
-                                               (invoke "tar" "xf"
-                                                       #+%pdfjs-source)
-                                               (chdir (string-append "pdf.js-"
-                                                       #$%pdfjs-commit))
-                                               (invoke "npm" "ci"
-                                                       "--ignore-scripts"
-                                                       "--no-audit"
-                                                       "--no-fund")
-                                               (copy-recursively
-                                                "node_modules"
-                                                #$output)
-                                               (when (file-exists? (string-append #$output
-                                                                    "/.package-lock.json"))
-                                                 (delete-file (string-append #$output
-                                                               "/.package-lock.json")))))
-                    #:system system
-                    #:guile-for-build guile
-                    #:hash-algo hash-algo
-                    #:hash hash
-                    #:recursive? #t))
-
-(define %pdfjs-node-modules
-  (origin
-    (method pdfjs-node-modules-fetch)
-    (uri (string-append "pdfjs-" %pdfjs-version))
-    (file-name (string-append "pdfjs-node-modules-" %pdfjs-version))
-    (sha256 (base32 "1lhy030nqs0nb0s535k88k84bgfzrhz1v3xr779w3i3rbvapyfv5"))))
-
-(define-public t3code-qcms-wasm
+(define-public qcms-wasm
   (package
-    (name "t3code-qcms-wasm")
+    (name "qcms-wasm")
     (version "0.1.0-2ae4ee7")
     (source
      (origin
@@ -135,7 +84,7 @@
                 (invoke "cargo" "test" "--offline" "--lib")))))))
     (native-inputs (list wasm-bindgen-cli-0.2.100
                          rust-wasm-sysroot-1.95 lld-22))
-    (inputs (cargo-inputs 't3code-qcms-wasm
+    (inputs (cargo-inputs 'qcms-wasm
                           #:module '(roquix packages rust-crates)))
     (home-page "https://github.com/mozilla/pdf.js.qcms")
     (synopsis "PDF.js color management WebAssembly")
@@ -155,8 +104,6 @@ and their WebAssembly module from source.")
   (local-file (canonicalize-path (search-path %load-path
                                   "roquix/packages/pdfjs/package-tests/check-pdfjs-wasm.mjs"))))
 
-;; PDF.js consumes generated JS and WASM as a pair.  Keeping each codec in
-;; its own derivation lets a codec update reuse the other compiled codecs.
 (define* (pdfjs-codec codec-name
                       bindings
                       core
@@ -201,23 +148,13 @@ and their WebAssembly module from source.")
                 (with-directory-excursion "core"
                   (for-each (lambda (patch)
                               (invoke "patch" "-p1" "-i" patch)) patches)))
-              (setenv "NODE_PATH"
-                      #$%pdfjs-node-modules)
-              (call-with-output-file "terser"
-                (lambda (port)
-                  (format port "#!~a~%exec ~a ~a \"$@\"~%"
-                          (which "sh")
-                          (which "node")
-                          (string-append #$%pdfjs-node-modules
-                                         "/terser/bin/terser"))))
-              (chmod "terser" #o755)
               (substitute* "compile.sh"
                 (("WASM2JS=.*")
                  (string-append "WASM2JS="
                                 (which "wasm2js") "\n"))
                 (("TERSER=.*")
                  (string-append "TERSER="
-                                (canonicalize-path "terser") "\n")))
+                                (which "terser") "\n")))
               (#$prepare)))
           (replace 'build
             #$build)
@@ -236,7 +173,8 @@ and their WebAssembly module from source.")
                          (list "node" node)
                          (list "binaryen" binaryen)
                          (list "cmake" cmake-minimal)
-                         (list "core" core)))
+                         (list "core" core)
+                         (list "terser" node-terser)))
     (home-page (string-append "https://github.com/mozilla/pdf.js." codec-name))
     (synopsis (string-append "PDF.js " codec-name
                              " WebAssembly and JavaScript bindings"))
@@ -287,25 +225,24 @@ JavaScript bindings, including the JavaScript fallback where supported.")
                                (("--closure 1")
                                 "--closure 0")))))
 
-(define-public t3code-pdfjs-wasm
+(define-public pdfjs-wasm
   (package
-    (name "t3code-pdfjs-wasm")
+    (name "pdfjs-wasm")
     (version %pdfjs-version)
     (source
      %pdfjs-source)
-    (build-system gnu-build-system)
+    (build-system node-lock-build-system)
     (arguments
      (list
-      #:modules '((guix build gnu-build-system)
+      #:node node
+      #:modules '((roquix build node-lock-build-system)
                   (guix build utils)
                   (ice-9 format))
       #:phases
       #~(modify-phases %standard-phases
           (delete 'bootstrap)
-          (replace 'configure
+          (add-after 'install-node-inputs 'prepare-pdfjs
             (lambda* (#:key inputs #:allow-other-keys)
-              (copy-recursively #$%pdfjs-node-modules "node_modules")
-              (invoke "chmod" "-R" "u+w" "node_modules")
               (for-each delete-file
                         (filter elf-file?
                                 (find-files "node_modules" ".*")))
@@ -327,9 +264,7 @@ JavaScript bindings, including the JavaScript fallback where supported.")
                         '("openjpeg" "jbig2" "quickjs" "qcms"))))
           (replace 'build
             (lambda _
-              (invoke "node" "node_modules/gulp/bin/gulp.js" "generic")
-              (copy-file "build/generic/build/pdf.worker.mjs"
-                         "build/generic/build/pdf.worker.min.mjs")))
+              (invoke "node" "node_modules/gulp/bin/gulp.js" "dist")))
           (replace 'check
             (lambda* (#:key tests? #:allow-other-keys)
               (when tests?
@@ -343,17 +278,13 @@ JavaScript bindings, including the JavaScript fallback where supported.")
                  #$(string-take %pdfjs-commit 10)))))
           (replace 'install
             (lambda* (#:key outputs #:allow-other-keys)
-              (let ((out (assoc-ref outputs "out")))
-                (copy-recursively "build/generic/build"
-                                  (string-append out "/build"))
-                (copy-recursively "build/generic/web/wasm"
-                                  (string-append out "/wasm"))
-                (install-file "LICENSE" out)))))))
-    (native-inputs (list (list "node" node)
-                         (list "qcms" t3code-qcms-wasm)
+              (copy-recursively "build/dist" (assoc-ref outputs "out")))))))
+    (native-inputs (cons*
+                         (list "qcms" qcms-wasm)
                          (list "openjpeg" pdfjs-openjpeg-wasm)
                          (list "jbig2" pdfjs-jbig2-wasm)
-                         (list "quickjs" pdfjs-quickjs-wasm)))
+                         (list "quickjs" pdfjs-quickjs-wasm)
+                         (node-inputs 'pdfjs)))
     (home-page "https://mozilla.github.io/pdf.js/")
     (synopsis "PDF.js with source-built WebAssembly codecs")
     (description
@@ -361,3 +292,6 @@ JavaScript bindings, including the JavaScript fallback where supported.")
 JBIG2, qcms, and QuickJS WebAssembly modules.  The JavaScript worker is built
 with the matching generated codec bindings.")
     (license license:asl2.0)))
+
+(define-public t3code-qcms-wasm qcms-wasm)
+(define-public t3code-pdfjs-wasm pdfjs-wasm)

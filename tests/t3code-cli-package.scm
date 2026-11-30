@@ -17,7 +17,7 @@
                        (package-arguments package))))
     (module-use! module (resolve-interface '(guix build utils)))
     (module-use! module (resolve-interface '(ice-9 ftw)))
-    (module-use! module (resolve-interface '(guix build gnu-build-system)))
+    (module-use! module (resolve-interface '(roquix build node-lock-build-system)))
     (with-store store
       (eval (lowered-gexp-sexp
              (run-with-store store (lower-gexp phases #:graft? #f)))
@@ -56,16 +56,18 @@
      (and (string-prefix? (string-append (package-version t3code) "-")
                           (package-version package))
           (string-contains (package-version package) "96dbb83")))
-   (test-equal "the rebased fork uses the verified release dependency cache"
-     (assoc-ref (package-native-inputs t3code) "node-modules")
-     (assoc-ref (package-native-inputs package) "node-modules")))
+   (let ((installer (assoc-ref (package-native-inputs package) "node-install")))
+     (test-assert "the fork installs the release dependency group in its workspace"
+       (and installer
+            (string=? (computed-file-name (car installer)) "t3code-node-input")
+            (not (assoc-ref (package-native-inputs package) "node-modules"))))))
  (list t3code-rocktakey t3code-cli-rocktakey)
  '("t3code-rocktakey" "t3code-cli-rocktakey"))
 
 (test-assert "the CLI needs no Electron runtime or desktop capture helpers"
   (not (any (lambda (input)
               (member (car input)
-                      '("electron" "t3code-xa11y-native" "t3-resource-monitor"
+                      '("electron" "xa11y-native" "t3-resource-monitor"
                         "t3-hyprland-snap-shot" "t3-kde-snap-shot")))
             (package-inputs t3code-cli))))
 

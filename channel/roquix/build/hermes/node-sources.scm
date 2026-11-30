@@ -65,10 +65,10 @@
                (or marker (error "unclassified embedded WASM" name digest))))
            'post)))))))
 
-(define (sanitize-node-sources root)
+(define* (sanitize-node-sources root #:optional (source-built? (const #f)))
   (for-each
    (lambda (file)
-     (unless (eq? 'symlink (stat:type (lstat file)))
+     (unless (or (eq? 'symlink (stat:type (lstat file))) (source-built? file))
        (cond ((binary? file) (delete-file file))
              ((string-match "\\.(js|mjs|cjs)$" file)
               (replace-embedded-wasm file root)))))

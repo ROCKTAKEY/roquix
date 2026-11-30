@@ -1,4 +1,5 @@
 (define-module (roquix packages hermes)
+  #:use-module (roquix build-system node)
   #:use-module (guix packages)
   #:use-module (guix gexp)
   #:use-module (guix modules)
@@ -25,13 +26,15 @@
   #:use-module (gnu packages ssh)
   #:use-module (gnu packages version-control)
   #:use-module (nongnu packages electron)
-  #:use-module (roquix packages hermes python)
+  #:use-module (roquix packages npm)
   #:use-module (roquix packages node-xyz)
-  #:use-module (roquix packages hermes node)
-  #:use-module (roquix packages hermes wasm))
+  #:use-module (roquix packages node-wasm)
+  #:use-module (roquix packages node-sources)
+  #:use-module (roquix packages hermes python))
 
 (define %hermes-version
   "0.22.5")
+
 (define %hermes-source
   (origin
     (method url-fetch)
@@ -46,112 +49,36 @@
                                               (string-append
                                                "roquix/packages/hermes/" name)))))
 
-(define %hermes-npm
-  (origin
-    (method url-fetch)
-    (uri "https://registry.npmjs.org/npm/-/npm-12.0.2.tgz")
-    (sha256 (base32 "1qb4schnlvhwr90qsbdwkv6vsn3avn940wwh5rzrb8873p3qdfsx"))))
+(define (hermes-node-overrides)
+  (list (cons "https://registry.npmjs.org/node-pty/-/node-pty-1.1.0.tgz"
+              hermes-npm-node-pty-1.1.0)))
 
-(define (hermes-node-modules-builder source)
+(define (hermes-node-inputs)
+  (node-inputs 'hermes
+               #:overrides (hermes-node-overrides)
+               #:manager #~(list #$(file-append npm-12 "/bin/npm"))
+               #:workspaces '("apps/desktop" "apps/shared" "ui-tui"
+                              "ui-tui/packages/hermes-ink" "web")))
+
+(define hermes-hash-installer
+  (cadar (node-inputs 'hermes-hash
+                      #:label "node-install-hashes"
+                      #:directory "node_modules/hermes-source-hashes"
+                      #:lockfile "package-lock.json")))
+
+(define (sanitize-hermes-dependencies)
   (with-extensions (list guile-gcrypt)
     (with-imported-modules
-      (source-module-closure '((roquix build hermes node-sources))
-        #:select? (lambda (name) (memq (car name) '(guix roquix))))
-                         #~(begin
-                             (use-modules (guix build utils)
-                                          (roquix build hermes node-sources)
-                                          (ice-9 ftw))
-                             (setenv "PATH"
-                                     (string-append #+node
-                                                    "/bin:"
-                                                    #+tar
-                                                    "/bin:"
-                                                    #+gzip
-                                                    "/bin:"
-                                                    #+bash-minimal "/bin"))
-                             (setenv "HOME"
-                                     (string-append (getcwd) "/home"))
-                             (mkdir-p (getenv "HOME"))
-                             (setenv "SSL_CERT_FILE"
-                                     #+(file-append nss-certs-for-test
-                                        "/etc/ssl/certs/ca-certificates.crt"))
-                             (setenv "NODE_EXTRA_CA_CERTS"
-                                     (getenv "SSL_CERT_FILE"))
-                             (mkdir "source")
-                             (invoke "tar"
-                                     "xf"
-                                     #+source
-                                     "--strip-components=1"
-                                     "-C"
-                                     "source")
-                             (mkdir "npm")
-                             (invoke "tar"
-                                     "xf"
-                                     #+%hermes-npm
-                                     "--strip-components=1"
-                                     "-C"
-                                     "npm")
-                             (let ((npm (string-append (getcwd)
-                                                       "/npm/bin/npm-cli.js")))
-                               (with-directory-excursion "source"
-                                 (invoke "node"
-                                         npm
-                                         "ci"
-                                         "--ignore-scripts"
-                                         "--no-audit"
-                                         "--no-fund"
-                                         "--workspace"
-                                         "apps/desktop"
-                                         "--workspace"
-                                         "apps/shared"
-                                         "--workspace"
-                                         "ui-tui"
-                                         "--workspace"
-                                         "ui-tui/packages/hermes-ink"
-                                         "--workspace"
-                                         "web")
-                                 (mkdir-p #$output)
-                                 (for-each (lambda (directory)
-                                             (when (file-exists? directory)
-                                               (call-with-output-file "/dev/null"
-                                                 (lambda (port)
-                                                   (copy-recursively directory
-                                                    (string-append #$output
-                                                                   "/"
-                                                                   directory)
-                                                    #:log port)))))
-                                           '("node_modules"
-                                             "apps/desktop/node_modules"
-                                             "apps/shared/node_modules"
-                                             "ui-tui/node_modules"
-                                             "ui-tui/packages/hermes-ink/node_modules"
-                                             "web/node_modules"))
-                                 (sanitize-node-sources #$output)
-                                 (delete-file (string-append #$output
-                                               "/node_modules/.package-lock.json"))))))))
-
-(define* (hermes-node-modules-fetch source
-                                    hash-algo
-                                    hash
-                                    #:optional name
-                                    #:key (system (%current-system))
-                                    #:allow-other-keys)
-  (gexp->derivation (or name "hermes-node-modules")
-                    (hermes-node-modules-builder source)
-                    #:system system
-                    #:hash-algo hash-algo
-                    #:hash hash
-                    #:recursive? #t
-                    #:local-build? #t
-                    #:leaked-env-vars '("http_proxy" "https_proxy"
-                                        "HTTP_PROXY" "HTTPS_PROXY" "no_proxy"
-                                        "NO_PROXY")))
-
-(define %hermes-node-modules
-  (origin
-    (method hermes-node-modules-fetch)
-    (uri %hermes-source)
-    (sha256 (base32 "1lxapjfjk7ch609zhcl618wcgkcrwc4zymq0012bav5w0s6kyaf0"))))
+        (source-module-closure '((roquix build hermes node-sources))
+                               #:select? (lambda (name) (memq (car name) '(guix roquix))))
+      #~(let ((built? #$(node-built-file? 'hermes #:overrides (hermes-node-overrides))))
+          (for-each
+           (lambda (directory)
+             (when (file-exists? directory)
+               ((@ (roquix build hermes node-sources) sanitize-node-sources) directory built?)))
+           '("node_modules" "apps/desktop/node_modules" "apps/shared/node_modules"
+             "ui-tui/node_modules" "ui-tui/packages/hermes-ink/node_modules"
+             "web/node_modules"))))))
 
 (define %prepare-node-tools
   #~(begin
@@ -169,35 +96,17 @@
          "import { createJavaScriptRegexEngine as createHermesRegexEngine }")
         (("shiki/engine/oniguruma") "shiki/engine/javascript")
         (("import\\(['\"]shiki/wasm['\"]\\)") "{ forgiving: true }"))
-      (for-each
-        (lambda (name source)
-          (let ((directory (string-append "node_modules/" name)))
-            (mkdir-p directory)
-            (invoke "tar" "xf" source "--strip-components=1" "-C" directory)))
-        '#$(map car hermes-hash-sources)
-        (list #$@(map cadr hermes-hash-sources)))
       (mkdir-p "node_modules/hermes-source-hashes")
       (copy-file #$(hermes-file "js-hashes.cjs") "node_modules/hermes-source-hashes/index.cjs")
       (call-with-output-file "node_modules/hermes-source-hashes/package.json"
-        (lambda (port) (display "{\"main\":\"index.cjs\"}" port)))
+        (lambda (port) (display "{\"name\":\"hermes-source-hashes\",\"main\":\"index.cjs\",\"dependencies\":{\"xxhashjs\":\"0.2.2\",\"js-md4\":\"0.3.2\"}}" port)))
+      (invoke #$(file-append hermes-hash-installer "/libexec/install"))
       (invoke "node" "node_modules/hermes-source-hashes/index.cjs")
-      (copy-file #$(file-append hermes-yoga-wasm "/yoga-wasm-base64-esm.js")
-                 "node_modules/yoga-layout/dist/binaries/yoga-wasm-base64-esm.js")
-      (install-source-wasm "." #$hermes-es-module-lexer-wasm)
+      (install-source-wasm "." #$es-module-lexer-wasm)
       ;; The selected Node supplies WebSocket; no older-runtime fallback is needed.
       (substitute* "ui-tui/src/gatewayClient.ts"
         (("import [{] WebSocket as UndiciWebSocket [}] from 'undici'")
-         "const UndiciWebSocket = globalThis.WebSocket"))
-      (copy-file #$(file-append hermes-esbuild "/bin/esbuild")
-                 "node_modules/@esbuild/linux-x64/bin/esbuild")
-      (copy-file #$(file-append hermes-rolldown-native "/lib/rolldown-binding.linux-x64-gnu.node")
-                 "node_modules/@rolldown/binding-linux-x64-gnu/rolldown-binding.linux-x64-gnu.node")
-      (copy-file #$(file-append tailwindcss-oxide "/lib/tailwindcss-oxide.linux-x64-gnu.node")
-                 "node_modules/@tailwindcss/oxide-linux-x64-gnu/tailwindcss-oxide.linux-x64-gnu.node")
-      (copy-file #$(file-append hermes-lightningcss-native "/lib/lightningcss.linux-x64-gnu.node")
-                 "node_modules/lightningcss-linux-x64-gnu/lightningcss.linux-x64-gnu.node")
-      (copy-file #$(file-append lightningcss-native "/lib/lightningcss.linux-x64-gnu.node")
-                 "node_modules/vite/node_modules/lightningcss-linux-x64-gnu/lightningcss.linux-x64-gnu.node")))
+         "const UndiciWebSocket = globalThis.WebSocket"))))
 
 (define-public hermes
   (package
@@ -233,8 +142,7 @@
               (for-each (lambda (command)
                           (patch-shebang (string-append #$output "/bin/" command)
                                          (list #$(file-append bash-minimal "/bin")))
-                          (wrap-program (string-append #$output "/bin/"
-                                                       command)
+                          (wrap-program (string-append #$output "/bin/" command)
                             `("HERMES_PYTHON" =
                               (#$(file-append hermes-python "/bin/python3")))
                             `("HERMES_INSTALL_ROOT" =
@@ -244,8 +152,8 @@
                             `("HERMES_WEB_DIST" =
                               (#$(file-append hermes-frontends "/web")))
                             `("PATH" prefix
-                              (,(string-append #$git-minimal "/bin") ,(string-append #$coreutils-minimal
-                                                                       "/bin")
+                              (,(string-append #$git-minimal "/bin")
+                               ,(string-append #$coreutils-minimal "/bin")
                                ,(string-append #$node "/bin")))
                             `("SSL_CERT_FILE" =
                               (#$(file-append nss-certs-for-test
@@ -281,29 +189,28 @@ and a gateway for desktop and remote clients.")
 (define hermes-frontends
   (package
     (inherit hermes)
+    (build-system node-lock-build-system)
     (name "hermes-frontends")
     (arguments
      (list
-      #:modules '((guix build gnu-build-system)
+      #:node node
+      #:modules '((roquix build node-lock-build-system)
                   (guix build utils)
                   (roquix build hermes staging))
-      #:imported-modules `(,@%default-gnu-imported-modules
+      #:imported-modules `(,@%node-lock-build-system-modules
                            (roquix build hermes staging) (guix base64) (guix build union))
       #:phases
       (with-extensions (list guile-json-4)
         #~(modify-phases %standard-phases
-          (delete 'configure)
-          (add-after 'unpack 'prepare-dependencies
-            (lambda* (#:key inputs #:allow-other-keys)
-              (call-with-output-file "/dev/null"
-                (lambda (port)
-                  (copy-recursively (assoc-ref inputs "node-modules") "."
-                                    #:log port)))
-              (invoke "chmod" "-R" "u+w" "node_modules")
-              #$%prepare-node-tools
-))
+          (add-after 'install-node-inputs 'prepare-dependencies
+            (lambda _
+              #$(sanitize-hermes-dependencies)
+              #$%prepare-node-tools))
           (replace 'build
             (lambda _
+              (substitute* "web/vite.config.ts"
+                (("preset.rolldown.filter.code =")
+                 "(preset.rolldown.filter ??= {}).code ="))
               (invoke "node"
                       "scripts/build/tui.mjs"
                       "--source"
@@ -328,9 +235,7 @@ and a gateway for desktop and remote clients.")
                                 (string-append #$output "/tui"))
               (copy-recursively ".build/web"
                                 (string-append #$output "/web"))))))))
-    (native-inputs (list (list "node" node)
-                         (list "python" python)
-                         (list "node-modules" %hermes-node-modules)))
+    (native-inputs (cons (list "python" python) (hermes-node-inputs)))
     (inputs '())
     (synopsis "Terminal and web interfaces for Hermes")))
 
@@ -346,30 +251,24 @@ and a gateway for desktop and remote clients.")
        (sha256
         (base32 "1x3d7v1by6i3nlrs11iycnqy25xxwbk4mkkahixm0hnla3ad4zvf"))))))
 
-(define %hermes-electron-headers
-  (origin
-    (method url-fetch)
-    (uri
-     "https://artifacts.electronjs.org/headers/dist/v44.9.3/node-v44.9.3-headers.tar.gz")
-    (sha256 (base32 "0407cifcglw45p59h8pfbfff84d2ii79hz9zsb4l5576f0gawxaz"))))
-
 (define (make-hermes-desktop light?)
   (package
     (inherit hermes)
+    (build-system node-lock-build-system)
     (name (if light? "hermes-desktop-light" "hermes-desktop"))
     (arguments
      (list
-      #:modules '((guix build gnu-build-system)
+      #:node node
+      #:modules '((roquix build node-lock-build-system)
                   (guix build utils)
                   (roquix build hermes staging))
-      #:imported-modules `(,@%default-gnu-imported-modules
+      #:imported-modules `(,@%node-lock-build-system-modules
                            (roquix build hermes staging) (guix base64) (guix build union))
-      #:strip-binaries? #f
       #:phases
       (with-extensions (list guile-json-4)
         #~(modify-phases %standard-phases
-          (delete 'configure)
-          (add-after 'unpack 'prepare-dependencies
+          (delete 'strip)
+          (add-after 'install-node-inputs 'prepare-dependencies
             (lambda* (#:key inputs #:allow-other-keys)
               (setenv "HOME"
                       (string-append (getcwd) "/home"))
@@ -381,33 +280,8 @@ and a gateway for desktop and remote clients.")
               (when #$light?
                 (invoke "patch" "-p1" "-i"
                         #$(hermes-file "light-remote-only.patch")))
-              (copy-recursively (assoc-ref inputs "node-modules") ".")
-              (invoke "chmod" "-R" "u+w" "node_modules")
+              #$(sanitize-hermes-dependencies)
               #$%prepare-node-tools
-              (mkdir "npm")
-              (invoke "tar"
-                      "xf"
-                      #$%hermes-npm
-                      "--strip-components=1"
-                      "-C"
-                      "npm")
-              (mkdir "electron-headers")
-              (invoke "tar"
-                      "xf"
-                      #$%hermes-electron-headers
-                      "--strip-components=1"
-                      "-C"
-                      "electron-headers")
-
-              (invoke "node"
-                      "npm/node_modules/node-gyp/bin/node-gyp.js"
-                      "rebuild"
-                      "--directory=node_modules/node-pty"
-                      (string-append "--nodedir="
-                                     (getcwd) "/electron-headers")
-                      "--build-from-source"
-                      "--runtime=electron"
-                      "--target=44.9.3")
               (prepare-desktop #$%hermes-version
                                #$(if light? "light" "bootstrap"))))
           (replace 'build
@@ -503,10 +377,10 @@ and a gateway for desktop and remote clients.")
                  #:terminal #f
                  #:categories '("Development")))))))))
 
-    (native-inputs (list (list "node" node)
+    (native-inputs (cons*
                          (list "python" python)
                          (list "pkg-config" pkg-config)
-                         (list "node-modules" %hermes-node-modules)))
+                         (hermes-node-inputs)))
     (inputs (list (list "bash-minimal" bash-minimal)
                   (list "electron" hermes-electron)
                   (list "glibc" glibc)
@@ -533,5 +407,48 @@ Hermes agent and remote gateways."))))
 
 (define-public hermes-desktop
   (make-hermes-desktop #f))
+
 (define-public hermes-desktop-light
   (make-hermes-desktop #t))
+
+(define %hermes-electron-headers
+  (origin
+    (method url-fetch)
+    (uri
+     "https://artifacts.electronjs.org/headers/dist/v44.9.3/node-v44.9.3-headers.tar.gz")
+    (sha256 (base32 "0407cifcglw45p59h8pfbfff84d2ii79hz9zsb4l5576f0gawxaz"))))
+
+(define-public hermes-npm-node-pty-1.1.0
+  (define addon
+    (package
+      (name "hermes-node-pty")
+      (version "1.1.0")
+      (source node-pty-source)
+      (build-system gnu-build-system)
+      (native-inputs (list node python))
+      (arguments
+       (list #:tests? #f
+             #:phases
+             #~(modify-phases %standard-phases
+                 (delete 'configure)
+                 (replace 'build
+                   (lambda _
+                     (#$unpack-node-archive #$%hermes-electron-headers "electron-headers")
+                     (#$unpack-node-archive #$(node-archive 'hermes "node-addon-api-7.1.1.tgz")
+                                           "node_modules/node-addon-api")
+                     (invoke "node" #$(file-append npm-12 "/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js")
+                             "rebuild"
+                             (string-append "--nodedir=" (getcwd) "/electron-headers")
+                             "--build-from-source" "--runtime=electron" "--target=44.9.3")))
+                 (add-after 'install 'install-node-pty-runtime #$install-node-pty-runtime)
+                 (replace 'install
+                   (lambda _
+                     (install-file "build/Release/pty.node" #$output))))))
+      (home-page "https://github.com/microsoft/node-pty")
+      (synopsis "Native pseudo-terminal binding for Hermes Desktop")
+      (description "This package builds node-pty for the Electron runtime used by Hermes Desktop.")
+      (license license:expat)))
+  (pack-npm-archive
+   #:archive-name "node-pty-1.1.0.tgz"
+   #:directory (file-append addon "/npm")
+   #:built-files (list (file-append addon "/npm/build/Release/pty.node"))))

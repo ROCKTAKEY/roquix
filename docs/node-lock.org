@@ -1,0 +1,80 @@
+#+title: Maintaining npm and pnpm dependencies
+
+* Update a lockfile group
+
+When updating a Guix package, use the lockfile from the pinned source tree
+after applying any patches that affect its dependencies. The group is the
+symbol passed to =node-inputs= in the package definition. A project with
+multiple lockfiles can use a separate group for each workspace.
+
+Run these commands from the channel repository root. The channel's Guix
+variant registers the =node-lock= importer. This example updates Vesktop;
+replace the lockfile path with the path in your checkout.
+
+#+begin_src sh
+guix shell -L channel guix-with-node-import -- guix import -i channel/roquix/packages/node-packages.scm node-lock -f /path/to/Vesktop/pnpm-lock.yaml vesktop
+git diff -- channel/roquix/packages/node-packages.scm
+guix build -L channel vesktop
+#+end_src
+
+For npm, pass the workspace's =package-lock.json= to the same command.
+The =-i= option updates the group's entries in the shared catalog and keeps
+definitions used by other groups. Omitting =-i= prints the definitions.
+A new destination is created on first import. Use =node-lock --delete-group GROUP=
+with =-i= when retiring a group. Use =--omit-dev= for a production-only dependency group. For a group that
+imports a specific subset of archives, pass =--only URL= for each archive.
+
+* Maintain a dependency built from source
+
+The [[file:../channel/roquix/packages/node-packages.scm][generated catalog]] records the upstream archive and its integrity.
+For a native or WebAssembly dependency with a custom build, export the recipe
+from [[file:../channel/roquix/packages/node-sources.scm][node-sources.scm]] under the versioned npm binding name. Shared builds such as
+=@parcel/watcher= apply to every group that imports that release.
+A consumer that needs different sources or ABI passes =#:overrides= to
+=node-inputs=, mapping the locked URL to its recipe procedure. Orca uses
+this for its patched node-pty. Pass the same overrides to =node-built-file?=
+when checking that consumer's compiled files.
+
+Define the standalone producer in its package module, such as
+[[file:../channel/roquix/packages/typescript.scm][typescript.scm]] or [[file:../channel/roquix/packages/agent-browser.scm][agent-browser.scm]]. The npm recipe references the package object and
+places its outputs at the paths the npm loader expects. Keep a script used
+exclusively by a producer in its package directory.
+
+When bumping such a dependency, check the build against the new release and
+its expected module paths, update the versioned recipe name, then rerun the
+import. Inspect the group's list for the corresponding =built-= binding.
+An unmatched version uses the upstream archive.
+
+Each public =npm-= recipe holds a pair of the complete archive
+built from its pinned sources and the store inputs providing its compiled files. The registry tarball is not an input to the recipe.
+The hand-maintained exclusion list lives in
+[[file:../channel/roquix/packages/node-source-exclusions.scm][node-source-exclusions.scm]]. Importing into an empty catalog uses the same
+exclusions as updating an existing catalog. Node build tools shared by several
+recipes, including TypeScript and node-addon-api, belong to =node-build-tools=.
+
+* Installing a workspace
+
+With an upstream lock, the installer keeps the selected dependencies. For npm
+it maps resolved archive URLs to store files in the working lock and runs
+=npm ci --offline=. For pnpm v9 locks it maps package and snapshot references
+to local tarballs and runs =pnpm install --offline --frozen-lockfile=.
+The integrity fields describe the actual repacked files. Guix checks the
+original sources against the imported hashes before repacking.
+
+Recipes that create a workspace without a lock, or deliberately change a
+manifest or patched dependency, can resolve against the group's local archives.
+Use =#:resolve? #t= when an existing lock no longer describes that workspace.
+This mode indexes local manifests for npm or pnpm 10/12. Keep it scoped to the
+affected group. Test both the installed versions and the packages importing them.
+
+Application recipes own their installation layout. The lock build system
+provides dependency installation as a phase, also usable from another build
+system. The current native addons target Linux x86-64. Target-specific
+artifacts and build-time executables require separate inputs for cross builds.
+
+* Existing channel users
+
+The old =(roquix packages pdfjs)= module re-exports the five WASM packages.
+Recipes that called =native-library= can define a Cargo package directly:
+keep the pinned source and cargo inputs, specify the workspace member in
+=#:cargo-build-flags=, and install the resulting library in the install phase.
