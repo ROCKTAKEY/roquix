@@ -1,5 +1,7 @@
 (define-module (roquix packages node-xyz)
 
+  #:use-module (gnu packages vulkan)
+  #:use-module (guix build-system cmake)
   #:use-module (gnu packages base)
   #:use-module (gnu packages compression)
   #:use-module (gnu packages sqlite)
@@ -925,3 +927,34 @@
        (file-name (string-append "game-detection-" version ".tar.gz"))
        (sha256 (base32 "0fwnqqji0i2rfr4aa22rq7rd0xryndv6gdbcn5hckxh25v3cjkj0")))
      "build/Release/rpc_native.node")))
+
+(define-public transcribe-cpp
+  (package
+    (name "transcribe-cpp")
+    (version "0.4.1")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/handy-computer/transcribe.cpp")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256 (base32 "0ifxg4v3hq1gm75ld6rf4p9axakjc8jyvacy798x7yqlza4i7sdp"))))
+    (build-system cmake-build-system)
+    (arguments
+     (list #:configure-flags
+           #~(list "-DSKBUILD=ON" "-DTRANSCRIBE_VULKAN=ON"
+                   "-DTRANSCRIBE_GGML_BACKEND_DL=ON" "-DTRANSCRIBE_X86_CONSERVATIVE=ON")
+           #:tests? #f ; the upstream native provider target omits the test programs
+           #:phases
+           #~(modify-phases %standard-phases
+               (add-before 'configure 'set-provider-lane
+                 (lambda _ (setenv "TRANSCRIBE_WHEEL_LANE" "cpu-vulkan")))
+               (replace 'install
+                 (lambda _ (invoke "cmake" "--install" "." "--component" "wheel"))))))
+    (native-inputs (list shaderc spirv-headers))
+    (inputs (list vulkan-headers vulkan-loader))
+    (home-page "https://github.com/handy-computer/transcribe.cpp")
+    (synopsis "Speech transcription library with CPU and Vulkan backends")
+    (description "This library runs speech recognition models locally using ggml.")
+    (license license:expat)))

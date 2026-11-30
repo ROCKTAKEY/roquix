@@ -387,3 +387,25 @@
    #:archive-name "koffi-3.1.1.tgz"
    #:directory koffi-3.1.1
    #:built-files (list (file-append koffi-3.1.1 "/build/koffi/linux_x64/koffi.node"))))
+
+(define-public npm-transcribe-cpp+linux-x64-cpu-vulkan-0.4.1
+  (let ((libraries '("libtranscribe.so" "libggml.so" "libggml-base.so"
+                     "libggml-cpu.so" "libggml-vulkan.so")))
+    (pack-npm-archive
+     #:producer transcribe-cpp
+     #:npm-name "@transcribe-cpp/linux-x64-cpu-vulkan"
+     #:source (package-source transcribe-cpp)
+     #:source-files '(("LICENSE" "licenses/LICENSE")
+                      ("ggml/LICENSE" "licenses/LICENSE.ggml")
+                      ("src/third_party/miniz/LICENSE" "licenses/LICENSE.miniz")
+                      ("src/third_party/silero_vad/LICENSE" "licenses/LICENSE.silero_vad"))
+     #:directory (file-append transcribe-cpp "/_native")
+     #:files (list (archive-file
+                    #:source (plain-file "package.json"
+                              (scm->json-string
+                               `((name . "@transcribe-cpp/linux-x64-cpu-vulkan")
+                                 (version . ,(package-version transcribe-cpp))
+                                 (os . #("linux")) (cpu . #("x64")) (license . "MIT"))))
+                    #:destination "package.json"))
+     #:built-files (map (lambda (name) (file-append transcribe-cpp "/_native/" name))
+                        libraries))))

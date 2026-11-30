@@ -256,7 +256,11 @@ require('./config/packaged-transcribe-cpp.cjs').copyPackagedTranscribeCpp(
               (lambda* (#:key tests? #:allow-other-keys)
                 (when tests?
                   (invoke (string-append #$output "/bin/orca-ide") "--version")
-                  (invoke (string-append #$output "/bin/orca-ide") "bot" "--help"))))
+                  (invoke (string-append #$output "/bin/orca-ide") "bot" "--help")
+                  (with-directory-excursion resources
+                    (invoke #$(file-append node-lts "/bin/node") "--input-type=module" "-e"
+                            "import {backendAvailable} from 'transcribe-cpp';
+if (!backendAvailable('cpu')) throw new Error('Speech CPU backend unavailable');")))))
             (add-after 'set-library-search-paths 'wrap-desktop
               (lambda _
                 (let ((desktop (string-append bin "/orca-desktop")))

@@ -30239,6 +30239,11 @@
                      (@ (roquix packages node-sources)
                         npm-vencord+venmic-7.2.5)))
 
+(define built-npm-transcribe-cpp+linux-x64-cpu-vulkan-0.4.1
+  (with-node-archive npm-transcribe-cpp+linux-x64-cpu-vulkan-0.4.1
+                     (@ (roquix packages node-sources)
+                        npm-transcribe-cpp+linux-x64-cpu-vulkan-0.4.1)))
+
 (define built-npm-voidzero-dev+vite-plus-linux-x64-gnu-1.8.0
   (with-node-archive npm-voidzero-dev+vite-plus-linux-x64-gnu-1.8.0
                      (@ (roquix packages node-sources)
@@ -36423,7 +36428,7 @@
                            npm-transcribe-cpp+darwin-arm64-metal-0.4.1
                            npm-transcribe-cpp+darwin-x64-cpu-0.4.1
                            npm-transcribe-cpp+linux-arm64-cpu-vulkan-0.4.1
-                           npm-transcribe-cpp+linux-x64-cpu-vulkan-0.4.1
+                           built-npm-transcribe-cpp+linux-x64-cpu-vulkan-0.4.1
                            npm-transcribe-cpp+win32-x64-cpu-vulkan-0.4.1
                            npm-transcribe-cpp-0.4.1
                            npm-trim-lines-3.0.1
@@ -44639,7 +44644,7 @@
                              npm-transcribe-cpp+darwin-arm64-metal-0.4.1
                              npm-transcribe-cpp+darwin-x64-cpu-0.4.1
                              npm-transcribe-cpp+linux-arm64-cpu-vulkan-0.4.1
-                             npm-transcribe-cpp+linux-x64-cpu-vulkan-0.4.1
+                             built-npm-transcribe-cpp+linux-x64-cpu-vulkan-0.4.1
                              npm-transcribe-cpp+win32-x64-cpu-vulkan-0.4.1
                              npm-transcribe-cpp-0.4.1
                              npm-trim-lines-3.0.1
