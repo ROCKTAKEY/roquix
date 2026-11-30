@@ -57,8 +57,10 @@ try {
       input: JSON.stringify({entries, lock, pnpmLock})})
     assert.equal(fs.readFileSync(original, 'utf8'), JSON.stringify(upstream))
     assert.equal(fs.lstatSync(path.join(cwd, lock)).isSymbolicLink(), false)
-    if (kind === 'npm') execFileSync(process.execPath, [npm, 'ci', '--offline', '--ignore-scripts'], options)
-    else execFileSync(pnpm, ['install', '--offline', '--frozen-lockfile', '--ignore-scripts'], options)
+    if (kind === 'npm') {
+      execFileSync(process.execPath, [npm, 'ci', '--offline', '--ignore-scripts'], options)
+      execFileSync(process.execPath, [npm, 'ci', '--omit=dev', '--offline', '--ignore-scripts'], options)
+    } else execFileSync(pnpm, ['install', '--offline', '--frozen-lockfile', '--ignore-scripts'], options)
     for (const [parent, expected] of [['alpha','1.0.0'],['bravo','1.1.0']]) {
       const entry = fs.realpathSync(path.join(cwd, 'node_modules', parent, 'package.json'))
       assert.equal(createRequire(entry)('shared/package.json').version, expected)

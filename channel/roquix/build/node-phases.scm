@@ -7,6 +7,10 @@
   "Install the declared workspace groups in order, with their own package managers."
   (unless (and (getenv "HOME") (access? (getenv "HOME") W_OK))
     (setenv "HOME" (mkdtemp (string-append (or (getenv "TMPDIR") "/tmp") "/node-home-XXXXXX"))))
+  ;; Runtime phases also need the registry metadata written by the installer.
+  (unless (getenv "npm_config_cache")
+    (setenv "npm_config_cache"
+            (mkdtemp (string-append (or (getenv "TMPDIR") "/tmp") "/npm-cache-XXXXXX"))))
   (setenv "npm_config_offline" "true")
   (unless (getenv "npm_config_script_shell")
     (setenv "npm_config_script_shell" (which "sh")))
