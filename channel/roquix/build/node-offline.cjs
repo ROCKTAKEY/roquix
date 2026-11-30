@@ -104,13 +104,26 @@ async function main() {
         if (legacy) await rewrite(record.dependencies, true)
       }
     }
-    for (const [location, pkg] of Object.entries(doc.packages || {})) {
+    let locations = doc.packages
+    if (doc.lockfileVersion === 1) {
+      locations = Object.create(null)
+      locations[''] = JSON.parse(await fs.readFile('package.json', 'utf8'))
+      function indexDependencies(parent, records) {
+        for (const [name, record] of Object.entries(records || {})) {
+          const location = path.posix.join(parent, 'node_modules', name)
+          locations[location] = {version: record.version, dependencies: record.requires}
+          indexDependencies(location, record.dependencies)
+        }
+      }
+      indexDependencies('', doc.dependencies)
+    }
+    for (const [location, pkg] of Object.entries(locations || {})) {
       for (const field of ['dependencies', 'devDependencies', 'optionalDependencies']) {
         for (const [name, spec] of Object.entries(pkg[field] || {})) {
           if (!/^[a-z][a-z0-9._-]*$/i.test(spec)) continue
           let dir = location
           for (;;) {
-            const target = doc.packages[path.posix.join(dir, 'node_modules', name)]
+            const target = locations[path.posix.join(dir, 'node_modules', name)]
             if (target) {
               const tags = lockedTags[name] ||= Object.create(null)
               if (tags[spec] && tags[spec] !== target.version)

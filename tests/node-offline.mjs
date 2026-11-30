@@ -27,8 +27,9 @@ try {
     await tar.c({gzip: true, cwd: tmp, file: archive}, ['package'])
     entries.push([url(name, version), archive])
   }
-  for (const kind of ['npm', 'pnpm']) {
-    const cwd = path.join(tmp, kind)
+  for (const format of ['npm-v1', 'npm', 'pnpm']) {
+    const kind = format === 'npm-v1' ? 'npm' : format
+    const cwd = path.join(tmp, format)
     fs.mkdirSync(cwd)
     const env = {...process.env, HOME: cwd, XDG_CACHE_HOME: path.join(cwd, 'cache'),
       npm_config_cache: path.join(cwd, 'npm-cache'), pnpm_config_minimum_release_age: '0',
@@ -48,8 +49,19 @@ try {
       const location = name === 'shared' && version === '1.1.0' ? 'bravo/node_modules/shared' : name
       npmLock.packages['node_modules/' + location] = {name, version, dependencies, resolved:url(name, version)}
     }
-    const original = path.join(tmp, kind + '-original-lock')
+    const original = path.join(tmp, format + '-original-lock')
     const upstream = kind === 'npm' ? npmLock : pnpmLock
+    if (format === 'npm-v1') {
+      upstream.lockfileVersion = 1
+      const {packages} = upstream
+      delete upstream.packages
+      upstream.dependencies = {}
+      for (const name of ['alpha', 'bravo', 'shared']) {
+        const {version, resolved, dependencies} = packages['node_modules/' + name]
+        upstream.dependencies[name] = {version, resolved, requires: dependencies}
+      }
+      upstream.dependencies.bravo.dependencies = {shared: packages['node_modules/bravo/node_modules/shared']}
+    }
     write(original, upstream)
     fs.chmodSync(original, 0o444)
     fs.symlinkSync(original, path.join(cwd, lock))
