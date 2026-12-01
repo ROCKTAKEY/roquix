@@ -1,5 +1,10 @@
 (define-module (roquix packages opencode)
   #:use-module (roquix packages opencode-npm-inputs)
+  #:use-module (roquix packages opencode-native)
+  #:use-module ((roquix packages node-xyz) #:select (node-ffi-rs-native))
+  #:use-module ((roquix packages wasm) #:select (photon-wasm pierre-highlights-wasm))
+  #:use-module ((roquix packages node-wasm) #:select (opencode-docx opencode-pptx-xlsx))
+  #:use-module (gnu packages python)
   #:use-module (roquix build-system bun)
   #:use-module (guix packages)
   #:use-module ((guix licenses)
@@ -7,9 +12,6 @@
   #:use-module (guix download)
   #:use-module (guix gexp)
   #:use-module (guix git-download)
-  #:use-module (gnu packages base)
-  #:use-module (gnu packages elf)
-  #:use-module (gnu packages gcc)
   #:use-module (gnu packages icu4c)
   #:use-module (gnu packages node)
   #:use-module (gnu packages rust-apps))
@@ -93,28 +95,80 @@
               (lambda* (#:key inputs #:allow-other-keys)
                 (invoke (search-input-file inputs "/bin/bun")
                         #$%opencode-apply-patches)))
-            (add-after 'apply-upstream-patches 'patch-native-dependencies
-              (lambda* (#:key inputs #:allow-other-keys)
-                ;; Bun embeds native libraries and the PTY daemon byte for
-                ;; byte.  Their loader paths must be fixed before embedding.
-                (let ((runpath (string-append (assoc-ref inputs "glibc")
-                                              "/lib:"
-                                              (assoc-ref inputs "gcc:lib")
-                                              "/lib")))
+            (add-after 'apply-upstream-patches 'build-native-dependencies
+              (lambda _
+                (copy-file #$(file-append (make-opencode-pty %opencode-source)
+                                          "/bin/opencode-pty")
+                           "node_modules/@opencode/pty-linux-x64-gnu/bin/opencode-pty")
+                (copy-file #$(file-append node-ffi-rs-native "/lib/ffi-rs.linux-x64-gnu.node")
+                           "node_modules/@yuuang/ffi-rs-linux-x64-gnu/ffi-rs.linux-x64-gnu.node")
+                (with-directory-excursion "node_modules/@parcel/watcher"
+                  (invoke "node"
+                          #$(file-append node "/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js")
+                          "rebuild" (string-append "--nodedir=" #$node))
+                  (copy-file "build/Release/watcher.node" "../watcher-linux-x64-glibc/watcher.node"))
+                ;; wasm-bindgen generates the loader and Wasm as a matched pair.
+                ;; Resolve the module inside Bun's virtual filesystem at runtime.
+                (with-directory-excursion "node_modules/@silvia-odwyer/photon-node"
                   (for-each (lambda (file)
-                              (when (elf-file? file)
-                                (invoke "patchelf" "--add-rpath" runpath file)))
-                            (find-files "." "\\.(node|so)$"))
+                              (copy-file (string-append #$photon-wasm "/" file) file))
+                            '("photon_rs.js" "photon_rs_bg.wasm"))
+                  (make-file-writable "photon_rs.js")
+                  (substitute* "photon_rs.js"
+                    (("const wasmPath = ") "const wasmPath = globalThis.__OPENCODE_PHOTON_WASM_PATH || ")))
+                (copy-file #$(file-append opentui-library "/lib/libopentui.so")
+                           "node_modules/@opentui/core-linux-x64/libopentui.so")
+                (copy-file #$(file-append opencode-fff "/lib/libfff_c.so")
+                           "node_modules/@ff-labs/fff-bin-linux-x64-gnu/libfff_c.so")
+                (with-directory-excursion "node_modules/bun-pty"
+                  (copy-file #$(file-append bun-pty-library "/lib/librust_pty.so")
+                             "rust-pty/target/release/librust_pty.so")
+                  ;; This Linux build targets glibc. Bun otherwise embeds the
+                  ;; musl fallback as a second, unreachable file import.
+                  (substitute* "src/terminal.ts"
+                    (("const embeddedMuslPath = require.*") "const embeddedMuslPath = undefined;\n")))
+                (with-directory-excursion "node_modules/web-tree-sitter"
                   (for-each (lambda (file)
-                              (invoke "patchelf"
-                                      "--set-interpreter"
-                                      (search-input-file inputs
-                                       "/lib/ld-linux-x86-64.so.2")
-                                      "--add-rpath"
-                                      runpath
-                                      file))
-                            (find-files "."
-                                        "pty-linux-x64-gnu/bin/opencode-pty$")))))
+                              (copy-file (string-append #$opencode-tree-sitter-wasm "/" file) file))
+                            '("tree-sitter.wasm" "tree-sitter.js" "tree-sitter.cjs")))
+                (with-directory-excursion "node_modules/@opentui/core"
+                  (for-each (lambda (file)
+                              (copy-file (string-append #$opencode-tree-sitter-wasm "/" (basename file))
+                                         file))
+                            (find-files "assets" "\\.wasm$"))
+                  ;; The published worker inlines the JS loader. Rebundle it
+                  ;; against the loader generated alongside our Wasm runtime.
+                  (invoke "tar" "xf" #$(package-source opentui-library)
+                          "--strip-components=3" "opentui-0.8.4/packages/core/src")
+                  (invoke "bun" "build" "src/lib/tree-sitter/parser.worker.ts"
+                          "--target=node" "--external=*.wasm" "--outfile=parser.worker.js"))))
+            (add-after 'build-native-dependencies 'prepare-web-dependencies
+              (lambda _
+                (define (inline-wasm file . loaders)
+                  (apply invoke "python3"
+                         #$(local-file (search-path %load-path
+                                        "roquix/packages/opencode/replace-inline-wasm.py"))
+                         file loaders))
+                (with-directory-excursion "node_modules"
+                  (with-directory-excursion "ghostty-web"
+                    (let ((wasm #$(file-append opencode-ghostty-web-wasm "/ghostty-vt.wasm")))
+                      (copy-file wasm "ghostty-vt.wasm")
+                      (copy-file wasm "dist/ghostty-vt.wasm")
+                      (inline-wasm wasm "dist/ghostty-web.js" "dist/ghostty-web.umd.cjs")))
+                  (with-directory-excursion "@pierre/highlights/dist"
+                    (copy-file #$(file-append pierre-highlights-wasm "/share/highlights/highlights.wasm")
+                               "highlights.wasm")
+                    (inline-wasm "highlights.wasm" "highlights.wasm.mjs"
+                                 "../../diffs/dist/worker/worker-portable.js"))
+                  (inline-wasm #$(file-append opencode-oniguruma-wasm "/onig.wasm")
+                               "@shikijs/engine-oniguruma/dist/wasm-inlined.mjs"
+                               "@pierre/diffs/dist/worker/worker-portable.js")
+                  (for-each (lambda (name source)
+                              (let ((dir (string-append "@betteroffice/" name)))
+                                (delete-file-recursively dir)
+                                (copy-recursively (string-append source "/npm/" name) dir)))
+                            '("docx" "pptx" "xlsx")
+                            (list #$opencode-docx #$opencode-pptx-xlsx #$opencode-pptx-xlsx)))))
             (replace 'build
               (lambda* (#:key inputs #:allow-other-keys)
                 (let ((bun (string-append (assoc-ref inputs "bun") "/bin/bun")))
@@ -197,11 +251,8 @@
                                              (string-append "opencode v"
                                                             #$%opencode-version)))
                         (error "unexpected OpenCode version" actual)))))))))))
-    (native-inputs (list node patchelf))
-    (inputs (list (list "glibc" glibc)
-                  (list "icu4c" icu4c)
-                  (list "ripgrep" ripgrep)
-                  (list "gcc:lib" gcc "lib")))
+    (native-inputs (list node python))
+    (inputs (list icu4c ripgrep))
     (home-page "https://opencode.ai/")
     (synopsis "Open source coding agent")
     (description

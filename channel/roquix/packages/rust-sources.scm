@@ -8,6 +8,94 @@
   #:use-module (guix build-system cargo)
   #:use-module (gnu packages rust))
 
+(define (workspace-source repo commit hash)
+  (origin
+    (method git-fetch)
+    (uri (git-reference (url (string-append "https://github.com/" repo))
+                        (commit commit)))
+    (file-name (git-file-name (basename repo) commit))
+    (sha256 (base32 hash))))
+
+;; Rune includes unpublished path dependencies and nested workspace roots.
+(define-public opencode-rune-workspace
+  (workspace-source "anomalyco/rune" "c3f2192701ae3cf9d4649afc9582b50ff900167d"
+                    "1rj3rmq73zfl54y0pg7gxi4bph15h5f3bnlq9kwi08k1ji11d0r3"))
+
+(define (workspace-crates repo commit version hash members licenses)
+  (hidden-package
+   (package
+     (name (string-append "rust-" (basename repo) "-workspace"))
+     (version (git-version version "0" commit))
+     (source (workspace-source repo commit hash))
+     (build-system cargo-build-system)
+     (arguments
+      (list #:skip-build? #t
+            #:cargo-package-crates (list 'quote members)
+            #:cargo-package-flags
+            ''("--no-metadata" "--no-verify" "--exclude-lockfile")))
+     (home-page (string-append "https://github.com/" repo))
+     (synopsis (string-append "Pinned Cargo workspace members from " (basename repo)))
+     (description "This package provides source crates from the upstream workspace.")
+     (license licenses))))
+
+(define-public rust-mlua-rune-workspace
+  (workspace-crates "mlua-rs/mlua" "a0ad4535fc72ba89967a931c5be57b162b5f0f3f"
+                    "0.12.2" "0l3k4bk7bn0ciqc8pywm8i74a0q7gl37yz13qk07x1n3sgkfr6ap"
+                    '("mlua-sys" "mlua") license:expat))
+
+(define-public rust-yrs-rune-workspace
+  (workspace-crates "openooxml/y-crdt" "e785c00611ebce79ece115defa25295982cac165"
+                    "0.27.3" "0ffiklsc2i98v3bzhcys418jx2l97qsd9j2awm76iimpm0cmx273"
+                    '("yrs") license:expat))
+
+(define-public rust-betteroffice-rune-workspace
+  (let ((base
+         (workspace-crates
+          "openooxml/betteroffice" "ed0a3cea5bd24119c4f2e144a978849177e06fcd"
+          "0.5.1" "0wj5ga4cs7v48s18imhj2drgbwzgkyd8fjik6ksnaaccs3w6bhkr"
+          '("betteroffice-base-latin"
+            "betteroffice-docx-edit"
+            "betteroffice-docx-layout"
+            "betteroffice-docx-parse"
+            "betteroffice-docx-raster"
+            "betteroffice-drawingml"
+            "betteroffice-fonts"
+            "betteroffice-fonts-intl"
+            "betteroffice-fonts-latin"
+            "betteroffice-metafile"
+            "betteroffice-ooxml-diff"
+            "betteroffice-ooxml-raster"
+            "betteroffice-ooxml-text"
+            "betteroffice-opc"
+            "betteroffice-pptx"
+            "betteroffice-pptx-edit"
+            "betteroffice-pptx-parse"
+            "betteroffice-pptx-raster"
+            "betteroffice-pptx-render"
+            "betteroffice-xlsx"
+            "betteroffice-xlsx-calc"
+            "betteroffice-xlsx-model"
+            "betteroffice-xlsx-ops"
+            "betteroffice-xlsx-parse"
+            "betteroffice-xlsx-raster"
+            "betteroffice-xlsx-render")
+          (list license:asl2.0 license:silofl1.1))))
+    (hidden-package
+     (package
+       (inherit base)
+       (arguments
+        (cons* #:phases
+               #~(modify-phases %standard-phases
+                   (add-before 'package 'stage-font-packs
+                     (lambda _
+                       (for-each
+                        (lambda (pack)
+                          (copy-recursively
+                           (string-append "packages/" pack "/assets")
+                           (string-append "crates/betteroffice-" pack "/assets")))
+                        '("fonts-latin" "fonts-intl")))))
+               (package-arguments base)))))))
+
 (define-public rust-h3-workspace-0.0.8.e07e694
   (let ((commit "e07e69412876f7e26f026bd75a48b2704d8c8283"))
     (hidden-package

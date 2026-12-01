@@ -1,0 +1,62 @@
+Description: Match soft-ABI f80 alignment in Type.zig on 0.16.0-1490
+ Backports the `.soft` `compilerRtFloatAbi` `f80` layout rules from upstream
+ revision 0.16.0-1501 (commit 47396c903cb118df9e5562f383026b0f460d38f6) to
+ stepping-stone carrier 0.16.0-1490 (commit
+ 865f329e4f9fd097bb9739566045f9b7179521c4, transition 54).
+ .
+ In 0.16.0-1490, the C backend (`src/codegen/c.zig` and `lib/zig.h`) defines
+ `ZIG_TARGET_SOFT_COMPILER_RT_F80_ABI` on targets where `long double` is not
+ 80-bit (such as `aarch64-linux-gnu`), lowering `zig_f80` to
+ `struct { uint64_t mantissa; uint16_t exponent; }` (alignment 8, size 16),
+ whereas `src/Type.zig` still reports `Type.f80.abiAlignment` and struct field
+ alignment as 16 (`Type.u80.abiAlignment`). When `zig2@0.16.0-1490` emits
+ `zig2.c` and `compiler_rt.c` for `0.16.0-1501`, `zig_static_assert` rejects
+ the ABI mismatch on `aarch64`.
+Origin: backport, https://codeberg.org/ziglang/zig/commit/47396c903cb118df9e5562f383026b0f460d38f6
+Author: Jacob Young <jacobly@ziglang.org>
+Applied-Upstream: 0.16.0, https://codeberg.org/ziglang/zig/commit/47396c903cb118df9e5562f383026b0f460d38f6
+Forwarded: not-needed
+Last-Update: 2026-11-13
+---
+--- a/src/Type.zig
++++ b/src/Type.zig
+@@ -1026,7 +1026,13 @@
+             },
+             .f80 => switch (target.cTypeBitSize(.longdouble)) {
+                 80 => cTypeAlign(target, .longdouble),
+-                else => Type.u80.abiAlignment(zcu),
++                else => switch (std.zig.target.compilerRtFloatAbi(target, 80)) {
++                    .hard => Type.u80.abiAlignment(zcu),
++                    .soft => .fromByteUnits(@max(
++                        std.zig.target.intAlignment(target, 64),
++                        std.zig.target.intAlignment(target, 16),
++                    )),
++                },
+             },
+             .f128 => switch (target.cTypeBitSize(.longdouble)) {
+                 128 => cTypeAlign(target, .longdouble),
+@@ -1183,7 +1189,13 @@
+             .f64 => 8,
+             .f80 => switch (target.cTypeBitSize(.longdouble)) {
+                 80 => target.cTypeByteSize(.longdouble),
+-                else => Type.u80.abiSize(zcu),
++                else => switch (std.zig.target.compilerRtFloatAbi(target, 80)) {
++                    .hard => Type.u80.abiSize(zcu),
++                    .soft => ty.abiAlignment(zcu).forward(
++                        std.zig.target.intByteSize(target, 64) +
++                            std.zig.target.intByteSize(target, 16),
++                    ),
++                },
+             },
+             .f128 => 16,
+ 
+@@ -2437,7 +2449,8 @@
+     // integer, which has 16-byte alignment.
+     if (overalign_big_int and
+         ((field_ty.isAbiInt(zcu) and field_ty.intInfo(zcu).bits > 64) or
+-            (field_ty.toIntern() == .f80_type and zcu.getTarget().cTypeBitSize(.longdouble) != 80)))
++            (field_ty.toIntern() == .f80_type and zcu.getTarget().cTypeBitSize(.longdouble) != 80 and
++                std.zig.target.compilerRtFloatAbi(zcu.getTarget(), 80) == .hard)))
+     {
+         return abi_align.maxStrict(if (zcu.getTarget().cpu.arch == .s390x) .@"8" else .@"16");
+     }

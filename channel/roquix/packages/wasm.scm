@@ -260,3 +260,93 @@ for p in glob.glob('vendor/*/.cargo-checksum.json'):
     (inputs (cargo-inputs 'wasm-bindgen-cli-0.2.100
                           #:module '(roquix packages rust-crates)))))
 
+
+(define-public pierre-highlights-wasm
+  (package
+    (name "pierre-highlights-wasm")
+    (version "0.2.0")
+    (source
+     (origin
+       (method url-fetch)
+       (uri "https://codeload.github.com/pierrecomputer/pierre/tar.gz/2d2498e77f31273811d96c3208d5605f449d2262")
+       (file-name (string-append name "-" version ".tar.gz"))
+       (sha256 (base32 "1inv8lxkm48g9hqbm541rc9ff1jm34x8yjy2q4vldifczib56bsv"))
+       (patches (list (search-path %load-path
+                                   "roquix/packages/opencode-rune/highlights-native-tools.patch")))))
+    (build-system gnu-build-system)
+    (arguments
+     (list #:phases
+           #~(modify-phases %standard-phases
+               (delete 'configure)
+               (replace 'build
+                 (lambda _
+                   (chdir "packages/highlights")
+                   (invoke "node" "scripts/build.ts")))
+               (replace 'check
+                 (lambda* (#:key tests? #:allow-other-keys)
+                   (when tests? (invoke "wasm-validate" "dist/highlights.wasm"))))
+               (replace 'install
+                 (lambda _
+                   (install-file "dist/highlights.wasm"
+                                 (string-append #$output "/share/highlights")))))))
+    (native-inputs (list node-latest wabt binaryen))
+    (home-page "https://github.com/pierrecomputer/pierre")
+    (synopsis "Syntax highlighter compiled from WebAssembly Text")
+    (description "Highlights tokenizes source code for syntax-aware rendering.")
+    (license license:asl2.0)))
+
+(define wasm-bindgen-cli-0.2.118
+  (package
+    (inherit wasm-bindgen-cli-0.2.129)
+    (version "0.2.118")
+    (source (origin
+              (method url-fetch)
+              (uri (string-append "https://static.crates.io/crates/wasm-bindgen-cli/wasm-bindgen-cli-"
+                                  version ".crate"))
+              (file-name (string-append "wasm-bindgen-cli-" version ".tar.gz"))
+              (sha256 (base32 "1i0yjdyxb3z2j3yyshqagknf2givcxry5zcyhwrjjkp32vlbdrag"))))
+    (inputs (cargo-inputs 'wasm-bindgen-cli-0.2.118 #:module '(roquix packages rust-crates)))))
+
+(define-public wasm-bindgen-cli-0.2.126
+  (package
+    (inherit wasm-bindgen-cli-0.2.129)
+    (version "0.2.126")
+    (source (origin
+              (method url-fetch)
+              (uri (string-append "https://static.crates.io/crates/wasm-bindgen-cli/wasm-bindgen-cli-"
+                                  version ".crate"))
+              (file-name (string-append "wasm-bindgen-cli-" version ".tar.gz"))
+              (sha256 (base32 "0l2vri38gk9a5kni2ir9nx5k0hd5pvgxvwa74dk4xhw7xxpbyblf"))))
+    (inputs (cargo-inputs 'wasm-bindgen-cli-0.2.126 #:module '(roquix packages rust-crates)))))
+
+(define-public photon-wasm
+  (package
+    (name "photon-wasm")
+    (version "0.3.4")
+    (source (origin
+               (method url-fetch)
+               (uri "https://codeload.github.com/silvia-odwyer/photon/tar.gz/685f5b155b36c5611c08ca678bb78ddbab3edbac")
+               (file-name (string-append name "-" version ".tar.gz"))
+               (sha256 (base32 "1ji7f6ypgmfqcwrx3cpfgblnb7gx7c3qf13f5hmqw296lcwwwvsl"))))
+    (build-system cargo-build-system)
+    (arguments
+     (list #:rust rust-1.95
+           #:install-source? #f
+           #:tests? #f
+           #:cargo-build-flags ''("--release" "--target" "wasm32-unknown-unknown" "-p" "photon-rs")
+           #:phases
+           #~(modify-phases %standard-phases
+               (add-before 'build 'configure-wasm-target
+                 (lambda _
+                   (setenv "RUSTFLAGS" (string-append "--sysroot=" #$rust-wasm-sysroot-1.95
+                                                     " -C linker=" #$(file-append lld-22 "/bin/wasm-ld")))))
+               (replace 'install
+                 (lambda _
+                   (invoke "wasm-bindgen" "--target" "nodejs" "--out-dir" #$output
+                           "target/wasm32-unknown-unknown/release/photon_rs.wasm"))))))
+    (native-inputs (list wasm-bindgen-cli-0.2.118 lld-22 rust-wasm-sysroot-1.95))
+    (inputs (cargo-inputs 'photon-wasm #:module '(roquix packages rust-crates)))
+    (home-page "https://github.com/silvia-odwyer/photon")
+    (synopsis "WebAssembly image processing library for Node.js")
+    (description "Photon provides image manipulation operations and JavaScript bindings.")
+    (license license:asl2.0)))

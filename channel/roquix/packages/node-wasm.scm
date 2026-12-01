@@ -302,48 +302,52 @@ from C sources for use by Marp's proxy auto-configuration resolver.")
       (description "This package compiles the full and minimal ECMAScript module lexers from C source for use by their JavaScript loaders.")
       (license license:expat))))
 
-(define-public betteroffice-wasm
-  (let ((modules
-         (list (wasm-module #:crate "betteroffice-opc"
-                            #:stem "ooxml_opc"
-                            #:destination
-                            "docx/src/wasm/generated/opc"
-                            #:features '("wasm"))
-               (wasm-module #:crate "betteroffice-docx-layout"
-                            #:stem "docx_layout"
-                            #:destination
-                            "docx/src/wasm/generated/layout")
-               (wasm-module #:crate "betteroffice-docx-edit"
-                            #:stem "docx_edit"
-                            #:destination
-                            "docx/src/wasm/generated/edit"
-                            #:features '("wasm" "tiff" "metafile"
-                                         "heap-stats"))
-               (wasm-module #:crate "betteroffice-docx-parse"
-                            #:stem "docx_parse"
-                            #:destination
-                            "docx/src/wasm/generated/parse"
-                            #:features '("wasm" "tiff" "metafile"))
-               (wasm-module #:crate "pptx-wasm"
-                            #:stem "pptx_wasm"
-                            #:destination
-                            "pptx/src/wasm/generated")
-               (wasm-module #:crate "xlsx-wasm"
-                            #:stem "xlsx_wasm"
-                            #:destination
-                            "xlsx/src/wasm/generated"))))
+(define %betteroffice-docx-modules
+  (list (wasm-module #:crate "betteroffice-opc"
+                     #:stem "ooxml_opc"
+                     #:destination
+                     "docx/src/wasm/generated/opc"
+                     #:features '("wasm"))
+        (wasm-module #:crate "betteroffice-docx-layout"
+                     #:stem "docx_layout"
+                     #:destination
+                     "docx/src/wasm/generated/layout")
+        (wasm-module #:crate "betteroffice-docx-edit"
+                     #:stem "docx_edit"
+                     #:destination
+                     "docx/src/wasm/generated/edit"
+                     #:features '("wasm" "tiff" "metafile"
+                                  "heap-stats"))
+        (wasm-module #:crate "betteroffice-docx-parse"
+                     #:stem "docx_parse"
+                     #:destination
+                     "docx/src/wasm/generated/parse"
+                     #:features '("wasm" "tiff" "metafile"))))
+
+(define %betteroffice-pptx-xlsx-modules
+  (list (wasm-module #:crate "pptx-wasm"
+                     #:stem "pptx_wasm"
+                     #:destination
+                     "pptx/src/wasm/generated")
+        (wasm-module #:crate "xlsx-wasm"
+                     #:stem "xlsx_wasm"
+                     #:destination
+                     "xlsx/src/wasm/generated")))
+
+(define (make-betteroffice-wasm package-name release revision digest
+                                components modules bindgen)
     (package
-      (name "betteroffice-wasm")
-      (version "0.5.1")
+      (name package-name)
+      (version release)
       (source
        (origin
          (method url-fetch)
          (uri (string-append
                "https://codeload.github.com/openooxml/betteroffice/tar.gz/"
-               "4e982c3aea0065578604c3fe7727938533888f66"))
+               revision))
          (file-name (string-append name "-" version ".tar.gz"))
          (sha256
-          (base32 "0xsxi42fnl25pbrry9klc9wsnq7izprlqf6prci9ac82fcxw8y6v"))))
+          (base32 digest))))
       (build-system cargo-wasm-bindgen-build-system)
       (arguments
        (list
@@ -359,8 +363,8 @@ from C sources for use by Marp's proxy auto-configuration resolver.")
                 (add-after 'unpack 'adapt-to-wasm-sysroot
                   (lambda _
                     ;; Rust 1.95 lacks isolate_lowest_one; x & -x selects the same bit.
-                    (substitute* '("crates/docx-edit/src/resident_geometry.rs"
-                                   "crates/xlsx-render/src/geometry.rs")
+                    (substitute* (filter file-exists? '("crates/docx-edit/src/resident_geometry.rs"
+                                                        "crates/xlsx-render/src/geometry.rs"))
                       (("([a-z]+)\\.isolate_lowest_one\\(\\)" _ value)
                        (string-append "(" value " & " value ".wrapping_neg())")))))
                 (add-before 'build 'disable-lto
@@ -376,7 +380,7 @@ from C sources for use by Marp's proxy auto-configuration resolver.")
                                    (string-append out "/" package))
                                   (copy-recursively
                                    "shared" (string-append out "/" package "/shared")))
-                                '("docx" "pptx" "xlsx")))))
+                                '#$components))))
                 (add-after 'install 'stage-npm-directories
                   (lambda _
                     (for-each
@@ -384,7 +388,7 @@ from C sources for use by Marp's proxy auto-configuration resolver.")
                        ((@ (roquix build t3code staging) stage-office-sources)
                         (string-append #$output "/npm/" component)
                         (string-append #$output "/" component)))
-                     '("docx" "pptx" "xlsx"))))
+                     '#$components)))
                 (delete 'check)
                 (add-after 'install 'check-bindings
                   (lambda* (#:key outputs tests? #:allow-other-keys)
@@ -401,7 +405,7 @@ from C sources for use by Marp's proxy auto-configuration resolver.")
                                              prefix
                                              ".js'; initSync({module:readFileSync('"
                                              prefix "_bg.wasm')});")))) modules)))))))))
-      (native-inputs (list wasm-bindgen-cli-0.2.129 rust-wasm-sysroot-1.95
+      (native-inputs (list bindgen rust-wasm-sysroot-1.95
                            lld-22 node))
       (inputs (cargo-inputs (string->symbol name)
                             #:module '(roquix packages rust-crates)))
@@ -411,7 +415,27 @@ from C sources for use by Marp's proxy auto-configuration resolver.")
        "This package builds BetterOffice's WebAssembly cores and
   matching JavaScript bindings, together with the TypeScript sources consumed
   by T3 Code's web build.")
-      (license license:asl2.0))))
+      (license license:asl2.0)))
+
+(define-public betteroffice-wasm
+  (make-betteroffice-wasm "betteroffice-wasm" "0.5.1"
+                          "4e982c3aea0065578604c3fe7727938533888f66"
+                          "0xsxi42fnl25pbrry9klc9wsnq7izprlqf6prci9ac82fcxw8y6v"
+                          '("docx" "pptx" "xlsx")
+                          (append %betteroffice-docx-modules %betteroffice-pptx-xlsx-modules)
+                          wasm-bindgen-cli-0.2.129))
+
+(define-public opencode-docx
+  (make-betteroffice-wasm "opencode-docx" "0.4.3"
+                          "da04b4356d75ab78379312e7523c5442b1660692"
+                          "1xpfblvp6ngdvsnkkbrnawry4qlrv1q1vrfz3bann1b1mvikxx9m"
+                          '("docx") %betteroffice-docx-modules wasm-bindgen-cli-0.2.126))
+
+(define-public opencode-pptx-xlsx
+  (make-betteroffice-wasm "opencode-pptx-xlsx" "0.3.0"
+                          "34b9e93a657158fcf3d1d1035df3202031625bdd"
+                          "0bwnjsfscx2nkqm3xr8yd3sbv12hfakdn0jg4pxbzljahrp4z1pg"
+                          '("pptx" "xlsx") %betteroffice-pptx-xlsx-modules wasm-bindgen-cli-0.2.126))
 
 (define %sql-wasm-tests
   (local-file (canonicalize-path (search-path %load-path
