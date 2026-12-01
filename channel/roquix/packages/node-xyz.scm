@@ -119,6 +119,9 @@
         (file-name (string-append "esbuild-" version ".tar.gz"))
         (sha256 (base32 hash)))))))
 
+(define-public esbuild-0.15.14
+  (esbuild-release "0.15.14" "0xihj6qgkdgnvcr03ky3swqr446n5p93kp8021ww02426skjqkd7"))
+
 (define-public esbuild-0.25.12
   (esbuild-release "0.25.12" "1d5arkh37ihgsr2hmcv40lmllqby8mqqqi97ygkbv3p68916x9gc"))
 
@@ -991,3 +994,113 @@
     (synopsis "Speech transcription library with CPU and Vulkan backends")
     (description "This library runs speech recognition models locally using ggml.")
     (license license:expat)))
+
+(define-public logseq-rsapi-native
+  (package
+    (name "logseq-rsapi-native")
+    (version "0.0.92")
+    (source (origin
+              (method url-fetch)
+              (uri "https://codeload.github.com/logseq/rsapi/tar.gz/0162b98aaec78aa991cdbca2e070816c6acd189a")
+              (file-name (string-append name "-" version ".tar.gz"))
+              (sha256 (base32 "0fwddil0m56cpwdzdxylfayw4cdqmlj4pxmi4m87sis4a7yp7fnp"))))
+    (build-system cargo-build-system)
+    (arguments
+     (list #:cargo-build-flags ''("--release" "--package" "rsapi")
+           #:install-source? #f
+           #:phases
+           #~(modify-phases %standard-phases
+               (add-after 'unpack 'remove-stable-feature-gates
+                 (lambda _
+                   (substitute* '("rsapi-impl/src/lib.rs" "packages/rsapi/src/lib.rs")
+                     (("^#!\\[feature.*") ""))))
+               (replace 'check
+                 (lambda _
+                   (copy-file "target/release/librsapi.so" "rsapi.linux-x64-gnu.node")
+                   (invoke "node" "-e" "require('./rsapi.linux-x64-gnu.node')")))
+               (replace 'install
+                 (lambda _
+                   (mkdir-p (string-append #$output "/lib"))
+                   (copy-file "target/release/librsapi.so"
+                              (string-append #$output "/lib/rsapi.linux-x64-gnu.node")))))))
+    (native-inputs (list node-lts))
+    (inputs (cargo-inputs 'logseq-rsapi-native #:module '(roquix packages rust-crates)))
+    (home-page "https://github.com/logseq/rsapi")
+    (synopsis "Native file synchronization bindings for Logseq")
+    (description "This package provides Logseq's Rust bindings for Node.js.")
+    (license license:agpl3)))
+
+(define (logseq-native-bindings group version repo commit hash bindings subdirectory license)
+  (package
+    (name (symbol->string group))
+    (version version)
+    (source (origin
+              (method url-fetch)
+              (uri (string-append "https://codeload.github.com/" repo "/tar.gz/" commit))
+              (file-name (string-append name "-" version ".tar.gz"))
+              (sha256 (base32 hash))))
+    (build-system cargo-build-system)
+    (arguments
+     (list #:rust (if (memq group '(logseq-lightningcss-bindings logseq-swc-bindings)) rust-1.81 rust)
+           #:install-source? #f
+           #:phases
+           #~(modify-phases %standard-phases
+               (replace 'build
+                 (lambda _
+                   #$@(if (string=? subdirectory ".") '()
+                            (list #~(setenv "CONFIG_SHELL" (which "sh"))
+                                  #~(setenv "MAKEFLAGS" (string-append "SHELL=" (which "sh")))
+                                  #~(substitute* (find-files "guix-vendor" "^(configure|Makefile.in|.*[.]sh)$")
+                                      (("(^|[^[:alnum:]_./-])/bin/sh" _ prefix)
+                                       (string-append prefix (which "sh"))))
+                                  #~(substitute* "bindings/Cargo.lock"
+                                      (("^checksum = .*") ""))))
+                   (apply invoke "cargo" "build" "--offline" "--release"
+                          "--manifest-path" (string-append #$subdirectory "/Cargo.toml")
+                          "--target-dir" "target"
+                          (apply append (map (lambda (binding) (list "-p" (car binding)))
+                                      '#$bindings)))))
+               (replace 'check
+                 (lambda _
+                   (for-each
+                    (lambda (binding)
+                      (let ((file (string-append (cadr binding) ".linux-x64-gnu.node")))
+                        (copy-file (string-append "target/release/lib"
+                                                  (string-map (lambda (c) (if (char=? c #\-) #\_ c))
+                                                              (car binding)) ".so") file)
+                        (invoke "node" "-e" "require('./'+process.argv[1])" file)))
+                    '#$bindings)))
+               (replace 'install
+                 (lambda _
+                   (for-each (lambda (file) (install-file file (string-append #$output "/lib")))
+                             (find-files "." "\\.linux-x64-gnu\\.node$")))))))
+    (native-inputs (list node-lts))
+    (inputs (cargo-inputs group #:module '(roquix packages rust-crates)))
+    (home-page (string-append "https://github.com/" repo))
+    (synopsis "Rust Node.js bindings used to build Logseq")
+    (description "This package compiles the native bindings for the locked Node.js dependency.")
+    (license license)))
+
+(define-public logseq-parcel-bindings
+  (logseq-native-bindings 'logseq-parcel-bindings "2.8.3" "parcel-bundler/parcel"
+   "349a6caf40ec8abb6a49fcae0765f8f8deb2073d"
+   "1nn5mn5glb35dmxs3hn5i3mk839sfgprf0lqbn0mlc167yrzjpih"
+   '(("parcel-fs-search" "fs-search") ("parcel-hash" "parcel-hash") ("parcel-image" "parcel-image") ("parcel-js-swc-napi" "parcel-swc")) "." license:expat))
+
+(define-public logseq-lightningcss-bindings
+  (logseq-native-bindings 'logseq-lightningcss-bindings "1.19.0" "parcel-bundler/lightningcss"
+   "05c23f1269321d4b072f6264a5c9cb6edd8a02bb"
+   "182q89wpirg9jwfswqaqml5i0lkw1qh18pkxcz0cgdx0gs6cfxr3"
+   '(("lightningcss_node" "lightningcss")) "." license:mpl2.0))
+
+(define-public logseq-swc-bindings
+  (logseq-native-bindings 'logseq-swc-bindings "1.3.102" "swc-project/swc"
+   "cc328ea0166aaca31876ec606db938ad7202a0e4"
+   "0xlwyz6rqqvjwx3ypsizhdb1h35pamhn3sxfw8vc50scz1cd1xx4"
+   '(("binding_core_node" "swc")) "bindings" license:asl2.0))
+
+(define-public logseq-sourcemap-bindings
+  (logseq-native-bindings 'logseq-sourcemap-bindings "2.1.1" "parcel-bundler/source-map"
+   "a136bd6ba9f1d3cded501ae824341be0a54c5ce3"
+   "0cc9yrzjq4207chgas2cn56kmbm6alr191ffmab8vspxmls51h4n"
+   '(("parcel_sourcemap_node" "index")) "." license:expat))

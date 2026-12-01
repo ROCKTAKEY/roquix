@@ -6,7 +6,7 @@
   #:use-module (guix packages)
   #:use-module (gnu packages bash)
   #:use-module (gnu packages base)
-  #:use-module (gnu packages elf)
+  #:use-module (gnu packages libevent)
   #:use-module (gnu packages gcc)
   #:use-module (gnu packages java)
   #:use-module (gnu packages node)
@@ -102,6 +102,8 @@
               (define (install-dependencies directory label)
                 (with-directory-excursion directory
                   (invoke (string-append (assoc-ref inputs label) "/libexec/install"))))
+              (setenv "CC" "gcc")
+              (setenv "CXX" "g++")
               (setenv "HOME" (getcwd))
               (extract #$yarn-classic ".tools/yarn")
               (patch-shebang ".tools/yarn/bin/yarn")
@@ -120,6 +122,15 @@
                 (invoke "node" "../../node_modules/.bin/tsup")
                 (copy-file "dist/index.js" "../../../src/main/frontend/tldraw-logseq.js"))
               (with-directory-excursion "packages/amplify"
+                (setenv "ENABLE_V8_FUNCTIONS" "false")
+                (setenv "ENABLE_FAST_API_CALLS" "false")
+                (for-each
+                 (lambda (module)
+                   (with-directory-excursion (string-append "node_modules/" module)
+                     (invoke "node"
+                             (string-append #$node-lts "/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js")
+                             "rebuild" (string-append "--nodedir=" #$node-lts))))
+                 '("lmdb" "msgpackr-extract" "@parcel/watcher"))
                 (invoke "node" "node_modules/.bin/parcel" "build" "./src/amplify.ts"
                         "--no-source-maps"))
               (setenv "NODE_ENV" "production")
@@ -151,11 +162,7 @@
                 (invoke "node" "-e"
                         "const fs=require('fs'),p=require('./package.json'); delete p.devDependencies; Object.assign(p.resolutions, {'string-width':'8.1.0', 'wrap-ansi':'9.0.2', 'strip-ansi':'7.1.2'}); fs.writeFileSync('package.json',JSON.stringify(p))")
                 (install-dependencies "." "install-logseq-desktop")
-                (invoke "patchelf" "--set-rpath" (string-append #$glibc "/lib")
-                        "node_modules/@logseq/rsapi-linux-x64-gnu/rsapi.linux-x64-gnu.node")
                 (with-directory-excursion "node_modules/better-sqlite3"
-                  (setenv "CC" "gcc")
-                  (setenv "CXX" "g++")
                   (invoke "node"
                           (string-append #$node-lts "/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js")
                           "rebuild" (string-append "--nodedir=" (getenv "HOME") "/.tools/headers"))
@@ -184,35 +191,18 @@
                   (lambda (port)
                     (format port "[Desktop Entry]~%Type=Application~%Name=Logseq~%Exec=~a/logseq %u~%Icon=~a/icons/logseq.png~%Terminal=false~%StartupWMClass=Logseq~%MimeType=x-scheme-handler/logseq;~%Categories=Utility;~%"
                             bin app)))))))))
-    ;; Parcel, tsup, and the desktop file-sync API load these pinned native
-    ;; modules. Prefer a shared source recipe whenever
-    ;; the catalog provides one for the locked version.
     (native-inputs
      (append
       (node-inputs 'logseq #:label "install-logseq"
                   #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines"))
       (node-inputs 'logseq-tldraw #:label "install-logseq-tldraw"
-                  #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines")
-                  #:published-archives
-                  '("https://registry.npmjs.org/@swc/core-linux-x64-gnu/-/core-linux-x64-gnu-1.3.102.tgz"
-                    "https://registry.npmjs.org/esbuild-linux-64/-/esbuild-linux-64-0.15.14.tgz"))
+                  #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines"))
       (node-inputs 'logseq-amplify #:label "install-logseq-amplify"
-                  #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines")
-                  #:published-archives
-                  '("https://registry.npmjs.org/@lmdb/lmdb-linux-x64/-/lmdb-linux-x64-2.5.2.tgz"
-                    "https://registry.npmjs.org/@msgpackr-extract/msgpackr-extract-linux-x64/-/msgpackr-extract-linux-x64-3.0.2.tgz"
-                    "https://registry.npmjs.org/@parcel/fs-search/-/fs-search-2.8.3.tgz"
-                    "https://registry.npmjs.org/@parcel/hash/-/hash-2.8.3.tgz"
-                    "https://registry.npmjs.org/@parcel/optimizer-image/-/optimizer-image-2.8.3.tgz"
-                    "https://registry.npmjs.org/@parcel/transformer-js/-/transformer-js-2.8.3.tgz"
-                    "https://registry.npmjs.org/@parcel/watcher/-/watcher-2.1.0.tgz"
-                    "https://registry.npmjs.org/lightningcss-linux-x64-gnu/-/lightningcss-linux-x64-gnu-1.19.0.tgz"))
+                  #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines"))
       (node-inputs 'logseq-desktop #:label "install-logseq-desktop"
-                  #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines")
-                  #:published-archives
-                  '("https://registry.npmjs.org/@logseq/rsapi-linux-x64-gnu/-/rsapi-linux-x64-gnu-0.0.92.tgz"))
+                  #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines"))
       (list (list "node" node-lts) (list "jdk" openjdk11)
-            (list "patchelf" patchelf) (list "python" python))))
+            (list "python" python) (list "libuv" libuv))))
     (supported-systems '("x86_64-linux"))
     (home-page "https://github.com/logseq/logseq")
     (synopsis "Privacy-first knowledge management and collaboration platform")

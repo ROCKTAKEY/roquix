@@ -31878,6 +31878,11 @@
                      (@ (roquix packages node-sources)
                         npm-esbuild+linux-x64-0.28.2)))
 
+(define built-npm-esbuild-linux-64-0.15.14
+  (with-node-archive npm-esbuild-linux-64-0.15.14
+                     (@ (roquix packages node-sources)
+                        npm-esbuild-linux-64-0.15.14)))
+
 (define built-npm-ff-labs+fff-bin-linux-x64-gnu-0.11.0
   (with-node-archive npm-ff-labs+fff-bin-linux-x64-gnu-0.11.0
                      (@ (roquix packages node-sources)
@@ -31891,6 +31896,11 @@
   (with-node-archive npm-koromix+koffi-linux-x64-3.3.6
                      (@ (roquix packages node-sources)
                         npm-koromix+koffi-linux-x64-3.3.6)))
+
+(define built-npm-lightningcss-linux-x64-gnu-1.19.0
+  (with-node-archive npm-lightningcss-linux-x64-gnu-1.19.0
+                     (@ (roquix packages node-sources)
+                        npm-lightningcss-linux-x64-gnu-1.19.0)))
 
 (define built-npm-lightningcss-linux-x64-gnu-1.30.1
   (with-node-archive npm-lightningcss-linux-x64-gnu-1.30.1
@@ -31907,6 +31917,11 @@
                      (@ (roquix packages node-sources)
                         npm-lightningcss-linux-x64-gnu-1.33.0)))
 
+(define built-npm-logseq+rsapi-linux-x64-gnu-0.0.92
+  (with-node-archive npm-logseq+rsapi-linux-x64-gnu-0.0.92
+                     (@ (roquix packages node-sources)
+                        npm-logseq+rsapi-linux-x64-gnu-0.0.92)))
+
 (define built-npm-napi-rs+keyring-linux-x64-gnu-1.3.0
   (with-node-archive npm-napi-rs+keyring-linux-x64-gnu-1.3.0
                      (@ (roquix packages node-sources)
@@ -31917,10 +31932,29 @@
                      (@ (roquix packages node-sources)
                         npm-oxc-transform-react+binding-linux-x64-gnu-0.152.0)))
 
+(define built-npm-parcel+fs-search-2.8.3
+  (with-node-archive npm-parcel+fs-search-2.8.3
+                     (@ (roquix packages node-sources)
+                        npm-parcel+fs-search-2.8.3)))
+
+(define built-npm-parcel+hash-2.8.3
+  (with-node-archive npm-parcel+hash-2.8.3
+                     (@ (roquix packages node-sources) npm-parcel+hash-2.8.3)))
+
+(define built-npm-parcel+optimizer-image-2.8.3
+  (with-node-archive npm-parcel+optimizer-image-2.8.3
+                     (@ (roquix packages node-sources)
+                        npm-parcel+optimizer-image-2.8.3)))
+
 (define built-npm-parcel+source-map-2.1.1
   (with-node-archive npm-parcel+source-map-2.1.1
                      (@ (roquix packages node-sources)
                         npm-parcel+source-map-2.1.1)))
+
+(define built-npm-parcel+transformer-js-2.8.3
+  (with-node-archive npm-parcel+transformer-js-2.8.3
+                     (@ (roquix packages node-sources)
+                        npm-parcel+transformer-js-2.8.3)))
 
 (define built-npm-parcel+watcher-2.5.6
   (with-node-archive npm-parcel+watcher-2.5.6
@@ -31973,6 +32007,11 @@
 (define built-npm-sql.js-1.15.0
   (with-node-archive npm-sql.js-1.15.0
                      (@ (roquix packages node-sources) npm-sql.js-1.15.0)))
+
+(define built-npm-swc+core-linux-x64-gnu-1.3.102
+  (with-node-archive npm-swc+core-linux-x64-gnu-1.3.102
+                     (@ (roquix packages node-sources)
+                        npm-swc+core-linux-x64-gnu-1.3.102)))
 
 (define built-npm-tailwindcss+oxide-linux-x64-gnu-4.2.2
   (with-node-archive npm-tailwindcss+oxide-linux-x64-gnu-4.2.2
@@ -35583,7 +35622,7 @@
                                      npm-lightningcss-linux-arm-gnueabihf-1.19.0
                                      npm-lightningcss-linux-arm64-gnu-1.19.0
                                      npm-lightningcss-linux-arm64-musl-1.19.0
-                                     npm-lightningcss-linux-x64-gnu-1.19.0
+                                     built-npm-lightningcss-linux-x64-gnu-1.19.0
                                      npm-lightningcss-linux-x64-musl-1.19.0
                                      npm-lightningcss-win32-x64-msvc-1.19.0
                                      npm-lines-and-columns-1.2.4
@@ -35667,16 +35706,16 @@
                                      npm-parcel+diagnostic-2.8.3
                                      npm-parcel+events-2.8.3
                                      npm-parcel+fs-2.8.3
-                                     npm-parcel+fs-search-2.8.3
+                                     built-npm-parcel+fs-search-2.8.3
                                      npm-parcel+graph-2.8.3
-                                     npm-parcel+hash-2.8.3
+                                     built-npm-parcel+hash-2.8.3
                                      npm-parcel+logger-2.8.3
                                      npm-parcel+markdown-ansi-2.8.3
                                      npm-parcel+namer-default-2.8.3
                                      npm-parcel+node-resolver-core-2.8.3
                                      npm-parcel+optimizer-css-2.8.3
                                      npm-parcel+optimizer-htmlnano-2.8.3
-                                     npm-parcel+optimizer-image-2.8.3
+                                     built-npm-parcel+optimizer-image-2.8.3
                                      npm-parcel+optimizer-svgo-2.8.3
                                      npm-parcel+optimizer-terser-2.8.3
                                      npm-parcel+package-manager-2.8.3
@@ -35698,7 +35737,7 @@
                                      npm-parcel+transformer-css-2.8.3
                                      npm-parcel+transformer-html-2.8.3
                                      npm-parcel+transformer-image-2.8.3
-                                     npm-parcel+transformer-js-2.8.3
+                                     built-npm-parcel+transformer-js-2.8.3
                                      npm-parcel+transformer-json-2.8.3
                                      npm-parcel+transformer-postcss-2.8.3
                                      npm-parcel+transformer-posthtml-2.8.3
@@ -36308,7 +36347,7 @@
                                      npm-logseq+rsapi-darwin-x64-0.0.92
                                      npm-logseq+rsapi-freebsd-x64-0.0.92
                                      npm-logseq+rsapi-linux-arm64-gnu-0.0.92
-                                     npm-logseq+rsapi-linux-x64-gnu-0.0.92
+                                     built-npm-logseq+rsapi-linux-x64-gnu-0.0.92
                                      npm-logseq+rsapi-win32-x64-msvc-0.0.92
                                      npm-lowercase-keys-2.0.0
                                      npm-lru-cache-10.4.3
@@ -36841,7 +36880,7 @@
                                     npm-esbuild-freebsd-64-0.15.14
                                     npm-esbuild-freebsd-arm64-0.15.14
                                     npm-esbuild-linux-32-0.15.14
-                                    npm-esbuild-linux-64-0.15.14
+                                    built-npm-esbuild-linux-64-0.15.14
                                     npm-esbuild-linux-arm-0.15.14
                                     npm-esbuild-linux-arm64-0.15.14
                                     npm-esbuild-linux-mips64le-0.15.14
@@ -37239,7 +37278,7 @@
                                     npm-swc+core-linux-arm-gnueabihf-1.3.102
                                     npm-swc+core-linux-arm64-gnu-1.3.102
                                     npm-swc+core-linux-arm64-musl-1.3.102
-                                    npm-swc+core-linux-x64-gnu-1.3.102
+                                    built-npm-swc+core-linux-x64-gnu-1.3.102
                                     npm-swc+core-linux-x64-musl-1.3.102
                                     npm-swc+core-win32-arm64-msvc-1.3.102
                                     npm-swc+core-win32-ia32-msvc-1.3.102

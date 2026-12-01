@@ -270,6 +270,15 @@
    #:files (list (archive-file #:source (file-append package "/bin/esbuild")
                                #:destination "bin/esbuild"))))
 
+(define-public npm-esbuild-linux-64-0.15.14
+  (pack-npm-archive
+   #:archive-name "esbuild-linux-64-0.15.14.tgz"
+   #:source (origin (inherit (package-source esbuild-0.15.14)) (snippet #f))
+   #:source-directory "npm/esbuild-linux-64"
+   #:source-files '("package.json" "README.md")
+   #:files (list (archive-file #:source (file-append esbuild-0.15.14 "/bin/esbuild")
+                               #:destination "bin/esbuild"))))
+
 (define-public npm-esbuild+linux-x64-0.25.12
   (esbuild-linux-archive esbuild-0.25.12 "0.25.12"))
 
@@ -461,14 +470,83 @@
               (uri "https://registry.npmjs.org/@parcel/source-map/-/source-map-2.1.1.tgz")
               (sha256 (base32 "1ymblmn4646lvr7g8sbv6fymy1h0j55svxy8iiwr3w8r7xp4ndnc")))
    #:source-files '("dist" "package.json" "README.md" "index.d.ts"
-                    "parcel_sourcemap_node"
+                    "parcel_sourcemap_node/index.js"
                     "parcel_sourcemap_wasm/dist-node/package.json"
                     "parcel_sourcemap_wasm/dist-web/package.json")
-   #:files (append-map
-            (lambda (dir)
-              (map (lambda (file)
-                     (let ((path (string-append dir "/" file)))
-                       (archive-file #:source (file-append parcel-sourcemap-wasm "/" path)
-                                     #:destination (string-append "parcel_sourcemap_wasm/" path))))
-                   '("parcel_sourcemap_wasm.js" "parcel_sourcemap_wasm_bg.wasm")))
-            '("dist-node" "dist-web"))))
+   #:files (cons (archive-file #:source (file-append logseq-sourcemap-bindings "/lib/index.linux-x64-gnu.node")
+                               #:destination "parcel_sourcemap_node/artifacts/index.linux-x64-gnu.node")
+                 (append-map
+                   (lambda (dir)
+                     (map (lambda (file)
+                            (let ((path (string-append dir "/" file)))
+                              (archive-file #:source (file-append parcel-sourcemap-wasm "/" path)
+                                            #:destination (string-append "parcel_sourcemap_wasm/" path))))
+                          '("parcel_sourcemap_wasm.js" "parcel_sourcemap_wasm_bg.wasm")))
+                   '("dist-node" "dist-web")))))
+
+(define-public npm-logseq+rsapi-linux-x64-gnu-0.0.92
+  (pack-npm-archive #:producer logseq-rsapi-native
+                    #:npm-name "@logseq/rsapi-linux-x64-gnu"
+                    #:native-entry "rsapi.linux-x64-gnu.node"
+                    #:source-files '("LICENSE")
+                    #:license "AGPL-3.0"))
+
+(define-public npm-parcel+fs-search-2.8.3
+  (pack-npm-archive
+   #:npm-name "@parcel/fs-search" #:version "2.8.3"
+   #:source (origin (method url-fetch)
+                    (uri "https://registry.npmjs.org/@parcel/fs-search/-/fs-search-2.8.3.tgz")
+                    (sha256 (base32 "0mikw65ikzqc1i03ap2c52vd01dj3gcfrzmp84iwqccry27wcqk2")))
+   #:source-files '("LICENSE" "index.js" "package.json")
+   #:files (list (archive-file #:source (file-append logseq-parcel-bindings "/lib/fs-search.linux-x64-gnu.node")
+                               #:destination "fs-search.linux-x64-gnu.node"))))
+
+(define-public npm-parcel+hash-2.8.3
+  (pack-npm-archive
+   #:npm-name "@parcel/hash" #:version "2.8.3"
+   #:source (origin (method url-fetch)
+                    (uri "https://registry.npmjs.org/@parcel/hash/-/hash-2.8.3.tgz")
+                    (sha256 (base32 "01ifgfb34ggckihrisbq5c8f3fcsgn1szjkx2p3kfbr72m66xz3d")))
+   #:source-files '("LICENSE" "index.js.flow" "browser.js" "index.js" "package.json")
+   #:files (list (archive-file #:source (file-append logseq-parcel-bindings "/lib/parcel-hash.linux-x64-gnu.node")
+                               #:destination "parcel-hash.linux-x64-gnu.node"))))
+
+(define-public npm-parcel+optimizer-image-2.8.3
+  (pack-npm-archive
+   #:npm-name "@parcel/optimizer-image" #:version "2.8.3"
+   #:source (origin (method url-fetch)
+                    (uri "https://registry.npmjs.org/@parcel/optimizer-image/-/optimizer-image-2.8.3.tgz")
+                    (sha256 (base32 "0k3j0k09ilqiakwyf99dlkkqlysm1axv0whz56vcicwgrkypwwzs")))
+   #:source-files '("LICENSE" "lib/ImageOptimizer.js" "lib/loadNative.js" "native.js" "package.json")
+   #:files (list (archive-file #:source (file-append logseq-parcel-bindings "/lib/parcel-image.linux-x64-gnu.node")
+                               #:destination "parcel-image.linux-x64-gnu.node"))))
+
+(define-public npm-parcel+transformer-js-2.8.3
+  (pack-npm-archive
+   #:npm-name "@parcel/transformer-js" #:version "2.8.3"
+   #:source (origin (method url-fetch)
+                    (uri "https://registry.npmjs.org/@parcel/transformer-js/-/transformer-js-2.8.3.tgz")
+                    (sha256 (base32 "1x1bqimgmca1hm6g8xm0m95358ijrl23mv190fw02idijshbrj63")))
+   #:source-files '("LICENSE" "lib/esmodule-helpers.js" "src/esmodule-helpers.js" "lib/JSTransformer.js" "src/JSTransformer.js" "lib/loadNative.js" "src/loadNative.js" "native-browser.js" "native.js" "package.json")
+   #:files (list (archive-file #:source (file-append logseq-parcel-bindings "/lib/parcel-swc.linux-x64-gnu.node")
+                               #:destination "parcel-swc.linux-x64-gnu.node"))))
+
+(define-public npm-lightningcss-linux-x64-gnu-1.19.0
+  (pack-npm-archive
+   #:npm-name "lightningcss-linux-x64-gnu" #:version "1.19.0"
+   #:source (origin (method url-fetch)
+                    (uri "https://registry.npmjs.org/lightningcss-linux-x64-gnu/-/lightningcss-linux-x64-gnu-1.19.0.tgz")
+                    (sha256 (base32 "0ilqy9l2jpl07nmyyn4j0pnihs33kszbazf2asp18612jmjj88fs")))
+   #:source-files '("LICENSE" "package.json" "README.md")
+   #:files (list (archive-file #:source (file-append logseq-lightningcss-bindings "/lib/lightningcss.linux-x64-gnu.node")
+                               #:destination "lightningcss.linux-x64-gnu.node"))))
+
+(define-public npm-swc+core-linux-x64-gnu-1.3.102
+  (pack-npm-archive
+   #:npm-name "@swc/core-linux-x64-gnu" #:version "1.3.102"
+   #:source (origin (method url-fetch)
+                    (uri "https://registry.npmjs.org/@swc/core-linux-x64-gnu/-/core-linux-x64-gnu-1.3.102.tgz")
+                    (sha256 (base32 "12hrvgw4rm4ri13qjmkjkg4y139kpl9d7cd1wblgvz9fk1pvm168")))
+   #:source-files '("package.json" "README.md")
+   #:files (list (archive-file #:source (file-append logseq-swc-bindings "/lib/swc.linux-x64-gnu.node")
+                               #:destination "swc.linux-x64-gnu.node"))))
