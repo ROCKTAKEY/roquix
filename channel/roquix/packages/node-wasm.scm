@@ -11,6 +11,7 @@
                 #:select ())
   #:use-module (guix build-system cargo)
   #:use-module (roquix build-system cargo-wasm-bindgen)
+  #:use-module (roquix build-system wasm)
   #:use-module (roquix build-system node)
   #:use-module (roquix packages wasm)
   #:use-module (roquix packages wasm-module)
@@ -19,7 +20,6 @@
   #:use-module (gnu packages compression)
   #:use-module (gnu packages cmake)
   #:use-module (gnu packages python)
-  #:use-module (nongnu packages wasm)
   #:use-module (gnu packages node)
   #:use-module (gnu packages rust)
   #:use-module (gnu packages llvm)
@@ -579,8 +579,8 @@ for T3 Code's browser database viewer.")
                (uri (string-append "https://codeload.github.com/nodejs/undici/tar.gz/refs/tags/v" version))
                (file-name (string-append "undici-" version ".tar.gz"))
                (sha256 (base32 "0m3hydvwx3qw3xfz9gcxji3hzf0hmg6101hqwq19ikg81sdi3z9n"))))
-     (build-system gnu-build-system)
-     (native-inputs (list node wasm32-wasi-clang-toolchain))
+     (build-system wasi-clang-build-system)
+     (native-inputs (list node))
      (arguments
       (list #:phases
             #~(modify-phases %standard-phases
@@ -589,9 +589,6 @@ for T3 Code's browser database viewer.")
                   (lambda _
                     (setenv "HOME" (getcwd))
                     (for-each delete-file (find-files "lib/llhttp" "wasm\\.js$"))
-                    (setenv "WASM_CFLAGS"
-                            (string-append "-target wasm32-wasi --sysroot="
-                                           #$wasm32-wasi-clang-toolchain "/wasm32-wasi"))
                     (invoke "node" "build/wasm.js")))
                 (replace 'check
                   (lambda _

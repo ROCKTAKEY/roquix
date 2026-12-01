@@ -1,9 +1,9 @@
 (define-module (roquix packages paseo)
   #:use-module (guix packages)
   #:use-module ((guix licenses) #:prefix license:)
+  #:use-module (roquix build-system wasm)
   #:use-module (roquix build-system node)
   #:use-module (roquix packages sherpa-onnx)
-  #:use-module (roquix packages wasm)
   #:use-module (gnu packages cmake)
   #:use-module (gnu packages machine-learning)
   #:use-module (guix download)
@@ -34,10 +34,10 @@
     (name "paseo")
     (version paseo-version)
     (source paseo-source)
-    (build-system node-lock-build-system)
+    (build-system node-emscripten-build-system)
     (supported-systems '("x86_64-linux"))
     (native-inputs (modify-inputs (node-inputs 'paseo)
-                     (prepend cmake-minimal emscripten-4 python libuv)))
+                     (prepend cmake-minimal python libuv)))
     (inputs (list node electron-41 bash-minimal))
     (arguments
      (list
@@ -71,7 +71,6 @@
           (replace 'build
             (lambda _
               (with-directory-excursion "packages/react-native-enriched-markdown"
-                (setenv "EM_CACHE" (string-append (getcwd) "/em-cache"))
                 ;; This Emscripten release already uses ordinary ArrayBuffers.
                 (substitute* "cpp/wasm/build.sh" ((".*-s GROWABLE_ARRAYBUFFERS=0.*") ""))
                 (invoke #$(file-append bash-minimal "/bin/bash") "cpp/wasm/build.sh")

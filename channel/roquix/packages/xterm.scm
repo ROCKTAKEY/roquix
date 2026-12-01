@@ -6,8 +6,8 @@
   #:use-module (guix utils)
   #:use-module (guix build-system gnu)
   #:use-module (guix build-system cargo)
+  #:use-module (roquix build-system wasm)
   #:use-module (roquix build-system node)
-  #:use-module (roquix packages wasm)
   #:use-module (gnu packages node)
   #:use-module (gnu packages base)
   #:use-module (gnu packages web)
@@ -37,10 +37,11 @@
      (name "xterm-addon-image")
      (version version)
      (source source)
-     (build-system node-lock-build-system)
+     (build-system node-emscripten-build-system)
      (arguments
       (list
        #:node node
+       #:emsdk-layout? #t
        #:phases
        #~(modify-phases %standard-phases
            (add-before 'install-node-inputs 'unpack-workspaces
@@ -51,16 +52,6 @@
              (lambda _
                (setenv "HOME" (getcwd))
                (setenv "npm_config_script_shell" (which "bash"))
-               (setenv "EM_CACHE" (string-append (getcwd) "/em-cache"))
-               ;; Both projects accept a preinstalled emsdk. Guix provides its
-               ;; tools on PATH and the Clang binaries in a separate directory.
-               (let ((sdk (string-append (getcwd) "/emsdk")))
-                 (mkdir-p (string-append sdk "/upstream"))
-                 (symlink #$(file-append emscripten-4 "/share/emscripten/llvm-bin")
-                          (string-append sdk "/upstream/bin"))
-                 (call-with-output-file (string-append sdk "/emsdk_env.sh") newline)
-                 (setenv "PATH" (string-append sdk "/upstream/bin:" (getenv "PATH")))
-                 (setenv "INWASM_EMSDK_PATH" sdk))
                (mkdir-p "node_modules")
                (symlink #$(file-append node-esbuild "/lib/node_modules/esbuild")
                         "node_modules/esbuild")
@@ -100,10 +91,9 @@
                          #$(string-append "version=" version))
                  (install-file "package.json" #$output)))))))
      (native-inputs
-      (modify-inputs (append (node-inputs 'xterm #:directory "node_modules/xterm-wasm-parts")
-                             (node-inputs 'sixel #:label "node-install-sixel"
-                                          #:directory "node_modules/sixel"))
-        (prepend emscripten-4)))
+      (append (node-inputs 'xterm #:directory "node_modules/xterm-wasm-parts")
+              (node-inputs 'sixel #:label "node-install-sixel"
+                           #:directory "node_modules/sixel")))
      (synopsis "Terminal image support for omher")
      (description "This xterm.js add-on decodes images displayed in omher terminals.")
      (home-page "https://xtermjs.org/")
