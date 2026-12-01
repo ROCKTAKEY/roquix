@@ -14,7 +14,7 @@
   #:use-module (gnu packages version-control)
   #:use-module (nongnu packages electron)
   #:use-module (roquix packages logseq classpath)
-  #:use-module (roquix packages logseq yarn-inputs))
+  #:use-module (roquix build-system node))
 
 (define (archive url name hash)
   (origin (method url-fetch) (uri url) (file-name name)
@@ -35,25 +35,6 @@
            "electron-38.8.6-headers.tar.gz"
            "1z9fvxhm4y15p87q4dldap5sjj1dxjx3sx0znqqxxikdhjd5x2nb"))
 
-(define yarn-mirror
-  (let ((entries
-         (map (lambda (entry)
-                (let* ((path (car entry))
-                       (name (if (string-prefix? "@" path)
-                                 (string-append (car (string-split path #\/))
-                                                "-" (basename path))
-                                 (basename path))))
-                  (list name (archive (string-append "https://registry.npmjs.org/" path)
-                                      (string-trim name #\@) (cadr entry)))))
-              logseq-yarn-inputs)))
-    (computed-file "logseq-yarn-mirror"
-                   #~(begin
-                       (mkdir #$output)
-                       (for-each (lambda (name file)
-                                   (symlink file (string-append #$output "/" name)))
-                                 '(#$@(map car entries))
-                                 (list #$@(map cadr entries)))))))
-
 (define-public logseq
   (package
     (name "logseq")
@@ -70,14 +51,13 @@
       #~(modify-phases %standard-phases
           (delete 'configure)
           (replace 'build
-            (lambda _
+            (lambda* (#:key inputs #:allow-other-keys)
               (define (extract file directory)
                 (mkdir-p directory)
                 (invoke "tar" "xf" file "-C" directory "--strip-components=1"))
-              (define (install-dependencies directory)
+              (define (install-dependencies directory label)
                 (with-directory-excursion directory
-                  (invoke "yarn" "install" "--offline" "--frozen-lockfile"
-                          "--ignore-engines" "--ignore-scripts")))
+                  (invoke (string-append (assoc-ref inputs label) "/libexec/install"))))
               (setenv "HOME" (getcwd))
               (extract #$yarn-classic ".tools/yarn")
               (patch-shebang ".tools/yarn/bin/yarn")
@@ -89,9 +69,9 @@
               (setenv "LD_LIBRARY_PATH" (string-append #$gcc:lib "/lib"))
               (setenv "RAYON_NUM_THREADS" "4")
               (setenv "PARCEL_WORKERS" "4")
-              (call-with-output-file ".yarnrc"
-                (lambda (port) (format port "yarn-offline-mirror ~s~%" #$yarn-mirror)))
-              (for-each install-dependencies '("." "tldraw" "packages/amplify"))
+              (install-dependencies "." "install-logseq")
+              (install-dependencies "tldraw" "install-logseq-tldraw")
+              (install-dependencies "packages/amplify" "install-logseq-amplify")
               (with-directory-excursion "tldraw/apps/tldraw-logseq"
                 (invoke "node" "../../node_modules/.bin/tsup")
                 (copy-file "dist/index.js" "../../../src/main/frontend/tldraw-logseq.js"))
@@ -122,7 +102,7 @@
                 ;; differs from the ranges in resources/package.json.
                 (invoke "node" "-e"
                         "const fs=require('fs'),p=require('./package.json'); delete p.devDependencies; Object.assign(p.resolutions, {'string-width':'8.1.0', 'wrap-ansi':'9.0.2', 'strip-ansi':'7.1.2'}); fs.writeFileSync('package.json',JSON.stringify(p))")
-                (install-dependencies ".")
+                (install-dependencies "." "install-logseq-desktop")
                 (invoke "patchelf" "--set-rpath" (string-append #$glibc "/lib")
                         "node_modules/@logseq/rsapi-linux-x64-gnu/rsapi.linux-x64-gnu.node")
                 (with-directory-excursion "node_modules/better-sqlite3"
@@ -136,6 +116,7 @@
                   (mkdir-p "build/Release")
                   (rename-file "better_sqlite3.node" "build/Release/better_sqlite3.node"))
                 (delete-file "node_modules/.yarn-integrity")
+                (delete-file "yarn.lock")
                 (call-with-output-file "VERSION"
                   (lambda (port) (display #$version port))))))
           (replace 'install
@@ -155,7 +136,37 @@
                   (lambda (port)
                     (format port "[Desktop Entry]~%Type=Application~%Name=Logseq~%Exec=~a/logseq %u~%Icon=~a/icons/logseq.png~%Terminal=false~%StartupWMClass=Logseq~%MimeType=x-scheme-handler/logseq;~%Categories=Utility;~%"
                             bin app)))))))))
-    (native-inputs (list node-lts openjdk11 patchelf python))
+    ;; Parcel, tsup, and the desktop file-sync API load these pinned native
+    ;; modules and WebAssembly files. Prefer a shared source recipe whenever
+    ;; the catalog provides one for the locked version.
+    (native-inputs
+     (append
+      (node-inputs 'logseq #:label "install-logseq"
+                  #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines"))
+      (node-inputs 'logseq-tldraw #:label "install-logseq-tldraw"
+                  #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines")
+                  #:published-archives
+                  '("https://registry.npmjs.org/@swc/core-linux-x64-gnu/-/core-linux-x64-gnu-1.3.102.tgz"
+                    "https://registry.npmjs.org/esbuild-linux-64/-/esbuild-linux-64-0.15.14.tgz"
+                    "https://registry.npmjs.org/source-map/-/source-map-0.8.0-beta.0.tgz"))
+      (node-inputs 'logseq-amplify #:label "install-logseq-amplify"
+                  #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines")
+                  #:published-archives
+                  '("https://registry.npmjs.org/@lmdb/lmdb-linux-x64/-/lmdb-linux-x64-2.5.2.tgz"
+                    "https://registry.npmjs.org/@msgpackr-extract/msgpackr-extract-linux-x64/-/msgpackr-extract-linux-x64-3.0.2.tgz"
+                    "https://registry.npmjs.org/@parcel/fs-search/-/fs-search-2.8.3.tgz"
+                    "https://registry.npmjs.org/@parcel/hash/-/hash-2.8.3.tgz"
+                    "https://registry.npmjs.org/@parcel/optimizer-image/-/optimizer-image-2.8.3.tgz"
+                    "https://registry.npmjs.org/@parcel/source-map/-/source-map-2.1.1.tgz"
+                    "https://registry.npmjs.org/@parcel/transformer-js/-/transformer-js-2.8.3.tgz"
+                    "https://registry.npmjs.org/@parcel/watcher/-/watcher-2.1.0.tgz"
+                    "https://registry.npmjs.org/lightningcss-linux-x64-gnu/-/lightningcss-linux-x64-gnu-1.19.0.tgz"))
+      (node-inputs 'logseq-desktop #:label "install-logseq-desktop"
+                  #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines")
+                  #:published-archives
+                  '("https://registry.npmjs.org/@logseq/rsapi-linux-x64-gnu/-/rsapi-linux-x64-gnu-0.0.92.tgz"))
+      (list (list "node" node-lts) (list "jdk" openjdk11)
+            (list "patchelf" patchelf) (list "python" python))))
     (supported-systems '("x86_64-linux"))
     (home-page "https://github.com/logseq/logseq")
     (synopsis "Privacy-first knowledge management and collaboration platform")

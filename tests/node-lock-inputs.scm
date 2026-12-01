@@ -14,6 +14,7 @@
 (call-with-temporary-directory
  (lambda (dir)
    (let ((npm (string-append dir "/package-lock.json"))
+         (yarn (string-append dir "/yarn.lock"))
          (pnpm (string-append dir "/pnpm-lock.yaml"))
          (catalog (string-append dir "/catalog")))
      ;; pnpm peer snapshots can exceed YAML's 1,024-character implicit key limit.
@@ -29,6 +30,13 @@
        (test-error "rejects a tampered tarball" #t
          (node-lock->expressions npm #:fetch-url (lambda (_) (open-input-string "wrong"))))
        (test-equal "ignore links and unreachable snapshots" expressions (node-lock->expressions pnpm #:fetch-url fetch-fixture))
+       (call-with-output-file yarn
+         (lambda (p)
+           (format p "# yarn lockfile v1\n\n\"a@^1\", a@1.0.0:\n  version \"1.0.0\"\n  resolved \"https://registry.yarnpkg.com/a/-/a-1.0.0.tgz#0123456789012345678901234567890123456789\"\n  integrity ~a\n  dependencies:\n    resolved \"^1\"\n" digest)))
+       (test-equal "Yarn Classic shares the npm registry archive"
+         expressions (node-lock->expressions yarn #:fetch-url fetch-fixture))
+       (test-error "Yarn Classic has no dev-only lock metadata" #t
+         (node-lock->expressions yarn #:omit-dev? #t))
        (test-equal "CLI accepts separate long option arguments"
                    `((define npm-a-1.0.0 ,(car expressions)))
                    (mock ((guix http-client) http-fetch fetch-fixture)

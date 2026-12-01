@@ -14,11 +14,11 @@ const registry = 'https://registry.npmjs.org/'
 
 // Unpacked sources can contain read-only store files or symlinks to them.
 // Replace the workspace entry without opening its original target for writing.
-async function replaceWorkspaceJson(file, value, yamlEncoder) {
+async function replaceWorkspaceFile(file, contents, yamlEncoder) {
   const dir = await fs.mkdtemp(path.join(path.dirname(file), '.guix-node-'))
   try {
     const replacement = path.join(dir, 'replacement')
-    await fs.writeFile(replacement, JSON.stringify(value))
+    await fs.writeFile(replacement, contents)
     if (yamlEncoder) {
       // Peer snapshot IDs can exceed YAML's 1024-character implicit key limit.
       execFileSync(yamlEncoder, ['-p=json', '-o=yaml', '-i', '.. style=""', replacement])
@@ -63,15 +63,73 @@ async function patchWorkspace(dir, git) {
       const text = await fs.readFile(file, 'utf8')
       if (![...git.keys()].some(spec => text.includes(spec))) continue
       const pkg = JSON.parse(text)
-      if (replaceGitDependencies(pkg, git)) await replaceWorkspaceJson(file, pkg)
+      if (replaceGitDependencies(pkg, git)) await replaceWorkspaceFile(file, JSON.stringify(pkg))
     }
   }
+}
+
+// Yarn Classic pins the fetcher in each stanza's resolved field. Keep the
+// selectors and dependency graph, and authenticate the actual Guix archive.
+async function prepareYarn(lock, entries) {
+  const archives = new Map(entries)
+  const git = new Map()
+  const blocks = (await fs.readFile(lock, 'utf8')).split(/\n(?=[^\s#])/)
+  if (!blocks[0].split(/\r?\n/).includes('# yarn lockfile v1'))
+    throw new Error('Expected a Yarn Classic v1 lockfile')
+  for (let i = 0; i < blocks.length; i++) {
+    const block = blocks[i]
+    const match = /^  resolved (.+)$/m.exec(block)
+    if (!match) continue
+    const resolved = match[1].startsWith('"') ? JSON.parse(match[1]) : match[1]
+    if (!/^(https?:|git\+)/.test(resolved)) continue
+    const url = new URL(resolved)
+    if (url.hostname === 'registry.yarnpkg.com') url.hostname = 'registry.npmjs.org'
+    const github = url.hostname === 'github.com' && /^\/[^/]+\/[^/]+$/.test(url.pathname) && /^#[a-f0-9]{40}$/.test(url.hash)
+    const key = github
+      ? 'git+ssh://git@github.com' + url.pathname.replace(/(?:\.git)?$/, '.git') + url.hash
+      : url.href.split('#')[0]
+    const archive = archives.get(key)
+    if (!archive) continue // A group may select a subset of the lock.
+    if (key.startsWith('git+ssh:')) {
+      // Yarn selects GitFetcher from the requested range, even if the
+      // resolved field points to a local tarball. Update the selectors too.
+      const header = block.slice(0, block.indexOf('\n')).trimEnd().slice(0, -1)
+      const selectors = header.match(/"(?:[^"\\]|\\.)*"|[^,\s]+/g)
+      const tarball = 'https://codeload.github.com' + url.pathname.replace(/\.git$/, '') + '/tar.gz/' + url.hash.slice(1)
+      const names = selectors.map(token => {
+        const selector = token.startsWith('"') ? JSON.parse(token) : token
+        const at = selector.indexOf('@', 1)
+        if (at < 1) throw new Error('Invalid Yarn selector: ' + selector)
+        const range = selector.slice(at + 1)
+        if (git.has(range) && git.get(range) !== tarball)
+          throw new Error('Conflicting Git resolutions: ' + range)
+        git.set(range, tarball)
+        return JSON.stringify(selector.slice(0, at + 1) + tarball)
+      })
+      blocks[i] = [...new Set(names)].join(', ') + ':' + block.slice(block.indexOf('\n'))
+    }
+    const digest = createHash('sha512')
+    for await (const chunk of createReadStream(archive)) digest.update(chunk)
+    blocks[i] = blocks[i].replace(/^  integrity .*\n?/m, '').replace(match[0],
+      '  resolved ' + JSON.stringify('file:' + archive) + '\n  integrity sha512-' + digest.digest('base64'))
+  }
+  if (git.size) {
+    await patchWorkspace('.', git)
+    for (let i = 0; i < blocks.length; i++) {
+      blocks[i] = blocks[i].replace(/^(    .+? )(.+)$/gm, (line, name, value) => {
+        const spec = value.startsWith('"') ? JSON.parse(value) : value
+        return git.has(spec) ? name + JSON.stringify(git.get(spec)) : line
+      })
+    }
+  }
+  await replaceWorkspaceFile(lock, blocks.join('\n'))
 }
 
 async function main() {
   let input = ''
   for await (const chunk of process.stdin) input += chunk
   const { entries, lock, pnpmLock, yq, omitDev, roots = [] } = JSON.parse(input)
+  if (kind === 'yarn') return prepareYarn(lock, entries)
   const lockedTags = Object.create(null)
   if (kind === 'npm' && lock) {
     const doc = JSON.parse(await fs.readFile(lock, 'utf8'))
@@ -143,7 +201,7 @@ async function main() {
     }
     await rewrite(doc.packages, false)
     await rewrite(doc.dependencies, true)
-    await replaceWorkspaceJson(lock, doc)
+    await replaceWorkspaceFile(lock, JSON.stringify(doc))
     // npm also consults registry manifests to reconcile workspace overrides.
     const root = JSON.parse(await fs.readFile('package.json', 'utf8'))
     if (!Object.keys(lockedTags).length && !(root.workspaces && root.overrides)) return
@@ -200,7 +258,7 @@ async function main() {
     }
     pnpmLock.snapshots = snapshots
     for (const root of Object.values(pnpmLock.importers)) dependencies(root, true)
-    await replaceWorkspaceJson(lock, pnpmLock, yq || 'yq')
+    await replaceWorkspaceFile(lock, JSON.stringify(pnpmLock), yq || 'yq')
     return
   }
   for (const root of roots) {

@@ -60,4 +60,4 @@
                               "  (push! \"" lib "\" %load-path)\n"
                               "  (push! \"" lib "\" %load-compiled-path)\n")))
             (invoke cli "import" "node-lock" "--help")))))
-    (synopsis "GNU Guix CLI with an npm and pnpm lockfile importer")))
+    (synopsis "GNU Guix CLI with an npm, pnpm, and Yarn Classic lockfile importer")))

@@ -144,13 +144,25 @@ catalog can disambiguate groups that share a name."
       (apply node-workspace-inputs group options)))
 
 (define* (node-workspace-inputs group #:key (overrides '()) (module '(roquix packages node-packages))
+                      (published-archives '())
                       (label "node-install") (directory ".") (command #~'())
                       (manager #~'()) (workspaces '()) (install-flags #~'()) lockfile omit-dev? resolve?)
   "Return native inputs for installing GROUP with the workspace's package manager.
 The input named LABEL prepares the locked archives and executes its arguments."
+  (define sources (node-sources group #:module module #:overrides overrides))
   (define archives
-    (map (lambda (entry) (list (car entry) (entry-archive entry)))
-         (node-sources group #:module module #:overrides overrides)))
+    (begin
+      (for-each (lambda (url)
+                  (unless (and (string-prefix? "https://registry.npmjs.org/" url)
+                               (assoc url sources))
+                    (error "unknown published npm archive" group url)))
+                published-archives)
+      (map (match-lambda
+             ((url sri archive)
+              (list url (if (member url published-archives)
+                            (url-archive url sri) archive)))
+             (entry (list (car entry) (entry-archive entry))))
+           sources)))
   (define installer
     (program-file
      (string-append "install-" (symbol->string group) "-dependencies")

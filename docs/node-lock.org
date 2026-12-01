@@ -1,4 +1,4 @@
-#+title: Maintaining npm and pnpm dependencies
+#+title: Maintaining npm, pnpm, and Yarn Classic dependencies
 
 * Update a lockfile group
 
@@ -17,7 +17,11 @@ git diff -- channel/roquix/packages/node-packages.scm
 guix build -L channel vesktop
 #+end_src
 
-For npm, pass the workspace's =package-lock.json= to the same command.
+For npm, pass the workspace's =package-lock.json=. For Yarn Classic, pass its
+v1 =yarn.lock=. Logseq uses the groups =logseq=, =logseq-tldraw=,
+=logseq-amplify=, and =logseq-desktop= for the root, =tldraw=,
+=packages/amplify=, and =static= directories, respectively. Import each full
+Yarn lock because v1 lockfiles contain no dev-only markers.
 The =-i= option updates the group's entries in the shared catalog and keeps
 definitions used by other groups. Omitting =-i= prints the definitions.
 A new destination is created on first import. Use =node-lock --delete-group GROUP=
@@ -58,6 +62,9 @@ With an upstream lock, the installer keeps the selected dependencies. For npm
 it maps resolved archive URLs to store files in the working lock and runs
 =npm ci --offline=. For pnpm v9 locks it maps package and snapshot references
 to local tarballs and runs =pnpm install --offline --frozen-lockfile=.
+Yarn Classic keeps its dependency selectors and installs with
+=yarn install --offline --frozen-lockfile=. The installer points each
+selected stanza at its Guix tarball and updates its integrity field.
 The integrity fields describe the actual repacked files. Guix checks the
 original sources against the imported hashes before repacking.
 
@@ -66,6 +73,11 @@ manifest or patched dependency, can resolve against the group's local archives.
 Use =#:resolve? #t= when an existing lock no longer describes that workspace.
 This mode indexes local manifests for npm or pnpm 10/12. Keep it scoped to the
 affected group. Test both the installed versions and the packages importing them.
+
+Logseq still uses published native modules for specific locked versions of
+its desktop API and build tools. Its =#:published-archives= lists those exact
+URLs. Guix checks their imported digests. A matching catalog source-build
+recipe takes precedence.
 
 Application recipes own their installation layout. The lock build system
 provides dependency installation as a phase, also usable from another build
