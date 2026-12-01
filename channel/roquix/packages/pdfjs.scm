@@ -112,6 +112,8 @@ and their WebAssembly module from source.")
                                          #t))
                       (build #~(lambda _
                                  (invoke "sh" "compile.sh")))
+                      (check #~(lambda _
+                                 (invoke "node" #$%pdfjs-wasm-tests "result" #$codec-name)))
                       (license license:asl2.0))
   (package
     (name (string-append "pdfjs-" codec-name "-wasm"))
@@ -161,9 +163,7 @@ and their WebAssembly module from source.")
           (replace 'check
             (lambda* (#:key tests? #:allow-other-keys)
               (when tests?
-                (invoke "node"
-                        #$%pdfjs-wasm-tests "result"
-                        #$codec-name))))
+                (#$check))))
           (replace 'install
             (lambda* (#:key outputs #:allow-other-keys)
               (let ((out (assoc-ref outputs "out")))
@@ -295,3 +295,33 @@ with the matching generated codec bindings.")
 
 (define-public t3code-qcms-wasm qcms-wasm)
 (define-public t3code-pdfjs-wasm pdfjs-wasm)
+
+;; PDF.js 4.2 calls the synchronous, single-file decoder with two arguments.
+(define-public pdfjs-openjpeg-wasm-4.2
+  (pdfjs-codec
+   "openjpeg"
+   (github-snapshot "mozilla/pdf.js.openjpeg"
+                    "c8a156844b0c534527ff788c85a646adc4c3a043"
+                    "0qvc10r13b4asyqpzaaw5sag299fq6yv6lkm4f37zqaq62fdfd0v")
+   (github-snapshot "uclouvain/openjpeg"
+                    "39e8c50a2f9bdcf36810ee3d41bcbf1cc78968ae"
+                    "0z6p9hs0988y52f4dkx9q44dhrlzyvbs7z19zrklh9r8ziy16bwl")
+   "OPENJPEG"
+   #:license license:bsd-2
+   #:build
+   #~(lambda _
+       (for-each unsetenv '("CPATH" "C_INCLUDE_PATH" "CPLUS_INCLUDE_PATH" "LIBRARY_PATH"))
+       (setenv "PATH" (string-append #$(@ (gnu packages python) python) "/bin:" (getenv "PATH")))
+       (invoke "emcmake" "cmake" "-S" "core" "-B" "core/build"
+               "-DCMAKE_C_FLAGS=-O3 -msimd128 -msse"
+               "-DBUILD_SHARED_LIBS=OFF" "-DOPJ_USE_THREAD=OFF"
+               "-DCMAKE_BUILD_TYPE=Release")
+       (invoke "cmake" "--build" "core/build" "--target" "openjp2" "-j4")
+       (substitute* "compile.sh"
+         (("AGGRESSIVE_VARIABLE_ELIMINATION=1") "EXPORTED_RUNTIME_METHODS=HEAPU8"))
+       (invoke "sh" "compile.sh"))
+   #:check
+   #~(lambda _
+       (copy-file "result/openjpeg/openjpeg.js" "check-openjpeg.mjs")
+       (invoke "node" "--input-type=module" "-e"
+               "import init from './check-openjpeg.mjs'; if (typeof init().decode(new Uint8Array(), false) !== 'string') process.exit(1)"))))

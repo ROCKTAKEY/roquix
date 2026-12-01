@@ -13,6 +13,8 @@
   #:use-module (guix gexp)
   #:use-module (roquix packages typescript)
   #:use-module (roquix packages agent-browser)
+  #:use-module (guix download)
+  #:use-module (roquix packages source-map-wasm)
   #:use-module (roquix packages node-wasm)
   #:use-module (roquix packages playwright)
   #:use-module (roquix packages pdfjs)
@@ -434,3 +436,39 @@
                     #:destination "package.json"))
      #:built-files (map (lambda (name) (file-append transcribe-cpp "/_native/" name))
                         libraries))))
+
+(define-public npm-source-map-0.8.0-beta.0
+  (pack-npm-archive
+   #:npm-name "source-map" #:version "0.8.0-beta.0"
+   #:source (origin
+              (method url-fetch)
+              (uri "https://registry.npmjs.org/source-map/-/source-map-0.8.0-beta.0.tgz")
+              (sha256 (base32 "15bjn4shwrhzkp3rjzlca23rm5wknb44bg808qggjaimjjgql8jr")))
+   #:source-files
+   '("package.json" "LICENSE" "CHANGELOG.md" "README.md" "source-map.js"
+     "source-map.d.ts" "lib/array-set.js" "lib/base64-vlq.js" "lib/base64.js"
+     "lib/binary-search.js" "lib/mapping-list.js" "lib/read-wasm-browser.js"
+     "lib/read-wasm.js" "lib/source-map-consumer.js" "lib/source-map-generator.js"
+     "lib/source-node.js" "lib/url-browser.js" "lib/url.js" "lib/util.js" "lib/wasm.js")
+   #:files (list (archive-file #:source (file-append source-map-mappings-wasm "/mappings.wasm")
+                               #:destination "lib/mappings.wasm"))))
+
+(define-public npm-parcel+source-map-2.1.1
+  (pack-npm-archive
+   #:npm-name "@parcel/source-map" #:version "2.1.1"
+   #:source (origin
+              (method url-fetch)
+              (uri "https://registry.npmjs.org/@parcel/source-map/-/source-map-2.1.1.tgz")
+              (sha256 (base32 "1ymblmn4646lvr7g8sbv6fymy1h0j55svxy8iiwr3w8r7xp4ndnc")))
+   #:source-files '("dist" "package.json" "README.md" "index.d.ts"
+                    "parcel_sourcemap_node"
+                    "parcel_sourcemap_wasm/dist-node/package.json"
+                    "parcel_sourcemap_wasm/dist-web/package.json")
+   #:files (append-map
+            (lambda (dir)
+              (map (lambda (file)
+                     (let ((path (string-append dir "/" file)))
+                       (archive-file #:source (file-append parcel-sourcemap-wasm "/" path)
+                                     #:destination (string-append "parcel_sourcemap_wasm/" path))))
+                   '("parcel_sourcemap_wasm.js" "parcel_sourcemap_wasm_bg.wasm")))
+            '("dist-node" "dist-web"))))

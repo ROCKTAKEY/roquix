@@ -31917,6 +31917,11 @@
                      (@ (roquix packages node-sources)
                         npm-oxc-transform-react+binding-linux-x64-gnu-0.152.0)))
 
+(define built-npm-parcel+source-map-2.1.1
+  (with-node-archive npm-parcel+source-map-2.1.1
+                     (@ (roquix packages node-sources)
+                        npm-parcel+source-map-2.1.1)))
+
 (define built-npm-parcel+watcher-2.5.6
   (with-node-archive npm-parcel+watcher-2.5.6
                      (@ (roquix packages node-sources)
@@ -31959,6 +31964,11 @@
 (define built-npm-rollup-4.63.1
   (with-node-archive npm-rollup-4.63.1
                      (@ (roquix packages node-sources) npm-rollup-4.63.1)))
+
+(define built-npm-source-map-0.8.0-beta.0
+  (with-node-archive npm-source-map-0.8.0-beta.0
+                     (@ (roquix packages node-sources)
+                        npm-source-map-0.8.0-beta.0)))
 
 (define built-npm-sql.js-1.15.0
   (with-node-archive npm-sql.js-1.15.0
@@ -35683,7 +35693,7 @@
                                      npm-parcel+runtime-js-2.8.3
                                      npm-parcel+runtime-react-refresh-2.8.3
                                      npm-parcel+runtime-service-worker-2.8.3
-                                     npm-parcel+source-map-2.1.1
+                                     built-npm-parcel+source-map-2.1.1
                                      npm-parcel+transformer-babel-2.8.3
                                      npm-parcel+transformer-css-2.8.3
                                      npm-parcel+transformer-html-2.8.3
@@ -37199,7 +37209,7 @@
                                     npm-slice-ansi-4.0.0
                                     npm-slice-ansi-5.0.0
                                     npm-source-map-0.5.7
-                                    npm-source-map-0.8.0-beta.0
+                                    built-npm-source-map-0.8.0-beta.0
                                     npm-source-map-js-1.0.2
                                     npm-source-map-support-0.4.18
                                     npm-sourcemap-codec-1.4.8
