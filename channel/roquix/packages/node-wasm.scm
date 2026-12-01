@@ -19,6 +19,7 @@
   #:use-module (gnu packages compression)
   #:use-module (gnu packages cmake)
   #:use-module (gnu packages python)
+  #:use-module (nongnu packages wasm)
   #:use-module (gnu packages node)
   #:use-module (gnu packages rust)
   #:use-module (gnu packages llvm)
@@ -567,3 +568,40 @@ for T3 Code's browser database viewer.")
     (description
      "Builds Playwright's WebP codec with matching Emscripten bindings.")
     (license (list license:asl2.0 license:bsd-3))))
+
+(define-public undici-source-archive
+  (hidden-package
+   (package
+     (name "undici-source-archive")
+     (version "7.24.8")
+     (source (origin
+               (method url-fetch)
+               (uri (string-append "https://codeload.github.com/nodejs/undici/tar.gz/refs/tags/v" version))
+               (file-name (string-append "undici-" version ".tar.gz"))
+               (sha256 (base32 "0m3hydvwx3qw3xfz9gcxji3hzf0hmg6101hqwq19ikg81sdi3z9n"))))
+     (build-system gnu-build-system)
+     (native-inputs (list node wasm32-wasi-clang-toolchain))
+     (arguments
+      (list #:phases
+            #~(modify-phases %standard-phases
+                (delete 'configure)
+                (replace 'build
+                  (lambda _
+                    (setenv "HOME" (getcwd))
+                    (for-each delete-file (find-files "lib/llhttp" "wasm\\.js$"))
+                    (setenv "WASM_CFLAGS"
+                            (string-append "-target wasm32-wasi --sysroot="
+                                           #$wasm32-wasi-clang-toolchain "/wasm32-wasi"))
+                    (invoke "node" "build/wasm.js")))
+                (replace 'check
+                  (lambda _
+                    (invoke "node" "-e"
+                            "for (const name of ['llhttp-wasm','llhttp_simd-wasm']) new WebAssembly.Module(require('./lib/llhttp/'+name))")))
+                (replace 'install
+                  (lambda _
+                    (mkdir-p #$output)
+                    (invoke "npm" "pack" "--offline" "--ignore-scripts" "--pack-destination" #$output))))))
+     (home-page "https://undici.nodejs.org/")
+     (synopsis "Undici with its WebAssembly HTTP parser built from C")
+     (description "This archive provides the Node.js HTTP client and its llhttp parser.")
+     (license license:expat))))

@@ -106,6 +106,25 @@
       (description "This package builds a native library for use by Node.js applications.")
       (license license:mpl2.0))))
 
+(define (esbuild-release version hash)
+  (hidden-package
+   (package
+     (inherit esbuild)
+     (version version)
+     (source
+      (origin
+        (inherit (package-source esbuild))
+        (method url-fetch)
+        (uri (string-append "https://codeload.github.com/evanw/esbuild/tar.gz/refs/tags/v" version))
+        (file-name (string-append "esbuild-" version ".tar.gz"))
+        (sha256 (base32 hash)))))))
+
+(define-public esbuild-0.25.12
+  (esbuild-release "0.25.12" "1d5arkh37ihgsr2hmcv40lmllqby8mqqqi97ygkbv3p68916x9gc"))
+
+(define-public esbuild-0.27.3
+  (esbuild-release "0.27.3" "0qavpc2rfd8g7p0rc0zbhgsirmq96b4c9gr1i56d4ijb21q61m85"))
+
 (define-public esbuild-0.28.1
   (let ((commit "bb9db84c02433fbe37b3509f53f9f3e3cc48725e")
         (revision "0"))
@@ -121,6 +140,20 @@
             (sha256 (base32 "08b9phrcx60qqab9yvrw81j4qlsvs1zc15w0a5q724809z9q6gdb"))
             (modules '((guix build utils)))
             (snippet '(delete-file-recursively "npm"))))))))
+
+(define-public lightningcss-native-1.30
+  (hidden-package
+   (package
+     (inherit lightningcss-native)
+     (version "1.30.1")
+     (source
+      (origin
+        (method url-fetch)
+        (uri (string-append "https://codeload.github.com/parcel-bundler/lightningcss/tar.gz/refs/tags/v"
+                            version))
+        (file-name (string-append "lightningcss-" version ".tar.gz"))
+        (sha256 (base32 "1zmpnsj8xh172981wc7m6zcsk34wyi9npwv4rx995mfqy0z9qk13"))))
+     (inputs (cargo-inputs 'lightningcss-native-1.30 #:module '(roquix packages rust-crates))))))
 
 (define-public lightningcss-native-1.32
   (let ((commit "7f8a861bdee476fe90c89a8badeb3fd33a99c51a")

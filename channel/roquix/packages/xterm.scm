@@ -31,14 +31,12 @@
   (github-source "jerch/node-sixel" "35f542f8b1b9a8867fab133aea5d43cb3da6108a"
                  "1jszzpx1i07aixvy8fdz3vgbx1wkw8lv61fj2rw7q5gqz6ix4wz9"))
 
-(define-public xterm-addon-image
+(define (make-xterm-addon-image version source)
   (hidden-package
    (package
      (name "xterm-addon-image")
-     (version "0.10.0-beta.333")
-     (source
-      (github-source "xtermjs/xterm.js" "c9cc4785d24c9fad658627d5a458350d0baf3f1d"
-                     "0irs8a2sb8md3j8gdsjhfdnqj67w8szxpsy9pmqhcajd1qr6b7wm"))
+     (version version)
+     (source source)
      (build-system node-lock-build-system)
      (arguments
       (list
@@ -110,3 +108,16 @@
      (description "This xterm.js add-on decodes images displayed in omher terminals.")
      (home-page "https://xtermjs.org/")
      (license license:expat))))
+
+(define-public xterm-addon-image
+  (make-xterm-addon-image "0.10.0-beta.333"
+    (github-source "xtermjs/xterm.js" "c9cc4785d24c9fad658627d5a458350d0baf3f1d"
+                     "0irs8a2sb8md3j8gdsjhfdnqj67w8szxpsy9pmqhcajd1qr6b7wm")))
+
+(define-public xterm-addon-image-331
+  (make-xterm-addon-image "0.10.0-beta.331"
+    (origin
+      (method url-fetch)
+      (uri "https://codeload.github.com/xtermjs/xterm.js/tar.gz/08829c7eb6279dda2a9e86df901353a1a89858ca")
+      (file-name "xterm-08829c7.tar.gz")
+      (sha256 (base32 "1qir1pgvl3nbs52lswbjzz90pazgl6lkax1xa1kgbwg1n1jvama1")))))

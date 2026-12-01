@@ -237,6 +237,15 @@
    #:directory koffi-linux-x64-3.3.6
    #:built-files (list (file-append koffi-linux-x64-3.3.6 "/linux_x64/koffi.node"))))
 
+(define-public npm-undici-7.24.8
+  (list (file-append undici-source-archive "/undici-7.24.8.tgz")))
+
+(define-public npm-xterm+addon-image-0.10.0-beta.331
+  (pack-npm-archive
+   #:archive-name "addon-image-0.10.0-beta.331.tgz"
+   #:directory xterm-addon-image-331
+   #:built-files (list (file-append xterm-addon-image-331 "/lib/addon-image.mjs"))))
+
 (define-public npm-xterm+addon-image-0.10.0-beta.333
   (pack-npm-archive
    #:archive-name "addon-image-0.10.0-beta.333.tgz"
@@ -250,14 +259,23 @@
    #:built-files (list (file-append yoga-wasm
                                    "/npm/dist/binaries/yoga-wasm-base64-esm.js"))))
 
-(define-public npm-esbuild+linux-x64-0.28.1
+(define (esbuild-linux-archive package version)
   (pack-npm-archive
-   #:archive-name "linux-x64-0.28.1.tgz"
-   #:source (origin (inherit (package-source esbuild-0.28.1)) (snippet #f))
+   #:archive-name (string-append "linux-x64-" version ".tgz")
+   #:source (origin (inherit (package-source package)) (snippet #f))
    #:source-directory "npm/@esbuild/linux-x64"
    #:source-files '("package.json" "README.md")
-   #:files (list (archive-file #:source (file-append esbuild-0.28.1 "/bin/esbuild")
+   #:files (list (archive-file #:source (file-append package "/bin/esbuild")
                                #:destination "bin/esbuild"))))
+
+(define-public npm-esbuild+linux-x64-0.25.12
+  (esbuild-linux-archive esbuild-0.25.12 "0.25.12"))
+
+(define-public npm-esbuild+linux-x64-0.27.3
+  (esbuild-linux-archive esbuild-0.27.3 "0.27.3"))
+
+(define-public npm-esbuild+linux-x64-0.28.1
+  (esbuild-linux-archive esbuild-0.28.1 "0.28.1"))
 
 (define-public npm-rolldown+binding-linux-x64-gnu-1.2.13
   (pack-npm-archive #:producer rolldown-native-1.2.13
@@ -293,6 +311,13 @@
                     #:native-entry "tailwindcss-oxide.linux-x64-gnu.node"
                     #:engine ">= 20"
                     #:license "MIT"))
+
+(define-public npm-lightningcss-linux-x64-gnu-1.30.1
+  (pack-npm-archive #:producer lightningcss-native-1.30
+                    #:npm-name "lightningcss-linux-x64-gnu"
+                    #:native-entry "lightningcss.linux-x64-gnu.node"
+                    #:engine ">= 12.0.0"
+                    #:license "MPL-2.0"))
 
 (define-public npm-lightningcss-linux-x64-gnu-1.32.0
   (pack-npm-archive #:producer lightningcss-native-1.32
