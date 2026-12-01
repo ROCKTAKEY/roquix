@@ -140,7 +140,9 @@ async function main() {
     await rewrite(doc.packages, false)
     await rewrite(doc.dependencies, true)
     await replaceWorkspaceJson(lock, doc)
-    if (!Object.keys(lockedTags).length) return
+    // npm also consults registry manifests to reconcile workspace overrides.
+    const root = JSON.parse(await fs.readFile('package.json', 'utf8'))
+    if (!Object.keys(lockedTags).length && !(root.workspaces && root.overrides)) return
   }
   if (kind === 'pnpm' && lock) {
     if (!pnpmLock) throw new Error('No workspace lock in ' + lock)
