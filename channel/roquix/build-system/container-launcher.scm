@@ -31,7 +31,6 @@
 
 (define* (lower name
                 #:key payload (payload-output "out") executable (additional-executables '())
-                native-messaging-connector
                 (preserve-environment '()) (set-environment '())
                 (share '()) (expose '())
                 (network? #f) (emulate-fhs? #f) (no-cwd? #t)
@@ -203,18 +202,6 @@
                      (error "payload executable does not exist" payload command))
                    (symlink launcher (string-append bin "/" command)))
                  '#$commands (list #$@launchers))
-                (when #$native-messaging-connector
-                  (for-each
-                   (lambda (manifest)
-                     (let ((target (string-append out (substring manifest
-                                                               (string-length payload)))))
-                       (mkdir-p (dirname target))
-                       (copy-file manifest target)
-                       (substitute* target
-                         (((string-append "/usr/libexec/" #$native-messaging-connector))
-                          (string-append bin "/" #$native-messaging-connector)))))
-                   (filter (lambda (file) (string-contains file "/native-messaging-hosts/"))
-                           (find-files payload "\\.json$"))))
                 (install-desktop-metadata payload out #$executable)))))
     ((build-system-lower trivial-build-system)
      name
