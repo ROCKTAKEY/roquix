@@ -10,6 +10,7 @@
   #:use-module ((roquix packages rust-crates)
                 #:select ())
   #:use-module (guix build-system cargo)
+  #:use-module (roquix build-system cargo-wasm-bindgen)
   #:use-module (roquix build-system node)
   #:use-module (roquix packages wasm)
   #:use-module (roquix packages wasm-module)
@@ -342,11 +343,11 @@ from C sources for use by Marp's proxy auto-configuration resolver.")
          (file-name (string-append name "-" version ".tar.gz"))
          (sha256
           (base32 "0xsxi42fnl25pbrry9klc9wsnq7izprlqf6prci9ac82fcxw8y6v"))))
-      (build-system cargo-build-system)
+      (build-system cargo-wasm-bindgen-build-system)
       (arguments
        (list
-        #:rust rust-1.95
-        #:install-source? #f
+        #:wasm-modules modules
+        #:wasm-target "web"
         #:phases
         (with-extensions (list guile-json-4)
           (with-imported-modules
@@ -361,30 +362,11 @@ from C sources for use by Marp's proxy auto-configuration resolver.")
                                    "crates/xlsx-render/src/geometry.rs")
                       (("([a-z]+)\\.isolate_lowest_one\\(\\)" _ value)
                        (string-append "(" value " & " value ".wrapping_neg())")))))
-                (replace 'build
+                (add-before 'build 'disable-lto
                   (lambda _
                     ;; Whole-program LTO exhausts memory when linking the DOCX editor.
-                    (setenv "CARGO_PROFILE_RELEASE_LTO" "false")
-                    (setenv "CARGO_BUILD_JOBS" (number->string (parallel-job-count)))
-                    (setenv "RUSTFLAGS"
-                            (string-append "--sysroot="
-                                           #$rust-wasm-sysroot-1.95 " -C linker="
-                                           #$(file-append lld-22 "/bin/wasm-ld")))
-                    #$@(map (lambda (module)
-                              #~(invoke "cargo"
-                                        "build"
-                                        "--offline"
-                                        "--release"
-                                        "--target"
-                                        "wasm32-unknown-unknown"
-                                        "--package"
-                                        #$(wasm-module-crate module)
-                                        #$@(if (null? (wasm-module-features module))
-                                               '()
-                                               (list "--features"
-                                                     (string-join (wasm-module-features module) ",")))))
-                            modules)))
-                (replace 'install
+                    (setenv "CARGO_PROFILE_RELEASE_LTO" "false")))
+                (add-before 'install 'copy-typescript-sources
                   (lambda* (#:key outputs #:allow-other-keys)
                     (let ((out (assoc-ref outputs "out")))
                       (for-each (lambda (package)
@@ -393,22 +375,7 @@ from C sources for use by Marp's proxy auto-configuration resolver.")
                                    (string-append out "/" package))
                                   (copy-recursively
                                    "shared" (string-append out "/" package "/shared")))
-                                '("docx" "pptx" "xlsx"))
-                      #$@(map (lambda (module)
-                                #~(let ((destination
-                                         (string-append out "/" #$(wasm-module-destination module))))
-                                    (mkdir-p destination)
-                                    (invoke "wasm-bindgen"
-                                            "--target"
-                                            "web"
-                                            "--out-dir"
-                                            destination
-                                            "--out-name"
-                                            #$(wasm-module-stem module)
-                                            #$(string-append
-                                               "target/wasm32-unknown-unknown/release/"
-                                               (wasm-module-stem module) ".wasm"))))
-                              modules))))
+                                '("docx" "pptx" "xlsx")))))
                 (add-after 'install 'stage-npm-directories
                   (lambda _
                     (for-each
