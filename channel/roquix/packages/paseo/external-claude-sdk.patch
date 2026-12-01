@@ -1,0 +1,61 @@
+--- a/packages/server/src/server/agent/providers/claude/query.ts
++++ b/packages/server/src/server/agent/providers/claude/query.ts
+@@ -1,5 +1,6 @@
+ import { type ChildProcess, type ChildProcessWithoutNullStreams } from "node:child_process";
+-import { query, type Options, type Query, type SpawnOptions } from "@anthropic-ai/claude-agent-sdk";
++import { loadClaudeSdk } from "./sdk.js";
++import { type query, type Options, type Query, type SpawnOptions } from "@anthropic-ai/claude-agent-sdk";
+ 
+ import {
+   createProviderEnvSpec,
+@@ -139,7 +140,7 @@
+ }
+ 
+ export function claudeQuery(input: ClaudeQueryInput, context: ClaudeQueryContext = {}): Query {
+-  const launchQuery = context.queryFactory ?? query;
++  const launchQuery = context.queryFactory ?? loadClaudeSdk().query;
+   return launchQuery({
+     ...input,
+     options: applyRuntimeSettingsToClaudeOptions(input.options, context),
+--- a/packages/server/src/server/agent/providers/claude/rewind.ts
++++ b/packages/server/src/server/agent/providers/claude/rewind.ts
+@@ -2,8 +2,8 @@
+ import { appendFile, readFile } from "node:fs/promises";
+ import path from "node:path";
+ import { createInterface } from "node:readline";
++import { loadClaudeSdk } from "./sdk.js";
+ import {
+-  forkSession as claudeForkSession,
+   type Query,
+   type SessionStore,
+   type SessionStoreEntry,
+@@ -21,7 +21,7 @@
+ // transcript's folder reads the session where Claude Code wrote it and writes the fork beside it.
+ export const realClaudeRewindSdk: ClaudeRewindSdk = {
+   forkSession: (sessionId, options) =>
+-    claudeForkSession(sessionId, {
++    loadClaudeSdk().forkSession(sessionId, {
+       upToMessageId: options.upToMessageId,
+       sessionStore: projectFolderSessionStore(path.dirname(options.transcriptPath)),
+     }),
+--- /dev/null
++++ b/packages/server/src/server/agent/providers/claude/sdk.ts
+@@ -0,0 +1,18 @@
++import { createRequire } from "node:module";
++
++const require = createRequire(import.meta.url);
++
++// The SDK uses separate distribution terms. Resolve a user-installed copy
++// when a Claude session needs it, including modules supplied via NODE_PATH.
++export function loadClaudeSdk(): typeof import("@anthropic-ai/claude-agent-sdk") {
++  let entry: string;
++  try {
++    entry = require.resolve("@anthropic-ai/claude-agent-sdk");
++  } catch (error) {
++    throw new Error(
++      "Claude support requires @anthropic-ai/claude-agent-sdk. Add its node_modules directory to NODE_PATH before starting Paseo.",
++      { cause: error },
++    );
++  }
++  return require(entry);
++}
