@@ -63,9 +63,7 @@
                                  (string-append #$output "/lib")))))))
     (native-inputs
      `(("zig" ,zig-0.17)
-       ,@(map (lambda (entry)
-                (list (car entry) (apply archive (cdr entry))))
-              %zig-packages)))
+       ,@%zig-packages))
     (home-page "https://ghostty.org/")
     (synopsis "Ghostty terminal emulation library for Rune")
     (description "This static library provides the terminal emulator used by OpenCode Rune.")
@@ -95,6 +93,4 @@
                   (lambda (port) (display "1.3.2-dev+ab0b9da" port)))))))))
     (native-inputs
      `(("zig" ,zig-0.16)
-       ,@(map (lambda (entry)
-                (list (car entry) (apply archive (cdr entry))))
-              %pty-zig-packages)))))
+       ,@%pty-zig-packages))))
