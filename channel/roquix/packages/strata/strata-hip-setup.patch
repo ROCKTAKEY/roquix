@@ -50,7 +50,7 @@
  
  
  NVFP4_LOCAL_REQUIREMENTS = ROOT / "requirements-nvfp4-local.txt"
-@@ -5417,63 +5398,8 @@
+@@ -5782,63 +5782,8 @@
  
  
  def build_engine_hip(gpu, llama, vision="none") -> Path:
@@ -98,7 +98,7 @@
 -                 f"-DCMAKE_HIP_COMPILER={rocm_clang(root)}", f"-DCMAKE_HIP_COMPILER_ROCM_ROOT={root}",
 -                 "-DCMAKE_PREFIX_PATH=" + ";".join([str(root), *libs]),
 -                 f"-DCMAKE_HIP_FLAGS=-isystem {root}/include --rocm-path={root} --rocm-device-lib-path={bitcode}",
--                 *ggml_defs(llama), *isa_floor_defs(floor, ROOT / "build-hip", meta)], None, "")
+-                 *isa_floor_defs(floor, ROOT / "build-hip", meta)], None, "")
 -    if stale_binary(ROOT / "build-hip" / EXE):            # #2054: no stamp for a binary of another version
 -        fail(f"the engine build finished without a new engine ({EXE} is version "
 -             f"{binary_engine_version(ROOT / 'build-hip' / EXE)}, this source is {source_version()}): "

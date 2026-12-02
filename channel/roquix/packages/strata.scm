@@ -5,6 +5,7 @@
   #:use-module ((guix licenses) #:prefix license:)
   #:use-module (guix packages)
   #:use-module (gnu packages bash)
+  #:use-module (gnu packages check)
   #:use-module (gnu packages llvm)
   #:use-module (gnu packages linux)
   #:use-module (gnu packages nss)
@@ -18,7 +19,7 @@
   #:use-module (srfi srfi-13))
 
 (define %strata-commit
-  "4560d03793482ef367294cfbd86a4df8d5679e72")
+  "70ac2f24647cbd6c645de9e8916ea30435aa9f86")
 
 (define (strata-resource-path name)
   (canonicalize-path
@@ -44,7 +45,7 @@
 (define-public strata-hip
   (package
     (name "strata-hip")
-    (version "0.2.23")
+    (version "0.2.24")
     (source
      (origin
        (method url-fetch)
@@ -53,7 +54,7 @@
              %strata-commit))
        (file-name (string-append "strata-" version ".tar.gz"))
        (sha256
-        (base32 "17wdi0axkmqixrdrd405ykl7qns0v7alfxjrsh2f8x3gz5qbr3r1"))
+        (base32 "1aid8627hl4zh1wx4fa4aqc4pj8gk5k248af6m5dnxjfsw82mx3l"))
        (patches (list (strata-resource-path "strata-hip-setup.patch")
                       (strata-resource-path "strata-parser-timing.patch")
                       (strata-resource-path "strata-server-tests.patch")
@@ -141,6 +142,7 @@
                            "import setup,unittest; setup.EXE='strata.exe'; "
                            "unittest.main(module='tools.test_setup_amd')"))
                   (invoke "python3" "tools/test_setup_choices.py")
+                  (invoke "python3" "-m" "pytest" "-q" "serve/test_hy4_flash.py")
                   (invoke "python3"
                           "-m"
                           "unittest"
@@ -187,7 +189,7 @@
                          "'vision':'none', 'lib_dirs':sys.argv[4:]},"
                          "open(sys.argv[1], 'w'))")
                         (string-append engine "/BUILD.json")
-                        "0.1.70"
+                        "0.1.72"
                         #$(string-join %strata-hip-architectures ";")
                         #$(file-append rocm-hip-runtime "/lib")
                         #$(file-append hipblas "/lib")
@@ -218,6 +220,7 @@
                             ("strata-server" "serve/server.py"
                              "--engine strata")))))))))
     (native-inputs (list (list "pkg-config" pkg-config)
+                         (list "python-pytest" python-pytest)
                          (list "rocm-toolchain" rocm-toolchain)
                          (list "setup-tests"
                                (local-file (strata-resource-path
