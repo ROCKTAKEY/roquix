@@ -325,3 +325,62 @@ with the matching generated codec bindings.")
        (copy-file "result/openjpeg/openjpeg.js" "check-openjpeg.mjs")
        (invoke "node" "--input-type=module" "-e"
                "import init from './check-openjpeg.mjs'; if (typeof init().decode(new Uint8Array(), false) !== 'string') process.exit(1)"))))
+
+(define-public pdfjs-quickjs-wasm-4.2
+  (pdfjs-codec
+   "quickjs"
+   (github-snapshot "mozilla/pdf.js.quickjs"
+                    "3ca8f480cd32240378d5e53b759c5e14b76a3549"
+                    "0pfp3scgl2ljvnpjz3nvb79nn9fkdqsvvfin6a2rnqjhpskxz19i")
+   (github-snapshot "bellard/quickjs"
+                    "3f81070e573e3592728dbbbd04c84c498b20d6dc"
+                    "0zs0fihkvnzg9k6gqsiial54l01mh20v9bgp9hrbi99iamnlwq6l")
+   "QUICKJS"
+   #:license license:expat
+   #:prepare
+   #~(lambda _
+       (copy-file "core/LICENSE" "LICENSE")
+       (for-each unsetenv '("CPATH" "C_INCLUDE_PATH" "CPLUS_INCLUDE_PATH" "LIBRARY_PATH"))
+       (setenv "PATH" (string-append #$(@ (gnu packages python) python) "/bin:" (getenv "PATH")))
+       (substitute* "compile.sh"
+         (("AGGRESSIVE_VARIABLE_ELIMINATION=1") "ASSERTIONS=0")
+         (("USE_ES6_IMPORT_META=0") "USE_ES6_IMPORT_META=1")
+         (("--closure 1") "--closure 0")))
+   #:check
+   #~(lambda _
+       (copy-file "result/quickjs/quickjs-eval.js" "check.mjs")
+       (invoke "node" "--input-type=module" "-e"
+               "import init from './check.mjs'; if(typeof (await init())._init !== 'function') process.exit(1)"))))
+
+(define-public pdfjs-dist-4.2
+  (package
+    (inherit pdfjs-wasm)
+    (name "pdfjs-dist")
+    (version "4.2.67")
+    (source (github-snapshot "mozilla/pdf.js" "49b388101a53f1ff81390fab8336d02acf06a582"
+                             "1pm4n7zngswvpix2phcl5hds692bmf69n2bxp25h106lkx3biiq7"))
+    (arguments
+     (list #:phases
+           #~(modify-phases %standard-phases
+               (delete 'bootstrap)
+               (add-before 'install-node-inputs 'normalize-registry
+                 (lambda _
+                   (substitute* "package-lock.json"
+                     (("http://registry.npmjs.org/") "https://registry.npmjs.org/"))))
+               (replace 'build
+                 (lambda _
+                   (setenv "PATH" (string-append (getcwd) "/node_modules/.bin:" (getenv "PATH")))
+                   (copy-file #$(file-append pdfjs-openjpeg-wasm-4.2 "/openjpeg.js")
+                              "external/openjpeg/openjpeg.js")
+                   (copy-file #$(file-append pdfjs-quickjs-wasm-4.2 "/quickjs-eval.js")
+                              "external/quickjs/quickjs-eval.js")
+                   (substitute* "gulpfile.mjs"
+                     (("let buildNumber = 0;") "let buildNumber = 67;")
+                     (("let buildCommit = \"\";") "let buildCommit = '49b388101';")
+                     (("safeSpawnSync.*git.*clone.*DIST_REPO_URL.*") ""))
+                   (invoke "node" "node_modules/gulp/bin/gulp.js" "dist-pre")))
+               (replace 'check
+                 (lambda _
+                   (invoke "node" "--check" "build/dist/legacy/build/pdf.worker.mjs")))
+               (replace 'install (lambda _ (copy-recursively "build/dist" #$output))))))
+    (native-inputs (node-inputs 'pdfjs-4-2))))

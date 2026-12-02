@@ -550,3 +550,11 @@
    #:source-files '("package.json" "README.md")
    #:files (list (archive-file #:source (file-append logseq-swc-bindings "/lib/swc.linux-x64-gnu.node")
                                #:destination "swc.linux-x64-gnu.node"))))
+
+(define-public npm-excalidraw+excalidraw-0.16.1
+  (pack-npm-archive #:npm-name "@excalidraw/excalidraw" #:version "0.16.1"
+                    #:directory (@ (roquix packages excalidraw) excalidraw-library)))
+
+(define-public npm-pdfjs-dist-4.2.67
+  (pack-npm-archive #:npm-name "pdfjs-dist" #:version "4.2.67"
+                    #:directory pdfjs-dist-4.2))
