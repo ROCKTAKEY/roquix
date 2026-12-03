@@ -402,7 +402,7 @@ interface that is loosly modeled on the iproute2 cli.")
 (define-public go-gvisor-dev-gvisor-for-tailscale
   (package
     (inherit go-gvisor-dev-gvisor)
-    (version "0.0.0-20260915211658-a6f909f08a72")
+    (version "0.0.0-20261117040555-0303b2605d5e")
     (source
      (origin
        (method git-fetch)
@@ -411,7 +411,7 @@ interface that is loosly modeled on the iproute2 cli.")
              (commit (go-version->git-ref version))))
        (file-name (git-file-name "go-gvisor-dev-gvisor" version))
        (sha256
-        (base32 "0yj7c3jk8infwy730lyxd7c0370zl6fdcp3fjj868aww69mgx3g7"))))
+        (base32 "1zf552j88zfdqx93bybxdlakn45zdz7lfan9rn59r0p9qpr7f285"))))
     (arguments
      (substitute-keyword-arguments (package-arguments go-gvisor-dev-gvisor)
        ;; The generated Go module omits examples and some directories present
@@ -430,7 +430,7 @@ interface that is loosly modeled on the iproute2 cli.")
 (define-public go-github-com-tailscale-wireguard-go
   (package
     (name "go-github-com-tailscale-wireguard-go")
-    (version "0.0.0-20261106233718-9e0ab45c16ca")
+    (version "0.0.0-20261121000637-a8c4fbf26d6c")
     (source
      (origin
        (method git-fetch)
@@ -439,7 +439,7 @@ interface that is loosly modeled on the iproute2 cli.")
              (commit (go-version->git-ref version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0xbswh23bz1c0c5c8k1fwkw2sf4rr29ygbj2l8534cr5dkniawa2"))))
+        (base32 "1yhlgmpjqzfzgc285h2dj7yzfj4xd1nk0yrn7y8184rzqnvhdil5"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -743,7 +743,7 @@ Instance Metadata Service.")
 (define-public go-tailscale-com
   (package
     (name "go-tailscale-com")
-    (version "1.104.7")
+    (version "1.106.3")
     (source
      (origin
        (method git-fetch)
@@ -752,7 +752,7 @@ Instance Metadata Service.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0zzfypfpmaibvfjgjgh8fbrim83acyp6pzswwl2qdq2qcsjrkc79"))))
+        (base32 "1z6vkw647dq1vj90z18wyymp3hbixy4rvy1jvcr8wr3yvb6lxly5"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -784,7 +784,6 @@ Instance Metadata Service.")
                              go-github-com-google-nftables
                              go-github-com-hdevalence-ed25519consensus
                              go-github-com-huin-goupnp
-                             go-github-com-illarion-gonotify-v3
                              go-github-com-insomniacslk-dhcp
                              go-github-com-jellydator-ttlcache-v3
                              go-github-com-jsimonetti-rtnetlink
