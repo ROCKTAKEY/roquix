@@ -19,7 +19,7 @@
 +        return str(eng / family.EXE)
      if SHAPE_ENGINE.get("shape"):
          from strata_control import shape_engine
-         return shape_engine.reference(SHAPE_ENGINE["shape"])
+         if SHAPE_ENGINE.get("program"):               # a component with two programs (strata-q4-lite): the one this model's source runs on
 @@ -9170,6 +9178,13 @@
  def engine_step(a, gpu, hip, amd, cuda_tk, vision):
      """Step 4: llama.cpp's sources and the engine (ready-made, or compiled here).  Returns (llama, engine folder, its
