@@ -7,7 +7,7 @@
   #:use-module ((guix licenses) #:prefix license:)
   #:use-module (guix packages)
   #:use-module (guix utils)
-  #:use-module (roquix packages ghostty-zig-inputs)
+  #:use-module (roquix packages zig-packages)
   #:use-module (roquix packages zig-bootstrap))
 
 (define (archive url digest)
@@ -19,7 +19,7 @@
    "https://tip.files.ghostty.org/83fb95624b0439ee660c2679b43b38c8b63769cd/libghostty-vt-source.tar.gz"
    "ed57ae9b95581c88f2614e976c1d3f146c02d443a3c26139200eb9de6e645eb4"))
 
-(define (fetch-zig-sources . sources)
+(define (fetch-zig-sources package)
   #~(lambda _
       (setenv "HOME" (getcwd))
       ;; --save populates zig-pkg. Use a disposable copy of the
@@ -32,7 +32,7 @@
                     (symlink source "input.tar.gz")
                     (invoke "zig" "fetch" "--save=guix_input" "./input.tar.gz")
                     (delete-file "input.tar.gz"))
-                  (list #$@sources)))))
+                  (list #$@(lookup-zig-inputs package))))))
 
 (define-public opencode-rune-ghostty-vt
   (package
@@ -45,13 +45,7 @@
      (list #:tests? #f
            #:phases
            #~(modify-phases %standard-phases
-               (replace 'configure #$(fetch-zig-sources
-                        translate-c-e344433bcce1-source
-                        uucode-f37c4071a217-source
-                        aro-423d54bb68d0-source
-                        pixels-55e83b16d091-source
-                        highway-87d4f8893ef4-source
-                        wuffs-17877d346f79-source))
+               (replace 'configure #$(fetch-zig-sources 'opencode-rune-ghostty-vt))
                (replace 'build
                  (lambda _
                    (use-modules (ice-9 rdelim))
@@ -89,13 +83,7 @@
      (substitute-keyword-arguments (package-arguments opencode-rune-ghostty-vt)
        ((#:phases phases)
         #~(modify-phases #$phases
-            (replace 'configure #$(fetch-zig-sources
-                        translate-c-4fd2a2b21dbc-source
-                        uucode-7e76fc7fab1e-source
-                        aro-aa54487bd727-source
-                        pixels-55e83b16d091-source
-                        highway-87d4f8893ef4-source
-                        wuffs-9e4cd20abe96-source))
+            (replace 'configure #$(fetch-zig-sources 'opencode-pty-ghostty-vt))
             (add-after 'unpack 'select-static-vt-target
               (lambda _
                 (copy-file #$(local-file (search-path %load-path

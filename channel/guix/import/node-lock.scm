@@ -1,5 +1,7 @@
 (define-module (guix import node-lock)
   #:use-module (roquix build node-lock)
+  #:use-module (roquix npm-archive)
+  #:use-module (roquix import npm-archive)
   #:use-module (roquix packages node-source-exclusions)
   #:use-module (guix gexp)
   #:use-module (guix base64)
@@ -14,15 +16,6 @@
   #:use-module (srfi srfi-1)
   #:use-module (web uri)
   #:export (node-lock->expressions insert-node-inputs!))
-
-(define (registry-parts url)
-  (match (string-split url #\/)
-    (("https:" "" "registry.npmjs.org" parts ... "-" archive)
-     (let ((prefix (string-append (last parts) "-")))
-       (and (string-prefix? prefix archive) (string-suffix? ".tgz" archive)
-            (list (string-join parts "/")
-                  (substring archive (string-length prefix) (- (string-length archive) 4))))))
-    (_ #f)))
 
 (define (archive-expression original integrity)
   (let* ((git (string-match "^git\\+ssh://git@github\\.com/(.+)\\.git#([0-9a-f]{40})$" original))
@@ -47,7 +40,7 @@
        (else (error "missing or unsupported archive integrity" url))))
     (unless (string-prefix? "https://" url) (error "unsupported archive URL" url))
     (let ((digest (strong-hash)))
-      (cond ((registry-parts original) => (lambda (parts) `(npm-source ,@parts ,digest)))
+      (cond ((npm-registry-parts original) => (lambda (parts) `(npm-source ,@parts ,digest)))
             (git `(node-source ,original ,digest ,url))
             (else `(node-source ,url ,digest))))))
 
@@ -109,9 +102,19 @@
 
 (define (symbol<? a b) (string<? (symbol->string a) (symbol->string b)))
 
-(define (catalog-forms file group sources)
+(define (catalog-forms file group sources register)
   (let ((by-name (make-hash-table)) (by-form (make-hash-table))
         (common-recipes (archive-recipes)) (groups '()) (legacy-recipes? #f) (live (make-hash-table)))
+    (define (canonical form)
+      (match form
+        (('npm-source package version options ...)
+         (if register
+             (let* ((explicit? (and (pair? options) (string? (car options))))
+                    (digest (register package version (and explicit? (car options)))))
+               `(npm-source ,package ,version ,digest
+                            ,@(if explicit? (cdr options) options)))
+             form))
+        (_ form)))
     (define (register! name form)
       (hash-set! by-form
                  (match form
@@ -147,7 +150,8 @@
           `(define ,name
              ,(match form
                 (('npm-source package version digest options ...)
-                 (append (list 'npm-source package version digest)
+                 (append (list 'npm-source package version)
+                         (if register '() (list digest))
                          (if (assq name %node-source-exclusions)
                              (list #:exclude `(assq-ref %node-source-exclusions ',name))
                              '())))
@@ -183,7 +187,7 @@
               (('define name ('with-node-files base recipe))
                (register! name `(with-node-archive ,base ,recipe))
                (loop))
-              (('define name form) (register! name form) (loop))
+              (('define name form) (register! name (canonical form)) (loop))
               (('define-node-inputs 'lookup-node-inputs entries ...)
                (unless (eof-object? (read port)) (error "unexpected data after input map"))
                (set! groups (alist-delete group entries)))
@@ -193,7 +197,7 @@
                           ((key '=> ('list names ...)) (group-form key names)))
                         groups)))
     (when sources
-      (set! groups (cons (group-form group (sort (map intern! sources) symbol<?)) groups)))
+      (set! groups (cons (group-form group (sort (map (lambda (form) (intern! (canonical form))) sources) symbol<?)) groups)))
     (set! groups
           (map (match-lambda
                  ((key '=> ('list entries ...))
@@ -219,11 +223,12 @@
                ,@(sort groups (lambda (a b) (symbol<? (car a) (car b))))))))
 
 (define (insert-node-inputs! file group sources)
-  (define (generate)
-    (call-with-values (lambda () (catalog-forms file (string->symbol group) sources))
+  (define (generate register save)
+    (call-with-values (lambda () (catalog-forms file (string->symbol group) sources register))
       (lambda (definitions lookup)
         (if file
             (begin
+              (save)
               (with-atomic-file-output file
                 (lambda (port)
                   (chmod port #o644)
@@ -238,7 +243,5 @@
             definitions))))
   (unless (string-match "^[a-z][a-z0-9-]*$" group) (error "invalid group" group))
   (if file
-      (let ((directory (open (dirname file) O_RDONLY)))
-        (dynamic-wind (lambda () (flock directory LOCK_EX)) generate
-                      (lambda () (close-port directory))))
-      (generate)))
+      (with-npm-archive-catalog file generate)
+      (generate #f (lambda () #t))))

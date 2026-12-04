@@ -128,6 +128,19 @@
     (lambda ()
       (delete-file template))))
 
+(let ((file (temporary-file)))
+  (dynamic-wind
+    (const #t)
+    (lambda ()
+      (update-bun-lock-inputs! file '(define %app-1 (list)) #:group 'app)
+      (update-bun-lock-inputs! file '(define %app-2 (list)) #:group 'app)
+      (update-bun-lock-inputs! file '(define %other (list)))
+      (test-equal "reimport moves the stable key and preserves it on unrelated imports"
+        '((app => %app-2))
+        (filter (lambda (entry) (eq? 'app (car entry)))
+                (extract-bun-lock-inputs file))))
+    (lambda () (delete-file file))))
+
 (let ((runner (test-runner-current)))
   (test-end "bun-importer")
   (exit (if (zero? (test-runner-fail-count runner)) 0 1)))

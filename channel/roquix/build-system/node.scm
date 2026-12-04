@@ -5,7 +5,8 @@
   #:use-module (gnu packages guile)
   #:use-module (gnu packages gnupg)
   #:use-module (gnu packages node)
-  #:use-module (guix base64)
+  #:use-module ((roquix build-system bun) #:select (bun-node-modules-from-layout))
+  #:use-module (roquix npm-archive)
   #:use-module (guix build-system)
   #:use-module (guix build-system node)
   #:use-module (guix utils)
@@ -23,16 +24,7 @@
 ;; Guix verifies the archive using the imported digest. Git dependencies can
 ;; have a different URL for the source archive.
 (define* (node-source locked-url sri #:optional (url locked-url) #:key (exclude '()))
-  (let* ((separator (string-index sri #\-))
-         (digest (base64-decode (substring sri (+ separator 1))))
-         (source (origin
-                   (method url-fetch)
-                   (uri url)
-                   (file-name (and (not (string-suffix? ".tgz" url))
-                                   (string-append (basename url) ".tgz")))
-                   (hash (match (substring sri 0 separator)
-                           ("sha512" (content-hash digest sha512))
-                           ("sha256" (content-hash digest sha256)))))))
+  (let ((source (url-archive url sri)))
     (list locked-url sri
           (computed-file
            (string-append (basename url) "-source.tgz")
@@ -65,9 +57,8 @@
                  (invoke "tar" "--sort=name" "--mtime=@1" "--owner=0" "--group=0"
                          "--numeric-owner" "-czf" #$output "package")))))))
 
-(define* (npm-source name version sri #:key (exclude '()))
-  (let ((url (string-append "https://registry.npmjs.org/" name "/-/"
-                            (basename name) "-" version ".tgz")))
+(define* (npm-source name version #:optional (sri (npm-archive-integrity name version)) #:key (exclude '()))
+  (let ((url (npm-archive-url name version)))
     (node-source url sri url #:exclude exclude)))
 
 (define-syntax with-node-archive
@@ -122,7 +113,27 @@
             (let ((digests (hashv-ref by-size (stat:size (stat file)))))
               (and digests (member ((@ (gcrypt hash) file-sha256) file) digests))))))))
 
-(define* (node-inputs group #:key (overrides '()) (module '(roquix packages node-packages))
+(define* (bun-lock-inputs group #:key lockfile
+                         (module '(roquix packages bun-lock-inputs)))
+  (let* ((lookup (module-ref (resolve-interface module) 'lookup-bun-lock-inputs))
+         (packages (or (lookup group) (error "missing Bun lock inputs" group lockfile)))
+         (name (string-append "node-modules-" (string-trim (symbol->string group) #\%))))
+    (list (list "node_modules" (bun-node-modules-from-layout packages #:name name)))))
+
+(define* (node-inputs group #:key lockfile module #:allow-other-keys #:rest options)
+  "Select the installer registered for GROUP. An explicit lockfile or custom
+catalog can disambiguate groups that share a name."
+  (define (bun-group?)
+    (let ((bun ((@ (roquix packages bun-lock-inputs) lookup-bun-lock-inputs) group)))
+      (when (and bun ((@ (roquix packages node-packages) lookup-node-inputs) group))
+        (error "ambiguous dependency group; specify its lockfile" group))
+      bun))
+  (if (or (member lockfile '("bun.lock" "bun.lockb"))
+          (and (not lockfile) (not module) (bun-group?)))
+      (apply bun-lock-inputs group options)
+      (apply node-workspace-inputs group options)))
+
+(define* (node-workspace-inputs group #:key (overrides '()) (module '(roquix packages node-packages))
                       (label "node-install") (directory ".") (command #~'())
                       (manager #~'()) (workspaces '()) (install-flags #~'()) lockfile omit-dev? resolve?)
   "Return native inputs for installing GROUP with the workspace's package manager.

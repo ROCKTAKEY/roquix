@@ -16,15 +16,17 @@
 (let ((entries (extract-bun-lock-inputs generated-file)))
   (test-equal "all lock snapshots use one importer-managed table"
               30
-              (length entries))
+              (count (lambda (entry) (eq? (car entry) (caddr entry))) entries))
   (test-assert "Bun package lock snapshot is registered"
                (assoc '%bun-1.0.30-bun-error-npm-inputs entries))
+  (test-equal "stable OpenCode key selects its snapshot"
+              '(opencode => %opencode-2.3.2-npm-inputs) (assoc 'opencode entries))
   (test-assert "OpenCode lock snapshot is registered"
                (assoc '%opencode-2.3.2-npm-inputs entries)))
 
 (let ((source (call-with-input-file generated-file get-string-all)))
-  (test-assert "imported HTTP origins use SHA-256"
-               (string-contains source "(sha256 (base32"))
+  (test-assert "registry archives use the shared catalog"
+               (string-contains source "(source (npm-archive "))
   (test-assert "lockfile integrity hashes are not retained"
                (not (string-contains source "(content-hash")))
   (test-assert "all importer hash requests are resolved"

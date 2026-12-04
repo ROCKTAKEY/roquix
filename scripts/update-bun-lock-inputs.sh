@@ -19,8 +19,12 @@ import_lock()
     project=$3
     lock="$source/$relative_lock"
 
+    group=${4:-}
     set -- guix repl -L "$channel" -- "$repository/scripts/import-bun.scm" \
         "--insert=$output" "$lock"
+    if test -n "$group"; then
+        set -- "$@" "--group=$group"
+    fi
     if test "${relative_lock##*.}" = lockb; then
         set -- "$@" "--source=$source"
     fi
@@ -78,7 +82,7 @@ for target in "$@"; do
         opencode)
             opencode_source=$(source_origin roquix\ packages\ opencode \
                                            %opencode-source)
-            import_lock "$opencode_source" bun.lock .
+            import_lock "$opencode_source" bun.lock . opencode
             ;;
         *)
             echo "unknown Bun lock input target: $target" >&2

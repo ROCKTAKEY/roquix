@@ -1,5 +1,5 @@
 (define-module (roquix packages opencode)
-  #:use-module (roquix packages opencode-npm-inputs)
+  #:use-module ((roquix build-system node) #:select (node-inputs))
   #:use-module (roquix packages opencode-native)
   #:use-module ((roquix packages node-xyz) #:select (node-ffi-rs-native))
   #:use-module ((roquix packages wasm) #:select (photon-wasm pierre-highlights-wasm))
@@ -28,11 +28,6 @@
     (file-name (git-file-name "opencode" %opencode-version))
     (sha256 (base32 "1av092bdf7ri56ridpv6nzxxbhgs40p8nc7ajb6r6a1l9l7lniy8"))))
 
-(define %opencode-node-modules
-  (bun-node-modules-from-layout %opencode-2.3.2-npm-inputs
-                                #:name (string-append "opencode-node-modules-"
-                                        %opencode-version)))
-
 (define %opencode-apply-patches
   (local-file (canonicalize-path (search-path %load-path
                                   "roquix/packages/opencode/apply-patches.ts"))))
@@ -49,7 +44,6 @@
     (arguments
      (list
       #:strip-binaries? #f
-      #:node-modules %opencode-node-modules
       #:phases
       #~(begin
           (use-modules (ice-9 popen)
@@ -251,7 +245,9 @@
                                              (string-append "opencode v"
                                                             #$%opencode-version)))
                         (error "unexpected OpenCode version" actual)))))))))))
-    (native-inputs (list node python))
+    (native-inputs
+     (modify-inputs (node-inputs 'opencode)
+       (prepend node python)))
     (inputs (list icu4c ripgrep))
     (home-page "https://opencode.ai/")
     (synopsis "Open source coding agent")

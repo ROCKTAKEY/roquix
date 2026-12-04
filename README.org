@@ -167,43 +167,29 @@ Commands can be customized using gexps:
        #:install-plan #~'(("dist/" "./"))))
 #+END_SRC
 
-The build environment cannot download dependencies, so first use
-=guix import-bun= to generate their source definitions. In the following
-example, =source= is the application's source and =%example-npm-inputs= is
-the generated dependency list:
+Use =guix import-bun --group=example --insert=FILE= to register the application's lockfile group.
+Import =node-inputs= from =(roquix build-system node)= and declare the group in
+=native-inputs=, as for npm and pnpm packages:
 
 #+BEGIN_SRC scheme
-(define modules
-  (bun-node-modules
-   source
-   %example-npm-inputs
-   #:name "example-node-modules"))
+(native-inputs
+ (node-inputs 'example))
 #+END_SRC
 
-Add =#:node-modules modules= to the package's =arguments=. Dependencies are
-available in the build directory; =#:install-plan= determines which files
-are installed in the package output.
+For =bun.lock= and =bun.lockb=, =node-inputs= prepares the imported installation
+paths.  The Bun build system copies that tree into the source directory and
+links its workspaces.  npm and pnpm packages use the same procedure with
+their workspace installer.  Bun bootstrap stages use
+=bun-node-modules-from-layout= directly to control native files before a Bun
+executable is available.
 
-=bun-node-modules= freezes the lockfile and disables dependency lifecycle
-scripts by default. Use =#:install-flags= to select workspaces:
+Packages that need Bun installer options such as workspace filters can still
+pass a dependency tree built with =bun-node-modules= to =#:node-modules=:
 
 #+BEGIN_SRC scheme
-(bun-node-modules
- source
- %example-npm-inputs
- #:install-flags '("--filter" "./packages/example"))
+(bun-node-modules source %example-npm-inputs
+                  #:install-flags '("--filter" "./packages/example"))
 #+END_SRC
-
-For projects where =bun install= requests additional registry metadata,
-create the dependency tree directly from the lockfile's installation paths:
-
-#+BEGIN_SRC scheme
-(bun-node-modules-from-layout
- %example-npm-inputs
- #:name "example-node-modules")
-#+END_SRC
-
-Workspaces in the source tree are linked according to =bun.lock=.
 
 * lllmmm Home service
 The =(roquix home services lllmmm)= module runs lllmmm as a user Shepherd

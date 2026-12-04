@@ -1,0 +1,43 @@
+(use-modules (guix base32) (guix base64) (guix import bun) (guix import node-lock)
+             (guix utils) (ice-9 textual-ports) (rnrs bytevectors) (srfi srfi-64))
+
+(test-begin "shared-npm-archives")
+(define runner (test-runner-current))
+(call-with-temporary-directory
+ (lambda (dir)
+   (define catalog (string-append dir "/npm-archives.scm"))
+   (define node (string-append dir "/node.scm"))
+   (define bun (string-append dir "/bun.scm"))
+   (define (contents file) (call-with-input-file file get-string-all))
+   (define digest (make-bytevector 32))
+   (define (import-node digest)
+     (insert-node-inputs! node "app"
+                          `((npm-source "fixture" "1" ,(string-append "sha256-" (base64-encode digest))))))
+   (define (import-bun)
+     (update-bun-lock-inputs!
+      bun `(define %app
+             (list (bun-lock-package
+                    (name "fixture") (version "1")
+                    (source (origin (method url-fetch)
+                                    (uri "https://registry.npmjs.org/fixture/-/fixture-1.tgz")
+                                    (file-name "npm-fixture-1.tgz")
+                                    (sha256 (base32 ,(bytevector->nix-base32-string digest))))))))))
+   (call-with-output-file catalog
+     (lambda (p)
+       (display "(define-module (roquix packages npm-archives) #:export (%npm-archive-hashes))\n" p)
+       (display "(define %npm-archive-hashes '())\n" p)))
+   (call-with-output-file bun (lambda (p) (display "(define-module (fixture bun))\n" p)))
+   (import-bun)
+   (let ((before (contents catalog)))
+     (import-node digest)
+     (test-equal "Node reuses the archive imported from Bun" before (contents catalog))
+     (test-assert "Node group references shared pin" (string-contains (contents node) "(npm-source \"fixture\" \"1\")"))
+     (test-assert "Bun snapshot references shared pin" (string-contains (contents bun) "(npm-archive \"fixture\" \"1\")"))
+     (let ((old-node (contents node)) (old-bun (contents bun)))
+       (import-bun)
+       (test-equal "stable Bun regeneration" old-bun (contents bun))
+       (test-error "conflicting pin is rejected" #t (import-node (make-bytevector 32 1)))
+       (test-equal "conflict preserves Node inputs" old-node (contents node))
+       (test-equal "conflict preserves shared pin" before (contents catalog))))))
+(test-end "shared-npm-archives")
+(exit (zero? (test-runner-fail-count runner)))

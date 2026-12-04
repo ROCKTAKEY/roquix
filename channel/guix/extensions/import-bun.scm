@@ -35,6 +35,7 @@ Import a Bun lockfile as authenticated bun-lock-package origins.\n"))
   -p, --project=DIRECTORY
                          prefix install paths with DIRECTORY"))
   (display (G_ "
+      --group=NAME        register a stable lookup key with --insert
   -i, --insert=FILE       update definitions in an existing module"))
   (display (G_ "
   -h, --help             display this help and exit"))
@@ -50,6 +51,9 @@ Import a Bun lockfile as authenticated bun-lock-package origins.\n"))
              (if (file-exists? value)
                  (alist-cons 'file-to-insert value result)
                  (leave (G_ "file '~a' does not exist~%") value))))
+   (option '("group") #t #f
+           (lambda (option name value result)
+             (alist-cons 'group (string->symbol value) result)))
    (option '(#\h "help") #f #f
            (lambda _
              (show-help)
@@ -76,6 +80,8 @@ Import a Bun lockfile as authenticated bun-lock-package origins.\n"))
   (let* ((options (parse-command-line args %options (list %default-options)
                                       #:build-options? #f))
          (file-to-insert (assoc-ref options 'file-to-insert)))
+    (when (and (assoc-ref options 'group) (not file-to-insert))
+      (leave (G_ "--group requires --insert~%")))
     (match (arguments options)
       ((lock)
        (let ((expression
@@ -85,7 +91,7 @@ Import a Bun lockfile as authenticated bun-lock-package origins.\n"))
                #:project (or (assoc-ref options 'project)
                              "."))))
          (if file-to-insert
-             (update-bun-lock-inputs! file-to-insert expression)
+             (update-bun-lock-inputs! file-to-insert expression #:group (assoc-ref options 'group))
              (begin
                (pretty-print-with-comments (current-output-port) expression)
                (newline)))))
