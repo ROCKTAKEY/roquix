@@ -430,7 +430,7 @@ interface that is loosly modeled on the iproute2 cli.")
 (define-public go-github-com-tailscale-wireguard-go
   (package
     (name "go-github-com-tailscale-wireguard-go")
-    (version "0.0.0-20261121000637-a8c4fbf26d6c")
+    (version "0.0.0-20261204003109-5d2f71d36889")
     (source
      (origin
        (method git-fetch)
@@ -439,7 +439,7 @@ interface that is loosly modeled on the iproute2 cli.")
              (commit (go-version->git-ref version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1yhlgmpjqzfzgc285h2dj7yzfj4xd1nk0yrn7y8184rzqnvhdil5"))))
+        (base32 "0rqjrgmcxy0hb4jr6iy354bpbj3v4cwxac7i5r11fsignaj5csv2"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -743,7 +743,7 @@ Instance Metadata Service.")
 (define-public go-tailscale-com
   (package
     (name "go-tailscale-com")
-    (version "1.106.3")
+    (version "1.106.4")
     (source
      (origin
        (method git-fetch)
@@ -752,7 +752,7 @@ Instance Metadata Service.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1z6vkw647dq1vj90z18wyymp3hbixy4rvy1jvcr8wr3yvb6lxly5"))))
+        (base32 "1wcw2pr24ilhk09909h55qww8fmx6iw0hirxjcdz0lrywcsvs21j"))))
     (build-system go-build-system)
     (arguments
      (list
