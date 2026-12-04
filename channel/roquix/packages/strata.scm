@@ -19,7 +19,7 @@
   #:use-module (srfi srfi-13))
 
 (define %strata-commit
-  "70ac2f24647cbd6c645de9e8916ea30435aa9f86")
+  "781d7d55abe30e99eb9394a8601f68536cf99f6c")
 
 (define (strata-resource-path name)
   (canonicalize-path
@@ -45,7 +45,7 @@
 (define-public strata-hip
   (package
     (name "strata-hip")
-    (version "0.2.24")
+    (version "0.2.25")
     (source
      (origin
        (method url-fetch)
@@ -54,7 +54,7 @@
              %strata-commit))
        (file-name (string-append "strata-" version ".tar.gz"))
        (sha256
-        (base32 "1aid8627hl4zh1wx4fa4aqc4pj8gk5k248af6m5dnxjfsw82mx3l"))
+        (base32 "11jgx014pj8a5aln9m5pn0mklf77s3cvqb7rq12dc92wnb6kc58b"))
        (patches (list (strata-resource-path "strata-hip-setup.patch")
                       (strata-resource-path "strata-parser-timing.patch")
                       (strata-resource-path "strata-server-tests.patch")
@@ -133,8 +133,8 @@
                          "^(conversation_(cache|memory)|"
                          "file_expert_source)_test$"))
                 (with-directory-excursion (getenv "STRATA_SOURCE_DIR")
-                  ;; The Inkling mock engine generates an executable shell script.
-                  (substitute* "serve/test_inkling_serve_e2e.py"
+                  ;; The mock engines run through generated shell scripts.
+                  (substitute* (find-files "serve" "^test_(inkling_serve_e2e|ling32_.*)\\.py$")
                     (("#!/bin/sh") (string-append "#!" (which "sh"))))
                   ;; The Windows ZIP fixture uses strata.exe even on Linux.
                   (invoke "python3" "-c"
@@ -189,7 +189,7 @@
                          "'vision':'none', 'lib_dirs':sys.argv[4:]},"
                          "open(sys.argv[1], 'w'))")
                         (string-append engine "/BUILD.json")
-                        "0.1.72"
+                        "0.1.73"
                         #$(string-join %strata-hip-architectures ";")
                         #$(file-append rocm-hip-runtime "/lib")
                         #$(file-append hipblas "/lib")
