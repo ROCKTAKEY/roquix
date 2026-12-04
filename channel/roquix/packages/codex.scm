@@ -115,7 +115,7 @@ sandbox-enabled rusty_v8 static library used by Codex code mode.")
     (license (list license:expat license:bsd-3))))
 
 (define %codex-release-version
-  "0.173.0")
+  "0.174.0")
 
 (define-public codex
   (package
@@ -131,7 +131,7 @@ sandbox-enabled rusty_v8 static library used by Codex code mode.")
              (commit (string-append "rust-v" %codex-release-version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "07nzz8masryifpjhjmrnyps94drzm4krcrd2mnsih0xpp4pcch6f"))))
+        (base32 "1pcpgqrnb6a9skn7w42z1m5gpivnhj65wkdnknl9m1b847vxcjr6"))))
     (build-system cargo-build-system)
     (supported-systems '("x86_64-linux" "aarch64-linux"))
     (inputs (cons* ;clang-toolchain
@@ -172,6 +172,27 @@ sandbox-enabled rusty_v8 static library used by Codex code mode.")
                   (add-after 'unpack 'change-directory-to-rust-source
                     (lambda _
                       (chdir "codex-rs")))
+                  (add-after 'change-directory-to-rust-source 'support-rust-1.95
+                    (lambda _
+                      ;; retain_back is unavailable in Rust 1.95.  Drain only
+                      ;; the oldest bytes exceeding the remaining capacity.
+                      (substitute* "feedback/src/lib.rs"
+                        (("self.buf.retain_back\\(self.max - data.len\\(\\)\\);")
+                         "self.buf.drain(..self.buf.len().saturating_sub(self.max - data.len()));"))
+                      ;; These tokens are slices of text (split_whitespace and
+                      ;; trim), so pointer offsets preserve byte positions even
+                      ;; for repeated tokens and UTF-8.  Rust 1.95 lacks the
+                      ;; newer substr_range and std::range APIs.
+                      (substitute* "tui/src/markdown_render/local_links.rs"
+                        (("std::range::Range") "std::ops::Range")
+                        (("text.substr_range\\(token\\)\\?.start")
+                         "(token.as_ptr() as usize - text.as_ptr() as usize)")
+                        (("text.substr_range\\(candidate\\)\\?")
+                         "{ let start = candidate.as_ptr() as usize - text.as_ptr() as usize; start..start + candidate.len() }"))
+                      ;; The older Range is Clone but not Copy; indexing must
+                      ;; retain the range for the subsequent column offsets.
+                      (substitute* "tui/src/markdown_render/web_links.rs"
+                        (("text\\[range\\]") "text[range.clone()]"))))
                   (add-after 'change-directory-to-rust-source 'use-guix-vendored-dependencies
                     (lambda _
                       ;; Cargo's offline vendor directory resolves these

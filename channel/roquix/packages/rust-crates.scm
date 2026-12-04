@@ -2176,6 +2176,10 @@
   (crate-source "cap-fs-ext" "3.4.5"
                 "0m06q8n39g2m6a0ndy13b5wnxx9h17w1xr042y0swd71n62qylnm"))
 
+(define rust-cap-fs-ext-3.4.6
+  (crate-source "cap-fs-ext" "3.4.6"
+                "03gpyy2jglji4lichybg84q90xhiksjkkq5isj792q570c00svs7"))
+
 (define rust-cap-net-ext-3.4.5
   (crate-source "cap-net-ext" "3.4.5"
                 "1rw2fjzcyfa9dg7vy14byd1v4k1ffwysawn0v38agik50wb5i890"))
@@ -2183,6 +2187,10 @@
 (define rust-cap-primitives-3.4.5
   (crate-source "cap-primitives" "3.4.5"
                 "0fhxil4k12znxvw104agvycnkpxi0qbbqmzgb4c1g0ahibm3mkxn"))
+
+(define rust-cap-primitives-3.4.6
+  (crate-source "cap-primitives" "3.4.6"
+                "0v2rjll3d0bpx7wk2v49l88dfls1d11pz864wrxr85lr6xyz02wf"))
 
 (define rust-cap-primitives-4.0.3
   (crate-source "cap-primitives" "4.0.3"
@@ -2195,6 +2203,10 @@
 (define rust-cap-std-3.4.5
   (crate-source "cap-std" "3.4.5"
                 "16jl6wnwc1dhi40mlmrgyhidjqvij82c5rcx44imswrak6831p5n"))
+
+(define rust-cap-std-3.4.6
+  (crate-source "cap-std" "3.4.6"
+                "1myzppn6bq5x8192zprkk9qilmdhx279ysnf1rl2jba74vx5k7m5"))
 
 (define rust-cap-time-ext-3.4.5
   (crate-source "cap-time-ext" "3.4.5"
@@ -3180,6 +3192,10 @@
 (define rust-cookie-0.18.2
   (crate-source "cookie" "0.18.2"
                 "11rg5wdxnqy4hfa771zyd1hiw59mb7pg1llnlkg3q73908v3wdqs"))
+
+(define rust-cookie-0.18.3
+  (crate-source "cookie" "0.18.3"
+                "12jzc4ihcd1dabk7xfga55b8kcdbsjal7gcqdxf7vv7f61n2spym"))
 
 (define rust-cookie-factory-0.3.3
   (crate-source "cookie-factory" "0.3.3"
@@ -5025,9 +5041,9 @@
   (crate-source "etcetera" "0.8.0"
                 "0hxrsn75dirbjhwgkdkh0pnpqrnq17ypyhjpjaypgax1hd91nv8k"))
 
-(define rust-etherparse-0.21.0
-  (crate-source "etherparse" "0.21.0"
-                "0jali1h3ds8mwky2yjfnwa73rrwmvm18wlmxqk6q6cnvml34sc0p"))
+(define rust-etherparse-0.21.1
+  (crate-source "etherparse" "0.21.1"
+                "04a3ghg7mbgl8m0bw64ars6cl19pnrnvwnbl5iyqv8dw1xja33n7"))
 
 (define rust-euclid-0.22.14
   (crate-source "euclid" "0.22.14"
@@ -10594,6 +10610,10 @@
   (crate-source "numtoa" "0.2.4"
                 "03yhkhjb3d1zx22m3pgcbpk8baj0zzvaxqc25c584sdq77jw98ka"))
 
+(define rust-oai-statsig-rust-client-0.1.1
+  (crate-source "oai-statsig-rust-client" "0.1.1"
+                "1jaxrgjwr2zprbv3v7m2d2m7jl45qsl0q1dhm0w2z4k9zhbammxz"))
+
 (define rust-oauth2-5.0.0
   (crate-source "oauth2" "5.0.0"
                 "0zfn67m93qfh9gyxxx1hj6yprk9dkr3hm1mi4ni23pqlj3kikqji"))
@@ -16156,6 +16176,10 @@
 (define rust-strict-num-0.1.1
   (crate-source "strict-num" "0.1.1"
                 "0cb7l1vhb8zj90mzm8avlk815k40sql9515s865rqdrdfavvldv6"))
+
+(define rust-string-cache-0.11.0
+  (crate-source "string_cache" "0.11.0"
+                "1riqc0b884qsq325zdn1zlxddsmfmzd2acjckpibpw5kx3dsba7z"))
 
 (define rust-string-cache-0.8.9
   (crate-source "string_cache" "0.8.9"
@@ -24171,6 +24195,7 @@
          rust-allocator-api2-0.2.21
          rust-alsa-0.11.0
          rust-alsa-sys-0.4.0
+         rust-ambient-authority-0.0.2
          rust-android-system-properties-0.1.5
          rust-annotate-snippets-0.9.2
          rust-ansi-to-tui-8.0.1
@@ -24288,6 +24313,9 @@
          rust-cached-proc-macro-0.25.0
          rust-cached-proc-macro-types-0.1.1
          rust-calendrical-calculations-0.2.4
+         rust-cap-fs-ext-3.4.6
+         rust-cap-primitives-3.4.6
+         rust-cap-std-3.4.6
          rust-caseless-0.2.2
          rust-castaway-0.2.4
          rust-cbc-0.1.2
@@ -24314,7 +24342,7 @@
          rust-clap-derive-4.5.55
          rust-clap-lex-1.0.0
          rust-clatter-2.2.0
-         rust-clipboard-win-5.4.1
+         rust-clipboard-win-5.4.3
          rust-clru-0.6.3
          rust-cmake-0.1.57
          rust-cmov-0.5.3
@@ -24340,7 +24368,7 @@
          rust-constant-time-eq-0.6.1
          rust-convert-case-0.6.0
          rust-convert-case-0.10.0
-         rust-cookie-0.18.1
+         rust-cookie-0.18.3
          rust-cookie-factory-0.3.3
          rust-cookie-store-0.22.1
          rust-core-foundation-0.9.4
@@ -24472,7 +24500,7 @@
          rust-errno-0.3.14
          rust-error-code-3.3.2
          rust-etcetera-0.11.0
-         rust-etherparse-0.21.0
+         rust-etherparse-0.21.1
          rust-euclid-0.22.14
          rust-event-listener-5.4.1
          rust-event-listener-strategy-0.5.4
@@ -24513,7 +24541,8 @@
          rust-foldhash-0.2.0
          rust-foreign-types-0.3.2
          rust-foreign-types-shared-0.1.1
-         rust-form-urlencoded-1.2.2
+         rust-form-urlencoded-1.2.3
+         rust-fs-set-times-0.20.3
          rust-fs-extra-1.3.0
          rust-fsevent-sys-4.1.0
          rust-fslock-0.2.1
@@ -24685,6 +24714,8 @@
          rust-intl-memoizer-0.5.3
          rust-intl-pluralrules-7.0.2
          rust-inventory-0.3.24
+         rust-io-extras-0.18.4
+         rust-io-lifetimes-2.0.4
          rust-io-tee-0.1.1
          rust-ipconfig-0.3.2
          rust-ipnet-2.11.0
@@ -24757,6 +24788,7 @@
          rust-matchers-0.2.0
          rust-matchit-0.8.4
          rust-matchit-0.9.1
+         rust-maybe-owned-0.3.4
          rust-md-5-0.10.6
          rust-md-5-0.11.0
          rust-md5-0.8.0
@@ -24781,6 +24813,7 @@
          rust-ndk-0.9.0
          rust-ndk-context-0.1.1
          rust-ndk-sys-0.6.0+11769913
+         rust-new-debug-unreachable-1.0.6
          rust-nibble-vec-0.1.0
          rust-nix-0.28.0
          rust-nix-0.29.0
@@ -24809,6 +24842,7 @@
          rust-num-enum-derive-0.7.6
          rust-num-threads-0.1.7
          rust-numtoa-0.2.4
+         rust-oai-statsig-rust-client-0.1.1
          rust-oauth2-5.0.0
          rust-objc2-0.6.3
          rust-objc2-app-kit-0.3.2
@@ -24890,6 +24924,7 @@
          rust-phf-generator-0.11.3
          rust-phf-macros-0.11.3
          rust-phf-shared-0.11.3
+         rust-phf-shared-0.14.0
          rust-pin-project-1.1.10
          rust-pin-project-internal-1.1.10
          rust-pin-project-lite-0.2.16
@@ -24909,6 +24944,7 @@
          rust-potential-utf-0.1.4
          rust-powerfmt-0.2.0
          rust-ppv-lite86-0.2.21
+         rust-precomputed-hash-0.1.1
          rust-predicates-3.1.3
          rust-predicates-core-1.0.9
          rust-predicates-tree-1.0.12
@@ -25043,6 +25079,7 @@
          rust-rusticata-macros-4.1.0
          rust-rustix-0.38.44
          rust-rustix-1.1.4
+         rust-rustix-linux-procfs-0.1.1
          rust-rustls-0.23.46
          rust-rustls-native-certs-0.8.3
          rust-rustls-pki-types-1.14.0
@@ -25157,6 +25194,7 @@
          rust-stop-words-0.9.0
          rust-strck-1.0.0
          rust-streaming-iterator-0.1.9
+         rust-string-cache-0.11.0
          rust-stringprep-0.1.5
          rust-strong-hash-0.1.0
          rust-strong-hash-derive-0.1.0
@@ -25307,7 +25345,7 @@
          rust-untrusted-0.9.0
          rust-ureq-3.3.0
          rust-ureq-proto-0.6.0
-         rust-url-2.5.8
+         rust-url-2.5.9
          rust-urlencoding-2.1.3
          rust-utf-8-0.7.6
          rust-utf8-zero-0.8.1
@@ -25429,6 +25467,7 @@
          rust-winresource-0.1.34
          rust-winsafe-0.0.19
          rust-winsplit-0.1.0
+         rust-winx-0.36.4
          rust-wiremock-0.6.5
          rust-wit-bindgen-0.51.0
          rust-wit-bindgen-core-0.51.0
