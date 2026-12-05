@@ -30,6 +30,7 @@ class SetupTests(unittest.TestCase):
         (self.package / "CMakeLists.txt").touch()
         (self.package / "requirements.txt").touch()
         shutil.copy2(SOURCE / "setup.py", self.package / "setup.py")
+        shutil.copy2(SOURCE / "tools/download_source.py", self.package / "tools")
         shutil.copytree(SOURCE / "strata_control", self.package / "strata_control")
         self.addCleanup(setattr, sys, "path", sys.path[:])
         sys.path.insert(0, str(SOURCE))

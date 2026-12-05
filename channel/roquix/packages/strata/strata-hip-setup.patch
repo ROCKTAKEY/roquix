@@ -9,16 +9,15 @@
  from pathlib import Path
  
  from strata_control import acquisition
-@@ -79,7 +81,8 @@
+@@ -82,6 +84,7 @@
  from strata_control.discovery import in_trash
  from strata_control import user_args
  
 -ROOT = Path(__file__).resolve().parent
 +PACKAGE_ROOT = Path(__file__).resolve().parent
 +ROOT = PACKAGE_ROOT
- 
- 
- def engine_src() -> Path:
+ if str(ROOT / "tools") not in sys.path:
+     sys.path.insert(0, str(ROOT / "tools"))
 @@ -4148,29 +4151,7 @@
  
  
@@ -479,3 +478,20 @@
      def test_setup_points_windows_gfx12_to_the_entry(self):
          src = Path(setup.__file__).read_text(encoding="utf-8")
          self.assertIn('WIN and str(gpu.get("arch") or "").startswith("gfx12")', src)
+--- a/terminal/tools/strata_mcp.py
++++ b/terminal/tools/strata_mcp.py
+@@ -614,10 +614,14 @@
+                     sys.path.insert(0, str(self.src))   # setup.py imports strata_control
+                 spec = importlib.util.spec_from_file_location("strata_setup_for_mcp", self.src / "setup.py")
+                 mod = importlib.util.module_from_spec(spec)
++                sys.modules[spec.name] = mod
+                 real = sys.stdout
+                 sys.stdout = sys.stderr                 # nothing it prints may reach the protocol stream
+                 try:
+                     spec.loader.exec_module(mod)
++                except BaseException:
++                    sys.modules.pop(spec.name, None)
++                    raise
+                 finally:
+                     sys.stdout = real
+                 if all(hasattr(mod, a) for a in ("MODELS", "FAMILIES", "CONTEXTS")):
