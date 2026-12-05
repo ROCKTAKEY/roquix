@@ -44,7 +44,7 @@
        ((or (any (lambda (part) (string-contains name part))
                  '("/undici/lib/llhttp/" "/postject/" "/three/examples/"
                    "/@shikijs/engine-oniguruma/dist/wasm-inlined.mjs"
-                   "/prettier/plugins/flow." "/tsx/dist/lexer-" "/@vitest/mocker/"))
+                   "/hermes-parser/dist/HermesParserWASM.js" "/prettier/plugins/flow." "/tsx/dist/lexer-" "/@vitest/mocker/"))
             (string=? (basename file) "yoga-wasm-base64-esm.js"))
         (delete-file file))
        ((string-suffix? "/vite/dist/node/chunks/build.js" name)

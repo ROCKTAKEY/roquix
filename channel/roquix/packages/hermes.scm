@@ -95,11 +95,12 @@
             (lambda (port) (display "export * from '@shikijs/core';\n" port))))
         (find-files "node_modules" "^core-unwasm\\.mjs$"))
       (substitute* (append
-                     (find-files "node_modules/react-shiki/dist" "\\.js$")
+                     (find-files "node_modules/react-shiki/dist" "\\.m?js$")
                      '("apps/desktop/src/components/chat/shiki-block.tsx"))
         (("createOnigurumaEngine") "createHermesRegexEngine")
         (("import [{] createHermesRegexEngine [}]")
          "import { createJavaScriptRegexEngine as createHermesRegexEngine }")
+        (("m\\.createHermesRegexEngine") "m.createJavaScriptRegexEngine")
         (("shiki/engine/oniguruma") "shiki/engine/javascript")
         (("import\\(['\"]shiki/wasm['\"]\\)") "{ forgiving: true }"))
       (mkdir-p "node_modules/hermes-source-hashes")
