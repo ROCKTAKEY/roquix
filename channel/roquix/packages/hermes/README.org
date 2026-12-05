@@ -115,6 +115,6 @@ The =#:cargo-group= argument in the definition names that dependency group.  Pre
 Update the application source and Electron/header pins in =../hermes.scm=,
 Python source in =interpreter.scm=, and native Node tools in
 =node.scm=, =../node-xyz.scm=, and =wasm.scm= together.  From the repository root, run
-=guix shell -L channel guix-with-node-import -- guix import -i channel/roquix/packages/node-packages.scm node-lock -f /path/to/package-lock.json hermes=
+=guix shell -L channel guix-with-node-import -- guix import -i channel/roquix/packages/node-packages.scm node-lock -f /path/to/pnpm-lock.yaml hermes=
 using the updated release lock.  Verify the installed CLI and both GUI variants,
 and run a temporary =guix pull= to check the channel-owned helper paths.

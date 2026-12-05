@@ -255,13 +255,13 @@ from C sources for use by Marp's proxy auto-configuration resolver.")
   (hidden-package
     (package
       (name "es-module-lexer-wasm")
-      (version "2.3.1")
+      (version "2.3.2")
       (source
         (origin
           (method url-fetch)
-          (uri "https://codeload.github.com/guybedford/es-module-lexer/tar.gz/2.3.1")
-          (file-name "es-module-lexer-2.3.1.tar.gz")
-          (sha256 (base32 "0rv26gdkrbz5r3gpl9546svxzmv1n90nrfygq3hni6sx7cwrkwdr"))))
+          (uri "https://codeload.github.com/guybedford/es-module-lexer/tar.gz/2.3.2")
+          (file-name "es-module-lexer-2.3.2.tar.gz")
+          (sha256 (base32 "0lr85ljdmk5nq7kmz7d6vflkagbzxx4cqj7vsmmis4gpwdcs4sc3"))))
       (build-system gnu-build-system)
       (arguments
         (list
