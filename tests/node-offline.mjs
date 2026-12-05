@@ -41,6 +41,8 @@ try {
     const pnpmLock = {lockfileVersion:'9.0', settings:{autoInstallPeers:true, excludeLinksFromLockfile:false},
       importers:{'.':{dependencies:{alpha:{specifier:'next',version:'1.0.0'},bravo:{specifier:'1',version:'1.0.0'}}}},
       packages:{}, snapshots:{}}
+    // Long peer snapshot IDs need explicit YAML keys when pnpm reads the lock.
+    pnpmLock.snapshots['alpha@1.0.0' + '(shared@1.0.0)'.repeat(80)] = {}
     const npmLock = {lockfileVersion:3, packages:{'':manifest}}
     for (const [name, version, dependencies] of packages) {
       const key = name + '@' + version

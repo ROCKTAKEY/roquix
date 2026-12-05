@@ -124,6 +124,7 @@
         (error "ambiguous pnpm workspace lock" lock))
       (scm->json `((entries . ,(list->vector (map list->vector entries)))
                    (lock . ,(and (not resolve?) lock (file-exists? lock) lock))
+                   (yq . ,yq)
                    (pnpmLock . ,(and (pair? workspace-locks) (car workspace-locks)))
                    (omitDev . ,omit-dev?)
                    (roots . ,(list->vector

@@ -375,6 +375,18 @@
                                   (lambda (file stat)
                                     (and (eq? 'regular (stat:type stat))
                                          (elf-file? file) (not (built? file)))))))
+          ;; Vitest imports the ESM lexer while loading the web build config.
+          ;; The sanitized archive retains its synchronous JavaScript backend.
+          (for-each
+           (lambda (backend)
+             (let ((entry (string-append (dirname backend) "/lexer.js")))
+               (unless (file-exists? entry)
+                 (call-with-output-file entry
+                   (lambda (port)
+                     (display "export { parse } from './lexer.asm.js';\n" port)
+                     (display "export const init = Promise.resolve();\n" port)
+                     (display "export function initSync() {}\n" port))))))
+           (find-files "node_modules/.pnpm" "^lexer\\.asm\\.js$"))
           (patch-native-files "node_modules" inputs)
           (mkdir "spdx")
           (invoke "tar"

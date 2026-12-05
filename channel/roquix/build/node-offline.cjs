@@ -14,11 +14,15 @@ const registry = 'https://registry.npmjs.org/'
 
 // Unpacked sources can contain read-only store files or symlinks to them.
 // Replace the workspace entry without opening its original target for writing.
-async function replaceWorkspaceJson(file, value) {
+async function replaceWorkspaceJson(file, value, yamlEncoder) {
   const dir = await fs.mkdtemp(path.join(path.dirname(file), '.guix-node-'))
   try {
     const replacement = path.join(dir, 'replacement')
     await fs.writeFile(replacement, JSON.stringify(value))
+    if (yamlEncoder) {
+      // Peer snapshot IDs can exceed YAML's 1024-character implicit key limit.
+      execFileSync(yamlEncoder, ['-p=json', '-o=yaml', '-i', '.. style=""', replacement])
+    }
     await fs.rename(replacement, file)
   } finally {
     await fs.rm(dir, { recursive: true, force: true })
@@ -67,7 +71,7 @@ async function patchWorkspace(dir, git) {
 async function main() {
   let input = ''
   for await (const chunk of process.stdin) input += chunk
-  const { entries, lock, pnpmLock, omitDev, roots = [] } = JSON.parse(input)
+  const { entries, lock, pnpmLock, yq, omitDev, roots = [] } = JSON.parse(input)
   const lockedTags = Object.create(null)
   if (kind === 'npm' && lock) {
     const doc = JSON.parse(await fs.readFile(lock, 'utf8'))
@@ -196,7 +200,7 @@ async function main() {
     }
     pnpmLock.snapshots = snapshots
     for (const root of Object.values(pnpmLock.importers)) dependencies(root, true)
-    await replaceWorkspaceJson(lock, pnpmLock)
+    await replaceWorkspaceJson(lock, pnpmLock, yq || 'yq')
     return
   }
   for (const root of roots) {
