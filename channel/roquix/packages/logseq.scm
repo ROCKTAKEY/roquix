@@ -71,7 +71,12 @@
               (setenv "LD_LIBRARY_PATH" (string-append #$gcc:lib "/lib"))
               (setenv "RAYON_NUM_THREADS" "4")
               (setenv "PARCEL_WORKERS" "4")
+              (invoke "python3" #$(local-file (canonicalize-path
+                                    (search-path %load-path "roquix/packages/logseq/release-lock.py"))) "root")
               (install-dependencies "." "install-logseq")
+              (with-directory-excursion "tldraw"
+                (invoke "python3" #$(local-file (canonicalize-path
+                                      (search-path %load-path "roquix/packages/logseq/release-lock.py"))) "tldraw"))
               (install-dependencies "tldraw" "install-logseq-tldraw")
               (install-dependencies "packages/amplify" "install-logseq-amplify")
               (with-directory-excursion "tldraw/apps/tldraw-logseq"
@@ -111,8 +116,9 @@
                 ;; Forge and its makers are for producing upstream installers.
                 ;; The three resolution overrides follow static/yarn.lock, which
                 ;; differs from the ranges in resources/package.json.
-                (invoke "node" "-e"
-                        "const fs=require('fs'),p=require('./package.json'); delete p.devDependencies; Object.assign(p.resolutions, {'string-width':'8.1.0', 'wrap-ansi':'9.0.2', 'strip-ansi':'7.1.2'}); fs.writeFileSync('package.json',JSON.stringify(p))")
+                (invoke "python3"
+                        #$(local-file (canonicalize-path
+                                       (search-path %load-path "roquix/packages/logseq/release-lock.py"))) "desktop")
                 (install-dependencies "." "install-logseq-desktop")
                 (with-directory-excursion "node_modules/better-sqlite3"
                   (invoke "node"

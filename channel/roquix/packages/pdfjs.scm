@@ -365,6 +365,9 @@ with the matching generated codec bindings.")
                (delete 'bootstrap)
                (add-before 'install-node-inputs 'normalize-registry
                  (lambda _
+                   ;; Only the benchmark comparison tool imports ttest.
+                   (invoke "node" "-e"
+                           "const fs=require('fs');for(const file of ['package.json','package-lock.json']){const data=require('./'+file);const root=data.packages?.['']||data;delete root.devDependencies.ttest;if(data.packages)for(const name of ['ttest','distributions','cephes'])delete data.packages['node_modules/'+name];fs.writeFileSync(file,JSON.stringify(data))}")
                    (substitute* "package-lock.json"
                      (("http://registry.npmjs.org/") "https://registry.npmjs.org/"))))
                (replace 'build

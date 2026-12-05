@@ -626,3 +626,32 @@ for T3 Code's browser database viewer.")
      (synopsis "Undici with its WebAssembly HTTP parser built from C")
      (description "This archive provides the Node.js HTTP client and its llhttp parser.")
      (license license:expat))))
+
+(define-public (es-module-lexer-release version hash)
+  (package
+    (inherit es-module-lexer-wasm)
+    (name "es-module-lexer")
+    (version version)
+    (source (origin
+              (method url-fetch)
+              (uri (string-append "https://codeload.github.com/guybedford/es-module-lexer/tar.gz/" version))
+              (file-name (string-append name "-" version ".tar.gz"))
+              (sha256 (base32 hash))))
+    (arguments
+     (list #:phases
+           #~(modify-phases %standard-phases
+               (delete 'configure)
+               (add-after 'unpack 'prepare-emscripten #$%prepare-wasm-cache)
+               (replace 'build
+                 (lambda _
+                   (invoke "python3"
+                           #$(local-file (canonicalize-path
+                                          (search-path %load-path "roquix/packages/logseq/build-module-lexer.py")))
+                           #$output)))
+               (replace 'check
+                 (lambda _
+                   (with-directory-excursion #$output
+                     (invoke "node" "--input-type=module" "-e"
+                             "import * as esm from './dist/lexer.js'; import * as js from './dist/lexer.asm.js'; import cjs from './dist/lexer.cjs'; for(const m of [esm,js,cjs]) { await m.init; const [imports]=m.parse('import x from \"example\"'); if(imports[0].n !== 'example') throw Error(JSON.stringify(imports)); }"))))
+               (delete 'install))))
+    (native-inputs (list emscripten-4 binaryen typescript-5 python node))))

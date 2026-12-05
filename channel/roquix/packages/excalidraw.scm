@@ -5,6 +5,7 @@
   #:use-module ((guix licenses) #:prefix license:)
   #:use-module (guix packages)
   #:use-module (gnu packages node)
+  #:use-module (gnu packages python)
   #:use-module (roquix build-system node))
 
 (define (archive url name hash)
@@ -15,50 +16,6 @@
   (archive "https://registry.npmjs.org/yarn/-/yarn-1.22.22.tgz"
            "yarn-1.22.22.tgz"
            "1jji9dwr886bv2ihg21vkjycdjjq039vycay6yzib4cszfbkfzf1"))
-
-(define-public pica-image-filters-wasm
-  (package
-    (name "pica-image-filters-wasm")
-    (version "7.1.1")
-    (source (archive "https://codeload.github.com/nodeca/pica/tar.gz/4228a45898036ab7cf0232d1ee4a70e0c3579d28"
-                     "pica-7.1.1.tar.gz"
-                     "1rgpc8dn3mxd7fnbscm0lirr7ryravky8ndyhfn5avps54w0vl5z"))
-    (build-system (@ (roquix build-system wasm) wasi-clang-build-system))
-    (arguments
-     (list #:phases
-           #~(modify-phases %standard-phases
-               (delete 'configure)
-               (replace 'build
-                 (lambda _
-                   (substitute* "lib/mm_unsharp_mask/unsharp_mask.c"
-                     (("extern double exp\\(\\);") "extern double exp(double);"))
-                   (for-each
-                    (lambda (path exports)
-                      ;; Pica places the image at linear-memory address zero.
-                      (apply invoke "clang" "--target=wasm32" "-ffreestanding"
-                             "-fno-delete-null-pointer-checks"
-                             "-nostdlib" "-O3" "-Wl,--no-entry,--import-memory,--allow-undefined,-z,stack-size=0"
-                             "-o" (string-append (basename path) ".wasm")
-                             (string-append path ".c")
-                             (map (lambda (name) (string-append "-Wl,--export=" name)) exports)))
-                    '("lib/mm_resize/convolve" "lib/mm_unsharp_mask/unsharp_mask")
-                    '(("convolve" "convolveHV") ("hsv_v16" "blurMono16" "unsharp")))))
-               (replace 'check
-                 (lambda _
-                   (invoke "node"
-                           #$(local-file
-                              (canonicalize-path
-                               (search-path %load-path
-                                 "roquix/packages/logseq/package-tests/check-pica.cjs"))))))
-               (replace 'install
-                 (lambda _
-                   (for-each (lambda (file) (install-file file #$output))
-                             '("convolve.wasm" "unsharp_mask.wasm")))))))
-    (native-inputs (list node-lts))
-    (home-page "https://github.com/nodeca/pica")
-    (synopsis "WebAssembly image filters for Pica")
-    (description "These filters implement convolution and unsharp masking for Pica.")
-    (license license:expat)))
 
 (define-public excalidraw-library
   (package
@@ -81,35 +38,22 @@
                    (invoke "tar" "xf" #$yarn-classic "-C" "yarn" "--strip-components=1")
                    (patch-shebang "yarn/bin/yarn")
                    (setenv "PATH" (string-append (getcwd) "/yarn/bin:" (getenv "PATH")))
+                   (invoke "python3" #$(local-file (canonicalize-path
+                                        (search-path %load-path "roquix/packages/logseq/release-lock.py")))
+                           "excalidraw")
                    (install "root-deps")
-                   (mkdir "bundler")
-                   (with-directory-excursion "bundler"
-                     (copy-file #$(local-file (canonicalize-path
-                                   (search-path %load-path "roquix/packages/excalidraw/pica-package-lock.json")))
-                                "package-lock.json")
-                     (invoke "node" "-e" "require('fs').writeFileSync('package.json',JSON.stringify(require('./package-lock.json').packages['']))")
-                     (install "bundler-deps"))
-                   (let ((bundler (string-append (getcwd) "/bundler/node_modules/browserify/bin/cmd.js")))
-                     (with-directory-excursion "node_modules/pica"
-                       (delete-file-recursively "dist")
-                       (mkdir "dist")
-                       (for-each
-                        (lambda (dir stem)
-                          (let ((base (string-append "lib/" dir "/" stem)))
-                            (copy-file (string-append #$pica-image-filters-wasm "/" stem ".wasm")
-                                       (string-append base ".wasm"))
-                            (invoke "node" "-e"
-                                    "const fs=require('fs'),b=process.argv[1];fs.writeFileSync(b+'_wasm_base64.js','module.exports='+JSON.stringify(fs.readFileSync(b+'.wasm').toString('base64')))"
-                                    base)))
-                        '("mm_resize" "mm_unsharp_mask") '("convolve" "unsharp_mask"))
-                       (invoke "node" bundler "index.js" "--standalone" "pica" "-o" "dist/pica.js")))
+                   ;; tsconfig-types.json references vite/client while compiling declarations.
+                   (mkdir-p "node_modules/vite")
+                   (invoke "tar" "xf"
+                           #$(archive "https://codeload.github.com/vitejs/vite/tar.gz/v4.4.2"
+                                      "vite-4.4.2.tar.gz"
+                                      "01z0b730h1s9g5ac7phcd45jpwgwc7zqr51lgkpjp3hv5iwmc7k2")
+                           "-C" "node_modules/vite" "--strip-components=3"
+                           "vite-4.4.2/packages/vite/client.d.ts"
+                           "vite-4.4.2/packages/vite/types")
                    (with-directory-excursion "src/packages/excalidraw"
                      (install "library-deps")
                      (substitute* "package.json" (("0.16.0") #$version))
-                     ;; The distributed ES module includes a second copy of Pica.
-                     ;; The source entry imports the freshly bundled dependency.
-                     (substitute* '("webpack.prod.config.js" "webpack.dev.config.js")
-                       (("resolve: \\{") "resolve: { alias: { 'image-blob-reduce$': path.resolve(__dirname, '../../../node_modules/image-blob-reduce/index.js') },"))
                      (for-each
                       (lambda (env config)
                         (setenv "NODE_ENV" env)
@@ -131,8 +75,7 @@
                           #:install-flags #~'("--ignore-engines"))
              (node-inputs 'excalidraw-library-0-16 #:label "library-deps" #:lockfile "yarn.lock"
                           #:install-flags #~'("--ignore-engines"))
-             (node-inputs 'pica-bundler #:label "bundler-deps")
-             (list (list "node" node-lts))))
+             (list (list "node" node-lts) (list "python" python))))
     (home-page "https://github.com/excalidraw/excalidraw")
     (synopsis "Whiteboard React component")
     (description "Excalidraw provides a canvas for drawing collaborative diagrams.")

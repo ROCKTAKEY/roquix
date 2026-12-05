@@ -1,23 +1,160 @@
 (define-module (roquix packages logseq classpath)
+  #:use-module (roquix build-system node)
+  #:use-module ((guix licenses) #:prefix license:)
+  #:use-module (gnu packages base)
+  #:use-module (gnu packages compression)
+  #:use-module (gnu packages java)
+  #:use-module (gnu packages protobuf)
+  #:use-module (gnu packages python)
+  #:use-module (guix gexp)
+  #:use-module (guix modules)
   #:use-module (guix download)
   #:use-module (guix packages))
 
+(define jna-jar
+  (file-append java-native-access-5.14.0
+                       "/lib/m2/net/java/dev/jna/jna-jpms/5.14.0/jna-jpms-5.14.0.jar"))
+
+(define slf4j-jar
+  (file-append java-slf4j-api "/lib/m2/org/slf4j/slf4j-api/1.7.25/slf4j-api-1.7.25.jar"))
+
+(define (classpath-entry url hash . options)
+  (let ((source (origin
+                  (method url-fetch)
+                  (uri url)
+                  (sha256 (base32 hash)))))
+    (if (null? options)
+        source
+        (computed-file
+         (string-append (basename url "-sources.jar") ".jar")
+         (with-imported-modules (source-module-closure '((guix build utils)))
+           #~(begin
+               (use-modules (guix build utils))
+               (define jar (string-append #$icedtea-8:jdk "/bin/jar"))
+               (mkdir "sources")
+               (chdir "sources")
+               (invoke jar "xf" #$source)
+               (apply invoke (string-append #$icedtea-8:jdk "/bin/javac")
+                      "-encoding" "UTF-8" "-cp"
+                      #$(cond ((and (eq? (car options) 'compile) (pair? (cdr options)))
+                              #~(string-join (list #$@(cdr options)) ":"))
+                             ((member 'watcher options)
+                              #~(string-append #$jna-jar ":" #$slf4j-jar))
+                             ((member 'jsr305 options)
+                            #~(string-join (find-files #$java-jsr305 "\\.jar$") ":"))
+                            (else #~(string-append #$icedtea-8:jdk "/lib/tools.jar")))
+                      "-d" "." (find-files "." "\\.java$"))
+               (for-each delete-file (find-files "." "\\.java$"))
+               #$(if (member 'clojure options)
+                     #~(call-with-output-file "clojure/version.properties"
+                         (lambda (port) (display "version=1.11.1\n" port)))
+                     #~#t)
+               (invoke jar "cf" #$output ".")))))))
+
+(define json-simple-jar
+  (classpath-entry
+   "https://repo.maven.apache.org/maven2/com/googlecode/json-simple/json-simple/1.1.1/json-simple-1.1.1-sources.jar"
+   "1mi4rrb4m5zmqf26mbwsxlyxagam5anrb515v9mc0kdnmq10x5i6" 'compile))
+
+(define javassist-jar
+  (classpath-entry
+   "https://repo.maven.apache.org/maven2/org/javassist/javassist/3.18.1-GA/javassist-3.18.1-GA-sources.jar"
+   "0shbi06y3rgr81gfjgg798790zcyvnwy45p10q1sm77bjy94p5w6" 'compile))
+
+(define jackson-core-jar
+  (classpath-entry
+   "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.8.7/jackson-core-2.8.7-sources.jar"
+   "034crlmcsn1rsrl6accdzw2vlwll0wkfkkrc3kkgkh4qrpw37vn3" 'compile))
+
+(define msgpack-jar
+  (classpath-entry
+   "https://repo.maven.apache.org/maven2/org/msgpack/msgpack/0.6.12/msgpack-0.6.12-sources.jar"
+   "1sbwiqsv6z0ybk1ssjyy1piad9md9x6h7faal21lgv053hv0jw28" 'compile json-simple-jar javassist-jar))
+
+(define transit-java-jar
+  (classpath-entry
+   "https://repo.maven.apache.org/maven2/com/cognitect/transit-java/1.0.362/transit-java-1.0.362-sources.jar"
+   "03vqch991wncymhcf1cg1lkzkdrgwp48xqfr1na7kc1k5l6ns0fq" 'compile jackson-core-jar msgpack-jar))
+
+(define clojure-jar
+  (classpath-entry "https://repo.maven.apache.org/maven2/org/clojure/clojure/1.11.1/clojure-1.11.1-sources.jar"
+                   "071b4b3kvgmfg4aj5j2s4lgvqsz2ij05b0h14awxlv90xnqsab50" 'clojure))
+
+(define directory-watcher-jar
+  (classpath-entry "https://repo.maven.apache.org/maven2/io/methvin/directory-watcher/0.15.1/directory-watcher-0.15.1-sources.jar"
+                   "18lvq7pxp00va92bf270z3rns40sg6crllv2yjpigkvd39b1rm2m" 'watcher))
+
+(define closure-compiler-jar
+  (let ((upstream (origin
+                    (method url-fetch)
+                    (uri "https://codeload.github.com/google/closure-compiler/tar.gz/refs/tags/v20220502")
+                    (file-name "closure-compiler-v20220502.tar.gz")
+                    (sha256 (base32 "1y4q4b871d7nvi5dlmk8hxpvvshj9g9d8w5id9mv1cz6gkgwkdpd"))))
+        (sources (list
+       (classpath-entry "https://repo.maven.apache.org/maven2/com/google/javascript/closure-compiler-unshaded/v20220502/closure-compiler-unshaded-v20220502-sources.jar"
+                        "15fnwh8ivszfiklx4i72alxn7as59500bhp7i8z4fs1a0570xj33")
+       (classpath-entry "https://repo.maven.apache.org/maven2/com/google/re2j/re2j/1.3/re2j-1.3-sources.jar"
+                        "0w146jy69a9ri38m05vf5lqq80h9avi3iw4i4jfsfvic2dxz7cw4")
+       (classpath-entry "https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java/3.21.9/protobuf-java-3.21.9-sources.jar"
+                        "14p61m2y77awsk807ssajqyzr3azhyq5chfk8ldijndwpnsph8wz")
+       (classpath-entry "https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value-annotations/1.6/auto-value-annotations-1.6-sources.jar"
+                        "0y31f1b4wdwn0809wb5l9zj8i58n74hqqmj8w07r5678ihzpy4l3")
+       (classpath-entry "https://repo.maven.apache.org/maven2/args4j/args4j/2.33/args4j-2.33-sources.jar"
+                        "013jf3fs91zysw9f202dk4g3a4nvspmwdx2jr60jv6pwqrxs6dx3")
+       (classpath-entry "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.7/gson-2.7-sources.jar"
+                        "0x0d1zdw56ap3qjh3826w1bla6klc20kafxab1ia5w1nv7aj0cid")
+       (classpath-entry "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.3.2/error_prone_annotations-2.3.2-sources.jar"
+                        "0ba0y6a6j4fmghgr4aqxm1wh9l6gny9021cc4abp19l22pnqirkw")
+       (classpath-entry "https://repo.maven.apache.org/maven2/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2-sources.jar"
+                        "15bvjk140gdxvsi7zlqsgs5wbcnpiamrs13f7dpad10d5vjp328j"))))
+    (computed-file "closure-compiler-unshaded-v20220502.jar"
+      (with-imported-modules (source-module-closure '((guix build utils)))
+        #~(begin
+            (use-modules (guix build utils))
+            (invoke #$(file-append python "/bin/python3")
+                    #$(local-file (canonicalize-path (search-path %load-path "roquix/packages/logseq/build-closure.py")))
+                    #$output #$upstream #$openjdk25:jdk #$(file-append protobuf "/bin/protoc")
+                    (string-join
+                     (append (find-files #$java-guava "\\.jar$")
+                             (find-files #$java-guava-futures-failureaccess "\\.jar$")
+                             (find-files #$java-jsr305 "\\.jar$")
+                             (find-files #$ant "^ant\\.jar$")) ":")
+                    #$@sources))))))
+
+(define (clojure-project-jar name repo revision hash java-dir clojure-dir . dependencies)
+  (let ((source (origin
+                  (method url-fetch)
+                  (uri (string-append "https://codeload.github.com/" repo "/tar.gz/" revision))
+                  (file-name (string-append name ".tar.gz"))
+                  (sha256 (base32 hash)))))
+    (computed-file
+     (string-append name ".jar")
+     (with-imported-modules (source-module-closure '((guix build utils)))
+       #~(begin
+           (use-modules (guix build utils))
+           (setenv "PATH" (string-append #$gzip "/bin"))
+           (invoke #$(file-append tar "/bin/tar") "xf" #$source "--strip-components=1")
+           #$(if clojure-dir
+                 #~(copy-recursively #$clojure-dir "classes")
+                 #~(mkdir "classes"))
+           (apply invoke (string-append #$openjdk25:jdk "/bin/javac")
+                  "--release" "11" "-encoding" "UTF-8" "-cp" (string-join (list #$clojure-jar #$@dependencies) ":")
+                  "-d" "classes"
+                  (find-files #$java-dir "\\.java$"))
+           (invoke (string-append #$icedtea-8:jdk "/bin/jar")
+                   "cf" #$output "-C" "classes" "."))))))
+
 ;; Classpath order resolved from the :cljs alias in Logseq 0.10.15.
-(define-public logseq-classpath-jars
+(define shadow-bootstrap-classpath
   (map (lambda (entry)
-         (origin
-           (method url-fetch)
-           (uri (car entry))
-           (sha256 (base32 (cadr entry)))))
-       '(
+         (if (pair? entry) (apply classpath-entry entry) entry))
+       `(
          ("https://repo.clojars.org/binaryage/devtools/1.0.5/devtools-1.0.5.jar"
           "1x5ri48x7jhzilc7837apcxpmqwr2nwzf66hndwj3r09cr5glag6")
          ("https://repo.clojars.org/borkdude/rewrite-edn/0.4.7/rewrite-edn-0.4.7.jar"
           "083g142h87whirnq5nbckzk30i1wd4hby47j1rwnx4ig57vawscb")
          ("https://repo.clojars.org/camel-snake-kebab/camel-snake-kebab/0.4.2/camel-snake-kebab-0.4.2.jar"
           "1fvnh6lpkbzgfk69r3wp0ny7yfzvjqg3dz2h1winj6ir71b73f57")
-         ("https://repo.clojars.org/cider/cider-nrepl/0.29.0/cider-nrepl-0.29.0.jar"
-          "1dy1l6y8cb8xiqq97a4lf8giyiicq4wfl4s2lxn5fb6614cjxqx2")
          ("https://repo.clojars.org/cljs-bean/cljs-bean/1.5.0/cljs-bean-1.5.0.jar"
           "1yqsd1rjr3nph7jvm7x495mfcc7pd14h86bsrpv5vhgrd8i05yka")
          ("https://repo.clojars.org/cljs-drag-n-drop/cljs-drag-n-drop/0.1.0/cljs-drag-n-drop-0.1.0.jar"
@@ -54,10 +191,9 @@
           "0yvhx6k7j5m3iwy789npvzm0d84bnprss318b1mw2pzwilmfdvwb")
          ("https://repo.clojars.org/org/clojars/mmb90/cljs-cache/0.1.4/cljs-cache-0.1.4.jar"
           "1rc8gp7h30vdd48h57r3kcbdhdv6ik396cn3zd1vjqan8v00ack7")
-         ("https://repo.maven.apache.org/maven2/org/clojure/clojure/1.11.1/clojure-1.11.1.jar"
-          "1pml1iqzix0vzi51kf86c0yj8miss41lk52m2hanbd1s8blvd093")
-         ("https://repo.maven.apache.org/maven2/org/clojure/clojurescript/1.11.54/clojurescript-1.11.54.jar"
-          "10i2f98akrmiw1hhzw0i33fjpm3x81d011x6rgpkvhq90wwn0hvk")
+         ,clojure-jar
+         ("https://repo.maven.apache.org/maven2/org/clojure/clojurescript/1.11.54/clojurescript-1.11.54-sources.jar"
+          "0gs7g7w51fblimg48xkgi4wc3fl77y56dfx85a3l7ji27fc6699c")
          ("https://repo.maven.apache.org/maven2/org/clojure/core.async/1.6.673/core.async-1.6.673.jar"
           "0ylhbw2d29fx7ni11230lyqwx8xx7wswh4dm8ks02m67i0cdv08n")
          ("https://repo.maven.apache.org/maven2/org/clojure/core.match/1.0.0/core.match-1.0.0.jar"
@@ -68,18 +204,23 @@
           "156jxdxdgnyn7s5svv8pm1icjhssc5spwxqsa4rw3k3wh487zp3h")
          ("https://repo.clojars.org/rum/rum/0.12.9/rum-0.12.9.jar"
           "1gvyy3yyw2099hn266xrf3nnh6f1kb2djlk1va99m8nipydvnmnl")
-         ("https://repo.clojars.org/thheller/shadow-cljs/2.19.0/shadow-cljs-2.19.0.jar"
-          "1qfymidrjq9q63lir78ygpgn93833rivbmkbqf6zfqi91qiyw2lq")
+         ,(clojure-project-jar "shadow-cljs-2.19.0" "thheller/shadow-cljs"
+                               "8e7a7960e98c298e617ad7f6a62480a4564b1fc4"
+                               "1mhyrvy17bp4zhc5pggnlcgq9x9pxp78wfkrjranpsx1ayhd50sq"
+                               "src/main" "src/main" closure-compiler-jar directory-watcher-jar jna-jar)
          ("https://repo.clojars.org/tongue/tongue/0.4.4/tongue-0.4.4.jar"
           "0mwhsr42v2ygyvfhd33x95rpmihva01v549gnjj6w2kxs3c9x4v0")
          ("https://repo.clojars.org/rewrite-clj/rewrite-clj/1.1.47/rewrite-clj-1.1.47.jar"
           "0ppbi32v6hky5w9r9jdv50viffjk9i30fnnssp0cx30xq9l3b97z")
-         ("https://repo.clojars.org/nrepl/nrepl/1.0.0/nrepl-1.0.0.jar"
-          "1fx5ssmixgqmklliw0ng8fjz41kkhys56x8dbwv9yqrfzws9f2x3")
+         ,(clojure-project-jar "nrepl-1.0.0" "nrepl/nrepl" "1.0.0"
+                               "1ilrgpa5ain0w51sld81xln86j5sj773nxb33vprbx49j6cx2mgj"
+                               "src/java" "src/clojure")
          ("https://repo.clojars.org/noencore/noencore/0.3.4/noencore-0.3.4.jar"
           "1l6w25w7zjq0rzpcw6j73pq43psjlli9qdz2sa63yfizxnihym8s")
-         ("https://repo.clojars.org/persistent-sorted-set/persistent-sorted-set/0.3.0/persistent-sorted-set-0.3.0.jar"
-          "121s3x8qf1qqwxgd06c8lbyap7hb957gpqlacx495rzzb538cs6v")
+         ,(clojure-project-jar "persistent-sorted-set-0.3.0" "tonsky/persistent-sorted-set"
+                               "461df327165750f2e86a73f6eec000691e7c8883"
+                               "14ylqivka4rllb9g1lgq4w0wqdqcjww2936ssvdzl9yn806x9kwi"
+                               "src-java" "src-clojure")
          ("https://repo.maven.apache.org/maven2/org/clojure/core.rrb-vector/0.1.2/core.rrb-vector-0.1.2.jar"
           "13hkx1285f2imqlj6wbgyxki2yg8rmfr49iq1zijxm1cgfx8xyai")
          ("https://repo.clojars.org/borkdude/dynaload/0.3.5/dynaload-0.3.5.jar"
@@ -90,12 +231,16 @@
           "1pcamizz3ng67qjb0nksd6h5hkn6ag7wkmsnzr3v20r1b1jw7hy0")
          ("https://repo.maven.apache.org/maven2/org/clojure/test.check/1.1.1/test.check-1.1.1.jar"
           "0y2hpkj7zl4yrpsl35ifpdaja5c72b8fpjcnmdgmld9c7cb1hlcl")
-         ("https://repo.clojars.org/metosin/reitit-core/0.3.10/reitit-core-0.3.10.jar"
-          "0f7zy6h3y9k11qgisq8w1wpf4q4smkfi4bpy5g9l73gqhbrp6pfc")
-         ("https://repo.clojars.org/borkdude/sci.impl.reflector/0.0.1/sci.impl.reflector-0.0.1.jar"
-          "0a5gxmj8kzc01y9bn7l4x7c1v5q9wcbvw5hdr525d3ylsyl6xfkw")
-         ("https://repo.maven.apache.org/maven2/org/jsoup/jsoup/1.15.2/jsoup-1.15.2.jar"
-          "0pzvh07p8n1911w0pnkshmzpc3hjb1j1plf6m5m3ps227j3z3wxp")
+         ,(clojure-project-jar "reitit-core-0.3.10" "metosin/reitit"
+                               "c23f591283883bcebae482e723aa34284cfd048c"
+                               "1xci63zkhpc4yqrj0yi3jz466z9xgc4azljgmbqvb2763a86lcl2"
+                               "modules/reitit-core/java-src" "modules/reitit-core/src")
+         ,(clojure-project-jar "sci.impl.reflector-0.0.1" "babashka/sci"
+                               "1037a2e9948b6a9a7a573f9b20dac3971eebd1ed"
+                               "0ykq054iakyj9fw0xqfjj9mihcaxlr6z3fn87jfhk75agzh9n0l4"
+                               "reflector/src-java8" #f)
+         ("https://repo.maven.apache.org/maven2/org/jsoup/jsoup/1.15.2/jsoup-1.15.2-sources.jar"
+          "0glc5mrjphdjc4v15lxdqxysdm0zw25b4wqh5hkmv9yglzbh01qi" jsr305)
          ("https://repo.clojars.org/quoin/quoin/0.1.2/quoin-0.1.2.jar"
           "0b5rc1cmbgg8qpl80jyvh0ldgs7dv86c0qxixazdnz05limmnpb5")
          ("https://repo.clojars.org/adzerk/boot-test/1.1.2/boot-test-1.1.2.jar"
@@ -106,12 +251,10 @@
           "0bc2xrggcyndi56cjwlwz5kb4sbx3yq3rxklayhybg7z96b3953z")
          ("https://repo.maven.apache.org/maven2/org/clojure/core.specs.alpha/0.2.62/core.specs.alpha-0.2.62.jar"
           "1j6bsr1blcps3gw18d0jx538rg41jr1l7r37hlamrr5vf30aivh6")
-         ("https://repo.maven.apache.org/maven2/org/clojure/spec.alpha/0.3.218/spec.alpha-0.3.218.jar"
-          "1q5ax2bkpsz11lmqnrl7pnabjsrps62xsyajlmbsjrjwnn78kv37")
-         ("https://repo.maven.apache.org/maven2/com/cognitect/transit-java/1.0.362/transit-java-1.0.362.jar"
-          "0m6bywis7l7g4vl049g9fsgfidgyhz1b3nb3rh0mda6x8qymfs7b")
-         ("https://repo.maven.apache.org/maven2/com/google/javascript/closure-compiler-unshaded/v20220502/closure-compiler-unshaded-v20220502.jar"
-          "0kcs5mrw2zlmiii1nhkvzq5amh8vz50d382aia0v9zx9ax07j32r")
+         ("https://repo.maven.apache.org/maven2/org/clojure/spec.alpha/0.3.218/spec.alpha-0.3.218-sources.jar"
+          "1cw236xpch4aw0vs1s0srr9wivmmz3knl8kd0m8jr9hc6iwc7nxp")
+         ,transit-java-jar
+         ,closure-compiler-jar
          ("https://repo.maven.apache.org/maven2/org/clojure/google-closure-library/0.0-20211011-0726fdeb/google-closure-library-0.0-20211011-0726fdeb.jar"
           "1qk4n43y3g9947cd1q00ha83qb27j5xijpn0ip8r7a971x5wacra")
          ("https://repo.maven.apache.org/maven2/org/clojure/tools.reader/1.3.6/tools.reader-1.3.6.jar"
@@ -132,8 +275,7 @@
           "0nsiasm38lvq202v121bqn6y8gy8wh62s26s04xppzzxq09azrkc")
          ("https://repo.clojars.org/hiccup/hiccup/1.0.5/hiccup-1.0.5.jar"
           "1z07dh3qg9zzcwa8x31mnqxnkfsf2sbv315n43kxmnv1fkjagm0g")
-         ("https://repo.maven.apache.org/maven2/io/methvin/directory-watcher/0.15.1/directory-watcher-0.15.1.jar"
-          "0jvgbd0bqa6hiizfrr7k45mzfraq39w8vdmsp2agk0rd39w3q1p8")
+         ,directory-watcher-jar
          ("https://repo.maven.apache.org/maven2/org/clojure/data.json/2.4.0/data.json-2.4.0.jar"
           "1pva908ndg2havnxyljipsbmqpwca6jjni9w64hd9v8y9scjygzc")
          ("https://repo.maven.apache.org/maven2/org/clojure/google-closure-library-third-party/0.0-20211011-0726fdeb/google-closure-library-third-party-0.0-20211011-0726fdeb.jar"
@@ -146,63 +288,92 @@
           "13avr26yxns3kcab46anf5z4lxmyn72qydvgppvv26vcf77acx0p")
          ("https://repo.clojars.org/thheller/shadow-cljsjs/0.0.22/shadow-cljsjs-0.0.22.jar"
           "1bljcig3hkn1nhfbg2w6apz8lwm8qk74qcwd8l2mbw1plfxa0fzn")
-         ("https://repo.clojars.org/thheller/shadow-undertow/0.2.1/shadow-undertow-0.2.1.jar"
-          "0pglkv5av7ah3ldc1lc6zhy5c1rj3j4p072cjy72fv3gy92hnxa6")
          ("https://repo.clojars.org/thheller/shadow-util/0.7.0/shadow-util-0.7.0.jar"
           "10fdbqrz7zcfan8x4aikl2i532dk9dz0dfxrww91mgynf0g90rp5")
          ("https://repo.clojars.org/clojure-future-spec/clojure-future-spec/1.9.0/clojure-future-spec-1.9.0.jar"
           "0n8b1hyhdvnsdhamkkd03lrkjskqyxgk3znf3x8k21w7v9s2mmsf")
          ("https://repo.clojars.org/meta-merge/meta-merge/1.0.0/meta-merge-1.0.0.jar"
           "1iq2xf10as0h1q4vqb51hq0xf211f6ijmrv28pjy01npwgiy5znp")
-         ("https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.8.7/jackson-core-2.8.7.jar"
-          "0imv9xnw8l8zmpl5fz70v04zdw75wp1x5r1y9wdjsadb310z6vr5")
-         ("https://repo.maven.apache.org/maven2/javax/xml/bind/jaxb-api/2.3.0/jaxb-api-2.3.0.jar"
-          "00rxpc0m30d3jc572ni01ryxq8gcbnr955xsabrijg9pknc0fc48")
-         ("https://repo.maven.apache.org/maven2/org/msgpack/msgpack/0.6.12/msgpack-0.6.12.jar"
-          "0plvpp9ra9848sb3psx2yi0gvk5gm146hhnwln08wj10hmfsd770")
+         ,jackson-core-jar
+         ,msgpack-jar
          ("https://repo.maven.apache.org/maven2/org/clojure/core.memoize/1.0.253/core.memoize-1.0.253.jar"
           "1mhy3s8yjzyx47042za3b1d3nmp1bcqk83d2s30jdcra322hb4aa")
          ("https://repo.maven.apache.org/maven2/org/clojure/tools.analyzer/1.1.0/tools.analyzer-1.1.0.jar"
           "08fzw3srrppgq1d11sh1ghnyvi24ixa10kbqsncc7xyx7fybcs0k")
-         ("https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.2/asm-9.2.jar"
-          "1xa7kccwmcqcdw1xly6n2frzhk56m8ma9v7h764g73ckf56zxm5r")
+         ("https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.2/asm-9.2-sources.jar"
+          "1dqgk1qw2i7936nllsdkwkbvpvynmy05xf0g9c3yiw1i0q0hgs41" compile)
          ("https://repo.maven.apache.org/maven2/com/cognitect/transit-js/0.8.874/transit-js-0.8.874.jar"
           "0289pwxxmdhb6gw8djrrdc6qa8jxcv4j105mkskmsmlmsv94nvmd")
-         ("https://repo.maven.apache.org/maven2/net/java/dev/jna/jna/5.7.0/jna-5.7.0.jar"
-          "089n07hask9k03phjypd060n7h2w4maba1f1g5rijvna5h03wkn3")
-         ("https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.30/slf4j-api-1.7.30.jar"
-          "0msw2089azqdmhl3ki8r3pmxk3rgihg6np28c43hmd0v9nb0gfnd")
-         ("https://repo.maven.apache.org/maven2/commons-fileupload/commons-fileupload/1.4/commons-fileupload-1.4.jar"
-          "1xyyl54sfxsdcwxdyq6b0azmr31b4dwqns850jjkw9a9dwrh5v54")
-         ("https://repo.maven.apache.org/maven2/commons-io/commons-io/2.10.0/commons-io-2.10.0.jar"
-          "1y1f7rfd45fdqrpsd56zb30kqc28apjisdqx7iw6a31avbzkq28m")
+         ,jna-jar
+         ,slf4j-jar
+         ("https://repo.maven.apache.org/maven2/commons-io/commons-io/2.10.0/commons-io-2.10.0-sources.jar"
+          "0jajps3bhnxdd7dh6cr6bzhax4gvk6i2ssw30j8mz9vl4cj5djkz" compile)
          ("https://repo.clojars.org/crypto-equality/crypto-equality/1.0.0/crypto-equality-1.0.0.jar"
           "1y9q8v245n4v3h6sh92a1rlf9rvi7j1akvb0cf47cgg6q60rrlbx")
          ("https://repo.clojars.org/crypto-random/crypto-random/1.2.1/crypto-random-1.2.1.jar"
           "0b75799a2lilbrm9j6k5zx22iq7pfaw76rvjx72m6vdnsx38h4jw")
          ("https://repo.clojars.org/ring/ring-codec/1.1.3/ring-codec-1.1.3.jar"
           "0anzvwnjk6wj9d6k7x0qisfg3lkz6kbzrpcckvidmsh5m5dp666m")
-         ("https://repo.maven.apache.org/maven2/io/undertow/undertow-core/2.2.4.Final/undertow-core-2.2.4.Final.jar"
-          "1brpkd2l98byf76jga6hj5drv5sj2d93lxlq2xz0rxpqyqas1xm4")
-         ("https://repo.maven.apache.org/maven2/com/googlecode/json-simple/json-simple/1.1.1/json-simple-1.1.1.jar"
-          "170rflxnqnah0265ik2aylmxkshyqbf2zas9bp2l32xqj9l6jsaf")
-         ("https://repo.maven.apache.org/maven2/org/javassist/javassist/3.18.1-GA/javassist-3.18.1-GA.jar"
-          "0qk19ja8zv4jdxcmw4krcdax1j4iham9gszmjc7vp66hmwqi5drz")
+         ,json-simple-jar
+         ,javassist-jar
          ("https://repo.maven.apache.org/maven2/org/clojure/core.cache/1.0.225/core.cache-1.0.225.jar"
           "1cd5yrlm80fqpjs0461isx57s0ymmgxwi0iqm7cdnp6sgsaally1")
-         ("https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.15/commons-codec-1.15.jar"
-          "0qzd8v96j4x7jjcfpvvdh9ar1xhwxpxi2rh51nzhj0br7bbgdsdk")
-         ("https://repo.maven.apache.org/maven2/org/jboss/logging/jboss-logging/3.4.1.Final/jboss-logging-3.4.1.Final.jar"
-          "1f7f4kjn3v6vibhgsr3k8hl0r2xq0c2rbcl82dx0bqg5jdyqgzlf")
-         ("https://repo.maven.apache.org/maven2/org/jboss/threads/jboss-threads/3.1.0.Final/jboss-threads-3.1.0.Final.jar"
-          "0yc0p71y7yjhqjhkvqqi9xqgljavp3aslnik2k7dppbxnkrnlff9")
-         ("https://repo.maven.apache.org/maven2/org/jboss/xnio/xnio-api/3.8.0.Final/xnio-api-3.8.0.Final.jar"
-          "041qnvb74bkgmfxyd23vdl26il55cmfbhi6a4bm3fcmyrpapjfjl")
-         ("https://repo.maven.apache.org/maven2/org/jboss/xnio/xnio-nio/3.8.0.Final/xnio-nio-3.8.0.Final.jar"
-          "1zndnb5648wqw23gj80zjqk3yd8gq6grqhz9n4zrcqixx1z586jf")
+         ("https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.15/commons-codec-1.15-sources.jar"
+          "1k29w0bh1z9chf2lxdibsnxsrjpi20yxpqj6p7nk7lwq485r86bh" compile)
          ("https://repo.maven.apache.org/maven2/org/clojure/data.priority-map/1.1.0/data.priority-map-1.1.0.jar"
-          "0k3gxah05i1pgfqvqx2sc7v2yh3na3jiv1zkcvyin3zsf92aylgy")
-         ("https://repo.maven.apache.org/maven2/org/wildfly/client/wildfly-client-config/1.0.1.Final/wildfly-client-config-1.0.1.Final.jar"
-          "1crv5kxfsbkmcfw504yqhzf26zrjgpkw1wmhxi1v1swlrriyk940")
-         ("https://repo.maven.apache.org/maven2/org/wildfly/common/wildfly-common/1.5.2.Final/wildfly-common-1.5.2.Final.jar"
-          "17rkkm9dqbxdzpamwl9jr8z285awsj6hzpavzmc87wcz9469hp5b"))))
+          "0k3gxah05i1pgfqvqx2sc7v2yh3na3jiv1zkcvyin3zsf92aylgy"))))
+
+(define shadow-babel-worker
+  (package
+    (name "shadow-cljs-babel-worker")
+    (version "2.19.0")
+    (source
+     (origin
+       (method url-fetch)
+       (uri "https://codeload.github.com/thheller/shadow-cljs/tar.gz/8e7a7960e98c298e617ad7f6a62480a4564b1fc4")
+       (file-name "shadow-cljs-2.19.0.tar.gz")
+       (sha256 (base32 "1mhyrvy17bp4zhc5pggnlcgq9x9pxp78wfkrjranpsx1ayhd50sq"))))
+    (build-system node-lock-build-system)
+    (arguments
+     (list
+      #:phases
+      #~(modify-phases %standard-phases
+          (delete 'bootstrap)
+          (add-before 'install-node-inputs 'select-worker
+            (lambda _
+              (chdir "packages/babel-worker")
+              ;; Node can resolve the worker's dependencies in the Guix store.
+              ;; Upstream uses ncc only to bundle them for distribution.
+              (invoke "node" "-e"
+                      "const fs=require('fs'), p=require('./package.json'), l=require('./package-lock.json'); delete p.dependencies['@vercel/ncc']; delete l.packages[''].dependencies['@vercel/ncc']; delete l.packages['node_modules/@vercel/ncc']; delete l.dependencies['@vercel/ncc']; for(const [f,x] of [['package.json',p],['package-lock.json',l]]) fs.writeFileSync(f, JSON.stringify(x))")))
+          (replace 'build
+            (lambda _
+              (call-with-output-file "shadow-cljs.edn"
+                (lambda (port)
+                  (display "{:source-paths [] :builds {:babel-worker {:target :node-script :main shadow.cljs.npm.babel-worker/main :output-to \"babel-worker.js\" :js-options {:js-provider :require}}}}" port)))
+              (invoke "java" "-Xmx2g" "-XX:ActiveProcessorCount=4" "-cp"
+                      (string-join (list #$@shadow-bootstrap-classpath) ":")
+                      "clojure.main" "-m" "shadow.cljs.devtools.cli"
+                      "release" "babel-worker")))
+          (replace 'check
+            (lambda _ (invoke "node" "--check" "babel-worker.js")))
+          (replace 'install
+            (lambda _
+              (let ((dir (string-append #$output "/shadow/cljs/dist")))
+                (copy-recursively "node_modules" (string-append #$output "/node_modules"))
+                (mkdir-p dir)
+                (substitute* "babel-worker.js" (("^#!.*") ""))
+                (call-with-output-file (string-append dir "/babel-worker.js")
+                  (lambda (port)
+                    (format port "module.paths.unshift('~a/node_modules');~%" #$output)
+                    (display (call-with-input-file "babel-worker.js"
+                               (@ (ice-9 textual-ports) get-string-all)) port)))
+                (invoke "node" "--check" (string-append dir "/babel-worker.js"))))))))
+    (native-inputs (cons (list "jdk" openjdk11) (node-inputs 'shadow-babel-worker)))
+    (home-page "https://github.com/thheller/shadow-cljs")
+    (synopsis "Babel transformation worker for shadow-cljs")
+    (description "This worker translates JavaScript during ClojureScript compilation.")
+    (license license:epl1.0)))
+
+(define-public logseq-classpath-jars
+  (cons shadow-babel-worker shadow-bootstrap-classpath))

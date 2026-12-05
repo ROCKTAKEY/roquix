@@ -10,6 +10,280 @@
   #:use-module ((roquix build-system bun) #:select (define-bun-lock-inputs))
   #:export (lookup-node-inputs lookup-bun-lock-inputs))
 
+(define npm-babel+code-frame-7.14.5
+  (npm-source "@babel/code-frame" "7.14.5"))
+
+(define npm-babel+compat-data-7.15.0
+  (npm-source "@babel/compat-data" "7.15.0"))
+
+(define npm-babel+core-7.15.5
+  (npm-source "@babel/core" "7.15.5"))
+
+(define npm-babel+generator-7.15.4
+  (npm-source "@babel/generator" "7.15.4"))
+
+(define npm-babel+helper-annotate-as-pure-7.15.4
+  (npm-source "@babel/helper-annotate-as-pure" "7.15.4"))
+
+(define npm-babel+helper-builder-binary-assignment-operator-visitor-7.15.4
+  (npm-source "@babel/helper-builder-binary-assignment-operator-visitor"
+              "7.15.4"))
+
+(define npm-babel+helper-compilation-targets-7.15.4
+  (npm-source "@babel/helper-compilation-targets" "7.15.4"))
+
+(define npm-babel+helper-create-class-features-plugin-7.15.4
+  (npm-source "@babel/helper-create-class-features-plugin" "7.15.4"))
+
+(define npm-babel+helper-create-regexp-features-plugin-7.14.5
+  (npm-source "@babel/helper-create-regexp-features-plugin" "7.14.5"))
+
+(define npm-babel+helper-explode-assignable-expression-7.15.4
+  (npm-source "@babel/helper-explode-assignable-expression" "7.15.4"))
+
+(define npm-babel+helper-function-name-7.15.4
+  (npm-source "@babel/helper-function-name" "7.15.4"))
+
+(define npm-babel+helper-get-function-arity-7.15.4
+  (npm-source "@babel/helper-get-function-arity" "7.15.4"))
+
+(define npm-babel+helper-hoist-variables-7.15.4
+  (npm-source "@babel/helper-hoist-variables" "7.15.4"))
+
+(define npm-babel+helper-member-expression-to-functions-7.15.4
+  (npm-source "@babel/helper-member-expression-to-functions" "7.15.4"))
+
+(define npm-babel+helper-module-imports-7.15.4
+  (npm-source "@babel/helper-module-imports" "7.15.4"))
+
+(define npm-babel+helper-module-transforms-7.15.4
+  (npm-source "@babel/helper-module-transforms" "7.15.4"))
+
+(define npm-babel+helper-optimise-call-expression-7.15.4
+  (npm-source "@babel/helper-optimise-call-expression" "7.15.4"))
+
+(define npm-babel+helper-plugin-utils-7.14.5
+  (npm-source "@babel/helper-plugin-utils" "7.14.5"))
+
+(define npm-babel+helper-remap-async-to-generator-7.15.4
+  (npm-source "@babel/helper-remap-async-to-generator" "7.15.4"))
+
+(define npm-babel+helper-replace-supers-7.15.4
+  (npm-source "@babel/helper-replace-supers" "7.15.4"))
+
+(define npm-babel+helper-simple-access-7.15.4
+  (npm-source "@babel/helper-simple-access" "7.15.4"))
+
+(define npm-babel+helper-skip-transparent-expression-wrappers-7.15.4
+  (npm-source "@babel/helper-skip-transparent-expression-wrappers" "7.15.4"))
+
+(define npm-babel+helper-split-export-declaration-7.15.4
+  (npm-source "@babel/helper-split-export-declaration" "7.15.4"))
+
+(define npm-babel+helper-validator-identifier-7.14.9
+  (npm-source "@babel/helper-validator-identifier" "7.14.9"))
+
+(define npm-babel+helper-validator-option-7.14.5
+  (npm-source "@babel/helper-validator-option" "7.14.5"))
+
+(define npm-babel+helper-wrap-function-7.15.4
+  (npm-source "@babel/helper-wrap-function" "7.15.4"))
+
+(define npm-babel+helpers-7.15.4
+  (npm-source "@babel/helpers" "7.15.4"))
+
+(define npm-babel+highlight-7.14.5
+  (npm-source "@babel/highlight" "7.14.5"))
+
+(define npm-babel+parser-7.15.5
+  (npm-source "@babel/parser" "7.15.5"))
+
+(define npm-babel+plugin-proposal-async-generator-functions-7.15.4
+  (npm-source "@babel/plugin-proposal-async-generator-functions" "7.15.4"))
+
+(define npm-babel+plugin-proposal-class-properties-7.14.5
+  (npm-source "@babel/plugin-proposal-class-properties" "7.14.5"))
+
+(define npm-babel+plugin-proposal-dynamic-import-7.14.5
+  (npm-source "@babel/plugin-proposal-dynamic-import" "7.14.5"))
+
+(define npm-babel+plugin-proposal-json-strings-7.14.5
+  (npm-source "@babel/plugin-proposal-json-strings" "7.14.5"))
+
+(define npm-babel+plugin-proposal-nullish-coalescing-operator-7.14.5
+  (npm-source "@babel/plugin-proposal-nullish-coalescing-operator" "7.14.5"))
+
+(define npm-babel+plugin-proposal-numeric-separator-7.14.5
+  (npm-source "@babel/plugin-proposal-numeric-separator" "7.14.5"))
+
+(define npm-babel+plugin-proposal-object-rest-spread-7.14.7
+  (npm-source "@babel/plugin-proposal-object-rest-spread" "7.14.7"))
+
+(define npm-babel+plugin-proposal-optional-catch-binding-7.14.5
+  (npm-source "@babel/plugin-proposal-optional-catch-binding" "7.14.5"))
+
+(define npm-babel+plugin-proposal-optional-chaining-7.14.5
+  (npm-source "@babel/plugin-proposal-optional-chaining" "7.14.5"))
+
+(define npm-babel+plugin-proposal-private-methods-7.14.5
+  (npm-source "@babel/plugin-proposal-private-methods" "7.14.5"))
+
+(define npm-babel+plugin-proposal-unicode-property-regex-7.14.5
+  (npm-source "@babel/plugin-proposal-unicode-property-regex" "7.14.5"))
+
+(define npm-babel+plugin-transform-arrow-functions-7.14.5
+  (npm-source "@babel/plugin-transform-arrow-functions" "7.14.5"))
+
+(define npm-babel+plugin-transform-async-to-generator-7.14.5
+  (npm-source "@babel/plugin-transform-async-to-generator" "7.14.5"))
+
+(define npm-babel+plugin-transform-block-scoped-functions-7.14.5
+  (npm-source "@babel/plugin-transform-block-scoped-functions" "7.14.5"))
+
+(define npm-babel+plugin-transform-block-scoping-7.15.3
+  (npm-source "@babel/plugin-transform-block-scoping" "7.15.3"))
+
+(define npm-babel+plugin-transform-classes-7.15.4
+  (npm-source "@babel/plugin-transform-classes" "7.15.4"))
+
+(define npm-babel+plugin-transform-computed-properties-7.14.5
+  (npm-source "@babel/plugin-transform-computed-properties" "7.14.5"))
+
+(define npm-babel+plugin-transform-destructuring-7.14.7
+  (npm-source "@babel/plugin-transform-destructuring" "7.14.7"))
+
+(define npm-babel+plugin-transform-dotall-regex-7.14.5
+  (npm-source "@babel/plugin-transform-dotall-regex" "7.14.5"))
+
+(define npm-babel+plugin-transform-duplicate-keys-7.14.5
+  (npm-source "@babel/plugin-transform-duplicate-keys" "7.14.5"))
+
+(define npm-babel+plugin-transform-exponentiation-operator-7.14.5
+  (npm-source "@babel/plugin-transform-exponentiation-operator" "7.14.5"))
+
+(define npm-babel+plugin-transform-for-of-7.15.4
+  (npm-source "@babel/plugin-transform-for-of" "7.15.4"))
+
+(define npm-babel+plugin-transform-function-name-7.14.5
+  (npm-source "@babel/plugin-transform-function-name" "7.14.5"))
+
+(define npm-babel+plugin-transform-literals-7.14.5
+  (npm-source "@babel/plugin-transform-literals" "7.14.5"))
+
+(define npm-babel+plugin-transform-member-expression-literals-7.14.5
+  (npm-source "@babel/plugin-transform-member-expression-literals" "7.14.5"))
+
+(define npm-babel+plugin-transform-modules-amd-7.14.5
+  (npm-source "@babel/plugin-transform-modules-amd" "7.14.5"))
+
+(define npm-babel+plugin-transform-modules-commonjs-7.15.4
+  (npm-source "@babel/plugin-transform-modules-commonjs" "7.15.4"))
+
+(define npm-babel+plugin-transform-modules-systemjs-7.15.4
+  (npm-source "@babel/plugin-transform-modules-systemjs" "7.15.4"))
+
+(define npm-babel+plugin-transform-modules-umd-7.14.5
+  (npm-source "@babel/plugin-transform-modules-umd" "7.14.5"))
+
+(define npm-babel+plugin-transform-named-capturing-groups-regex-7.14.9
+  (npm-source "@babel/plugin-transform-named-capturing-groups-regex" "7.14.9"))
+
+(define npm-babel+plugin-transform-new-target-7.14.5
+  (npm-source "@babel/plugin-transform-new-target" "7.14.5"))
+
+(define npm-babel+plugin-transform-object-super-7.14.5
+  (npm-source "@babel/plugin-transform-object-super" "7.14.5"))
+
+(define npm-babel+plugin-transform-parameters-7.15.4
+  (npm-source "@babel/plugin-transform-parameters" "7.15.4"))
+
+(define npm-babel+plugin-transform-property-literals-7.14.5
+  (npm-source "@babel/plugin-transform-property-literals" "7.14.5"))
+
+(define npm-babel+plugin-transform-regenerator-7.14.5
+  (npm-source "@babel/plugin-transform-regenerator" "7.14.5"))
+
+(define npm-babel+plugin-transform-reserved-words-7.14.5
+  (npm-source "@babel/plugin-transform-reserved-words" "7.14.5"))
+
+(define npm-babel+plugin-transform-shorthand-properties-7.14.5
+  (npm-source "@babel/plugin-transform-shorthand-properties" "7.14.5"))
+
+(define npm-babel+plugin-transform-spread-7.14.6
+  (npm-source "@babel/plugin-transform-spread" "7.14.6"))
+
+(define npm-babel+plugin-transform-sticky-regex-7.14.5
+  (npm-source "@babel/plugin-transform-sticky-regex" "7.14.5"))
+
+(define npm-babel+plugin-transform-template-literals-7.14.5
+  (npm-source "@babel/plugin-transform-template-literals" "7.14.5"))
+
+(define npm-babel+plugin-transform-typeof-symbol-7.14.5
+  (npm-source "@babel/plugin-transform-typeof-symbol" "7.14.5"))
+
+(define npm-babel+plugin-transform-unicode-escapes-7.14.5
+  (npm-source "@babel/plugin-transform-unicode-escapes" "7.14.5"))
+
+(define npm-babel+plugin-transform-unicode-regex-7.14.5
+  (npm-source "@babel/plugin-transform-unicode-regex" "7.14.5"))
+
+(define npm-babel+preset-env-7.10.2
+  (npm-source "@babel/preset-env" "7.10.2"))
+
+(define npm-babel+preset-modules-0.1.4
+  (npm-source "@babel/preset-modules" "0.1.4"))
+
+(define npm-babel+runtime-7.15.4
+  (npm-source "@babel/runtime" "7.15.4"))
+
+(define npm-babel+template-7.15.4
+  (npm-source "@babel/template" "7.15.4"))
+
+(define npm-babel+traverse-7.15.4
+  (npm-source "@babel/traverse" "7.15.4"))
+
+(define npm-babel+types-7.15.4
+  (npm-source "@babel/types" "7.15.4"))
+
+(define npm-browserslist-4.17.0
+  (npm-source "browserslist" "4.17.0"))
+
+(define npm-caniuse-lite-1.0.30001332
+  (npm-source "caniuse-lite" "1.0.30001332"))
+
+(define npm-colorette-1.3.0
+  (npm-source "colorette" "1.3.0"))
+
+(define npm-core-js-compat-3.17.2
+  (npm-source "core-js-compat" "3.17.2"))
+
+(define npm-debug-4.1.1
+  (npm-source "debug" "4.1.1"))
+
+(define npm-electron-to-chromium-1.3.830
+  (npm-source "electron-to-chromium" "1.3.830"))
+
+(define npm-has-symbols-1.0.2
+  (npm-source "has-symbols" "1.0.2"))
+
+(define npm-json5-2.2.0
+  (npm-source "json5" "2.2.0"))
+
+(define npm-levenary-1.1.1
+  (npm-source "levenary" "1.1.1"))
+
+(define npm-minimist-1.2.5
+  (npm-source "minimist" "1.2.5"))
+
+(define npm-node-releases-1.1.75
+  (npm-source "node-releases" "1.1.75"))
+
+(define npm-regenerator-transform-0.14.5
+  (npm-source "regenerator-transform" "0.14.5"))
+
+(define npm-regexpu-core-4.7.1
+  (npm-source "regexpu-core" "4.7.1"))
+
 (define npm-0no-co+graphql.web-1.2.0
   (npm-source npm-@0no-co/graphql.web@1.2.0))
 
@@ -36834,6 +37108,82 @@
 (define npm-zxing-wasm-3.1.3
   (npm-source npm-zxing-wasm@3.1.3))
 
+(define npm-babel+code-frame-7.29.17
+  (npm-source "@babel/code-frame" "7.29.17"
+   "sha512-IdlVpcDeoDATtN2cfmnVk0A4XJKhu7SlpGuSaiOFdko09YC1MD07WokWUSEdw5R2o4o8VObX2LzViQW6VXnzkA=="))
+
+(define npm-babel+generator-7.22.7
+  (npm-source "@babel/generator" "7.22.7"
+   "sha512-p+jPjMG+SI8yvIaxGgeW24u7q9+5+TGpZh8/CuB7RhBKd7RCy8FayNEFNNKrNK/eUcY/4ExQqLmyrvBXKsIcwQ=="))
+
+(define npm-babel+helper-environment-visitor-7.24.7
+  (npm-source "@babel/helper-environment-visitor" "7.24.7"
+   "sha512-DoiN84+4Gnd0ncbBOM9AZENV4a5ZiL39HYMyZJGZ/AZEykHYdJw0wW3kdcsh9/Kn+BRXHLkkklZ51ecPKmI1CQ=="))
+
+(define npm-babel+helper-function-name-7.24.7
+  (npm-source "@babel/helper-function-name" "7.24.7"
+   "sha512-FyoJTsj/PEUWu1/TYRiXTIHc8lbw+TDYkZuoE43opPS5TrI7MyONBE1oNvfguEXAD9yhQRrVBnXdXzSLQl9XnA=="))
+
+(define npm-babel+helper-hoist-variables-7.24.7
+  (npm-source "@babel/helper-hoist-variables" "7.24.7"
+   "sha512-MJJwhkoGy5c4ehfoRyrJ/owKeMl19U54h27YYftT0o2teQ3FJ3nQUf/I3LlJsX4l3qlw7WRXUmiyajvHXoTubQ=="))
+
+(define npm-babel+helper-split-export-declaration-7.24.7
+  (npm-source "@babel/helper-split-export-declaration" "7.24.7"
+   "sha512-oy5V7pD+UvfkEATUKvIjvIAH/xCzfsFVw7ygW2SI6NClZzquT+mwdTfgfdbUiceh6iQO0CHtCPsyze/MZ2YbAA=="))
+
+(define npm-babel+helper-string-parser-7.29.17
+  (npm-source "@babel/helper-string-parser" "7.29.17"
+   "sha512-iY5lvqFhfgMXp4o4zWads4NvQZXizBxzCoADPOgFMcMwk1XefAdBJbc9i1y94aflY57lokjOjRTa3AOOW9R7BQ=="))
+
+(define npm-babel+helper-validator-identifier-7.29.17
+  (npm-source "@babel/helper-validator-identifier" "7.29.17"
+   "sha512-AG+olLB+teKhkQ2WYJeaZqJwNLjtWTz1waQIP/tEYITzVzpdHLP7IXx2c/bH2JTsNCgvWlkqdCv91xcb8lul8Q=="))
+
+(define npm-babel+parser-7.22.7
+  (npm-source "@babel/parser" "7.22.7"
+   "sha512-7NF8pOkHP5o2vpmGgNGcfAeCvOYhGLyA3Z4eBQkT1RJlWu47n63bCs93QfJ2hIAFCil7L5P2IWhs1oToVgrL0Q=="))
+
+(define npm-babel+parser-7.29.17
+  (npm-source "@babel/parser" "7.29.17"
+   "sha512-I+0olVqWMm9bimQJc/5B3jn1nivNDXtnMtDVs07XdHzZLcWa2N/mlCTPmAsQg95QcKoXSuFD2Yz4fwdtoyk7DQ=="))
+
+(define npm-babel+template-7.29.17
+  (npm-source "@babel/template" "7.29.17"
+   "sha512-D4nOLKOzIBwn7/Z78h3UPEwzFObmPVTukBJ9+63BijgMVeLj6mQ77FJb6YCZ4QBo6VjAk/yj4QnpKusTcBy6vA=="))
+
+(define npm-babel+traverse-7.22.8
+  (npm-source "@babel/traverse" "7.22.8"
+   "sha512-y6LPR+wpM2I3qJrsheCTwhIinzkETbplIgPBbwvqPKc+uljeA5gP+3nP8irdYt1mjQaDnlIcG+dw8OjAco4GXw=="))
+
+(define npm-babel+types-7.29.17
+  (npm-source "@babel/types" "7.29.17"
+   "sha512-kzo3lZUbI0gARA4QvhmOTH/aws2SrZ880ECQRIjPPSrdfBM0bZCkj1U7UN2fB0GNeXayqCiLVXa2+1jAhn377Q=="))
+
+(define npm-date-format-4.0.14
+  (npm-source "date-format" "4.0.14"
+   "sha512-39BOQLs9ZjKh0/patS9nrT8wc3ioX3/eA/zgbKNopnF2wCqJEoxywwwElATYvRsXdnOxA/OQeQoFZ3rFjVajhg=="))
+
+(define npm-dotenv-16.0.3
+  (npm-source "dotenv" "16.0.3"
+   "sha512-7GO6HghkA5fYG9TYnNxi14/7K9f5occMlp3zXAuSxn7CKCxt9xbNWG7yF8hTCSUchlfWSe3uLmlPfigevRItzQ=="))
+
+(define npm-flatted-3.6.1
+  (npm-source "flatted" "3.6.1"
+   "sha512-y+dSAAo8rcx1/R6Z3XbZkNN2bou7nx+EhemVqSpklBZdLCxJbtCG4WnuGXrDanpFht8umbN0+4BLlf8wtDoLhg=="))
+
+(define npm-jridgewell+resolve-uri-3.1.3
+  (npm-source "@jridgewell/resolve-uri" "3.1.3"
+   "sha512-lhTtjtoEArWBjismtfS761S9Hlyn+nIZqOZVYoZ1Xn82PMNMVnk+jj/NhC4fAXGTs7ydONcJiR5vyQBTMDu27g=="))
+
+(define npm-log4js-6.9.1
+  (npm-source "log4js" "6.9.1"
+   "sha512-1somDdy9sChrr9/f4UlzhdaGfDR2c/SaD2a4T7qEkG4jTS57/B3qmnjLYePwQ8cqWnUHZI0iAKxMBpCZICiZ2g=="))
+
+(define npm-streamroller-3.1.5
+  (npm-source "streamroller" "3.1.5"
+   "sha512-KFxaM7XT+irxvdqSP1LGLgNWbYN7ay5owZ3r/8t77p+EtSUAfUgtl7be3xtqtOmGUl9K9YPO2ca8133RlTjvKw=="))
+
 (define built-npm-agent-browser+cli-linux-x64-gnu-0.43.0
   (with-node-archive npm-agent-browser+cli-linux-x64-gnu-0.43.0
                      (@ (roquix packages node-sources)
@@ -36883,6 +37233,26 @@
   (with-node-archive npm-esbuild-linux-64-0.15.14
                      (@ (roquix packages node-sources)
                         npm-esbuild-linux-64-0.15.14)))
+
+(define built-npm-es-module-lexer-0.9.3
+  (with-node-archive npm-es-module-lexer-0.9.3
+                     (@ (roquix packages node-sources)
+                        npm-es-module-lexer-0.9.3)))
+
+(define built-npm-es-module-lexer-1.2.1
+  (with-node-archive npm-es-module-lexer-1.2.1
+                     (@ (roquix packages node-sources)
+                        npm-es-module-lexer-1.2.1)))
+
+(define built-npm-es-module-lexer-1.3.0
+  (with-node-archive npm-es-module-lexer-1.3.0
+                     (@ (roquix packages node-sources)
+                        npm-es-module-lexer-1.3.0)))
+
+(define built-npm-es-module-lexer-1.7.0
+  (with-node-archive npm-es-module-lexer-1.7.0
+                     (@ (roquix packages node-sources)
+                        npm-es-module-lexer-1.7.0)))
 
 (define built-npm-excalidraw+excalidraw-0.16.1
   (with-node-archive npm-excalidraw+excalidraw-0.16.1
@@ -37100,7 +37470,102 @@
                      (@ (roquix packages node-sources)
                         npm-yuuang+ffi-rs-linux-x64-gnu-1.3.2)))
 
+(define built-npm-webpack-5.76.0
+  (with-node-archive npm-webpack-5.76.0
+                     (@ (roquix packages node-sources)
+                        npm-webpack-5.76.0)))
+
+(define built-npm-webpack-5.88.2
+  (with-node-archive npm-webpack-5.88.2
+                     (@ (roquix packages node-sources)
+                        npm-webpack-5.88.2)))
+
+(define built-npm-webpack-5.91.0
+  (with-node-archive npm-webpack-5.91.0
+                     (@ (roquix packages node-sources)
+                        npm-webpack-5.91.0)))
+
+(define built-npm-webpack-5.102.1
+  (with-node-archive npm-webpack-5.102.1
+                     (@ (roquix packages node-sources)
+                        npm-webpack-5.102.1)))
+
+(define built-npm-multimath-2.0.0
+  (with-node-archive npm-multimath-2.0.0
+                     (@ (roquix packages node-sources)
+                        npm-multimath-2.0.0)))
+
+(define built-npm-loader-utils-2.0.4
+  (with-node-archive npm-loader-utils-2.0.4
+                     (@ (roquix packages node-sources)
+                        npm-loader-utils-2.0.4)))
+
+(define built-npm-pica-7.1.1
+  (with-node-archive npm-pica-7.1.1
+                     (@ (roquix packages node-sources)
+                        npm-pica-7.1.1)))
+
+(define built-npm-image-blob-reduce-3.0.1
+  (with-node-archive npm-image-blob-reduce-3.0.1
+                     (@ (roquix packages node-sources)
+                        npm-image-blob-reduce-3.0.1)))
+
+(define built-npm-import-meta-loader-1.1.0
+  (with-node-archive npm-import-meta-loader-1.1.0
+                     (@ (roquix packages node-sources)
+                        npm-import-meta-loader-1.1.0)))
+
+(define built-npm-style-dictionary-3.7.1
+  (with-node-archive npm-style-dictionary-3.7.1
+                     (@ (roquix packages node-sources)
+                        npm-style-dictionary-3.7.1)))
+
+(define built-npm-send-intent-5.0.0
+  (with-node-archive npm-send-intent-5.0.0
+                     (@ (roquix packages node-sources)
+                        npm-send-intent-5.0.0)))
+
 (define-node-inputs lookup-node-inputs
+                    (import-meta-loader =>
+                                        (list npm-babel+code-frame-7.29.17
+                                         npm-babel+generator-7.22.7
+                                         npm-babel+helper-environment-visitor-7.24.7
+                                         npm-babel+helper-function-name-7.24.7
+                                         npm-babel+helper-hoist-variables-7.24.7
+                                         npm-babel+helper-split-export-declaration-7.24.7
+                                         npm-babel+helper-string-parser-7.29.17
+                                         npm-babel+helper-validator-identifier-7.29.17
+                                         npm-babel+parser-7.22.7
+                                         npm-babel+parser-7.29.17
+                                         npm-babel+template-7.29.17
+                                         npm-babel+traverse-7.22.8
+                                         npm-babel+types-7.22.5
+                                         npm-babel+types-7.29.17
+                                         npm-big.js-5.2.2
+                                         npm-date-format-4.0.14
+                                         npm-debug-4.4.3
+                                         npm-dotenv-16.0.3
+                                         npm-emojis-list-3.0.0
+                                         npm-flatted-3.6.1
+                                         npm-fs-extra-8.1.0
+                                         npm-globals-11.12.0
+                                         npm-graceful-fs-4.2.12
+                                         npm-jridgewell+gen-mapping-0.3.13
+                                         npm-jridgewell+resolve-uri-3.1.3
+                                         npm-jridgewell+sourcemap-codec-1.6.0
+                                         npm-jridgewell+trace-mapping-0.3.31
+                                         npm-js-tokens-4.0.0
+                                         npm-jsesc-2.5.2
+                                         npm-json5-2.2.3
+                                         npm-jsonfile-4.0.0
+                                         built-npm-loader-utils-2.0.4
+                                         npm-log4js-6.9.1
+                                         npm-ms-2.1.3
+                                         npm-picocolors-1.1.1
+                                         npm-rfdc-1.4.1
+                                         npm-streamroller-3.1.5
+                                         npm-to-fast-properties-2.0.0
+                                         npm-universalify-0.1.2))
                     (agent-browser-dashboard =>
                                              (list npm-accepts-2.0.0
                                               npm-acorn-8.16.0
@@ -38115,8 +38580,8 @@
                                               npm-enhanced-resolve-5.15.0
                                               npm-envinfo-7.7.4
                                               npm-error-ex-1.3.2
-                                              npm-es-module-lexer-0.9.3
-                                              npm-es-module-lexer-1.3.0
+                                              built-npm-es-module-lexer-0.9.3
+                                              built-npm-es-module-lexer-1.3.0
                                               npm-escalade-3.1.1
                                               npm-escape-html-1.0.3
                                               npm-escape-string-regexp-1.0.5
@@ -38187,7 +38652,7 @@
                                               npm-ignore-5.2.4
                                               npm-import-fresh-3.3.0
                                               npm-import-local-3.0.2
-                                              npm-import-meta-loader-1.1.0
+                                              built-npm-import-meta-loader-1.1.0
                                               npm-indexes-of-1.0.1
                                               npm-inflight-1.0.6
                                               npm-inherits-2.0.3
@@ -38234,7 +38699,7 @@
                                               npm-lilconfig-2.1.0
                                               npm-lines-and-columns-1.1.6
                                               npm-loader-runner-4.2.0
-                                              npm-loader-utils-2.0.4
+                                              built-npm-loader-utils-2.0.4
                                               npm-locate-path-5.0.0
                                               npm-lodash-4.17.21
                                               npm-lodash.debounce-4.0.8
@@ -38490,8 +38955,8 @@
                                               npm-webassemblyjs+wast-printer-1.11.1
                                               npm-webassemblyjs+wast-printer-1.11.6
                                               npm-webidl-conversions-3.0.1
-                                              npm-webpack-5.76.0
-                                              npm-webpack-5.88.2
+                                              built-npm-webpack-5.76.0
+                                              built-npm-webpack-5.88.2
                                               npm-webpack-bundle-analyzer-4.5.0
                                               npm-webpack-cli+configtest-1.2.0
                                               npm-webpack-cli+info-1.5.0
@@ -38518,10 +38983,7 @@
                     (excalidraw-root-0-16 =>
                                           (list npm-abab-2.0.6
                                            npm-acorn-7.4.1
-                                           npm-acorn-8.8.2
-                                           npm-acorn-8.9.0
                                            npm-acorn-jsx-5.3.2
-                                           npm-acorn-walk-8.2.0
                                            npm-after-0.8.2
                                            npm-agent-base-6.0.2
                                            npm-aggregate-error-3.1.0
@@ -38537,7 +38999,6 @@
                                            npm-ansi-styles-5.2.0
                                            npm-ansi-styles-6.2.1
                                            npm-anymatch-3.1.3
-                                           npm-apideck+better-ajv-errors-0.3.6
                                            npm-argparse-1.0.10
                                            npm-aria-hidden-1.2.3
                                            npm-aria-query-5.1.3
@@ -38552,10 +39013,8 @@
                                            npm-ast-types-flow-0.0.7
                                            npm-astral-regex-2.0.0
                                            npm-async-2.6.4
-                                           npm-async-3.2.4
                                            npm-async-limiter-1.0.1
                                            npm-asynckit-0.4.0
-                                           npm-at-least-node-1.0.0
                                            npm-atob-2.1.2
                                            npm-available-typed-arrays-1.0.5
                                            npm-axe-core-4.6.3
@@ -38591,7 +39050,6 @@
                                            npm-babel+helper-module-transforms-7.22.5
                                            npm-babel+helper-optimise-call-expression-7.18.6
                                            npm-babel+helper-plugin-utils-7.20.2
-                                           npm-babel+helper-plugin-utils-7.22.5
                                            npm-babel+helper-remap-async-to-generator-7.18.9
                                            npm-babel+helper-replace-supers-7.20.7
                                            npm-babel+helper-simple-access-7.20.2
@@ -38676,8 +39134,6 @@
                                            npm-babel+plugin-transform-react-display-name-7.18.6
                                            npm-babel+plugin-transform-react-jsx-7.21.0
                                            npm-babel+plugin-transform-react-jsx-development-7.18.6
-                                           npm-babel+plugin-transform-react-jsx-self-7.22.5
-                                           npm-babel+plugin-transform-react-jsx-source-7.22.5
                                            npm-babel+plugin-transform-react-pure-annotations-7.18.6
                                            npm-babel+plugin-transform-regenerator-7.20.5
                                            npm-babel+plugin-transform-reserved-words-7.18.6
@@ -38713,25 +39169,19 @@
                                            npm-base64-arraybuffer-0.1.4
                                            npm-base64-arraybuffer-es6-0.7.0
                                            npm-basic-auth-2.0.1
-                                           npm-bcoe+v8-coverage-0.2.3
                                            npm-binary-extensions-2.2.0
                                            npm-blob-0.0.5
                                            npm-brace-expansion-1.1.11
-                                           npm-brace-expansion-2.0.1
                                            npm-braces-3.0.2
                                            npm-braintree+sanitize-url-6.0.2
                                            npm-browser-fs-access-0.29.1
                                            npm-browserslist-4.21.5
-                                           npm-buffer-from-1.1.2
-                                           npm-builtin-modules-3.3.0
-                                           npm-cac-6.7.14
                                            npm-call-bind-1.0.2
                                            npm-callsites-3.1.0
                                            npm-camelcase-6.3.0
                                            npm-caniuse-lite-1.0.30001478
                                            npm-canvas-roundrect-polyfill-0.0.1
                                            npm-chai-4.3.6
-                                           npm-chai-4.3.7
                                            npm-chalk-2.4.2
                                            npm-chalk-3.0.0
                                            npm-chalk-4.1.2
@@ -38750,9 +39200,7 @@
                                            npm-color-name-1.1.4
                                            npm-colorette-2.0.19
                                            npm-combined-stream-1.0.8
-                                           npm-commander-2.20.3
                                            npm-commander-8.3.0
-                                           npm-common-tags-1.8.2
                                            npm-component-bind-1.0.0
                                            npm-component-emitter-1.3.0
                                            npm-component-inherit-0.0.3
@@ -38767,10 +39215,8 @@
                                            npm-crc-32-0.3.0
                                            npm-cross-env-7.0.3
                                            npm-cross-spawn-7.0.3
-                                           npm-crypto-random-string-2.0.0
                                            npm-css-3.0.0
                                            npm-css.escape-1.5.1
-                                           npm-cssfontparser-1.2.1
                                            npm-cssstyle-3.0.0
                                            npm-csstype-3.1.2
                                            npm-damerau-levenshtein-1.0.8
@@ -38781,10 +39227,8 @@
                                            npm-decimal.js-10.4.3
                                            npm-decode-uri-component-0.2.2
                                            npm-deep-eql-3.0.1
-                                           npm-deep-eql-4.1.3
                                            npm-deep-equal-2.2.0
                                            npm-deep-is-0.1.4
-                                           npm-deepmerge-4.3.1
                                            npm-define-properties-1.2.0
                                            npm-delayed-stream-1.0.0
                                            npm-detect-node-es-1.1.0
@@ -38799,7 +39243,6 @@
                                            npm-domexception-4.0.0
                                            npm-dotenv-16.0.1
                                            npm-eastasianwidth-0.2.0
-                                           npm-ejs-3.1.9
                                            npm-electron-to-chromium-1.4.359
                                            npm-emoji-regex-8.0.0
                                            npm-emoji-regex-9.2.2
@@ -38813,52 +39256,6 @@
                                            npm-es-set-tostringtag-2.0.1
                                            npm-es-shim-unscopables-1.0.0
                                            npm-es-to-primitive-1.2.1
-                                           npm-esbuild+android-arm-0.17.19
-                                           npm-esbuild+android-arm-0.18.11
-                                           npm-esbuild+android-arm64-0.17.19
-                                           npm-esbuild+android-arm64-0.18.11
-                                           npm-esbuild+android-x64-0.17.19
-                                           npm-esbuild+android-x64-0.18.11
-                                           npm-esbuild+darwin-arm64-0.17.19
-                                           npm-esbuild+darwin-arm64-0.18.11
-                                           npm-esbuild+darwin-x64-0.17.19
-                                           npm-esbuild+darwin-x64-0.18.11
-                                           npm-esbuild+freebsd-arm64-0.17.19
-                                           npm-esbuild+freebsd-arm64-0.18.11
-                                           npm-esbuild+freebsd-x64-0.17.19
-                                           npm-esbuild+freebsd-x64-0.18.11
-                                           npm-esbuild+linux-arm-0.17.19
-                                           npm-esbuild+linux-arm-0.18.11
-                                           npm-esbuild+linux-arm64-0.17.19
-                                           npm-esbuild+linux-arm64-0.18.11
-                                           npm-esbuild+linux-ia32-0.17.19
-                                           npm-esbuild+linux-ia32-0.18.11
-                                           npm-esbuild+linux-loong64-0.17.19
-                                           npm-esbuild+linux-loong64-0.18.11
-                                           npm-esbuild+linux-mips64el-0.17.19
-                                           npm-esbuild+linux-mips64el-0.18.11
-                                           npm-esbuild+linux-ppc64-0.17.19
-                                           npm-esbuild+linux-ppc64-0.18.11
-                                           npm-esbuild+linux-riscv64-0.17.19
-                                           npm-esbuild+linux-riscv64-0.18.11
-                                           npm-esbuild+linux-s390x-0.17.19
-                                           npm-esbuild+linux-s390x-0.18.11
-                                           npm-esbuild+linux-x64-0.17.19
-                                           npm-esbuild+linux-x64-0.18.11
-                                           npm-esbuild+netbsd-x64-0.17.19
-                                           npm-esbuild+netbsd-x64-0.18.11
-                                           npm-esbuild+openbsd-x64-0.17.19
-                                           npm-esbuild+openbsd-x64-0.18.11
-                                           npm-esbuild+sunos-x64-0.17.19
-                                           npm-esbuild+sunos-x64-0.18.11
-                                           npm-esbuild+win32-arm64-0.17.19
-                                           npm-esbuild+win32-arm64-0.18.11
-                                           npm-esbuild+win32-ia32-0.17.19
-                                           npm-esbuild+win32-ia32-0.18.11
-                                           npm-esbuild+win32-x64-0.17.19
-                                           npm-esbuild+win32-x64-0.18.11
-                                           npm-esbuild-0.17.19
-                                           npm-esbuild-0.18.11
                                            npm-escalade-3.1.1
                                            npm-escape-string-regexp-1.0.5
                                            npm-escape-string-regexp-2.0.0
@@ -38890,7 +39287,6 @@
                                            npm-esrecurse-4.3.0
                                            npm-estraverse-4.3.0
                                            npm-estraverse-5.3.0
-                                           npm-estree-walker-1.0.1
                                            npm-estree-walker-2.0.2
                                            npm-esutils-2.0.3
                                            npm-eventemitter3-4.0.7
@@ -38903,14 +39299,11 @@
                                            npm-fast-deep-equal-3.1.3
                                            npm-fast-diff-1.2.0
                                            npm-fast-glob-3.2.12
-                                           npm-fast-glob-3.3.1
                                            npm-fast-json-stable-stringify-2.1.0
                                            npm-fast-levenshtein-2.0.6
                                            npm-fastq-1.15.0
                                            npm-faye-websocket-0.11.3
-                                           npm-fflate-0.7.4
                                            npm-file-entry-cache-6.0.1
-                                           npm-filelist-1.0.4
                                            npm-fill-range-7.0.1
                                            npm-firebase+analytics-0.6.8
                                            npm-firebase+analytics-types-0.4.0
@@ -38949,8 +39342,6 @@
                                            npm-follow-redirects-1.15.2
                                            npm-for-each-0.3.3
                                            npm-form-data-4.0.0
-                                           npm-fs-extra-11.1.1
-                                           npm-fs-extra-9.1.0
                                            npm-fs.realpath-1.0.0
                                            npm-fsevents-2.3.2
                                            npm-function-bind-1.1.1
@@ -38962,7 +39353,6 @@
                                            npm-get-func-name-2.0.0
                                            npm-get-intrinsic-1.2.0
                                            npm-get-nonce-1.0.1
-                                           npm-get-own-enumerable-property-symbols-3.0.2
                                            npm-get-stream-6.0.1
                                            npm-get-symbol-description-1.0.0
                                            npm-glob-7.2.3
@@ -38990,7 +39380,6 @@
                                            npm-has-tostringtag-1.0.0
                                            npm-he-1.2.0
                                            npm-html-encoding-sniffer-3.0.0
-                                           npm-html-escaper-2.0.2
                                            npm-http-parser-js-0.5.8
                                            npm-http-proxy-1.18.1
                                            npm-http-proxy-agent-5.0.0
@@ -39003,11 +39392,10 @@
                                            npm-i18next-browser-languagedetector-6.1.4
                                            npm-iconv-lite-0.6.3
                                            npm-idb-3.0.2
-                                           npm-idb-7.1.1
                                            npm-idb-keyval-6.0.3
                                            npm-ignore-4.0.6
                                            npm-ignore-5.2.4
-                                           npm-image-blob-reduce-3.0.1
+                                           built-npm-image-blob-reduce-3.0.1
                                            npm-immediate-3.0.6
                                            npm-immutable-4.3.0
                                            npm-import-fresh-3.3.0
@@ -39033,14 +39421,11 @@
                                            npm-is-fullwidth-code-point-4.0.0
                                            npm-is-glob-4.0.3
                                            npm-is-map-2.0.2
-                                           npm-is-module-1.0.0
                                            npm-is-negative-zero-2.0.2
                                            npm-is-number-7.0.0
                                            npm-is-number-object-1.0.7
-                                           npm-is-obj-1.0.1
                                            npm-is-potential-custom-element-name-1.0.1
                                            npm-is-regex-1.1.4
-                                           npm-is-regexp-1.0.0
                                            npm-is-set-2.0.2
                                            npm-is-shared-array-buffer-1.0.2
                                            npm-is-stream-2.0.1
@@ -39053,16 +39438,9 @@
                                            npm-isarray-2.0.1
                                            npm-isarray-2.0.5
                                            npm-isexe-2.0.0
-                                           npm-istanbul-lib-coverage-3.2.0
-                                           npm-istanbul-lib-report-3.0.1
-                                           npm-istanbul-lib-source-maps-4.0.1
-                                           npm-istanbul-reports-3.1.6
-                                           npm-istanbuljs+schema-0.1.3
-                                           npm-jake-10.8.5
                                            npm-jest+expect-utils-29.5.0
                                            npm-jest+schemas-29.4.3
                                            npm-jest+types-29.5.0
-                                           npm-jest-canvas-mock-2.4.0
                                            npm-jest-diff-27.5.1
                                            npm-jest-diff-29.5.0
                                            npm-jest-get-type-27.5.1
@@ -39070,12 +39448,10 @@
                                            npm-jest-matcher-utils-29.5.0
                                            npm-jest-message-util-29.5.0
                                            npm-jest-util-29.5.0
-                                           npm-jest-worker-26.6.2
                                            npm-jotai-1.13.1
                                            npm-jridgewell+gen-mapping-0.3.3
                                            npm-jridgewell+resolve-uri-3.1.0
                                            npm-jridgewell+set-array-1.1.2
-                                           npm-jridgewell+source-map-0.3.3
                                            npm-jridgewell+sourcemap-codec-1.4.14
                                            npm-jridgewell+sourcemap-codec-1.4.15
                                            npm-jridgewell+trace-mapping-0.3.18
@@ -39085,33 +39461,25 @@
                                            npm-jsesc-0.5.0
                                            npm-jsesc-2.5.2
                                            npm-json-parse-even-better-errors-2.3.1
-                                           npm-json-schema-0.4.0
                                            npm-json-schema-traverse-0.4.1
                                            npm-json-schema-traverse-1.0.0
                                            npm-json-stable-stringify-without-jsonify-1.0.1
                                            npm-json5-1.0.2
                                            npm-json5-2.2.3
-                                           npm-jsonc-parser-3.2.0
-                                           npm-jsonfile-6.1.0
-                                           npm-jsonpointer-5.0.1
                                            npm-jsx-ast-utils-3.3.3
                                            npm-language-subtag-registry-0.3.22
                                            npm-language-tags-1.0.5
-                                           npm-leven-3.1.0
                                            npm-levn-0.4.1
                                            npm-lie-3.1.1
                                            npm-lilconfig-2.0.4
                                            npm-lines-and-columns-1.2.4
                                            npm-lint-staged-12.3.7
                                            npm-listr2-4.0.5
-                                           npm-local-pkg-0.4.3
                                            npm-localforage-1.10.0
                                            npm-lodash-4.17.21
                                            npm-lodash.camelcase-4.3.0
                                            npm-lodash.debounce-4.0.8
                                            npm-lodash.merge-4.6.2
-                                           npm-lodash.pick-4.4.0
-                                           npm-lodash.sortby-4.7.0
                                            npm-lodash.throttle-4.1.1
                                            npm-lodash.truncate-4.4.2
                                            npm-log-update-4.0.0
@@ -39122,10 +39490,6 @@
                                            npm-lru-cache-5.1.1
                                            npm-lru-cache-6.0.0
                                            npm-lz-string-1.5.0
-                                           npm-magic-string-0.25.9
-                                           npm-magic-string-0.27.0
-                                           npm-magic-string-0.30.2
-                                           npm-make-dir-4.0.0
                                            npm-merge-stream-2.0.0
                                            npm-merge2-1.4.1
                                            npm-micromatch-4.0.5
@@ -39135,18 +39499,13 @@
                                            npm-mimic-fn-2.1.0
                                            npm-min-indent-1.0.1
                                            npm-minimatch-3.1.2
-                                           npm-minimatch-5.1.6
                                            npm-minimist-1.2.8
                                            npm-mkdirp-0.5.6
-                                           npm-mlly-1.4.0
-                                           npm-moo-color-1.0.3
-                                           npm-mrmime-1.0.1
                                            npm-ms-2.0.0
                                            npm-ms-2.1.2
                                            npm-ms-2.1.3
-                                           npm-multimath-2.0.0
+                                           built-npm-multimath-2.0.0
                                            npm-nanoid-3.3.3
-                                           npm-nanoid-3.3.6
                                            npm-natural-compare-1.4.0
                                            npm-natural-compare-lite-1.4.0
                                            npm-nicolo-ribaudo+eslint-scope-5-internals-5.1.1-v1
@@ -39172,7 +39531,6 @@
                                            npm-open-color-1.9.1
                                            npm-opener-1.5.2
                                            npm-optionator-0.9.1
-                                           npm-p-limit-4.0.0
                                            npm-p-map-4.0.0
                                            npm-pako-1.0.11
                                            npm-parent-module-1.0.1
@@ -39185,29 +39543,22 @@
                                            npm-path-key-3.1.1
                                            npm-path-parse-1.0.7
                                            npm-path-type-4.0.0
-                                           npm-pathe-1.1.1
                                            npm-pathval-1.1.1
                                            npm-pepjs-0.5.3
                                            npm-perfect-freehand-1.2.0
-                                           npm-pica-7.1.1
+                                           built-npm-pica-7.1.1
                                            npm-picocolors-1.0.0
                                            npm-picomatch-2.3.1
                                            npm-pidtree-0.5.0
-                                           npm-pkg-types-1.0.3
                                            npm-png-chunk-text-1.0.0
                                            npm-png-chunks-encode-1.0.0
                                            npm-png-chunks-extract-1.0.0
                                            npm-points-on-curve-0.2.0
                                            npm-points-on-path-0.2.1
-                                           npm-polka+url-1.0.0-next.21
                                            npm-portfinder-1.0.32
-                                           npm-postcss-8.4.24
-                                           npm-postcss-8.4.25
                                            npm-prelude-ls-1.2.1
                                            npm-prettier-2.6.2
                                            npm-prettier-linter-helpers-1.0.0
-                                           npm-pretty-bytes-5.6.0
-                                           npm-pretty-bytes-6.1.0
                                            npm-pretty-format-27.5.1
                                            npm-pretty-format-29.5.0
                                            npm-progress-2.0.3
@@ -39256,13 +39607,11 @@
                                            npm-radix-ui+react-use-rect-1.0.0
                                            npm-radix-ui+react-use-size-1.0.0
                                            npm-radix-ui+rect-1.0.0
-                                           npm-randombytes-2.1.0
                                            npm-react-18.2.0
                                            npm-react-dom-18.2.0
                                            npm-react-is-16.13.1
                                            npm-react-is-17.0.2
                                            npm-react-is-18.2.0
-                                           npm-react-refresh-0.14.0
                                            npm-react-remove-scroll-2.5.5
                                            npm-react-remove-scroll-bar-2.3.4
                                            npm-react-style-singleton-2.2.1
@@ -39288,15 +39637,7 @@
                                            npm-rewire-6.0.0
                                            npm-rfdc-1.3.0
                                            npm-rimraf-3.0.2
-                                           npm-rollup+plugin-babel-5.3.1
-                                           npm-rollup+plugin-node-resolve-11.2.1
-                                           npm-rollup+plugin-replace-2.4.2
-                                           npm-rollup+pluginutils-3.1.0
                                            npm-rollup+pluginutils-5.0.2
-                                           npm-rollup-2.79.1
-                                           npm-rollup-3.26.0
-                                           npm-rollup-3.26.2
-                                           npm-rollup-plugin-terser-7.0.2
                                            npm-roughjs-4.5.2
                                            npm-rrweb-cssom-0.6.0
                                            npm-run-parallel-1.2.0
@@ -39313,7 +39654,6 @@
                                            npm-secure-compare-3.0.1
                                            npm-semver-6.3.0
                                            npm-semver-7.4.0
-                                           npm-semver-7.5.4
                                            npm-sentry+browser-6.2.5
                                            npm-sentry+core-6.2.5
                                            npm-sentry+hub-6.2.5
@@ -39321,14 +39661,11 @@
                                            npm-sentry+minimal-6.2.5
                                            npm-sentry+types-6.2.5
                                            npm-sentry+utils-6.2.5
-                                           npm-serialize-javascript-4.0.0
                                            npm-shebang-command-2.0.0
                                            npm-shebang-regex-3.0.0
                                            npm-side-channel-1.0.4
-                                           npm-siginfo-2.0.0
                                            npm-signal-exit-3.0.7
                                            npm-sinclair+typebox-0.25.24
-                                           npm-sirv-2.0.3
                                            npm-slash-3.0.0
                                            npm-slice-ansi-3.0.0
                                            npm-slice-ansi-4.0.0
@@ -39337,15 +39674,10 @@
                                            npm-socket.io-client-2.3.1
                                            npm-socket.io-parser-3.3.3
                                            npm-source-map-0.6.1
-                                           built-npm-source-map-0.8.0-beta.0
                                            npm-source-map-js-1.0.2
                                            npm-source-map-resolve-0.6.0
-                                           npm-source-map-support-0.5.21
-                                           npm-sourcemap-codec-1.4.8
                                            npm-sprintf-js-1.0.3
                                            npm-stack-utils-2.0.6
-                                           npm-stackback-0.0.2
-                                           npm-std-env-3.3.3
                                            npm-stop-iteration-iterator-1.0.0
                                            npm-string-argv-0.3.1
                                            npm-string-natural-compare-3.0.1
@@ -39355,20 +39687,16 @@
                                            npm-string.prototype.trim-1.2.7
                                            npm-string.prototype.trimend-1.0.6
                                            npm-string.prototype.trimstart-1.0.6
-                                           npm-stringify-object-3.3.0
                                            npm-strip-ansi-6.0.1
                                            npm-strip-ansi-7.0.1
                                            npm-strip-bom-3.0.0
-                                           npm-strip-comments-2.0.1
                                            npm-strip-final-newline-2.0.0
                                            npm-strip-indent-3.0.0
                                            npm-strip-json-comments-3.1.1
-                                           npm-strip-literal-1.0.1
                                            npm-supports-color-5.5.0
                                            npm-supports-color-7.2.0
                                            npm-supports-color-9.3.1
                                            npm-supports-preserve-symlinks-flag-1.0.0
-                                           npm-surma+rollup-plugin-off-main-thread-2.2.3
                                            npm-svg-parser-2.0.4
                                            npm-svgr+babel-plugin-add-jsx-attribute-6.5.1
                                            npm-svgr+babel-plugin-remove-jsx-attribute-8.0.0
@@ -39384,27 +39712,17 @@
                                            npm-svgr+plugin-jsx-6.5.1
                                            npm-symbol-tree-3.2.4
                                            npm-table-6.8.1
-                                           npm-temp-dir-2.0.0
-                                           npm-tempy-0.6.0
-                                           npm-terser-5.16.9
-                                           npm-test-exclude-6.0.0
                                            npm-testing-library+dom-8.20.0
                                            npm-testing-library+jest-dom-5.16.2
                                            npm-testing-library+react-12.1.5
                                            npm-text-table-0.2.0
                                            npm-through-2.3.8
-                                           npm-tiny-invariant-1.3.1
-                                           npm-tinybench-2.5.0
-                                           npm-tinypool-0.7.0
-                                           npm-tinyspy-2.1.1
                                            npm-tldraw+vec-1.7.1
                                            npm-to-array-0.1.4
                                            npm-to-fast-properties-2.0.0
                                            npm-to-regex-range-5.0.1
                                            npm-tootallnate+once-2.0.0
-                                           npm-totalist-3.0.1
                                            npm-tough-cookie-4.1.3
-                                           npm-tr46-1.0.1
                                            npm-tr46-2.1.0
                                            npm-tr46-4.1.1
                                            npm-tsconfig-paths-3.14.2
@@ -39414,15 +39732,11 @@
                                            npm-tunnel-rat-0.1.2
                                            npm-type-check-0.4.0
                                            npm-type-detect-4.0.8
-                                           npm-type-fest-0.16.0
                                            npm-type-fest-0.20.2
                                            npm-type-fest-0.21.3
                                            npm-typed-array-length-1.0.4
                                            npm-types+aria-query-5.0.1
                                            npm-types+chai-4.3.0
-                                           npm-types+chai-4.3.5
-                                           npm-types+chai-subset-1.3.3
-                                           npm-types+estree-0.0.39
                                            npm-types+estree-1.0.1
                                            npm-types+istanbul-lib-coverage-2.0.4
                                            npm-types+istanbul-lib-report-3.0.0
@@ -39445,13 +39759,11 @@
                                            npm-types+react-dom-17.0.19
                                            npm-types+react-dom-18.0.6
                                            npm-types+resize-observer-browser-0.1.7
-                                           npm-types+resolve-1.17.1
                                            npm-types+scheduler-0.16.3
                                            npm-types+semver-7.3.13
                                            npm-types+socket.io-client-1.4.36
                                            npm-types+stack-utils-2.0.1
                                            npm-types+testing-library__jest-dom-5.14.5
-                                           npm-types+trusted-types-2.0.3
                                            npm-types+yargs-17.0.24
                                            npm-types+yargs-parser-21.0.0
                                            npm-typescript-4.9.4
@@ -39466,17 +39778,13 @@
                                            npm-typescript-eslint+visitor-keys-5.58.0
                                            npm-typeson-6.1.0
                                            npm-typeson-registry-1.0.0-alpha.39
-                                           npm-ufo-1.1.2
                                            npm-unbox-primitive-1.0.2
                                            npm-unicode-canonical-property-names-ecmascript-2.0.0
                                            npm-unicode-match-property-ecmascript-2.0.0
                                            npm-unicode-match-property-value-ecmascript-2.1.0
                                            npm-unicode-property-aliases-ecmascript-2.1.0
                                            npm-union-0.5.0
-                                           npm-unique-string-2.0.0
                                            npm-universalify-0.2.0
-                                           npm-universalify-2.0.0
-                                           npm-upath-1.2.0
                                            npm-update-browserslist-db-1.0.10
                                            npm-uri-js-4.4.1
                                            npm-url-join-4.0.1
@@ -39486,32 +39794,7 @@
                                            npm-use-sidecar-1.1.2
                                            npm-use-sync-external-store-1.2.0
                                            npm-v8-compile-cache-2.3.0
-                                           npm-v8-to-istanbul-9.1.0
-                                           npm-vite-4.3.9
-                                           npm-vite-4.4.2
-                                           npm-vite-node-0.34.1
-                                           npm-vite-plugin-checker-0.6.1
-                                           npm-vite-plugin-ejs-1.6.4
-                                           npm-vite-plugin-pwa-0.16.4
                                            npm-vite-plugin-svgr-2.4.0
-                                           npm-vitejs+plugin-react-3.1.0
-                                           npm-vitest+coverage-v8-0.33.0
-                                           npm-vitest+expect-0.34.1
-                                           npm-vitest+runner-0.34.1
-                                           npm-vitest+snapshot-0.34.1
-                                           npm-vitest+spy-0.34.1
-                                           npm-vitest+ui-0.32.2
-                                           npm-vitest+utils-0.32.2
-                                           npm-vitest+utils-0.34.1
-                                           npm-vitest-0.34.1
-                                           npm-vitest-canvas-mock-0.3.2
-                                           npm-vscode-jsonrpc-6.0.0
-                                           npm-vscode-languageclient-7.0.0
-                                           npm-vscode-languageserver-7.0.0
-                                           npm-vscode-languageserver-protocol-3.16.0
-                                           npm-vscode-languageserver-textdocument-1.0.8
-                                           npm-vscode-languageserver-types-3.16.0
-                                           npm-vscode-uri-3.0.7
                                            npm-w3c-xmlserializer-4.0.0
                                            npm-webidl-conversions-4.0.2
                                            npm-webidl-conversions-6.1.0
@@ -39523,30 +39806,12 @@
                                            npm-whatwg-fetch-2.0.4
                                            npm-whatwg-mimetype-3.0.0
                                            npm-whatwg-url-12.0.1
-                                           npm-whatwg-url-7.1.0
                                            npm-whatwg-url-8.7.0
                                            npm-which-2.0.2
                                            npm-which-boxed-primitive-1.0.2
                                            npm-which-collection-1.0.1
                                            npm-which-typed-array-1.1.9
-                                           npm-why-is-node-running-2.2.2
                                            npm-word-wrap-1.2.5
-                                           npm-workbox-background-sync-7.0.0
-                                           npm-workbox-broadcast-update-7.0.0
-                                           npm-workbox-build-7.0.0
-                                           npm-workbox-cacheable-response-7.0.0
-                                           npm-workbox-core-7.0.0
-                                           npm-workbox-expiration-7.0.0
-                                           npm-workbox-google-analytics-7.0.0
-                                           npm-workbox-navigation-preload-7.0.0
-                                           npm-workbox-precaching-7.0.0
-                                           npm-workbox-range-requests-7.0.0
-                                           npm-workbox-recipes-7.0.0
-                                           npm-workbox-routing-7.0.0
-                                           npm-workbox-strategies-7.0.0
-                                           npm-workbox-streams-7.0.0
-                                           npm-workbox-sw-7.0.0
-                                           npm-workbox-window-7.0.0
                                            npm-wrap-ansi-6.2.0
                                            npm-wrap-ansi-7.0.0
                                            npm-wrappy-1.0.2
@@ -39563,7 +39828,6 @@
                                            npm-yargs-16.2.0
                                            npm-yargs-parser-20.2.9
                                            npm-yeast-0.1.2
-                                           npm-yocto-queue-1.0.0
                                            npm-zustand-4.3.7))
                     (hermes =>
                             (list npm-abbrev-1.1.1
@@ -40904,7 +41168,6 @@
                              npm-capacitor+android-5.7.8
                              npm-capacitor+app-5.0.8
                              npm-capacitor+camera-5.0.10
-                             npm-capacitor+cli-5.7.8
                              npm-capacitor+clipboard-5.0.8
                              npm-capacitor+core-5.7.8
                              npm-capacitor+filesystem-5.2.2
@@ -41733,7 +41996,7 @@
                              npm-semver-7.7.1
                              npm-semver-compare-1.0.0
                              npm-semver-greatest-satisfied-range-1.1.0
-                             npm-send-intent-5.0.0
+                             built-npm-send-intent-5.0.0
                              npm-sentry+browser-6.19.7
                              npm-sentry+core-6.19.7
                              npm-sentry+hub-6.19.7
@@ -41751,8 +42014,6 @@
                              npm-set-value-2.0.1
                              npm-setimmediate-1.0.5
                              npm-sha.js-2.4.11
-                             npm-shadow-cljs-2.17.5
-                             npm-shadow-cljs-jar-1.3.2
                              npm-shallowequal-1.1.0
                              npm-shebang-command-1.2.0
                              npm-shebang-command-2.0.0
@@ -42535,7 +42796,7 @@
                                      npm-string-width-4.2.3
                                      npm-strip-ansi-6.0.1
                                      npm-strnum-1.0.5
-                                     npm-style-dictionary-3.7.1
+                                     built-npm-style-dictionary-3.7.1
                                      npm-subtag-0.5.0
                                      npm-suggestions-list-0.0.2
                                      npm-supercluster-7.1.5
@@ -42618,244 +42879,84 @@
                                      npm-zen-observable-ts-0.8.19
                                      npm-zen-push-0.2.1))
                     (logseq-desktop =>
-                                    (list npm-7zip-bin-5.2.0
-                                     npm-abbrev-1.1.1
-                                     npm-abbrev-4.0.0
+                                    (list npm-abbrev-4.0.0
                                      npm-abort-controller-3.0.0
                                      npm-abstract-logging-2.0.1
-                                     npm-acorn-8.15.0
-                                     npm-acorn-import-phases-1.0.4
                                      npm-agent-base-6.0.2
                                      npm-agent-base-7.1.3
-                                     npm-agentkeepalive-4.6.0
-                                     npm-aggregate-error-3.1.0
-                                     npm-ajv-6.12.6
                                      npm-ajv-8.17.1
-                                     npm-ajv-formats-2.1.1
                                      npm-ajv-formats-3.0.1
-                                     npm-ajv-keywords-3.5.2
-                                     npm-ajv-keywords-5.1.0
-                                     npm-ansi-escapes-4.3.2
-                                     npm-ansi-escapes-5.0.0
                                      npm-ansi-regex-5.0.1
                                      npm-ansi-regex-6.2.2
                                      npm-ansi-styles-4.3.0
-                                     npm-ansi-styles-6.2.1
                                      npm-ansi-styles-6.2.3
                                      npm-anymatch-3.1.3
-                                     npm-app-builder-bin-4.0.0
-                                     npm-app-builder-bin-5.0.0-alpha.12
-                                     npm-app-builder-lib-24.13.3
-                                     npm-app-builder-lib-26.0.12
-                                     npm-appdmg-0.6.6
-                                     npm-argparse-2.0.1
-                                     npm-assert-plus-1.0.0
-                                     npm-astral-regex-2.0.0
-                                     npm-async-1.5.2
-                                     npm-async-3.2.6
-                                     npm-async-exit-hook-2.0.1
-                                     npm-asynckit-0.4.0
                                      npm-at-least-node-1.0.0
                                      npm-atomic-sleep-1.0.0
-                                     npm-author-regex-1.0.0
                                      npm-avvio-9.1.0
-                                     npm-balanced-match-1.0.2
-                                     npm-base32-encode-1.2.0
                                      npm-base64-js-1.5.1
-                                     npm-baseline-browser-mapping-2.8.28
                                      npm-better-sqlite3-12.4.1
                                      npm-binary-extensions-2.3.0
                                      npm-bindings-1.5.0
-                                     npm-bitdisaster+exe-icon-extractor-1.0.10
                                      npm-bl-4.1.0
-                                     npm-bluebird-3.7.2
-                                     npm-bluebird-lst-1.0.9
                                      npm-boolean-3.2.0
-                                     npm-bplist-creator-0.0.8
-                                     npm-brace-expansion-1.1.11
-                                     npm-brace-expansion-2.0.1
                                      npm-braces-3.0.3
-                                     npm-browserslist-4.28.0
                                      npm-buffer-5.7.1
                                      npm-buffer-crc32-0.2.13
-                                     npm-buffer-equal-1.0.1
-                                     npm-buffer-from-1.1.2
-                                     npm-builder-util-24.13.1
-                                     npm-builder-util-26.0.11
-                                     npm-builder-util-runtime-9.2.4
-                                     npm-builder-util-runtime-9.3.1
-                                     npm-cacache-16.1.3
                                      npm-cacache-20.0.1
                                      npm-cacheable-lookup-5.0.4
                                      npm-cacheable-request-7.0.4
-                                     npm-call-bind-apply-helpers-1.0.2
-                                     npm-caniuse-lite-1.0.30001754
-                                     npm-chalk-4.1.2
-                                     npm-chardet-0.7.0
                                      npm-chokidar-3.6.0
                                      npm-chownr-1.1.4
                                      npm-chownr-2.0.0
                                      npm-chownr-3.0.0
-                                     npm-chrome-trace-event-1.0.4
-                                     npm-chromium-pickle-js-0.2.0
-                                     npm-ci-info-3.9.0
-                                     npm-clean-stack-2.2.0
-                                     npm-cli-cursor-3.1.0
-                                     npm-cli-cursor-4.0.0
-                                     npm-cli-spinners-2.9.2
-                                     npm-cli-truncate-2.1.0
-                                     npm-cli-truncate-3.1.0
-                                     npm-cli-width-4.1.0
-                                     npm-cliui-7.0.4
-                                     npm-cliui-8.0.1
-                                     npm-clone-1.0.4
                                      npm-clone-response-1.0.3
-                                     npm-color-convert-0.5.3
                                      npm-color-convert-2.0.1
                                      npm-color-name-1.1.4
-                                     npm-colorette-2.0.20
-                                     npm-combined-stream-1.0.8
                                      npm-command-exists-1.2.9
-                                     npm-commander-11.1.0
-                                     npm-commander-2.20.3
-                                     npm-commander-5.1.0
-                                     npm-commander-9.5.0
-                                     npm-compare-version-0.1.2
-                                     npm-concat-map-0.0.1
-                                     npm-config-file-ts-0.2.6
-                                     npm-config-file-ts-0.2.8-rc1
                                      npm-cookie-0.4.2
                                      npm-cookie-1.0.2
-                                     npm-core-util-is-1.0.2
-                                     npm-crc-3.8.0
-                                     npm-cross-dirname-0.1.0
-                                     npm-cross-spawn-6.0.6
                                      npm-cross-spawn-7.0.6
-                                     npm-cross-spawn-windows-exe-1.2.0
-                                     npm-cross-zip-4.0.1
                                      npm-debug-2.6.9
                                      npm-debug-4.4.0
                                      npm-decompress-response-6.0.0
                                      npm-deep-extend-0.6.0
-                                     npm-defaults-1.0.4
                                      npm-defer-to-connect-2.0.1
                                      npm-define-data-property-1.1.4
                                      npm-define-properties-1.2.1
-                                     npm-delayed-stream-1.0.0
                                      npm-dequal-2.0.3
                                      npm-detect-libc-2.0.4
                                      npm-detect-node-2.1.0
-                                     npm-develar+schema-utils-2.6.5
                                      npm-diff-match-patch-1.0.5
-                                     npm-dir-compare-3.3.0
-                                     npm-dir-compare-4.2.0
-                                     npm-dmg-builder-26.0.12
-                                     npm-dmg-license-1.0.11
-                                     npm-dotenv-16.5.0
-                                     npm-dotenv-9.0.2
-                                     npm-dotenv-expand-11.0.7
-                                     npm-dotenv-expand-5.1.0
-                                     npm-ds-store-0.1.6
                                      npm-dugite-2.7.1
-                                     npm-dunder-proto-1.0.1
-                                     npm-ejs-3.1.10
-                                     npm-electron+asar-3.2.18
-                                     npm-electron+asar-3.4.1
-                                     npm-electron+fuses-1.8.0
                                      npm-electron+get-2.0.3
-                                     npm-electron+get-3.1.0
-                                     npm-electron+node-gyp-06b29aafb7708acef8b3669835c8a7857ebc92d2-2
-                                     npm-electron+notarize-2.2.1
-                                     npm-electron+notarize-2.5.0
-                                     npm-electron+osx-sign-1.0.5
-                                     npm-electron+osx-sign-1.3.1
-                                     npm-electron+osx-sign-1.3.3
-                                     npm-electron+packager-18.3.6
-                                     npm-electron+rebuild-3.7.0
-                                     npm-electron+rebuild-3.7.2
-                                     npm-electron+rebuild-4.0.1
-                                     npm-electron+universal-1.5.1
-                                     npm-electron+universal-2.0.1
-                                     npm-electron+universal-2.0.3
-                                     npm-electron+windows-sign-1.2.2
                                      npm-electron-38.4.0
-                                     npm-electron-builder-26.0.12
                                      npm-electron-deeplink-1.0.10
                                      npm-electron-dl-3.3.0
-                                     npm-electron-forge+cli-7.10.2
-                                     npm-electron-forge+core-7.10.2
-                                     npm-electron-forge+core-utils-7.10.2
-                                     npm-electron-forge+maker-base-7.10.2
-                                     npm-electron-forge+maker-base-7.8.0
-                                     npm-electron-forge+maker-deb-7.10.2
-                                     npm-electron-forge+maker-dmg-7.10.2
-                                     npm-electron-forge+maker-rpm-7.10.2
-                                     npm-electron-forge+maker-squirrel-7.10.2
-                                     npm-electron-forge+maker-wix-7.10.2
-                                     npm-electron-forge+maker-zip-7.10.2
-                                     npm-electron-forge+plugin-base-7.10.2
-                                     npm-electron-forge+publisher-base-7.10.2
-                                     npm-electron-forge+shared-types-7.10.2
-                                     npm-electron-forge+shared-types-7.8.0
-                                     npm-electron-forge+template-base-7.10.2
-                                     npm-electron-forge+template-vite-7.10.2
-                                     npm-electron-forge+template-vite-typescript-7.10.2
-                                     npm-electron-forge+template-webpack-7.10.2
-                                     npm-electron-forge+template-webpack-typescript-7.10.2
-                                     npm-electron-forge+tracer-7.10.2
-                                     npm-electron-forge+tracer-7.8.0
-                                     npm-electron-installer-common-0.10.4
-                                     npm-electron-installer-debian-3.2.0
-                                     npm-electron-installer-dmg-5.0.1
-                                     npm-electron-installer-redhat-3.4.0
                                      npm-electron-is-dev-0.3.0
                                      npm-electron-log-4.3.1
                                      npm-electron-log-4.4.8
-                                     npm-electron-publish-24.13.1
-                                     npm-electron-publish-26.0.11
                                      npm-electron-squirrel-startup-1.0.0
-                                     npm-electron-to-chromium-1.5.252
                                      npm-electron-window-state-5.0.3
-                                     npm-electron-winstaller-5.4.0
-                                     npm-electron-wix-msi-5.1.3
                                      npm-emoji-regex-8.0.0
-                                     npm-encode-utf8-1.0.3
                                      npm-encoding-0.1.13
                                      npm-end-of-stream-1.4.4
-                                     npm-enhanced-resolve-5.18.3
                                      npm-env-paths-2.2.1
                                      npm-env-paths-3.0.0
                                      npm-err-code-2.0.3
-                                     npm-error-ex-1.3.2
                                      npm-es-define-property-1.0.1
                                      npm-es-errors-1.3.0
-                                     npm-es-module-lexer-1.7.0
-                                     npm-es-object-atoms-1.1.1
-                                     npm-es-set-tostringtag-2.1.0
                                      npm-es6-error-4.1.1
-                                     npm-escalade-3.2.0
                                      npm-escape-goat-2.1.1
-                                     npm-escape-string-regexp-1.0.5
                                      npm-escape-string-regexp-4.0.0
-                                     npm-eslint-scope-5.1.1
-                                     npm-esrecurse-4.3.0
-                                     npm-estraverse-4.3.0
-                                     npm-estraverse-5.3.0
                                      npm-event-target-shim-5.0.1
-                                     npm-eventemitter3-5.0.1
-                                     npm-events-3.3.0
-                                     npm-execa-1.0.0
                                      npm-expand-template-2.0.3
                                      npm-exponential-backoff-3.1.2
                                      npm-ext-list-2.2.2
                                      npm-ext-name-5.0.0
-                                     npm-external-editor-3.1.0
                                      npm-extract-zip-2.0.1
-                                     npm-extsprintf-1.4.1
                                      npm-fast-decode-uri-component-1.0.1
                                      npm-fast-deep-equal-3.1.3
-                                     npm-fast-glob-3.3.3
-                                     npm-fast-json-stable-stringify-2.1.0
                                      npm-fast-json-stringify-6.0.1
                                      npm-fast-querystring-1.1.2
                                      npm-fast-redact-3.5.0
@@ -42874,169 +42975,65 @@
                                      npm-fdir-6.5.0
                                      npm-fflate-0.4.8
                                      npm-file-uri-to-path-1.0.0
-                                     npm-filelist-1.0.4
-                                     npm-filename-reserved-regex-2.0.0
-                                     npm-filenamify-4.3.0
                                      npm-fill-range-7.1.1
                                      npm-find-my-way-9.3.0
-                                     npm-find-up-2.1.0
-                                     npm-find-up-5.0.0
-                                     npm-flora-colossus-2.0.0
-                                     npm-fmix-0.1.0
                                      npm-foreground-child-3.3.1
-                                     npm-form-data-4.0.2
                                      npm-fs-constants-1.0.0
-                                     npm-fs-extra-10.1.0
-                                     npm-fs-extra-11.3.0
-                                     npm-fs-extra-7.0.1
                                      npm-fs-extra-8.1.0
                                      npm-fs-extra-9.1.0
                                      npm-fs-minipass-2.1.0
                                      npm-fs-minipass-3.0.3
-                                     npm-fs-temp-1.2.1
-                                     npm-fs-xattr-0.3.1
-                                     npm-fs.realpath-1.0.0
                                      npm-fsevents-2.3.3
-                                     npm-function-bind-1.1.2
-                                     npm-galactus-1.0.0
-                                     npm-gar+promisify-1.1.3
-                                     npm-gar-1.0.4
-                                     npm-generate-function-2.3.1
-                                     npm-generate-object-property-1.2.0
-                                     npm-get-caller-file-2.0.5
                                      npm-get-east-asian-width-1.4.0
-                                     npm-get-folder-size-2.0.1
-                                     npm-get-intrinsic-1.3.0
-                                     npm-get-package-info-1.0.0
-                                     npm-get-proto-1.0.1
-                                     npm-get-stream-4.1.0
                                      npm-get-stream-5.2.0
                                      npm-github-from-package-0.0.0
                                      npm-github-url-to-object-4.0.6
-                                     npm-glob-10.4.5
                                      npm-glob-11.0.3
-                                     npm-glob-7.2.3
-                                     npm-glob-8.1.0
                                      npm-glob-parent-5.1.2
-                                     npm-glob-to-regexp-0.4.1
                                      npm-global-agent-3.0.0
-                                     npm-global-dirs-3.0.1
                                      npm-globalthis-1.0.4
                                      npm-gopd-1.2.0
                                      npm-got-11.8.6
                                      npm-graceful-fs-4.2.11
-                                     npm-has-flag-4.0.0
                                      npm-has-property-descriptors-1.0.2
-                                     npm-has-symbols-1.1.0
-                                     npm-has-tostringtag-1.0.2
-                                     npm-hasown-2.0.2
-                                     npm-hosted-git-info-2.8.9
-                                     npm-hosted-git-info-4.1.0
                                      npm-http-cache-semantics-4.1.1
-                                     npm-http-proxy-agent-5.0.0
                                      npm-http-proxy-agent-7.0.2
                                      npm-http2-wrapper-1.0.3
                                      npm-https-proxy-agent-5.0.1
                                      npm-https-proxy-agent-7.0.2
                                      npm-https-proxy-agent-7.0.6
-                                     npm-humanize-ms-1.2.1
-                                     npm-iconv-corefoundation-1.1.7
-                                     npm-iconv-lite-0.4.24
                                      npm-iconv-lite-0.6.3
                                      npm-ieee754-1.2.1
-                                     npm-image-size-0.7.5
-                                     npm-imul-1.0.1
                                      npm-imurmurhash-0.1.4
-                                     npm-indent-string-4.0.0
-                                     npm-infer-owner-1.0.4
-                                     npm-inflight-1.0.6
                                      npm-inherits-2.0.4
                                      npm-ini-1.3.8
-                                     npm-ini-2.0.0
-                                     npm-inquirer+checkbox-3.0.1
-                                     npm-inquirer+confirm-4.0.1
-                                     npm-inquirer+core-9.2.1
-                                     npm-inquirer+editor-3.0.1
-                                     npm-inquirer+expand-3.0.1
-                                     npm-inquirer+figures-1.0.15
-                                     npm-inquirer+input-3.0.1
-                                     npm-inquirer+number-2.0.1
-                                     npm-inquirer+password-3.0.1
-                                     npm-inquirer+prompts-6.0.1
-                                     npm-inquirer+rawlist-3.0.1
-                                     npm-inquirer+search-2.0.1
-                                     npm-inquirer+select-3.0.1
-                                     npm-inquirer+type-1.5.5
-                                     npm-inquirer+type-2.0.0
-                                     npm-interpret-3.1.1
                                      npm-ip-address-9.0.5
                                      npm-ipaddr.js-2.2.0
-                                     npm-is-arrayish-0.2.1
                                      npm-is-binary-path-2.1.0
-                                     npm-is-ci-3.0.1
-                                     npm-is-core-module-2.16.1
                                      npm-is-docker-2.2.1
                                      npm-is-extglob-2.1.1
                                      npm-is-fullwidth-code-point-3.0.0
-                                     npm-is-fullwidth-code-point-4.0.0
                                      npm-is-glob-4.0.3
-                                     npm-is-interactive-1.0.0
-                                     npm-is-lambda-1.0.1
-                                     npm-is-my-ip-valid-1.0.1
-                                     npm-is-my-json-valid-2.20.6
                                      npm-is-number-7.0.0
                                      npm-is-plain-obj-1.1.0
-                                     npm-is-property-1.0.2
-                                     npm-is-stream-1.1.0
-                                     npm-is-unicode-supported-0.1.0
                                      npm-is-url-1.2.4
                                      npm-is-wsl-2.2.0
                                      npm-isaacs+balanced-match-4.0.1
                                      npm-isaacs+brace-expansion-5.0.0
                                      npm-isaacs+cliui-8.0.2
                                      npm-isaacs+fs-minipass-4.0.1
-                                     npm-isbinaryfile-4.0.10
-                                     npm-isbinaryfile-5.0.4
                                      npm-isexe-2.0.0
                                      npm-isexe-3.1.1
-                                     npm-jackspeak-3.4.3
                                      npm-jackspeak-4.1.1
-                                     npm-jake-10.9.2
-                                     npm-jest-worker-27.5.1
-                                     npm-jiti-2.6.1
-                                     npm-jridgewell+gen-mapping-0.3.13
-                                     npm-jridgewell+resolve-uri-3.1.2
-                                     npm-jridgewell+source-map-0.3.11
-                                     npm-jridgewell+sourcemap-codec-1.5.5
-                                     npm-jridgewell+trace-mapping-0.3.31
-                                     npm-js-yaml-4.1.0
                                      npm-jsbn-1.1.0
                                      npm-json-buffer-3.0.1
-                                     npm-json-parse-even-better-errors-2.3.1
                                      npm-json-schema-ref-resolver-2.0.1
-                                     npm-json-schema-traverse-0.4.1
                                      npm-json-schema-traverse-1.0.0
                                      npm-json-stringify-safe-5.0.1
-                                     npm-json5-2.2.3
                                      npm-jsonfile-4.0.0
                                      npm-jsonfile-6.1.0
-                                     npm-jsonpointer-5.0.1
-                                     npm-junk-3.1.0
                                      npm-keyv-4.5.4
-                                     npm-klaw-4.1.0
-                                     npm-lazy-val-1.0.5
                                      npm-light-my-request-6.6.0
-                                     npm-listr2+prompt-adapter-inquirer-2.0.22
-                                     npm-listr2-7.0.2
-                                     npm-load-json-file-2.0.0
-                                     npm-loader-runner-4.3.1
-                                     npm-locate-path-2.0.0
-                                     npm-locate-path-6.0.0
-                                     npm-lodash-4.17.21
-                                     npm-lodash.get-4.4.2
-                                     npm-log-symbols-4.1.0
-                                     npm-log-update-5.0.1
-                                     npm-logseq+electron-forge-maker-appimage-4bf4d4eb5925f72945841bd2fa7148322bc44189
                                      npm-logseq+rsapi-0.0.92
                                      npm-logseq+rsapi-darwin-arm64-0.0.92
                                      npm-logseq+rsapi-darwin-x64-0.0.92
@@ -43045,43 +43042,20 @@
                                      built-npm-logseq+rsapi-linux-x64-gnu-0.0.92
                                      npm-logseq+rsapi-win32-x64-msvc-0.0.92
                                      npm-lowercase-keys-2.0.0
-                                     npm-lru-cache-10.4.3
                                      npm-lru-cache-11.2.2
                                      npm-lru-cache-6.0.0
-                                     npm-lru-cache-7.18.3
                                      npm-lru_map-0.3.3
-                                     npm-macos-alias-0.2.12
-                                     npm-make-fetch-happen-10.2.1
                                      npm-make-fetch-happen-15.0.3
-                                     npm-malept+cross-spawn-promise-1.1.1
-                                     npm-malept+cross-spawn-promise-2.0.0
-                                     npm-malept+flatpak-bundler-0.4.0
-                                     npm-map-age-cleaner-0.1.3
                                      npm-matcher-3.0.0
-                                     npm-math-intrinsics-1.1.0
-                                     npm-mem-4.3.0
-                                     npm-merge-stream-2.0.0
-                                     npm-merge2-1.4.1
-                                     npm-micromatch-4.0.8
-                                     npm-mime-2.6.0
-                                     npm-mime-db-1.52.0
                                      npm-mime-db-1.54.0
-                                     npm-mime-types-2.1.35
-                                     npm-mimic-fn-2.1.0
                                      npm-mimic-response-1.0.1
                                      npm-mimic-response-3.1.0
-                                     npm-minimatch-10.0.1
                                      npm-minimatch-10.1.1
-                                     npm-minimatch-3.1.2
-                                     npm-minimatch-5.1.6
-                                     npm-minimatch-9.0.5
                                      npm-minimist-1.2.8
                                      npm-minipass-3.3.6
                                      npm-minipass-5.0.0
                                      npm-minipass-7.1.2
-                                     npm-minipass-collect-1.0.2
                                      npm-minipass-collect-2.0.1
-                                     npm-minipass-fetch-2.1.2
                                      npm-minipass-fetch-5.0.0
                                      npm-minipass-flush-1.0.5
                                      npm-minipass-pipeline-1.2.4
@@ -43095,134 +43069,61 @@
                                      npm-modify-filename-1.1.0
                                      npm-ms-2.0.0
                                      npm-ms-2.1.3
-                                     npm-murmur-32-0.2.0
-                                     npm-mute-stream-1.0.0
-                                     npm-nan-2.22.2
                                      npm-napi-build-utils-2.0.0
-                                     npm-negotiator-0.6.4
                                      npm-negotiator-1.0.0
-                                     npm-neo-async-2.6.2
-                                     npm-nice-try-1.0.5
                                      npm-node-abi-4.14.0
-                                     npm-node-addon-api-1.7.2
                                      npm-node-addon-api-2.0.2
-                                     npm-node-api-version-0.2.1
                                      npm-node-fetch-2.6.7
-                                     npm-node-fetch-2.7.0
                                      npm-node-gyp-12.0.0
-                                     npm-node-releases-2.0.27
-                                     npm-nodelib+fs.scandir-2.1.5
-                                     npm-nodelib+fs.stat-2.0.5
-                                     npm-nodelib+fs.walk-1.2.8
-                                     npm-nopt-6.0.0
                                      npm-nopt-9.0.0
-                                     npm-normalize-package-data-2.5.0
                                      npm-normalize-path-3.0.0
                                      npm-normalize-url-6.1.0
-                                     npm-npm-run-path-2.0.2
                                      npm-npmcli+agent-4.0.0
-                                     npm-npmcli+fs-2.1.2
                                      npm-npmcli+fs-4.0.0
-                                     npm-npmcli+move-file-2.0.1
                                      npm-object-keys-1.1.1
                                      npm-on-exit-leak-free-2.1.2
                                      npm-once-1.4.0
-                                     npm-onetime-5.1.2
                                      npm-open-7.3.1
-                                     npm-ora-5.4.1
-                                     npm-os-tmpdir-1.0.2
                                      npm-p-cancelable-2.1.1
-                                     npm-p-defer-1.0.0
-                                     npm-p-finally-1.0.0
-                                     npm-p-is-promise-2.1.0
-                                     npm-p-limit-1.3.0
-                                     npm-p-limit-3.1.0
-                                     npm-p-locate-2.0.0
-                                     npm-p-locate-5.0.0
-                                     npm-p-map-4.0.0
                                      npm-p-map-7.0.3
-                                     npm-p-try-1.0.0
                                      npm-package-json-from-dist-1.0.1
-                                     npm-parse-author-2.0.0
-                                     npm-parse-color-1.0.0
-                                     npm-parse-json-2.2.0
-                                     npm-path-exists-3.0.0
                                      npm-path-exists-4.0.0
-                                     npm-path-is-absolute-1.0.1
-                                     npm-path-key-2.0.1
                                      npm-path-key-3.1.1
-                                     npm-path-parse-1.0.7
-                                     npm-path-scurry-1.11.1
                                      npm-path-scurry-2.0.1
-                                     npm-path-type-2.0.0
-                                     npm-pe-library-0.4.1
-                                     npm-pe-library-1.0.1
                                      npm-pend-1.2.0
-                                     npm-picocolors-1.1.1
                                      npm-picomatch-2.3.1
                                      npm-picomatch-4.0.3
-                                     npm-pify-2.3.0
                                      npm-pino-9.6.0
                                      npm-pino-abstract-transport-2.0.0
                                      npm-pino-std-serializers-7.0.0
-                                     npm-pkgjs+parseargs-0.11.0
-                                     npm-plist-3.1.0
                                      npm-posthog-js-1.10.2
-                                     npm-postject-1.0.0-alpha.6
                                      npm-prebuild-install-7.1.3
-                                     npm-proc-log-2.0.1
                                      npm-proc-log-6.0.0
                                      npm-process-warning-4.0.1
                                      npm-process-warning-5.0.0
                                      npm-progress-2.0.3
-                                     npm-promise-inflight-1.0.1
                                      npm-promise-retry-2.0.1
                                      npm-pump-3.0.2
-                                     npm-punycode-2.3.1
                                      npm-pupa-2.1.1
-                                     npm-queue-microtask-1.2.3
                                      npm-quick-format-unescaped-4.0.4
                                      npm-quick-lru-5.1.1
-                                     npm-random-path-0.1.2
-                                     npm-randombytes-2.1.0
                                      npm-rc-1.2.8
-                                     npm-rcedit-4.0.1
-                                     npm-rcinfo-0.1.3
-                                     npm-read-binary-file-arch-1.0.6
-                                     npm-read-config-file-6.3.2
-                                     npm-read-pkg-2.0.0
-                                     npm-read-pkg-up-2.0.0
                                      npm-readable-stream-3.6.2
                                      npm-readdirp-3.6.0
                                      npm-real-require-0.2.0
-                                     npm-rechoir-0.8.0
-                                     npm-repeat-string-1.6.1
-                                     npm-require-directory-2.1.1
                                      npm-require-from-string-2.0.2
-                                     npm-resedit-1.7.2
-                                     npm-resedit-2.0.3
-                                     npm-resolve-1.22.10
                                      npm-resolve-alpn-1.2.1
                                      npm-responselike-2.0.1
-                                     npm-restore-cursor-3.1.0
-                                     npm-restore-cursor-4.0.0
                                      npm-ret-0.5.0
                                      npm-retry-0.12.0
                                      npm-reusify-1.1.0
                                      npm-rfdc-1.4.1
-                                     npm-rimraf-2.6.3
-                                     npm-rimraf-3.0.2
                                      npm-roarr-2.15.4
-                                     npm-run-parallel-1.2.0
                                      npm-safe-buffer-5.2.1
                                      npm-safe-regex2-5.0.0
                                      npm-safe-stable-stringify-2.5.0
                                      npm-safer-buffer-2.1.2
-                                     npm-sanitize-filename-1.6.3
-                                     npm-sax-1.4.1
-                                     npm-schema-utils-4.3.3
                                      npm-secure-json-parse-4.0.0
-                                     npm-semver-5.7.2
                                      npm-semver-6.3.1
                                      npm-semver-7.5.2
                                      npm-semver-7.7.1
@@ -43238,186 +43139,83 @@
                                      npm-sentry+types-6.7.1
                                      npm-sentry+utils-6.7.1
                                      npm-serialize-error-7.0.1
-                                     npm-serialize-javascript-6.0.2
                                      npm-set-cookie-parser-2.7.1
-                                     npm-shebang-command-1.2.0
                                      npm-shebang-command-2.0.0
-                                     npm-shebang-regex-1.0.0
                                      npm-shebang-regex-3.0.0
-                                     npm-signal-exit-3.0.7
                                      npm-signal-exit-4.1.0
                                      npm-simple-concat-1.0.1
                                      npm-simple-get-4.0.1
-                                     npm-simple-update-notifier-2.0.0
                                      npm-sindresorhus+is-4.6.0
-                                     npm-slice-ansi-3.0.0
-                                     npm-slice-ansi-5.0.0
                                      npm-smart-buffer-4.2.0
                                      npm-socks-2.8.4
-                                     npm-socks-proxy-agent-7.0.0
                                      npm-socks-proxy-agent-8.0.2
                                      npm-socks-proxy-agent-8.0.5
                                      npm-sonic-boom-4.2.0
                                      npm-sort-keys-1.1.2
                                      npm-sort-keys-length-1.0.1
-                                     npm-source-map-0.6.1
-                                     npm-source-map-support-0.5.21
-                                     npm-spdx-correct-3.2.0
-                                     npm-spdx-exceptions-2.5.0
-                                     npm-spdx-expression-parse-3.0.1
-                                     npm-spdx-license-ids-3.0.21
                                      npm-split2-4.2.0
                                      npm-sprintf-js-1.1.3
                                      npm-ssri-12.0.0
                                      npm-ssri-13.0.0
-                                     npm-ssri-9.0.1
-                                     npm-stat-mode-1.0.0
-                                     npm-stream-buffers-2.2.0
                                      npm-string-width-4.2.3
                                      npm-string-width-8.1.0
                                      npm-string_decoder-1.3.0
                                      npm-strip-ansi-6.0.1
                                      npm-strip-ansi-7.1.2
-                                     npm-strip-bom-3.0.0
-                                     npm-strip-eof-1.0.0
                                      npm-strip-json-comments-2.0.1
-                                     npm-strip-outer-1.0.1
                                      npm-sumchecker-3.0.1
-                                     npm-supports-color-7.2.0
-                                     npm-supports-color-8.1.1
-                                     npm-supports-preserve-symlinks-flag-1.0.0
                                      npm-szmarczak+http-timer-4.0.6
-                                     npm-tapable-2.3.0
                                      npm-tar-6.2.1
                                      npm-tar-7.5.2
                                      npm-tar-fs-2.1.2
                                      npm-tar-stream-2.2.0
-                                     npm-temp-0.9.4
-                                     npm-temp-file-3.4.0
-                                     npm-terser-5.44.1
-                                     npm-terser-webpack-plugin-5.3.14
                                      npm-thread-stream-3.1.0
-                                     npm-tiny-async-pool-1.3.0
-                                     npm-tiny-each-async-2.0.3
                                      npm-tinyglobby-0.2.15
-                                     npm-tmp-0.0.33
-                                     npm-tmp-0.2.3
-                                     npm-tmp-promise-3.0.3
-                                     npm-tn1150-0.1.0
-                                     npm-to-data-view-1.1.0
                                      npm-to-regex-range-5.0.1
                                      npm-toad-cache-3.7.0
-                                     npm-tootallnate+once-2.0.0
                                      npm-tr46-0.0.3
-                                     npm-trim-repeated-1.0.0
-                                     npm-truncate-utf8-bytes-1.0.2
                                      npm-tslib-1.14.1
                                      npm-tslib-2.8.1
                                      npm-tunnel-agent-0.6.0
                                      npm-type-fest-0.13.1
-                                     npm-type-fest-0.21.3
-                                     npm-type-fest-1.4.0
-                                     npm-types+appdmg-0.5.5
                                      npm-types+cacheable-request-6.0.3
-                                     npm-types+debug-4.1.12
                                      npm-types+electron-1.6.12
-                                     npm-types+eslint-9.6.1
-                                     npm-types+eslint-scope-3.7.7
-                                     npm-types+estree-1.0.8
-                                     npm-types+fs-extra-9.0.13
                                      npm-types+http-cache-semantics-4.0.4
-                                     npm-types+json-schema-7.0.15
                                      npm-types+keyv-3.1.4
-                                     npm-types+ms-2.1.0
-                                     npm-types+mute-stream-0.0.4
                                      npm-types+node-22.15.16
                                      npm-types+node-22.19.1
-                                     npm-types+plist-3.0.5
                                      npm-types+responselike-1.0.3
-                                     npm-types+verror-1.10.11
-                                     npm-types+wrap-ansi-3.0.0
                                      npm-types+yauzl-2.10.3
-                                     npm-typescript-5.4.5
-                                     npm-typescript-5.8.3
                                      npm-undici-types-6.21.0
-                                     npm-unique-filename-2.0.1
                                      npm-unique-filename-4.0.0
-                                     npm-unique-slug-3.0.0
                                      npm-unique-slug-5.0.0
                                      npm-universalify-0.1.2
                                      npm-universalify-2.0.1
-                                     npm-unorm-1.6.0
                                      npm-unused-filename-2.1.0
-                                     npm-update-browserslist-db-1.1.4
                                      npm-update-electron-app-2.0.1
-                                     npm-uri-js-4.4.1
-                                     npm-username-5.1.0
-                                     npm-utf8-byte-length-1.0.5
                                      npm-util-deprecate-1.0.2
-                                     npm-validate-npm-package-license-3.0.4
-                                     npm-verror-1.10.1
-                                     npm-vscode+sudo-prompt-9.3.1
-                                     npm-watchpack-2.4.4
-                                     npm-wcwidth-1.0.1
-                                     npm-webassemblyjs+ast-1.14.1
-                                     npm-webassemblyjs+floating-point-hex-parser-1.13.2
-                                     npm-webassemblyjs+helper-api-error-1.13.2
-                                     npm-webassemblyjs+helper-buffer-1.14.1
-                                     npm-webassemblyjs+helper-numbers-1.13.2
-                                     npm-webassemblyjs+helper-wasm-bytecode-1.13.2
-                                     npm-webassemblyjs+helper-wasm-section-1.14.1
-                                     npm-webassemblyjs+ieee754-1.13.2
-                                     npm-webassemblyjs+leb128-1.13.2
-                                     npm-webassemblyjs+utf8-1.13.2
-                                     npm-webassemblyjs+wasm-edit-1.14.1
-                                     npm-webassemblyjs+wasm-gen-1.14.1
-                                     npm-webassemblyjs+wasm-opt-1.14.1
-                                     npm-webassemblyjs+wasm-parser-1.14.1
-                                     npm-webassemblyjs+wast-printer-1.14.1
                                      npm-webidl-conversions-3.0.1
-                                     npm-webpack-5.102.1
-                                     npm-webpack-sources-3.3.3
                                      npm-whatwg-url-5.0.0
-                                     npm-which-1.3.1
                                      npm-which-2.0.2
                                      npm-which-6.0.0
-                                     npm-word-wrap-1.2.5
                                      npm-wrap-ansi-7.0.0
                                      npm-wrap-ansi-9.0.2
                                      npm-wrappy-1.0.2
-                                     npm-xmlbuilder-15.1.1
-                                     npm-xmldom+xmldom-0.8.10
-                                     npm-xtend-4.0.2
-                                     npm-xtuc+ieee754-1.2.0
-                                     npm-xtuc+long-4.2.2
-                                     npm-y18n-5.0.8
                                      npm-yallist-4.0.0
                                      npm-yallist-5.0.0
-                                     npm-yargs-16.2.0
-                                     npm-yargs-17.7.2
-                                     npm-yargs-parser-20.2.9
-                                     npm-yargs-parser-21.1.1
-                                     npm-yauzl-2.10.0
-                                     npm-yocto-queue-0.1.0
-                                     npm-yoctocolors-cjs-2.1.3))
+                                     npm-yauzl-2.10.0))
                     (logseq-tldraw =>
-                                   (list npm-acorn-7.4.1
-                                    npm-acorn-8.8.0
+                                   (list npm-acorn-8.8.0
                                     npm-acorn-jsx-5.3.2
-                                    npm-acorn-node-1.8.2
-                                    npm-acorn-walk-7.2.0
                                     npm-aggregate-error-3.1.0
                                     npm-ajv-6.12.6
-                                    npm-ampproject+remapping-2.2.0
                                     npm-ansi-escapes-4.3.2
                                     npm-ansi-regex-5.0.1
                                     npm-ansi-regex-6.0.1
-                                    npm-ansi-styles-3.2.1
                                     npm-ansi-styles-4.3.0
                                     npm-ansi-styles-6.1.0
                                     npm-any-promise-1.3.0
                                     npm-anymatch-3.1.2
-                                    npm-arg-5.0.2
                                     npm-argparse-2.0.1
                                     npm-aria-hidden-1.1.3
                                     npm-array-differ-3.0.0
@@ -43427,59 +43225,7 @@
                                     npm-assert-1.5.0
                                     npm-astral-regex-2.0.0
                                     npm-autoprefixer-10.4.13
-                                    npm-babel+code-frame-7.18.6
-                                    npm-babel+code-frame-7.22.13
-                                    npm-babel+compat-data-7.20.1
-                                    npm-babel+core-7.20.2
-                                    npm-babel+generator-7.20.4
-                                    npm-babel+generator-7.23.0
-                                    npm-babel+helper-annotate-as-pure-7.18.6
-                                    npm-babel+helper-compilation-targets-7.20.0
-                                    npm-babel+helper-create-class-features-plugin-7.20.2
-                                    npm-babel+helper-environment-visitor-7.18.9
-                                    npm-babel+helper-environment-visitor-7.22.20
-                                    npm-babel+helper-function-name-7.19.0
-                                    npm-babel+helper-function-name-7.23.0
-                                    npm-babel+helper-hoist-variables-7.22.5
-                                    npm-babel+helper-member-expression-to-functions-7.18.9
-                                    npm-babel+helper-module-imports-7.18.6
-                                    npm-babel+helper-module-transforms-7.20.2
-                                    npm-babel+helper-optimise-call-expression-7.18.6
-                                    npm-babel+helper-plugin-utils-7.18.9
-                                    npm-babel+helper-plugin-utils-7.20.2
-                                    npm-babel+helper-replace-supers-7.19.1
-                                    npm-babel+helper-simple-access-7.20.2
-                                    npm-babel+helper-split-export-declaration-7.18.6
-                                    npm-babel+helper-split-export-declaration-7.22.6
-                                    npm-babel+helper-string-parser-7.18.10
-                                    npm-babel+helper-string-parser-7.19.4
-                                    npm-babel+helper-string-parser-7.22.5
-                                    npm-babel+helper-validator-identifier-7.18.6
-                                    npm-babel+helper-validator-identifier-7.19.1
-                                    npm-babel+helper-validator-identifier-7.22.20
-                                    npm-babel+helper-validator-option-7.18.6
-                                    npm-babel+helpers-7.20.1
-                                    npm-babel+highlight-7.18.6
-                                    npm-babel+highlight-7.22.20
-                                    npm-babel+parser-7.18.11
-                                    npm-babel+parser-7.20.3
-                                    npm-babel+parser-7.23.0
-                                    npm-babel+plugin-proposal-decorators-7.20.2
-                                    npm-babel+plugin-syntax-decorators-7.19.0
-                                    npm-babel+plugin-syntax-jsx-7.18.6
-                                    npm-babel+plugin-transform-react-jsx-7.18.10
-                                    npm-babel+plugin-transform-react-jsx-7.19.0
-                                    npm-babel+plugin-transform-react-jsx-development-7.18.6
-                                    npm-babel+plugin-transform-react-jsx-self-7.18.6
-                                    npm-babel+plugin-transform-react-jsx-source-7.19.6
                                     npm-babel+runtime-7.18.9
-                                    npm-babel+template-7.18.10
-                                    npm-babel+template-7.22.15
-                                    npm-babel+traverse-7.23.2
-                                    npm-babel+types-7.18.10
-                                    npm-babel+types-7.19.0
-                                    npm-babel+types-7.20.2
-                                    npm-babel+types-7.23.0
                                     npm-balanced-match-1.0.2
                                     npm-base64-js-1.5.1
                                     npm-binary-extensions-2.2.0
@@ -43495,7 +43241,6 @@
                                     npm-browserify-rsa-4.1.0
                                     npm-browserify-sign-4.2.2
                                     npm-browserify-zlib-0.2.0
-                                    npm-browserslist-4.21.3
                                     npm-browserslist-4.21.4
                                     npm-buffer-4.9.2
                                     npm-buffer-xor-1.0.3
@@ -43503,10 +43248,7 @@
                                     npm-bundle-require-3.1.2
                                     npm-cac-6.7.12
                                     npm-callsites-3.1.0
-                                    npm-camelcase-css-2.0.1
-                                    npm-caniuse-lite-1.0.30001378
                                     npm-caniuse-lite-1.0.30001431
-                                    npm-chalk-2.4.2
                                     npm-chalk-3.0.0
                                     npm-chalk-4.1.2
                                     npm-chalk-5.2.0
@@ -43518,9 +43260,7 @@
                                     npm-cli-truncate-2.1.0
                                     npm-cli-truncate-3.1.0
                                     npm-cliui-7.0.4
-                                    npm-color-convert-1.9.3
                                     npm-color-convert-2.0.1
-                                    npm-color-name-1.1.3
                                     npm-color-name-1.1.4
                                     npm-colorette-2.0.19
                                     npm-commander-3.0.2
@@ -43531,35 +43271,28 @@
                                     npm-concurrently-7.5.0
                                     npm-console-browserify-1.2.0
                                     npm-constants-browserify-1.0.0
-                                    npm-convert-source-map-1.8.0
                                     npm-core-util-is-1.0.3
                                     npm-create-ecdh-4.0.4
                                     npm-create-hash-1.2.0
                                     npm-create-hmac-1.1.7
                                     npm-cross-spawn-7.0.3
                                     npm-crypto-browserify-3.12.0
-                                    npm-cssesc-3.0.0
                                     npm-csstype-3.1.0
                                     npm-data-uri-to-buffer-4.0.0
                                     npm-date-fns-2.29.3
                                     npm-debug-4.3.4
                                     npm-decode-named-character-reference-1.0.2
                                     npm-deep-is-0.1.4
-                                    npm-defined-1.0.0
                                     npm-dequal-2.0.3
                                     npm-des.js-1.0.1
                                     npm-detect-node-es-1.1.0
-                                    npm-detective-5.2.1
-                                    npm-didyoumean-1.2.2
                                     npm-diff-5.1.0
                                     npm-diffie-hellman-5.0.3
                                     npm-dir-glob-3.0.1
-                                    npm-dlv-1.1.3
                                     npm-doctrine-3.0.0
                                     npm-domain-browser-1.2.0
                                     npm-duplexer-0.1.2
                                     npm-eastasianwidth-0.2.0
-                                    npm-electron-to-chromium-1.4.224
                                     npm-electron-to-chromium-1.4.284
                                     npm-elliptic-6.5.4
                                     npm-emoji-regex-8.0.0
@@ -43589,12 +43322,9 @@
                                     npm-esbuild-windows-64-0.15.14
                                     npm-esbuild-windows-arm64-0.15.14
                                     npm-escalade-3.1.1
-                                    npm-escape-string-regexp-1.0.5
                                     npm-escape-string-regexp-4.0.0
                                     npm-eslint+eslintrc-1.3.2
-                                    npm-eslint+eslintrc-1.3.3
                                     npm-eslint-8.24.0
-                                    npm-eslint-8.27.0
                                     npm-eslint-scope-5.1.1
                                     npm-eslint-scope-7.1.1
                                     npm-eslint-utils-3.0.0
@@ -43615,7 +43345,6 @@
                                     npm-fast-copy-3.0.0
                                     npm-fast-deep-equal-3.1.3
                                     npm-fast-glob-3.2.11
-                                    npm-fast-glob-3.2.12
                                     npm-fast-json-stable-stringify-2.1.0
                                     npm-fast-levenshtein-2.0.6
                                     npm-fastq-1.13.0
@@ -43635,10 +43364,8 @@
                                     npm-fs-extra-11.1.1
                                     npm-fs.realpath-1.0.0
                                     npm-fsevents-2.3.2
-                                    npm-function-bind-1.1.1
                                     npm-functional-red-black-tree-1.0.1
                                     npm-fx-27.0.0
-                                    npm-gensync-1.0.0-beta.2
                                     npm-get-caller-file-2.0.5
                                     npm-get-nonce-1.0.1
                                     npm-get-stream-5.2.0
@@ -43647,15 +43374,12 @@
                                     npm-glob-7.2.3
                                     npm-glob-parent-5.1.2
                                     npm-glob-parent-6.0.2
-                                    npm-globals-11.12.0
                                     npm-globals-13.17.0
                                     npm-globby-10.0.2
                                     npm-globby-11.1.0
                                     npm-globby-13.1.4
                                     npm-graceful-fs-4.2.10
                                     npm-grapheme-splitter-1.0.4
-                                    npm-has-1.0.3
-                                    npm-has-flag-3.0.0
                                     npm-has-flag-4.0.0
                                     npm-hash-base-3.1.0
                                     npm-hash.js-1.1.7
@@ -43666,7 +43390,6 @@
                                     npm-human-signals-2.1.0
                                     npm-human-signals-3.0.1
                                     npm-humanwhocodes+config-array-0.10.7
-                                    npm-humanwhocodes+config-array-0.11.7
                                     npm-humanwhocodes+gitignore-to-minimatch-1.0.2
                                     npm-humanwhocodes+module-importer-1.0.1
                                     npm-humanwhocodes+object-schema-1.2.1
@@ -43681,32 +43404,20 @@
                                     npm-inherits-2.0.4
                                     npm-invariant-2.2.4
                                     npm-is-binary-path-2.1.0
-                                    npm-is-core-module-2.10.0
                                     npm-is-extglob-2.1.1
                                     npm-is-fullwidth-code-point-3.0.0
                                     npm-is-fullwidth-code-point-4.0.0
                                     npm-is-glob-4.0.3
                                     npm-is-number-7.0.0
-                                    npm-is-path-inside-3.0.3
                                     npm-is-plain-object-5.0.0
                                     npm-is-stream-2.0.1
                                     npm-is-stream-3.0.0
                                     npm-isarray-1.0.0
                                     npm-isexe-2.0.0
                                     npm-joycon-3.1.1
-                                    npm-jridgewell+gen-mapping-0.1.1
-                                    npm-jridgewell+gen-mapping-0.3.2
-                                    npm-jridgewell+resolve-uri-3.1.0
-                                    npm-jridgewell+resolve-uri-3.1.1
-                                    npm-jridgewell+set-array-1.1.2
-                                    npm-jridgewell+sourcemap-codec-1.4.14
-                                    npm-jridgewell+sourcemap-codec-1.4.15
-                                    npm-jridgewell+trace-mapping-0.3.15
-                                    npm-jridgewell+trace-mapping-0.3.20
                                     npm-js-sdsl-4.1.4
                                     npm-js-tokens-4.0.0
                                     npm-js-yaml-4.1.0
-                                    npm-jsesc-2.5.2
                                     npm-json-schema-traverse-0.4.1
                                     npm-json-stable-stringify-without-jsonify-1.0.1
                                     npm-json5-2.2.2
@@ -43727,7 +43438,6 @@
                                     npm-log-update-4.0.0
                                     npm-loose-envify-1.4.0
                                     npm-lru-cache-6.0.0
-                                    npm-magic-string-0.26.7
                                     npm-map-stream-0.1.0
                                     npm-md5.js-1.3.5
                                     npm-mdast-util-from-markdown-1.2.0
@@ -43762,7 +43472,6 @@
                                     npm-minimalistic-assert-1.0.1
                                     npm-minimalistic-crypto-utils-1.0.1
                                     npm-minimatch-3.1.2
-                                    npm-minimist-1.2.6
                                     npm-minimist-1.2.8
                                     npm-mobx-6.7.0
                                     npm-mobx-react-lite-3.4.0
@@ -43773,7 +43482,6 @@
                                     npm-mz-2.7.0
                                     npm-nanoid-3.3.4
                                     npm-natural-compare-1.4.0
-                                    npm-natural-compare-lite-1.4.0
                                     npm-node-domexception-1.0.0
                                     npm-node-fetch-3.3.1
                                     npm-node-libs-browser-2.2.1
@@ -43786,7 +43494,6 @@
                                     npm-npm-run-path-4.0.1
                                     npm-npm-run-path-5.1.0
                                     npm-object-assign-4.1.1
-                                    npm-object-hash-3.0.0
                                     npm-object-inspect-1.12.2
                                     npm-once-1.4.0
                                     npm-onetime-5.1.2
@@ -43807,7 +43514,6 @@
                                     npm-path-is-absolute-1.0.1
                                     npm-path-key-3.1.1
                                     npm-path-key-4.0.0
-                                    npm-path-parse-1.0.7
                                     npm-path-type-4.0.0
                                     npm-pause-stream-0.0.11
                                     npm-pbkdf2-3.1.2
@@ -43815,21 +43521,15 @@
                                     npm-picocolors-1.0.0
                                     npm-picomatch-2.3.1
                                     npm-pidtree-0.6.0
-                                    npm-pify-2.3.0
                                     npm-pirates-4.0.5
                                     npm-polished-4.2.2
                                     npm-postcss-8.4.19
-                                    npm-postcss-import-14.1.0
-                                    npm-postcss-js-4.0.0
                                     npm-postcss-load-config-3.1.4
-                                    npm-postcss-nested-6.0.0
-                                    npm-postcss-selector-parser-6.0.10
                                     npm-postcss-value-parser-4.2.0
                                     npm-potpack-2.0.0
                                     npm-prelude-ls-1.2.1
                                     npm-prettier-2.7.1
                                     npm-prettier-plugin-jsdoc-0.3.38
-                                    npm-prettier-plugin-jsdoc-0.4.2
                                     npm-pretty-quick-3.1.3
                                     npm-process-0.11.10
                                     npm-process-nextick-args-2.0.1
@@ -43843,7 +43543,6 @@
                                     npm-querystring-0.2.0
                                     npm-querystring-es3-0.2.1
                                     npm-queue-microtask-1.2.3
-                                    npm-quick-lru-5.1.1
                                     npm-quickselect-2.0.0
                                     npm-radix-ui+number-1.0.0
                                     npm-radix-ui+primitive-1.0.0
@@ -43895,12 +43594,10 @@
                                     npm-rbush-3.0.1
                                     npm-react-17.0.2
                                     npm-react-dom-17.0.2
-                                    npm-react-refresh-0.14.0
                                     npm-react-remove-scroll-2.5.5
                                     npm-react-remove-scroll-bar-2.3.3
                                     npm-react-style-singleton-2.2.1
                                     npm-react-virtuoso-3.1.3
-                                    npm-read-cache-1.0.0
                                     npm-readable-stream-2.3.7
                                     npm-readable-stream-3.6.0
                                     npm-readable-stream-3.6.2
@@ -43910,7 +43607,6 @@
                                     npm-regexpp-3.2.0
                                     npm-require-directory-2.1.1
                                     npm-resize-observer-polyfill-1.5.1
-                                    npm-resolve-1.22.1
                                     npm-resolve-from-4.0.0
                                     npm-resolve-from-5.0.0
                                     npm-restore-cursor-3.1.0
@@ -43918,7 +43614,6 @@
                                     npm-rfdc-1.3.0
                                     npm-rimraf-3.0.2
                                     npm-ripemd160-2.0.2
-                                    npm-rollup-2.79.1
                                     npm-rollup-3.3.0
                                     npm-run-parallel-1.2.0
                                     npm-rxjs-7.5.6
@@ -43927,12 +43622,9 @@
                                     npm-safe-buffer-5.2.1
                                     npm-safer-buffer-2.1.2
                                     npm-scheduler-0.20.2
-                                    npm-semver-6.3.1
                                     npm-semver-7.5.4
                                     npm-setimmediate-1.0.5
                                     npm-sha.js-2.4.11
-                                    npm-shadow-cljs-2.20.11
-                                    npm-shadow-cljs-jar-1.3.2
                                     npm-shebang-command-2.0.0
                                     npm-shebang-regex-3.0.0
                                     npm-shell-quote-1.7.3
@@ -43946,7 +43638,6 @@
                                     built-npm-source-map-0.8.0-beta.0
                                     npm-source-map-js-1.0.2
                                     npm-source-map-support-0.4.18
-                                    npm-sourcemap-codec-1.4.8
                                     npm-spawn-command-0.0.2-1
                                     npm-split-0.3.3
                                     npm-stream-browserify-2.0.2
@@ -43963,31 +43654,14 @@
                                     npm-strip-final-newline-3.0.0
                                     npm-strip-json-comments-3.1.1
                                     npm-sucrase-3.25.0
-                                    npm-supports-color-5.5.0
                                     npm-supports-color-7.2.0
                                     npm-supports-color-8.1.1
-                                    npm-supports-preserve-symlinks-flag-1.0.0
-                                    npm-swc+core-1.3.102
-                                    npm-swc+core-darwin-arm64-1.3.102
-                                    npm-swc+core-darwin-x64-1.3.102
-                                    npm-swc+core-linux-arm-gnueabihf-1.3.102
-                                    npm-swc+core-linux-arm64-gnu-1.3.102
-                                    npm-swc+core-linux-arm64-musl-1.3.102
-                                    built-npm-swc+core-linux-x64-gnu-1.3.102
-                                    npm-swc+core-linux-x64-musl-1.3.102
-                                    npm-swc+core-win32-arm64-msvc-1.3.102
-                                    npm-swc+core-win32-ia32-msvc-1.3.102
-                                    npm-swc+core-win32-x64-msvc-1.3.102
-                                    npm-swc+counter-0.1.2
-                                    npm-swc+types-0.1.5
-                                    npm-tailwindcss-3.2.4
                                     npm-text-table-0.2.0
                                     npm-thenify-3.3.1
                                     npm-thenify-all-1.6.0
                                     npm-through-2.3.8
                                     npm-timers-browserify-2.0.12
                                     npm-to-arraybuffer-1.0.1
-                                    npm-to-fast-properties-2.0.0
                                     npm-to-regex-range-5.0.1
                                     npm-tr46-1.0.1
                                     npm-tree-kill-1.2.2
@@ -43995,7 +43669,6 @@
                                     npm-tsconfig-replace-paths-0.0.11
                                     npm-tslib-1.14.1
                                     npm-tslib-2.4.0
-                                    npm-tslib-2.4.1
                                     npm-tsup-6.5.0
                                     npm-tsutils-3.21.0
                                     npm-tty-browserify-0.0.0
@@ -44023,34 +43696,22 @@
                                     npm-types+react-17.0.48
                                     npm-types+react-dom-17.0.17
                                     npm-types+scheduler-0.16.2
-                                    npm-types+semver-7.3.13
                                     npm-types+unist-2.0.6
                                     npm-types+uuid-8.3.4
                                     npm-types+which-3.0.0
                                     npm-typescript-4.8.2
                                     npm-typescript-4.9.3
                                     npm-typescript-eslint+eslint-plugin-5.36.1
-                                    npm-typescript-eslint+eslint-plugin-5.43.0
                                     npm-typescript-eslint+parser-5.36.1
-                                    npm-typescript-eslint+parser-5.43.0
                                     npm-typescript-eslint+scope-manager-5.36.1
-                                    npm-typescript-eslint+scope-manager-5.43.0
                                     npm-typescript-eslint+type-utils-5.36.1
-                                    npm-typescript-eslint+type-utils-5.43.0
                                     npm-typescript-eslint+types-5.36.1
-                                    npm-typescript-eslint+types-5.43.0
                                     npm-typescript-eslint+typescript-estree-5.36.1
-                                    npm-typescript-eslint+typescript-estree-5.43.0
                                     npm-typescript-eslint+utils-5.36.1
-                                    npm-typescript-eslint+utils-5.43.0
                                     npm-typescript-eslint+visitor-keys-5.36.1
-                                    npm-typescript-eslint+visitor-keys-5.43.0
                                     npm-unist-util-stringify-position-3.0.2
                                     npm-universalify-2.0.0
-                                    npm-unplugin-0.6.3
-                                    npm-unplugin-swc-1.3.2
                                     npm-update-browserslist-db-1.0.10
-                                    npm-update-browserslist-db-1.0.5
                                     npm-uri-js-4.4.1
                                     npm-url-0.11.0
                                     npm-use-callback-ref-1.3.0
@@ -44065,14 +43726,9 @@
                                     npm-uvu-0.5.6
                                     npm-virtuoso.dev+react-urx-0.2.13
                                     npm-virtuoso.dev+urx-0.2.13
-                                    npm-vite-3.2.7
-                                    npm-vitejs+plugin-basic-ssl-0.1.2
-                                    npm-vitejs+plugin-react-2.2.0
                                     npm-vm-browserify-1.1.2
                                     npm-web-streams-polyfill-3.2.1
                                     npm-webidl-conversions-4.0.2
-                                    npm-webpack-sources-3.2.3
-                                    npm-webpack-virtual-modules-0.4.6
                                     npm-webpod-0.0.2
                                     npm-whatwg-url-7.1.0
                                     npm-which-1.3.1
@@ -46062,7 +45718,7 @@
                                  npm-lines-and-columns-1.2.4
                                  npm-load-json-file-4.0.0
                                  npm-loader-runner-4.3.0
-                                 npm-loader-utils-2.0.4
+                                 built-npm-loader-utils-2.0.4
                                  npm-locate-path-5.0.0
                                  npm-locate-path-6.0.0
                                  npm-locate-path-7.2.0
@@ -46725,7 +46381,7 @@
                             npm-dequal-2.0.3
                             npm-devlop-1.1.0
                             npm-electron-to-chromium-1.5.478
-                            npm-es-module-lexer-1.7.0
+                            built-npm-es-module-lexer-1.7.0
                             npm-esbuild+aix-ppc64-0.28.2
                             npm-esbuild+android-arm-0.28.2
                             npm-esbuild+android-arm64-0.28.2
@@ -47233,7 +46889,7 @@
                            npm-err-code-2.0.3
                            npm-es-define-property-1.0.1
                            npm-es-errors-1.3.0
-                           npm-es-module-lexer-1.7.0
+                           built-npm-es-module-lexer-1.7.0
                            npm-es-module-lexer-2.3.2
                            npm-es-object-atoms-1.1.1
                            npm-es-set-tostringtag-2.1.0
@@ -53210,6 +52866,150 @@
                             npm-yazl-3.3.1
                             npm-yocto-queue-0.1.0
                             npm-zod-3.25.76))
+                    (shadow-babel-worker =>
+                                         (list npm-ansi-styles-3.2.1
+                                          npm-babel+code-frame-7.14.5
+                                          npm-babel+compat-data-7.15.0
+                                          npm-babel+core-7.15.5
+                                          npm-babel+generator-7.15.4
+                                          npm-babel+helper-annotate-as-pure-7.15.4
+                                          npm-babel+helper-builder-binary-assignment-operator-visitor-7.15.4
+                                          npm-babel+helper-compilation-targets-7.15.4
+                                          npm-babel+helper-create-class-features-plugin-7.15.4
+                                          npm-babel+helper-create-regexp-features-plugin-7.14.5
+                                          npm-babel+helper-explode-assignable-expression-7.15.4
+                                          npm-babel+helper-function-name-7.15.4
+                                          npm-babel+helper-get-function-arity-7.15.4
+                                          npm-babel+helper-hoist-variables-7.15.4
+                                          npm-babel+helper-member-expression-to-functions-7.15.4
+                                          npm-babel+helper-module-imports-7.15.4
+                                          npm-babel+helper-module-transforms-7.15.4
+                                          npm-babel+helper-optimise-call-expression-7.15.4
+                                          npm-babel+helper-plugin-utils-7.14.5
+                                          npm-babel+helper-remap-async-to-generator-7.15.4
+                                          npm-babel+helper-replace-supers-7.15.4
+                                          npm-babel+helper-simple-access-7.15.4
+                                          npm-babel+helper-skip-transparent-expression-wrappers-7.15.4
+                                          npm-babel+helper-split-export-declaration-7.15.4
+                                          npm-babel+helper-validator-identifier-7.14.9
+                                          npm-babel+helper-validator-option-7.14.5
+                                          npm-babel+helper-wrap-function-7.15.4
+                                          npm-babel+helpers-7.15.4
+                                          npm-babel+highlight-7.14.5
+                                          npm-babel+parser-7.15.5
+                                          npm-babel+plugin-proposal-async-generator-functions-7.15.4
+                                          npm-babel+plugin-proposal-class-properties-7.14.5
+                                          npm-babel+plugin-proposal-dynamic-import-7.14.5
+                                          npm-babel+plugin-proposal-json-strings-7.14.5
+                                          npm-babel+plugin-proposal-nullish-coalescing-operator-7.14.5
+                                          npm-babel+plugin-proposal-numeric-separator-7.14.5
+                                          npm-babel+plugin-proposal-object-rest-spread-7.14.7
+                                          npm-babel+plugin-proposal-optional-catch-binding-7.14.5
+                                          npm-babel+plugin-proposal-optional-chaining-7.14.5
+                                          npm-babel+plugin-proposal-private-methods-7.14.5
+                                          npm-babel+plugin-proposal-unicode-property-regex-7.14.5
+                                          npm-babel+plugin-syntax-async-generators-7.8.4
+                                          npm-babel+plugin-syntax-class-properties-7.12.13
+                                          npm-babel+plugin-syntax-dynamic-import-7.8.3
+                                          npm-babel+plugin-syntax-json-strings-7.8.3
+                                          npm-babel+plugin-syntax-nullish-coalescing-operator-7.8.3
+                                          npm-babel+plugin-syntax-numeric-separator-7.10.4
+                                          npm-babel+plugin-syntax-object-rest-spread-7.8.3
+                                          npm-babel+plugin-syntax-optional-catch-binding-7.8.3
+                                          npm-babel+plugin-syntax-optional-chaining-7.8.3
+                                          npm-babel+plugin-syntax-top-level-await-7.14.5
+                                          npm-babel+plugin-transform-arrow-functions-7.14.5
+                                          npm-babel+plugin-transform-async-to-generator-7.14.5
+                                          npm-babel+plugin-transform-block-scoped-functions-7.14.5
+                                          npm-babel+plugin-transform-block-scoping-7.15.3
+                                          npm-babel+plugin-transform-classes-7.15.4
+                                          npm-babel+plugin-transform-computed-properties-7.14.5
+                                          npm-babel+plugin-transform-destructuring-7.14.7
+                                          npm-babel+plugin-transform-dotall-regex-7.14.5
+                                          npm-babel+plugin-transform-duplicate-keys-7.14.5
+                                          npm-babel+plugin-transform-exponentiation-operator-7.14.5
+                                          npm-babel+plugin-transform-for-of-7.15.4
+                                          npm-babel+plugin-transform-function-name-7.14.5
+                                          npm-babel+plugin-transform-literals-7.14.5
+                                          npm-babel+plugin-transform-member-expression-literals-7.14.5
+                                          npm-babel+plugin-transform-modules-amd-7.14.5
+                                          npm-babel+plugin-transform-modules-commonjs-7.15.4
+                                          npm-babel+plugin-transform-modules-systemjs-7.15.4
+                                          npm-babel+plugin-transform-modules-umd-7.14.5
+                                          npm-babel+plugin-transform-named-capturing-groups-regex-7.14.9
+                                          npm-babel+plugin-transform-new-target-7.14.5
+                                          npm-babel+plugin-transform-object-super-7.14.5
+                                          npm-babel+plugin-transform-parameters-7.15.4
+                                          npm-babel+plugin-transform-property-literals-7.14.5
+                                          npm-babel+plugin-transform-regenerator-7.14.5
+                                          npm-babel+plugin-transform-reserved-words-7.14.5
+                                          npm-babel+plugin-transform-shorthand-properties-7.14.5
+                                          npm-babel+plugin-transform-spread-7.14.6
+                                          npm-babel+plugin-transform-sticky-regex-7.14.5
+                                          npm-babel+plugin-transform-template-literals-7.14.5
+                                          npm-babel+plugin-transform-typeof-symbol-7.14.5
+                                          npm-babel+plugin-transform-unicode-escapes-7.14.5
+                                          npm-babel+plugin-transform-unicode-regex-7.14.5
+                                          npm-babel+preset-env-7.10.2
+                                          npm-babel+preset-modules-0.1.4
+                                          npm-babel+runtime-7.15.4
+                                          npm-babel+template-7.15.4
+                                          npm-babel+traverse-7.15.4
+                                          npm-babel+types-7.15.4
+                                          npm-babel-plugin-dynamic-import-node-2.3.3
+                                          npm-browserslist-4.17.0
+                                          npm-call-bind-1.0.2
+                                          npm-caniuse-lite-1.0.30001332
+                                          npm-chalk-2.4.2
+                                          npm-color-convert-1.9.3
+                                          npm-color-name-1.1.3
+                                          npm-colorette-1.3.0
+                                          npm-convert-source-map-1.7.0
+                                          npm-core-js-compat-3.17.2
+                                          npm-debug-4.1.1
+                                          npm-define-properties-1.1.3
+                                          npm-electron-to-chromium-1.3.830
+                                          npm-escalade-3.1.1
+                                          npm-escape-string-regexp-1.0.5
+                                          npm-esutils-2.0.3
+                                          npm-function-bind-1.1.1
+                                          npm-gensync-1.0.0-beta.2
+                                          npm-get-intrinsic-1.1.1
+                                          npm-globals-11.12.0
+                                          npm-has-1.0.3
+                                          npm-has-flag-3.0.0
+                                          npm-has-symbols-1.0.2
+                                          npm-invariant-2.2.4
+                                          npm-js-tokens-4.0.0
+                                          npm-jsesc-0.5.0
+                                          npm-jsesc-2.5.2
+                                          npm-json5-2.2.0
+                                          npm-leven-3.1.0
+                                          npm-levenary-1.1.1
+                                          npm-loose-envify-1.4.0
+                                          npm-minimist-1.2.5
+                                          npm-ms-2.1.2
+                                          npm-node-releases-1.1.75
+                                          npm-object-keys-1.1.1
+                                          npm-object.assign-4.1.2
+                                          npm-regenerate-1.4.2
+                                          npm-regenerate-unicode-properties-8.2.0
+                                          npm-regenerator-runtime-0.13.9
+                                          npm-regenerator-transform-0.14.5
+                                          npm-regexpu-core-4.7.1
+                                          npm-regjsgen-0.5.2
+                                          npm-regjsparser-0.6.9
+                                          npm-safe-buffer-5.1.2
+                                          npm-semver-5.7.1
+                                          npm-semver-6.3.0
+                                          npm-semver-7.0.0
+                                          npm-source-map-0.5.7
+                                          npm-supports-color-5.5.0
+                                          npm-to-fast-properties-2.0.0
+                                          npm-unicode-canonical-property-names-ecmascript-1.0.4
+                                          npm-unicode-match-property-ecmascript-1.0.4
+                                          npm-unicode-match-property-value-ecmascript-1.2.0
+                                          npm-unicode-property-aliases-ecmascript-1.1.0))
                     (pdfjs-4-2 =>
                                (list npm-aashutoshrathi+word-wrap-1.2.6
                                 npm-abbrev-1.1.1
@@ -53434,7 +53234,6 @@
                                 npm-canvas-2.11.2
                                 npm-catharsis-0.9.0
                                 npm-center-align-0.1.3
-                                npm-cephes-1.2.0
                                 npm-chalk-2.4.2
                                 npm-chalk-4.1.2
                                 npm-chalk-5.3.0
@@ -53533,7 +53332,6 @@
                                 npm-devtools-protocol-0.0.1262051
                                 npm-diagnostics-1.1.1
                                 npm-dir-glob-3.0.1
-                                npm-distributions-2.1.0
                                 npm-doctrine-2.1.0
                                 npm-doctrine-3.0.0
                                 npm-doctypes-1.1.0
@@ -53561,7 +53359,7 @@
                                 npm-errno-0.1.8
                                 npm-error-ex-1.3.1
                                 npm-es-abstract-1.22.1
-                                npm-es-module-lexer-1.2.1
+                                built-npm-es-module-lexer-1.2.1
                                 npm-es-set-tostringtag-2.0.1
                                 npm-es-shim-unscopables-1.0.0
                                 npm-es-to-primitive-1.2.1
@@ -54276,7 +54074,6 @@
                                 npm-tsc-alias-1.8.8
                                 npm-tsconfig-paths-3.15.0
                                 npm-tslib-2.6.2
-                                npm-ttest-4.0.0
                                 npm-tunnel-agent-0.6.0
                                 npm-type-2.7.2
                                 npm-type-check-0.4.0
@@ -54363,7 +54160,7 @@
                                 npm-webassemblyjs+wasm-parser-1.12.1
                                 npm-webassemblyjs+wast-printer-1.12.1
                                 npm-webidl-conversions-3.0.1
-                                npm-webpack-5.91.0
+                                built-npm-webpack-5.91.0
                                 npm-webpack-sources-3.2.3
                                 npm-webpack-stream-7.0.0
                                 npm-whatwg-url-5.0.0
@@ -54943,7 +54740,7 @@
                                    npm-minimist-1.2.8
                                    npm-mkdirp-classic-0.5.3
                                    npm-module-deps-6.2.3
-                                   npm-multimath-2.0.0
+                                   built-npm-multimath-2.0.0
                                    npm-object-assign-4.1.1
                                    npm-object-inspect-1.14.0
                                    npm-object-keys-1.1.1
@@ -54958,7 +54755,6 @@
                                    npm-path-parse-1.0.7
                                    npm-path-platform-0.11.15
                                    npm-pbkdf2-3.1.7
-                                   npm-pica-7.1.1
                                    npm-possible-typed-array-names-1.1.0
                                    npm-process-0.11.10
                                    npm-process-nextick-args-2.0.1
@@ -56394,7 +56190,7 @@
                                   npm-listr2+prompt-adapter-inquirer-2.0.22
                                   npm-listr2-7.0.2
                                   npm-load-json-file-2.0.0
-                                  npm-loader-utils-2.0.4
+                                  built-npm-loader-utils-2.0.4
                                   npm-locate-character-3.0.0
                                   npm-locate-path-2.0.0
                                   npm-locate-path-3.0.0
@@ -58206,7 +58002,7 @@
                             npm-emoji-regex-8.0.0
                             npm-enhanced-resolve-5.9.3
                             npm-envinfo-7.8.1
-                            npm-es-module-lexer-0.9.3
+                            built-npm-es-module-lexer-0.9.3
                             npm-es6-error-4.1.1
                             npm-escalade-3.1.1
                             npm-escape-latex-1.2.0

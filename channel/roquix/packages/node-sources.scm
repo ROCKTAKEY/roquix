@@ -558,3 +558,193 @@
 (define-public npm-pdfjs-dist-4.2.67
   (pack-npm-archive #:npm-name "pdfjs-dist" #:version "4.2.67"
                     #:directory pdfjs-dist-4.2))
+
+(define-public npm-es-module-lexer-0.9.3
+  (pack-npm-archive #:npm-name "es-module-lexer" #:version "0.9.3"
+                    #:directory (es-module-lexer-release "0.9.3"
+                                "1017gxssifbnqs63v7iga9473q667ppsyvs085xazaynkm3mq3ij")))
+
+(define-public npm-es-module-lexer-1.2.1
+  (pack-npm-archive #:npm-name "es-module-lexer" #:version "1.2.1"
+                    #:directory (es-module-lexer-release "1.2.1"
+                                "1v6653v95sabwgz5xqbn8nbr9x8zrz9pvs261b0mnjg28rh96nda")))
+
+(define-public npm-es-module-lexer-1.3.0
+  (pack-npm-archive #:npm-name "es-module-lexer" #:version "1.3.0"
+                    #:directory (es-module-lexer-release "1.3.0"
+                                "1m9zaaf97givigjlhja2jn4wxsplbs6anmyc2cjg1lp4v9pdfwf4")))
+
+(define-public npm-es-module-lexer-1.7.0
+  (pack-npm-archive #:npm-name "es-module-lexer" #:version "1.7.0"
+                    #:directory (es-module-lexer-release "1.7.0"
+                                "0maaqrhykpsc7bhvrw7a4n8gyypz08sz9smxij22pvpp8s8pmiap")))
+
+(define (webpack-archive version hash)
+  (let ((source (origin
+                  (method url-fetch)
+                  (uri (string-append "https://codeload.github.com/webpack/webpack/tar.gz/v" version))
+                  (file-name (string-append "webpack-" version ".tar.gz"))
+                  (sha256 (base32 hash)))))
+    (pack-npm-archive
+     #:npm-name "webpack" #:version version
+     #:directory
+     (computed-file (string-append "webpack-" version)
+       (with-imported-modules (source-module-closure '((guix build utils)))
+         #~(begin
+             (use-modules (guix build utils))
+             (define unpack #$unpack-node-archive)
+             (setenv "PATH" (string-append #$tar "/bin:" #$gzip "/bin"))
+             (unpack #$source "webpack")
+             (with-directory-excursion "webpack"
+               (invoke #$(file-append (@ (gnu packages python) python) "/bin/python3")
+                       #$(local-file (canonicalize-path (search-path %load-path
+                                      "roquix/packages/logseq/build-webpack-hashes.py")))
+                       #$(file-append (@ (gnu packages llvm) clang-22) "/bin/clang++")
+                       #$(file-append (@ (gnu packages llvm) lld-22) "/bin/wasm-ld"))
+               (invoke #$(file-append node "/bin/node") "-e"
+                       "const fs=require('fs'),p=require('./package.json');p.version=process.argv[1];fs.writeFileSync('package.json',JSON.stringify(p))"
+                       #$version)
+               (invoke #$(file-append node "/bin/node") "-e"
+                       "for(const [name,expected] of [['md4','a448017aaf21d8525fc10ae87aa6729d'],['xxhash64','44bc2cf5ad770999']]){const h=require('./lib/util/hash/'+name)();if(h.update('abc').digest('hex')!==expected)throw Error(name)}")
+               (mkdir #$output)
+               (for-each
+                (lambda (file)
+                  (copy-recursively file (string-append #$output "/" file)))
+                '("lib" "bin" "hot" "schemas" "LICENSE" "README.md" "SECURITY.md"
+                  "module.d.ts" "types.d.ts" "package.json")))))))))
+
+
+(define-public npm-webpack-5.76.0
+  (webpack-archive "5.76.0" "1awmybnc41vyz8kyvwwj3i87iz06iyjzz7ja2y6a5s1vas24gb6x"))
+
+(define-public npm-webpack-5.88.2
+  (webpack-archive "5.88.2" "04qd7v4nsm5880l24rm5jswip71y7q44rppkm6f1pg9rmrvl2rh9"))
+
+(define-public npm-webpack-5.91.0
+  (webpack-archive "5.91.0" "0w2jb57xi9zc4ma9kv6ywk6gbl9lhpr16mhvf30f52v7hw51mhm5"))
+
+(define-public npm-webpack-5.102.1
+  (webpack-archive "5.102.1" "1iv12fxpy3rfif6qhha3190l93fyr2wa0il0qxhv6wx40c2k75rs"))
+
+(define-public npm-multimath-2.0.0
+  (pack-npm-archive #:npm-name "multimath" #:version "2.0.0"
+                    #:directory (@ (roquix packages pica) multimath-2)))
+
+(define-public npm-loader-utils-2.0.4
+  (pack-npm-archive
+   #:npm-name "loader-utils" #:version "2.0.4"
+   #:directory
+   (computed-file "loader-utils-2.0.4"
+     (with-imported-modules (source-module-closure '((guix build utils)))
+       #~(begin
+           (use-modules (guix build utils))
+           (setenv "PATH" (string-append #$tar "/bin:" #$gzip "/bin"))
+           (#$unpack-node-archive
+            #$(origin (method url-fetch)
+                      (uri "https://codeload.github.com/webpack/loader-utils/tar.gz/6688b5028106f144ee9f543bebc8e6a87b57829f")
+                      (file-name "loader-utils-2.0.4.tar.gz")
+                      (sha256 (base32 "1jpb0d8942kc5lzh8lmdcfgp25xwqhnrhcbcqd0j8aal9cdimqn2")))
+            "source")
+           (#$unpack-node-archive #$(car npm-webpack-5.76.0) "webpack")
+           (mkdir #$output)
+           (with-directory-excursion "source"
+             (for-each (lambda (file) (copy-recursively file (string-append #$output "/" file)))
+                       '("package.json" "README.md" "LICENSE" "lib")))
+           (for-each (lambda (file)
+                       (copy-recursively (string-append "webpack/lib/util/hash/" file)
+                                         (string-append #$output "/lib/hash/" file)))
+                     '("md4.js" "wasm-hash.js"))
+           (with-directory-excursion #$output
+             (invoke #$(file-append node "/bin/node") "-e"
+                     "const h=require('./lib/hash/md4')(); if(h.update('abc').digest('hex')!=='a448017aaf21d8525fc10ae87aa6729d')throw Error('md4')")))))))
+
+(define-public npm-pica-7.1.1
+  (pack-npm-archive #:npm-name "pica" #:version "7.1.1"
+                    #:directory (@ (roquix packages pica) pica)))
+
+(define-public npm-image-blob-reduce-3.0.1
+  (pack-npm-archive #:npm-name "image-blob-reduce" #:version "3.0.1"
+                    #:directory (@ (roquix packages pica) image-blob-reduce)))
+
+(define-public npm-import-meta-loader-1.1.0
+  (pack-npm-archive
+   #:npm-name "import-meta-loader" #:version "1.1.0"
+   #:directory
+   (package
+     (name "import-meta-loader")
+     (version "1.1.0")
+     (source (origin
+               (method url-fetch)
+               (uri "https://codeload.github.com/xiaolin-zero/import-meta-loader/tar.gz/5f98659263c9f60e5239c7a0622e42775aa76431")
+               (file-name "import-meta-loader-1.1.0.tar.gz")
+               (sha256 (base32 "0d28h4qqhk9lq66cdwvgkww7xqyndyjyiqhq48wm06pf5c4s861r"))))
+     (build-system gnu-build-system)
+     (arguments
+      (list #:phases
+            #~(modify-phases %standard-phases
+                (delete 'configure)
+                (replace 'build
+                  (lambda* (#:key inputs #:allow-other-keys)
+                    (setenv "HOME" (getcwd))
+                    (mkdir "tools")
+                    (with-directory-excursion "tools"
+                      (copy-file #$(local-file (canonicalize-path (search-path %load-path
+                                    "roquix/packages/excalidraw/import-meta-package-lock.json")))
+                                 "package-lock.json")
+                      (invoke "node" "-e" "require('fs').writeFileSync('package.json',JSON.stringify(require('./package-lock.json').packages['']))")
+                      (invoke (string-append (assoc-ref inputs "deps") "/libexec/install")))
+                    (rename-file "tools/node_modules" "node_modules")
+                    (invoke "esbuild" "src/index.ts" "--bundle" "--platform=node"
+                            "--format=cjs" "--packages=external" "--outfile=dist/index.js")
+                    (call-with-output-file "dist/index.mjs"
+                      (lambda (port)
+                        (display "import api from './index.js';export const {expandVueEnv,moveHtmlTemplate}=api;export default api.default;" port)))
+                    (invoke "node" "-e"
+                            "const fs=require('fs'),p=require('./package.json');p.types='src/index.ts';fs.writeFileSync('package.json',JSON.stringify(p))")))
+                (replace 'check
+                  (lambda _
+                    (invoke "node" "-e" "const loader=require('.').default;const result=loader.call({getOptions:()=>({}),resourcePath:'index.js',resourceQuery:'',rootContext:process.cwd()},'const v=import.meta.env.MODE');if(!result.includes('NODE_ENV'))throw Error(result)")))
+                (replace 'install
+                  (lambda _
+                    (mkdir-p #$output)
+                    (for-each (lambda (f) (copy-recursively f (string-append #$output "/" f)))
+                              '("node_modules" "src" "dist" "package.json" "LICENSE" "README.md")))))))
+     (native-inputs (append (node-inputs 'import-meta-loader #:label "deps")
+                            (list (list "esbuild" esbuild-0.28.2) (list "node" node-lts))))
+     (home-page "https://github.com/xiaolin-zero/import-meta-loader")
+     (synopsis "Webpack loader for Vite import.meta expressions")
+     (description "This loader transforms import.meta expressions for use with Webpack.")
+     (license license:expat))))
+
+(define-public npm-style-dictionary-3.7.1
+  (pack-npm-archive
+   #:npm-name "style-dictionary" #:version "3.7.1"
+   #:source (origin (method url-fetch)
+                    (uri "https://codeload.github.com/amzn/style-dictionary/tar.gz/a12a31fe14ca9500c03608c8dc2c35361339af96")
+                    (file-name "style-dictionary-3.7.1.tar.gz")
+                    (sha256 (base32 "0ikm4zzqxwal93c70yvaqan8kxv81xj7csr1zw18kkxrzg8c8ins")))
+   #:source-files '("bin" "lib" "types" "package.json" "index.js" "LICENSE" "NOTICE" "README.md")))
+
+(define-public npm-send-intent-5.0.0
+  (pack-npm-archive
+   #:npm-name "send-intent" #:version "5.0.0"
+   #:directory
+   (computed-file "send-intent-5.0.0"
+     (with-imported-modules (source-module-closure '((guix build utils)))
+       #~(begin
+           (use-modules (guix build utils))
+           (setenv "PATH" (string-append #$tar "/bin:" #$gzip "/bin:" #$node "/bin"))
+           (#$unpack-node-archive
+            #$(origin (method url-fetch)
+                      (uri "https://codeload.github.com/carsten-klaffke/send-intent/tar.gz/2d71a14bb983477bb5df3b58c2caec7626ec5095")
+                      (file-name "send-intent-5.0.0.tar.gz")
+                      (sha256 (base32 "0y5krzmxc02xzmzvz2257v7sk9hsp315dciyz876526zfif5hdwv")))
+            "source")
+           (with-directory-excursion "source"
+             (mkdir-p #$output)
+             (invoke #$(file-append typescript-5 "/bin/tsc") "--noCheck"
+                     "--target" "es2017" "--module" "esnext" "--declaration"
+                     "--outDir" (string-append #$output "/dist/esm") "src/index.ts" "src/web.ts")
+             (invoke "node" "-e" "const fs=require('fs'),p=require('./package.json');delete p.dependencies['@capacitor/cli'];fs.writeFileSync('package.json',JSON.stringify(p))")
+             (for-each (lambda (f) (install-file f #$output))
+                       '("LICENSE" "README.md" "package.json"))))))))
