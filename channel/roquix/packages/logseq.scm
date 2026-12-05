@@ -14,16 +14,12 @@
   #:use-module (gnu packages version-control)
   #:use-module (nongnu packages electron)
   #:use-module (roquix packages logseq classpath)
+  #:use-module (roquix packages yarn)
   #:use-module (roquix build-system node))
 
 (define (archive url name hash)
   (origin (method url-fetch) (uri url) (file-name name)
           (sha256 (base32 hash))))
-
-(define yarn-classic
-  (archive "https://registry.npmjs.org/yarn/-/yarn-1.22.22.tgz"
-           "yarn-1.22.22.tgz"
-           "1jji9dwr886bv2ihg21vkjycdjjq039vycay6yzib4cszfbkfzf1"))
 
 (define cljs-time
   (archive "https://codeload.github.com/logseq/cljs-time/tar.gz/5704fbf48d3478eedcf24d458c8964b3c2fd59a9"
@@ -61,12 +57,9 @@
               (setenv "CC" "gcc")
               (setenv "CXX" "g++")
               (setenv "HOME" (getcwd))
-              (extract #$yarn-classic ".tools/yarn")
-              (patch-shebang ".tools/yarn/bin/yarn")
-              (patch-shebang ".tools/yarn/bin/yarn.js")
               (extract #$cljs-time ".tools/cljs-time")
               (extract #$electron-headers ".tools/headers")
-              (setenv "PATH" (string-append (getcwd) "/.tools/yarn/bin:"
+              (setenv "PATH" (string-append #$yarn-classic "/bin:"
                                             (getenv "PATH")))
               (setenv "LD_LIBRARY_PATH" (string-append #$gcc:lib "/lib"))
               (setenv "RAYON_NUM_THREADS" "4")

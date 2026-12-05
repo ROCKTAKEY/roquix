@@ -748,3 +748,23 @@
              (invoke "node" "-e" "const fs=require('fs'),p=require('./package.json');delete p.dependencies['@capacitor/cli'];fs.writeFileSync('package.json',JSON.stringify(p))")
              (for-each (lambda (f) (install-file f #$output))
                        '("LICENSE" "README.md" "package.json"))))))))
+
+(define-public npm-typescript-4.8.2
+  (pack-npm-archive #:npm-name "typescript" #:version "4.8.2"
+                    #:directory (typescript-4-release "4.8.2" "16hfr9rf2apv6lyzhcdlwzmsyigb9kqp6fnqp2swlgia725cifrk")))
+
+(define-public npm-typescript-4.9.3
+  (pack-npm-archive #:npm-name "typescript" #:version "4.9.3"
+                    #:directory (typescript-4-release "4.9.3" "0jy6wkz0wn0flrvavixxsafdnqiqz4dg43s66vksalb4qdmrqbsz")))
+
+(define-public npm-typescript-4.9.4
+  (pack-npm-archive #:npm-name "typescript" #:version "4.9.4"
+                    #:directory (typescript-4-release "4.9.4" "1rksna8dxdqalkm4lyh8ypadad4vfvffki9alk84kv2bvd60ipp2")))
+
+(define-public npm-typescript-4.9.5
+  (pack-npm-archive #:npm-name "typescript" #:version "4.9.5"
+                    #:directory (typescript-4-release "4.9.5" "02bx3sq5h6a3kg9smxddlbzwhqs5x6bclswkgqhfcg6ayrzwb1m3")))
+
+(define-public npm-typescript-5.4.5
+  (pack-npm-archive #:npm-name "typescript" #:version "5.4.5"
+                    #:directory (file-append typescript-5.4 "/lib/node_modules/typescript")))

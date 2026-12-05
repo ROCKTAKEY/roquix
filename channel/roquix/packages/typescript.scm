@@ -1,5 +1,5 @@
 (define-module (roquix packages typescript)
-  #:use-module (guix build-system copy)
+  #:use-module (guix utils)
   #:use-module (gnu packages node)
   #:use-module (guix packages)
   #:use-module (guix gexp)
@@ -65,27 +65,105 @@
 
 (define-public typescript-5
   (package
+    (inherit (@ (gnu packages node-xyz) node-typescript))
     (name "typescript")
     (version "5.9.3")
+    (arguments
+     (substitute-keyword-arguments (package-arguments (@ (gnu packages node-xyz) node-typescript))
+       ((#:phases phases)
+        #~(modify-phases #$phases
+            (add-before 'build 'bootstrap-from-source
+              (lambda _
+                (delete-file-recursively "lib")
+                (mkdir "lib")
+                (substitute* "scripts/build/projects.mjs"
+                  (("\"-b\", ...args") "\"-b\", \"--noCheck\", ...args"))))))))
     (source (origin
               (method url-fetch)
-              (uri (string-append "https://registry.npmjs.org/typescript/-/typescript-" version ".tgz"))
-              (sha256 (base32 "1lx1hwb5g73x06pylqzgrkran1dlbx8iizrx0mwjhpvxrz4hiq8h"))))
-    (build-system copy-build-system)
+              (uri (string-append "https://codeload.github.com/microsoft/TypeScript/tar.gz/v" version))
+              (file-name (string-append name "-" version ".tar.gz"))
+              (sha256 (base32 "0jkcsdjkp4pwf958z86d123im7b2vmgikbyx3c6jj1b31m1s4wfk"))))))
+
+(define-public (typescript-4-release release hash)
+  (package
+    (inherit typescript-5)
+    (version release)
+    (source (origin
+              (method url-fetch)
+              (uri (string-append "https://codeload.github.com/microsoft/TypeScript/tar.gz/v" release))
+              (file-name (string-append "typescript-" release ".tar.gz"))
+              (sha256 (base32 hash))))
+    (build-system (@ (guix build-system gnu) gnu-build-system))
+    (native-inputs (list node typescript-5 (@ (gnu packages python) python)))
     (arguments
-     (list #:install-plan #~'(("." "lib/node_modules/typescript/"))
-           #:phases
+     (list #:phases
            #~(modify-phases %standard-phases
-               (add-after 'install 'install-commands
+               (delete 'configure)
+               (replace 'build
                  (lambda _
-                   (mkdir-p (string-append #$output "/bin"))
-                   (for-each
-                    (lambda (command)
-                      (symlink (string-append "../lib/node_modules/typescript/bin/" command)
-                               (string-append #$output "/bin/" command)))
-                    '("tsc" "tsserver")))))))
-    (inputs (list node))
-    (home-page "https://www.typescriptlang.org")
-    (synopsis "TypeScript compiler and language server")
-    (description "TypeScript checks types and compiles TypeScript programs to JavaScript.")
-    (license license:asl2.0)))
+                   (delete-file-recursively "lib")
+                   (mkdir "lib")
+                   (if (file-exists? "scripts/processDiagnosticMessages.ts")
+                       (begin
+                         (invoke "tsc" "--noCheck" "--target" "es2018" "--module" "commonjs"
+                                 "--outDir" "tools" "scripts/processDiagnosticMessages.ts")
+                         (invoke "node" "tools/processDiagnosticMessages.js" "src/compiler/diagnosticMessages.json"))
+                       (invoke "node" "scripts/processDiagnosticMessages.mjs" "src/compiler/diagnosticMessages.json"))
+                   (invoke "node" #$(local-file (canonicalize-path (search-path %load-path
+                                    "roquix/packages/typescript/build-4.cjs")))
+                           #$(file-append typescript-5 "/lib/node_modules/typescript"))
+                   (if (file-exists? "scripts/buildProtocol.ts")
+                       (begin
+                         (invoke "tsc" "--noCheck" "--target" "es2018" "--module" "commonjs"
+                                 "--outDir" "tools" "scripts/buildProtocol.ts")
+                         (invoke "node" "tools/buildProtocol.js" "src/server/protocol.ts"
+                                 "lib/typescriptServices.d.ts" "lib/protocol.d.ts"))
+                       (invoke "node" "scripts/buildProtocol.mjs" "src/server/protocol.ts"
+                               "lib/typescriptServices.d.ts" "lib/protocol.d.ts"))
+                   (invoke "python3" #$(local-file (canonicalize-path (search-path %load-path
+                                        "roquix/packages/typescript/locales.py"))))))
+               (replace 'check
+                 (lambda _
+                   (invoke "node" "-e" "if(require('./lib/typescript').version !== process.argv[1])throw Error('version')" #$release)
+                   (call-with-output-file "example.ts" (lambda (port) (display "const value: number = 42;" port)))
+                   (invoke "node" "bin/tsc" "example.ts")))
+               (replace 'install
+                 (lambda _
+                   (mkdir-p #$output)
+                   (for-each (lambda (file) (copy-recursively file (string-append #$output "/" file)))
+                             '("package.json" "bin" "lib" "LICENSE.txt" "README.md" "ThirdPartyNoticeText.txt")))))))))
+
+(define-public typescript-5.4
+  (package
+    (inherit typescript-5)
+    (version "5.4.5")
+    (source (origin
+              (method url-fetch)
+              (uri (string-append "https://codeload.github.com/microsoft/TypeScript/tar.gz/v" version))
+              (file-name (string-append "typescript-" version ".tar.gz"))
+              (sha256 (base32 "0pqzk552635mpsqfymasv6g5ii2563sp6czr2ynaa4h7g66m0pp2"))))
+    (arguments
+     (substitute-keyword-arguments (package-arguments typescript-5)
+       ((#:phases phases)
+        #~(modify-phases #$phases
+            (add-before 'patch-dependencies 'remove-5.4-test-dependencies
+              (lambda _
+                (modify-json
+                 (delete-dependencies
+                  '("@types/glob" "@types/microsoft__typescript-etw"
+                    "@typescript-eslint/eslint-plugin" "@typescript-eslint/parser"
+                    "eslint-plugin-local" "eslint-plugin-no-null"
+                    "eslint-plugin-simple-import-sort" "node-fetch")))))
+            (add-before 'build 'prepare-5.4-build-scripts
+              (lambda _
+                ;; The 5.4 scripts use multiline imports for the watch/test tasks.
+                (for-each
+                 (lambda (file)
+                   (invoke "node" "-e"
+                           "const fs=require('fs'),f=process.argv[1],s=fs.readFileSync(f,'utf8');fs.writeFileSync(f,s.replace(/import [{][^{}]+[}] from \"@esfx[/]canceltoken\";/g,''))" file))
+                 '("Herebyfile.mjs" "scripts/build/utils.mjs" "scripts/build/tests.mjs"))
+                (substitute* "scripts/dtsBundler.mjs"
+                  (("import [*] as ts from") "import ts from"))
+                (substitute* "scripts/build/projects.mjs"
+                  (("\"./built/local/tsc.js\"")
+                   (string-append "\"" #$(file-append typescript-5 "/lib/node_modules/typescript/lib/tsc.js") "\"")))))))))))

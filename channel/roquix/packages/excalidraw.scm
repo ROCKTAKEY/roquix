@@ -6,16 +6,12 @@
   #:use-module (guix packages)
   #:use-module (gnu packages node)
   #:use-module (gnu packages python)
+  #:use-module (roquix packages yarn)
   #:use-module (roquix build-system node))
 
 (define (archive url name hash)
   (origin (method url-fetch) (uri url) (file-name name)
           (sha256 (base32 hash))))
-
-(define yarn-classic
-  (archive "https://registry.npmjs.org/yarn/-/yarn-1.22.22.tgz"
-           "yarn-1.22.22.tgz"
-           "1jji9dwr886bv2ihg21vkjycdjjq039vycay6yzib4cszfbkfzf1"))
 
 (define-public excalidraw-library
   (package
@@ -34,10 +30,7 @@
                    (define (install label)
                      (invoke (string-append (assoc-ref inputs label) "/libexec/install")))
                    (setenv "HOME" (getcwd))
-                   (mkdir "yarn")
-                   (invoke "tar" "xf" #$yarn-classic "-C" "yarn" "--strip-components=1")
-                   (patch-shebang "yarn/bin/yarn")
-                   (setenv "PATH" (string-append (getcwd) "/yarn/bin:" (getenv "PATH")))
+                   (setenv "PATH" (string-append #$yarn-classic "/bin:" (getenv "PATH")))
                    (invoke "python3" #$(local-file (canonicalize-path
                                         (search-path %load-path "roquix/packages/logseq/release-lock.py")))
                            "excalidraw")

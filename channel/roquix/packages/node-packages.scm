@@ -37525,6 +37525,31 @@
                      (@ (roquix packages node-sources)
                         npm-send-intent-5.0.0)))
 
+(define built-npm-typescript-4.8.2
+  (with-node-archive npm-typescript-4.8.2
+                     (@ (roquix packages node-sources)
+                        npm-typescript-4.8.2)))
+
+(define built-npm-typescript-4.9.3
+  (with-node-archive npm-typescript-4.9.3
+                     (@ (roquix packages node-sources)
+                        npm-typescript-4.9.3)))
+
+(define built-npm-typescript-4.9.4
+  (with-node-archive npm-typescript-4.9.4
+                     (@ (roquix packages node-sources)
+                        npm-typescript-4.9.4)))
+
+(define built-npm-typescript-4.9.5
+  (with-node-archive npm-typescript-4.9.5
+                     (@ (roquix packages node-sources)
+                        npm-typescript-4.9.5)))
+
+(define built-npm-typescript-5.4.5
+  (with-node-archive npm-typescript-5.4.5
+                     (@ (roquix packages node-sources)
+                        npm-typescript-5.4.5)))
+
 (define-node-inputs lookup-node-inputs
                     (import-meta-loader =>
                                         (list npm-babel+code-frame-7.29.17
@@ -38908,7 +38933,7 @@
                                               npm-types+sockjs-0.3.33
                                               npm-types+ws-8.5.3
                                               npm-types+yauzl-2.10.0
-                                              npm-typescript-4.9.4
+                                              built-npm-typescript-4.9.4
                                               npm-unbzip2-stream-1.4.3
                                               npm-unicode-canonical-property-names-ecmascript-2.0.0
                                               npm-unicode-match-property-ecmascript-2.0.0
@@ -39766,7 +39791,7 @@
                                            npm-types+testing-library__jest-dom-5.14.5
                                            npm-types+yargs-17.0.24
                                            npm-types+yargs-parser-21.0.0
-                                           npm-typescript-4.9.4
+                                           built-npm-typescript-4.9.4
                                            npm-typescript-eslint+eslint-plugin-5.58.0
                                            npm-typescript-eslint+experimental-utils-5.58.0
                                            npm-typescript-eslint+parser-5.58.0
@@ -42174,7 +42199,7 @@
                              npm-types+vinyl-2.0.12
                              npm-types+vinyl-fs-3.0.6
                              npm-types+yauzl-2.10.3
-                             npm-typescript-4.9.5
+                             built-npm-typescript-4.9.5
                              npm-unbox-primitive-1.1.0
                              npm-unc-path-regex-0.1.2
                              npm-undertaker-1.3.0
@@ -43699,8 +43724,8 @@
                                     npm-types+unist-2.0.6
                                     npm-types+uuid-8.3.4
                                     npm-types+which-3.0.0
-                                    npm-typescript-4.8.2
-                                    npm-typescript-4.9.3
+                                    built-npm-typescript-4.8.2
+                                    built-npm-typescript-4.9.3
                                     npm-typescript-eslint+eslint-plugin-5.36.1
                                     npm-typescript-eslint+parser-5.36.1
                                     npm-typescript-eslint+scope-manager-5.36.1
@@ -54100,7 +54125,7 @@
                                 npm-types+normalize-package-data-2.4.0
                                 npm-types+vinyl-2.0.9
                                 npm-types+yauzl-2.10.3
-                                npm-typescript-5.4.5
+                                built-npm-typescript-5.4.5
                                 npm-typogr-0.6.8
                                 npm-uc.micro-1.0.5
                                 npm-uglify-js-2.8.29
@@ -56636,7 +56661,7 @@
                                   npm-types+ws-8.18.1
                                   npm-types+yauzl-2.10.3
                                   npm-typescript+typescript6-6.0.2
-                                  npm-typescript-5.4.5
+                                  built-npm-typescript-5.4.5
                                   npm-typescript-6.0.3
                                   npm-typescript-eslint+types-8.71.2
                                   npm-ua-parser-js-1.0.41
