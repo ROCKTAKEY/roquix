@@ -1,10 +1,10 @@
 --- a/terminal/setup.py
 +++ b/terminal/setup.py
-@@ -7415,11 +7415,17 @@
+@@ -7415,11 +7415,19 @@
  SHAPE_ENGINE: dict = {}       # the model-shape engine the chosen model runs on: {"shape": "q4_lite"} (strata_control/shape_engine.py); empty: the Strata engine
  
  
-+PACKAGED_SHAPES = {family.SHAPE: family for family in (hy4_family, inkling_family)}
++PACKAGED_SHAPES = {family.SHAPE: family for family in (hy4_family, inkling_family, qwen4_family)}
 +
 +
  def engine_exe(eng: Path) -> str:
@@ -13,23 +13,28 @@
      if SHAPE_ENGINE.get("local_exe"):
          return str(SHAPE_ENGINE["local_exe"])
 +    family = PACKAGED_SHAPES.get(SHAPE_ENGINE.get("shape"))
++    if family is qwen4_family:
++        return str(eng / (SHAPE_ENGINE.get("program") or family.EXE))
 +    if family:
 +        return str(eng / family.EXE)
      if SHAPE_ENGINE.get("shape"):
          from strata_control import shape_engine
          return shape_engine.reference(SHAPE_ENGINE["shape"])
-@@ -9170,6 +9176,10 @@
+@@ -9170,6 +9178,13 @@
  def engine_step(a, gpu, hip, amd, cuda_tk, vision):
      """Step 4: llama.cpp's sources and the engine (ready-made, or compiled here).  Returns (llama, engine folder, its
      BUILD.json, its library folders, the GPU (AMD on Windows: as the engine sees it), the image-encoder choice)."""
 +    if SHAPE_ENGINE.get("shape") in PACKAGED_SHAPES:
 +        package = PackagedStrata.load(PACKAGE_ROOT)
 +        eng = PreparedStrata(package, ROOT).engine_for(gpu, "none")
-+        return None, eng, json.loads((eng / "BUILD.json").read_text()), list(package.library_directories), gpu, vision
++        meta = json.loads((eng / "BUILD.json").read_text())
++        if SHAPE_ENGINE["shape"] == qwen4_family.SHAPE:
++            eng = eng / qwen4_family.SHAPE
++        return None, eng, meta, list(package.library_directories), gpu, vision
      if SHAPE_ENGINE.get("shape"):
          return shape_engine_step(a, gpu, vision, hip=hip, cuda_tk=cuda_tk)
      if CONTROL:
-@@ -10196,13 +10206,18 @@
+@@ -10196,13 +10211,18 @@
      def parse(cls, arguments: list[str]) -> "SetupRequest":
          parser = argparse.ArgumentParser(prog="strata-setup", add_help=False)
          parser.add_argument("--backend", choices=["hip"])
@@ -42,20 +47,28 @@
          options, _ = parser.parse_known_args(arguments)
          if options.build or options.prebuilt is not None or options.dsv41_package is not None:
              parser.error("Guix manages the engine; use guix upgrade strata-hip")
-+        if options.family in (hy4_family.FAMILY, inkling_family.FAMILY):
++        if options.family in (hy4_family.FAMILY, inkling_family.FAMILY) or options.family in QWEN4_FAMILIES:
 +            return cls(tuple(arguments))
 +        if options.vision not in (None, "none", "no"):
 +            parser.error("the packaged general engine has no external vision encoder")
          return cls(("--vision", "none", *arguments))
  
  
-@@ -10287,7 +10302,9 @@
+@@ -10287,7 +10307,17 @@
      def refresh_engine_configurations(self) -> None:
          for path in installed_configs():
              config = json.loads(path.read_text(encoding="utf-8-sig"))
 -            config["exe"] = str(self.state / "engine/strata")
 +            name = next((family.EXE for family in PACKAGED_SHAPES.values()
 +                         if config.get("arch") == family.ARCH), EXE)
++            if config.get("arch") == qwen4_family.ARCH:
++                program = qwen4_family.program_of(config.get("exe")) or qwen4_family.GGUF_PROGRAM
++                # Earlier Guix setups rewrote both executables to engine/strata.
++                args = config.get("args", [])
++                if any(flag == "--model" and str(value).lower().endswith(".strata")
++                       for flag, value in zip(args, args[1:])):
++                    program = qwen4_family.STRATA_PROGRAM
++                name = Path(qwen4_family.SHAPE) / program
 +            config["exe"] = str(self.state / "engine" / name)
              config["lib_dirs"] = list(self.package.library_directories)
              write_config(path, config)

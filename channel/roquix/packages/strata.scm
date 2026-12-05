@@ -102,6 +102,24 @@
               ;; Clang requires alignas before HIP's shared-storage attribute.
               (substitute* (find-files "src/inkling2/hip" "\\.h(pp)?$")
                 (("__shared__ alignas\\(16\\)") "alignas(16) __shared__"))))
+          (add-before 'build 'build-qwen4-engines
+            (lambda* (#:key configure-flags parallel-build? #:allow-other-keys)
+              (let ((source (string-append (getenv "STRATA_SOURCE_DIR") "/../engine"))
+                    (jobs (number->string (if parallel-build? (parallel-job-count) 1))))
+                (apply invoke "cmake" "-S" (string-append source "/src/q4lite")
+                       "-B" "q4-native" "-DCMAKE_BUILD_TYPE=Release"
+                       "-DQ4LITE_HIP=ON" "-DQ4LITE_VENDORED_ZSTD=ON"
+                       "-DCMAKE_CXX_FLAGS=-DSTRATA_GGUF_MAIN_DISABLED=1"
+                       #$(string-append "-DQ4LITE_HIP_ARCH="
+                                        (string-join %strata-hip-architectures ";"))
+                       configure-flags)
+                (invoke "cmake" "--build" "q4-native" "--target" "strata-q4-lite"
+                        "--parallel" jobs)
+                (apply invoke "cmake" "-S" source "-B" "q4-gguf"
+                       "-DCMAKE_BUILD_TYPE=Release" "-DSTRATA_GEOMETRY=q4_lite"
+                       configure-flags)
+                (invoke "cmake" "--build" "q4-gguf" "--target" "strata"
+                        "--parallel" jobs))))
           (replace 'build
             (lambda* (#:key parallel-build? #:allow-other-keys)
               (invoke "cmake"
@@ -126,6 +144,7 @@
                         #$%strata-ca-bundle)
                 ;; Build workers have no GPU; run device tests on the installed
                 ;; package, while keeping CPU and server tests in the build.
+                (invoke "./q4-native/strata-q4-lite" "--version")
                 (invoke "./strata-hy4" "--version")
                 (invoke "./src/inkling2/strata-inkling" "--version")
                 (invoke "ctest" "--output-on-failure" "-R"
@@ -162,6 +181,11 @@
                      (source (getenv "STRATA_SOURCE_DIR")))
                 (mkdir-p bin)
                 (mkdir-p engine)
+                (let ((qwen4 (string-append engine "/q4_lite")))
+                  (install-file "q4-native/strata-q4-lite" qwen4)
+                  (install-file "q4-gguf/strata" qwen4)
+                  (symlink (string-append qwen4 "/strata-q4-lite")
+                           (string-append bin "/strata-q4-lite")))
                 (for-each (lambda (name)
                             (install-file name engine)
                             (let ((exe (basename name)))
@@ -245,7 +269,7 @@
     (home-page "https://github.com/Niko1221/Strata")
     (synopsis "Local model inference with AMD HIP")
     (description
-     "Strata runs Qwen3.8-Flash-Next, Hy4-Flash and Inkling-2-Mini
+     "Strata runs Qwen4-35B-A3B, Qwen3.8-Flash-Next, Hy4-Flash and Inkling-2-Mini
 using GPU memory,
 system RAM, and SSD storage.  This package provides the AMD HIP engines, model
 preparation tools, and a local web server with OpenAI- and Anthropic-compatible

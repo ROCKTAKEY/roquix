@@ -94,6 +94,34 @@ class SetupTests(unittest.TestCase):
                 prepared.refresh_engine_configurations()
                 self.assertEqual(expected, json.loads(config.read_text())["exe"])
 
+    def test_qwen4_engines_for_new_and_existing_configs(self):
+        setup = self.adapter
+        family = setup.qwen4_family
+        prepared = setup.PackagedStrata.load(self.package).prepare(self.root / "state")
+        setup.ROOT = prepared.state
+        directory = prepared.state / "engine" / family.SHAPE
+        directory.mkdir()
+        for program, args in ((family.GGUF_PROGRAM, ["--trunk", "model.gguf"]),
+                              (family.STRATA_PROGRAM, ["--model", "model.strata"])):
+            with self.subTest(program=program):
+                (directory / program).touch()
+                shape = {"shape": family.SHAPE}
+                if program == family.STRATA_PROGRAM:
+                    shape["program"] = program
+                with patch.dict(setup.SHAPE_ENGINE, shape, clear=True), patch.object(
+                    setup, "shape_engine_fetch", side_effect=AssertionError
+                ):
+                    _, engine, *_ = setup.engine_step(None, {"arch": "gfx1101"}, True,
+                                                      True, None, "none")
+                    self.assertEqual(directory, engine)
+                    self.assertEqual(str(directory / program), setup.engine_exe(engine))
+                config = prepared.state / "strata-qwen4.json"
+                for old in (str(prepared.state / "engine/strata"),
+                            "component:strata-q4-lite" + ("/" + program if program == family.STRATA_PROGRAM else "")):
+                    config.write_text(json.dumps({"arch": family.ARCH, "exe": old, "args": args}))
+                    prepared.refresh_engine_configurations()
+                    self.assertEqual(str(directory / program), json.loads(config.read_text())["exe"])
+
     def test_package_requires_runtime_libraries_without_cuda_fallback(self):
         manifest = self.package / "engine/BUILD.json"
         metadata = json.loads(manifest.read_text())
