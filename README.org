@@ -607,11 +607,11 @@ Install the source-built desktop player with =guix install -L channel feishin=.
 Guix packages.
 
 ** Desktop container packages
-=logseq-container= runs Logseq inside a Guix container and provides the
-=logseq= command and desktop entry.
+=logseq= and =slack= start inside Guix containers from both the command
+line and their desktop entries. Both enable the FileChooser portal.
 
 #+BEGIN_SRC sh
-guix install -L channel logseq-container
+guix install -L channel logseq slack
 logseq
 #+END_SRC
 
@@ -690,7 +690,7 @@ an explicit =#:share= mapping for that graph directory, for example:
 
 #+BEGIN_SRC scheme
 (arguments
- (substitute-keyword-arguments (package-arguments logseq-container)
+ (substitute-keyword-arguments (package-arguments logseq)
    ((#:share _ '()) '(("/home/user/graphs/work" . "/graphs/work")))))
 #+END_SRC
 

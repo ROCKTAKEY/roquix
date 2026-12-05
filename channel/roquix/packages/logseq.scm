@@ -83,7 +83,7 @@
     ("resources/app/node_modules/dugite/git/libexec/git-core/scalar"
      ,%logseq-runpath-inputs)))
 
-(define-public logseq
+(define logseq-payload
   (package
     (name "logseq")
     (version "0.10.15")
@@ -157,5 +157,8 @@
 and collaboration.")
     (license license:agpl3)))
 
+(define-public logseq
+  (appimage-container-package logseq-payload))
+
 (define-public logseq-container
-  (appimage-container-package logseq))
+  (deprecated-package "logseq-container" logseq))
