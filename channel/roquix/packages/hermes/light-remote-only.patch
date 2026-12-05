@@ -1,9 +1,9 @@
 --- a/apps/desktop/electron/main.ts
 +++ b/apps/desktop/electron/main.ts
 @@ -4893,6 +4893,15 @@
- const installedRuntimeGate = createInstalledRuntimeGate(process.env, rememberLog)
+ const BOOT_RUNG_PROBE = { hermesHome: HERMES_HOME, onProbeTimeout: 'accept', log: rememberLog } as const
  
- async function resolveHermesBackend(backendArgs: string[]): Promise<ResolvedHermesBackend> {
+ async function resolveHermesBackend(backendArgs: string[], progress?: typeof advanceBootProgress): Promise<ResolvedHermesBackend> {
 +  if (isLightVariant()) {
 +    return {
 +      kind: 'bootstrap-needed', label: 'Connect to a remote Hermes gateway',
@@ -13,7 +13,7 @@
 +    }
 +  }
 +
-   const payload = bundledPayload(process.resourcesPath)
+   const payload = await runnableBundledPayload(rememberLog, progress)
  
    if (payload) {
 @@ -5174,6 +5183,7 @@
