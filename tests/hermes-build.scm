@@ -63,14 +63,14 @@
               (call-with-input-file (string-append repo "/pm/.resource") get-string-all)))
           (write-text "wasm/lexer.wasm" "full")
           (write-text "wasm/lexer.min.wasm" "min")
-          (for-each (lambda (n)
-                      (write-text (format #f "wrappers/~a.mjs" n)
+          (for-each (lambda (name)
+                      (write-text (string-append "wrappers/es-module-lexer/dist/" name)
                                   "HERMES_SOURCE_LEXER_FULL HERMES_SOURCE_LEXER_MINIMAL"))
-                    '(1 2 3 4 5))
+                    '("lexer.js" "lexer.cjs" "lexer.minimal.js" "lexer.minimal.cjs"))
           (install-source-wasm "wrappers" "wasm")
           (test-equal "lexer wrappers contain only the supplied WASM bytes"
             "ZnVsbA== bWlu"
-            (call-with-input-file "wrappers/1.mjs" get-string-all))
+            (call-with-input-file "wrappers/es-module-lexer/dist/lexer.js" get-string-all))
           (test-error "a changed upstream wrapper layout is rejected" #t
             (install-source-wasm "wrappers" "wasm"))))
       (lambda ()

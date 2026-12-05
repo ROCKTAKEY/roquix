@@ -26,6 +26,7 @@
   #:use-module (gnu packages ssh)
   #:use-module (gnu packages version-control)
   #:use-module (nongnu packages electron)
+  #:use-module (roquix npm-archive)
   #:use-module (roquix packages npm)
   #:use-module (roquix packages node-xyz)
   #:use-module (roquix packages node-wasm)
@@ -51,7 +52,11 @@
 
 (define (hermes-node-overrides)
   (list (cons "https://registry.npmjs.org/node-pty/-/node-pty-1.1.0.tgz"
-              hermes-npm-node-pty-1.1.0)))
+              hermes-npm-node-pty-1.1.0)
+        ;; Preserve the loaders until sanitize-node-sources replaces their
+        ;; embedded modules with markers for the source-built lexer.
+        (cons (npm-archive-url "es-module-lexer" "2.3.2")
+              (list (npm-archive "es-module-lexer" "2.3.2")))))
 
 (define (hermes-node-inputs)
   (node-inputs 'hermes
