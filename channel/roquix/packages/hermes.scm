@@ -26,6 +26,7 @@
   #:use-module (gnu packages ssh)
   #:use-module (gnu packages version-control)
   #:use-module (nongnu packages electron)
+  #:use-module (roquix npm-archive)
   #:use-module (roquix packages npm)
   #:use-module (roquix packages node-xyz)
   #:use-module (roquix packages node-wasm)
@@ -33,7 +34,7 @@
   #:use-module (roquix packages hermes python))
 
 (define %hermes-version
-  "0.22.5")
+  "0.23.6")
 
 (define %hermes-source
   (origin
@@ -42,7 +43,7 @@
           "https://codeload.github.com/NousResearch/hermes-agent/tar.gz/refs/tags/v"
           %hermes-version))
     (file-name (string-append "hermes-" %hermes-version ".tar.gz"))
-    (sha256 (base32 "1cjfqpn7wjyxpwidzlhz22v2n01zapqpzk7nrqd6isjgq5g7xxm8"))))
+    (sha256 (base32 "0v1hbf0wrd90ryw2zxaxnbdd5nq1fwc0knncs08swh52nzqg385w"))))
 
 (define (hermes-file name)
   (local-file (canonicalize-path (search-path %load-path
@@ -51,14 +52,19 @@
 
 (define (hermes-node-overrides)
   (list (cons "https://registry.npmjs.org/node-pty/-/node-pty-1.1.0.tgz"
-              hermes-npm-node-pty-1.1.0)))
+              hermes-npm-node-pty-1.1.0)
+        ;; Preserve the loaders until sanitize-node-sources replaces their
+        ;; embedded modules with markers for the source-built lexer.
+        (cons (npm-archive-url "es-module-lexer" "2.3.2")
+              (list (npm-archive "es-module-lexer" "2.3.2")))))
 
 (define (hermes-node-inputs)
   (node-inputs 'hermes
                #:overrides (hermes-node-overrides)
-               #:manager #~(list #$(file-append npm-12 "/bin/npm"))
-               #:workspaces '("apps/desktop" "apps/shared" "ui-tui"
-                              "ui-tui/packages/hermes-ink" "web")))
+               #:manager #~(list #$(file-append (@ (roquix packages pnpm) pnpm) "/bin/pnpm"))
+               #:install-flags #~'("--config.node-linker=hoisted")
+               #:workspaces '("." "./apps/desktop" "./apps/shared" "./ui-tui"
+                              "./ui-tui/packages/hermes-ink" "./web")))
 
 (define hermes-hash-installer
   (cadar (node-inputs 'hermes-hash
@@ -89,11 +95,12 @@
             (lambda (port) (display "export * from '@shikijs/core';\n" port))))
         (find-files "node_modules" "^core-unwasm\\.mjs$"))
       (substitute* (append
-                     (find-files "node_modules/react-shiki/dist" "\\.js$")
+                     (find-files "node_modules/react-shiki/dist" "\\.m?js$")
                      '("apps/desktop/src/components/chat/shiki-block.tsx"))
         (("createOnigurumaEngine") "createHermesRegexEngine")
         (("import [{] createHermesRegexEngine [}]")
          "import { createJavaScriptRegexEngine as createHermesRegexEngine }")
+        (("m\\.createHermesRegexEngine") "m.createJavaScriptRegexEngine")
         (("shiki/engine/oniguruma") "shiki/engine/javascript")
         (("import\\(['\"]shiki/wasm['\"]\\)") "{ forgiving: true }"))
       (mkdir-p "node_modules/hermes-source-hashes")
@@ -149,12 +156,14 @@
                               (,(string-append #$output "/lib/hermes/source")))
                             `("HERMES_TUI_DIR" =
                               (#$(file-append hermes-frontends "/tui")))
+                            `("HERMES_WEBAPP_DIST" =
+                              (#$(file-append hermes-frontends "/webapp")))
                             `("HERMES_WEB_DIST" =
                               (#$(file-append hermes-frontends "/web")))
                             `("PATH" prefix
                               (,(string-append #$git-minimal "/bin")
                                ,(string-append #$coreutils-minimal "/bin")
-                               ,(string-append #$node "/bin")))
+                               ,(string-append #$node-latest "/bin")))
                             `("SSL_CERT_FILE" =
                               (#$(file-append nss-certs-for-test
                                   "/etc/ssl/certs/ca-certificates.crt")))))
@@ -173,7 +182,7 @@
                   (list "bash-minimal" bash-minimal)
                   (list "coreutils-minimal" coreutils-minimal)
                   (list "git-minimal" git-minimal)
-                  (list "node" node)
+                  (list "node" node-latest)
                   (list "glibc" glibc)
                   (list "zlib" zlib)
                   (list "gcc:lib" gcc "lib")
@@ -193,7 +202,7 @@ and a gateway for desktop and remote clients.")
     (name "hermes-frontends")
     (arguments
      (list
-      #:node node
+      #:node node-latest
       #:modules '((roquix build node-lock-build-system)
                   (guix build utils)
                   (roquix build hermes staging))
@@ -224,7 +233,10 @@ and a gateway for desktop and remote clients.")
                       "--out"
                       (string-append (getcwd) "/.build/web")
                       "--icons"
-                      (getcwd))))
+                      (getcwd))
+              (invoke "node" "scripts/build/webapp.mjs"
+                      "--source" (getcwd)
+                      "--out" (string-append (getcwd) "/.build/webapp"))))
           (replace 'check
             (lambda* (#:key tests? #:allow-other-keys)
               (when tests?
@@ -233,6 +245,8 @@ and a gateway for desktop and remote clients.")
             (lambda _
               (copy-recursively ".build/tui"
                                 (string-append #$output "/tui"))
+              (copy-recursively ".build/webapp"
+                                (string-append #$output "/webapp"))
               (copy-recursively ".build/web"
                                 (string-append #$output "/web"))))))))
     (native-inputs (cons (list "python" python) (hermes-node-inputs)))
@@ -242,14 +256,14 @@ and a gateway for desktop and remote clients.")
 (define hermes-electron
   (package
     (inherit electron-41)
-    (version "44.9.3")
+    (version "44.10.2")
     (source
      (origin
        (method url-fetch/zipbomb)
        (uri
-        "https://github.com/electron/electron/releases/download/v44.9.3/electron-v44.9.3-linux-x64.zip")
+        "https://github.com/electron/electron/releases/download/v44.10.2/electron-v44.10.2-linux-x64.zip")
        (sha256
-        (base32 "1x3d7v1by6i3nlrs11iycnqy25xxwbk4mkkahixm0hnla3ad4zvf"))))))
+        (base32 "1jpx807hy9bkscxsx8r7bbsn25s253bn63x8hk38crqxr2fk3yfj"))))))
 
 (define (make-hermes-desktop light?)
   (package
@@ -258,7 +272,7 @@ and a gateway for desktop and remote clients.")
     (name (if light? "hermes-desktop-light" "hermes-desktop"))
     (arguments
      (list
-      #:node node
+      #:node node-latest
       #:modules '((roquix build node-lock-build-system)
                   (guix build utils)
                   (roquix build hermes staging))
@@ -415,8 +429,8 @@ Hermes agent and remote gateways."))))
   (origin
     (method url-fetch)
     (uri
-     "https://artifacts.electronjs.org/headers/dist/v44.9.3/node-v44.9.3-headers.tar.gz")
-    (sha256 (base32 "0407cifcglw45p59h8pfbfff84d2ii79hz9zsb4l5576f0gawxaz"))))
+     "https://artifacts.electronjs.org/headers/dist/v44.10.2/node-v44.10.2-headers.tar.gz")
+    (sha256 (base32 "10w3h5p4z9g36njf1ad6dxvig16jhwf0cn9wb92y6b1swsfm1rsc"))))
 
 (define-public hermes-npm-node-pty-1.1.0
   (define addon
@@ -425,7 +439,7 @@ Hermes agent and remote gateways."))))
       (version "1.1.0")
       (source node-pty-source)
       (build-system gnu-build-system)
-      (native-inputs (list node python))
+      (native-inputs (list node-latest python))
       (arguments
        (list #:tests? #f
              #:phases
@@ -439,7 +453,7 @@ Hermes agent and remote gateways."))))
                      (invoke "node" #$(file-append npm-12 "/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js")
                              "rebuild"
                              (string-append "--nodedir=" (getcwd) "/electron-headers")
-                             "--build-from-source" "--runtime=electron" "--target=44.9.3")))
+                             "--build-from-source" "--runtime=electron" "--target=44.10.2")))
                  (add-after 'install 'install-node-pty-runtime #$install-node-pty-runtime)
                  (replace 'install
                    (lambda _

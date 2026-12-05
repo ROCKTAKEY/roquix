@@ -1385,8 +1385,94 @@ algorithms.")
        "An implementation of the @code{WebSocket} Protocol (RFC 6455 & 7692).")
       (license license:bsd-3))))
 
+;; The gateway control listener requires aiohttp even for a local Desktop.
+(define* (gateway-python-package project release hash backends dependencies
+                                 #:optional no-extensions)
+  (hidden-package
+   (package
+     (inherit (specification->package (string-append "python-" project)))
+     (name (string-append "hermes-python-" project))
+     (version release)
+     (source (origin
+               (method url-fetch)
+               (uri (pypi-uri project release))
+               (sha256 (base32 hash))))
+     (build-system pyproject-build-system)
+     (arguments
+      (if no-extensions
+          (substitute-keyword-arguments (python-arguments)
+            ((#:phases phases)
+             #~(modify-phases #$phases
+                 (add-before 'build 'use-python-implementation
+                   (lambda _ (setenv #$no-extensions "1"))))))
+          (python-arguments)))
+     (native-inputs (map specification->package backends))
+     (inputs '())
+     (propagated-inputs dependencies))))
+
+(define hermes-python-aiohappyeyeballs
+  (gateway-python-package "aiohappyeyeballs" "2.7.1"
+   "17axc6iwh0i47n2y31f0przm48hg4gbxq2r2xlw5jan48706amh6"
+   '("python-poetry-core")
+   '()))
+
+(define hermes-python-attrs
+  (gateway-python-package "attrs" "26.1.0"
+   "0cpzbsc6rjcv189zx639lcm69dip0ya93yyl0vbqyaijrf4yng6h"
+   '("python-hatchling" "python-hatch-vcs" "python-hatch-fancy-pypi-readme")
+   '()))
+
+(define hermes-python-frozenlist
+  (gateway-python-package "frozenlist" "1.8.0"
+   "1b9ikbaj0c5z96fkyq1q3xpsa08hlkbq2w7w936zchnqv2g85piy"
+   '("python-expandvars" "python-setuptools")
+   '()
+   "FROZENLIST_NO_EXTENSIONS"))
+
+(define hermes-python-multidict
+  (gateway-python-package "multidict" "6.9.1"
+   "1qi03cyvfd456d3473476jgqxp3gfdkaghhl16ypmalhl47yc1hg"
+   '("python-setuptools")
+   '()
+   "MULTIDICT_NO_EXTENSIONS"))
+
+(define hermes-python-propcache
+  (gateway-python-package "propcache" "0.5.4"
+   "0n552l3zv4l8b8jiwd6kilb0fxfwqv949ndmimlnl1mwa0zi2szz"
+   '("python-expandvars" "python-setuptools")
+   '()
+   "PROPCACHE_NO_EXTENSIONS"))
+
+(define hermes-python-yarl
+  (gateway-python-package "yarl" "1.25.1"
+   "19r31s1jfkbfyf59vr60v8c567gf6gn1wxi9ifd3w8dw17g3ip83"
+   '("python-expandvars" "python-setuptools")
+   (list hermes-python-idna hermes-python-multidict hermes-python-propcache)
+   "YARL_NO_EXTENSIONS"))
+
+(define hermes-python-aiosignal
+  (gateway-python-package "aiosignal" "1.4.0"
+   "1isin9bp256scp59lbr35h48nw5p5i84b6f9kh1c50w08vcyqzpl"
+   '("python-setuptools")
+   (list hermes-python-frozenlist)))
+
+(define hermes-python-aiohttp
+  (gateway-python-package "aiohttp" "3.14.5"
+   "0y71pfkgjly2gv15drikjcygjdn4xyxfb4dg8kvyryasl3ssfn2m"
+   '("python-pkgconfig" "python-setuptools")
+   (list hermes-python-aiohappyeyeballs hermes-python-aiosignal hermes-python-attrs hermes-python-frozenlist hermes-python-multidict hermes-python-propcache hermes-python-yarl)
+   "AIOHTTP_NO_EXTENSIONS"))
+
 (define-public hermes-python-dependencies
-  (list hermes-python-annotated-doc
+  (list hermes-python-aiohappyeyeballs
+        hermes-python-attrs
+        hermes-python-frozenlist
+        hermes-python-multidict
+        hermes-python-propcache
+        hermes-python-yarl
+        hermes-python-aiosignal
+        hermes-python-aiohttp
+        hermes-python-annotated-doc
         hermes-python-annotated-types
         hermes-python-anyio
         hermes-python-browser-harness

@@ -15,7 +15,7 @@
 
 (define (install-stamp version payload)
   `(("schemaVersion" . 2)
-    ("commit" . "bf0203a794a07aac3ff764972ab9087baa4e4f4e")
+    ("commit" . "a6d60eda2aa6d0bf59189a79647ca8e35600a141")
     ("baseVersion" . ,version) ("displayVersion" . ,version)
     ("distance" . 0) ("builtAt" . null) ("dirty" . #f)
     ("source" . "guix") ("distribution" . "guix")
@@ -61,13 +61,14 @@
                (call-with-input-file (string-append wasm "/lexer.wasm") get-bytevector-all)))
         (minimal (base64-encode
                   (call-with-input-file (string-append wasm "/lexer.min.wasm") get-bytevector-all)))
-        (count 0))
+        (missing '("lexer.js" "lexer.cjs" "lexer.minimal.js" "lexer.minimal.cjs")))
     (for-each
      (lambda (file)
        (unless (eq? 'symlink (stat:type (lstat file)))
          (let ((text (call-with-input-file file get-string-all)))
            (when (string-contains text "HERMES_SOURCE_LEXER_")
-             (set! count (+ count 1))
+             (when (string-suffix? "/es-module-lexer/dist" (dirname file))
+               (set! missing (remove (lambda (name) (string=? name (basename file))) missing)))
              (call-with-output-file file
                (lambda (port)
                  (display
@@ -78,8 +79,8 @@
                    'pre minimal 'post)
                   port)))))))
      (find-files root "\\.(js|mjs|cjs)$"))
-    (unless (= count 5)
-      (error "expected five lexer wrappers" count))))
+    (unless (null? missing)
+      (error "missing es-module-lexer WASM wrappers" missing))))
 
 (define (install-cli-layout out python version)
   (let ((repo (string-append out "/lib/hermes/source"))
