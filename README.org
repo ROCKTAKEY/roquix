@@ -97,7 +97,7 @@ Use =--insert= to add or update definitions in an existing module. The target
 file must already exist. Definitions with the same name are replaced:
 
 #+BEGIN_SRC sh
-guix import-bun --insert=channel/roquix/packages/bun-lock-inputs.scm \
+guix import-bun --insert=channel/roquix/packages/node-packages.scm \
   /path/to/project/bun.lock
 #+END_SRC
 
@@ -176,20 +176,18 @@ Import =node-inputs= from =(roquix build-system node)= and declare the group in
  (node-inputs 'example))
 #+END_SRC
 
-For =bun.lock= and =bun.lockb=, =node-inputs= prepares the imported installation
-paths.  The Bun build system copies that tree into the source directory and
-links its workspaces.  npm and pnpm packages use the same procedure with
-their workspace installer.  Bun bootstrap stages use
-=bun-node-modules-from-layout= directly to control native files before a Bun
-executable is available.
+For Bun, npm, and pnpm applications, =node-inputs= supplies an offline
+workspace installer. The package manager uses the application's lockfile to
+lay out =node_modules=. Pass installer flags such as a Bun workspace filter
+through =#:install-flags=.
 
-Packages that need Bun installer options such as workspace filters can still
-pass a dependency tree built with =bun-node-modules= to =#:node-modules=:
+Registry tarballs and their Guix hashes are shared in
+[[file:channel/roquix/packages/npm-origins.scm][npm-origins.scm]]. Per-project dependency groups are recorded in
+[[file:channel/roquix/packages/node-packages.scm][node-packages.scm]] for npm, pnpm, and Bun applications.
 
-#+BEGIN_SRC scheme
-(bun-node-modules source %example-npm-inputs
-                  #:install-flags '("--filter" "./packages/example"))
-#+END_SRC
+Bun bootstrap groups live in [[file:channel/roquix/packages/bun-bootstrap/lock-inputs.scm][bun-bootstrap/lock-inputs.scm]] and include installation paths. Import those groups
+with =--bootstrap-layout= so that [[file:channel/roquix/packages/bun-bootstrap/stages.scm][bun-bootstrap/stages.scm]] can construct
+=node_modules= with =bun-node-modules-from-layout= before Bun is available.
 
 * lllmmm Home service
 The =(roquix home services lllmmm)= module runs lllmmm as a user Shepherd

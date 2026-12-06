@@ -1,45 +1,31 @@
 (define-module (guix import node-lock)
   #:use-module (roquix build node-lock)
-  #:use-module (roquix npm-archive)
+  #:use-module (roquix packages npm-registry)
   #:use-module (roquix import npm-archive)
   #:use-module (roquix packages node-source-exclusions)
   #:use-module (guix gexp)
-  #:use-module (guix base64)
+  #:use-module (guix base32)
+  #:use-module (guix http-client)
   #:use-module (guix read-print)
   #:use-module (guix build utils)
   #:use-module (guix import utils)
   #:use-module (guix utils)
-  #:use-module (gcrypt hash)
+  #:use-module (ice-9 textual-ports)
   #:use-module (ice-9 match)
   #:use-module (ice-9 regex)
-  #:use-module (rnrs bytevectors)
   #:use-module (srfi srfi-1)
   #:use-module (web uri)
   #:export (node-lock->expressions insert-node-inputs!))
 
-(define (archive-expression original integrity)
+(define (archive-expression original integrity fetch)
   (let* ((git (string-match "^git\\+ssh://git@github\\.com/(.+)\\.git#([0-9a-f]{40})$" original))
          (url (if git (string-append "https://codeload.github.com/" (match:substring git 1)
                                      "/tar.gz/" (match:substring git 2)) original)))
-    (define (strong-hash)
-      (cond
-       ((and (not git) integrity
-             (or (string-prefix? "sha512-" integrity) (string-prefix? "sha256-" integrity)))
-        (unless (= (bytevector-length (base64-decode (substring integrity 7)))
-                   (if (string-prefix? "sha512-" integrity) 64 32))
-          (error "invalid lockfile integrity" url))
-        integrity)
-       ((or git (and integrity (string-prefix? "sha1-" integrity)))
-        (call-with-temporary-output-file
-         (lambda (file port)
-           (unless (url-fetch url file) (error "could not fetch archive" url))
-           (unless (or git (equal? (base64-decode (substring integrity 5))
-                                   (file-hash (hash-algorithm sha1) file)))
-             (error "archive integrity mismatch" url))
-           (string-append "sha512-" (base64-encode (file-hash (hash-algorithm sha512) file))))))
-       (else (error "missing or unsupported archive integrity" url))))
     (unless (string-prefix? "https://" url) (error "unsupported archive URL" url))
-    (let ((digest (strong-hash)))
+    (unless (or integrity git) (error "missing lockfile integrity" url))
+    (let ((digest `(content-hash
+                    ,(bytevector->nix-base32-string
+                      (verified-archive-sha256 fetch url integrity)) sha256)))
       (cond ((npm-registry-parts original) => (lambda (parts) `(npm-source ,@parts ,digest)))
             (git `(node-source ,original ,digest ,url))
             (else `(node-source ,url ,digest))))))
@@ -60,7 +46,7 @@
      (string-append "npm-" (string-map identifier-char
                                        (string-trim label (char-set #\/ #\@)))))))
 
-(define* (node-lock->expressions file #:key omit-dev? (only '()) (yq "yq"))
+(define* (node-lock->expressions file #:key omit-dev? (only '()) (yq "yq") (fetch-url http-fetch))
   (let ((sources (make-hash-table)) (seen (make-hash-table)))
     (for-each (lambda (doc)
                 (for-each-node-archive doc
@@ -70,7 +56,7 @@
                       (let* ((integrity (assoc-ref entry "integrity"))
                              (key (cons url integrity)))
                         (unless (hash-ref seen key)
-                          (hash-set! sources (archive-expression url integrity) url)
+                          (hash-set! sources (archive-expression url integrity fetch-url) url)
                           (hash-set! seen key #t))))) #:omit-dev? omit-dev?))
               (read-node-lock file yq))
     (unless (every (lambda (url) (member url (hash-map->list (lambda (_ url) url) sources))) only)
@@ -80,9 +66,14 @@
 
 (define %header
   '(define-module (roquix packages node-packages)
+     #:use-module (guix packages)
      #:use-module (roquix build-system node)
+     #:use-module (roquix packages npm-origins)
      #:use-module (roquix packages node-source-exclusions)
-     #:export (lookup-node-inputs)))
+     #:use-module (guix git-download)
+     #:use-module (guix download)
+     #:use-module ((roquix build-system bun) #:select (define-bun-lock-inputs))
+     #:export (lookup-node-inputs lookup-bun-lock-inputs)))
 
 (define (archive-recipes)
   ;; Importing needs the public recipe names, not the application toolchains.
@@ -104,16 +95,31 @@
 
 (define (catalog-forms file group sources register)
   (let ((by-name (make-hash-table)) (by-form (make-hash-table))
-        (common-recipes (archive-recipes)) (groups '()) (legacy-recipes? #f) (live (make-hash-table)))
+        (common-recipes (archive-recipes)) (groups '()) (bun-section "") (legacy-recipes? #f) (live (make-hash-table)))
     (define (canonical form)
       (match form
+        (('npm-source (? symbol? binding) options ...)
+         (let* ((label (symbol->string binding))
+                (split (string-rindex label #\@)))
+           (unless (and split (string-prefix? "npm-" label))
+             (error "invalid npm origin reference" binding))
+           (canonical `(npm-source ,(substring label (string-length "npm-") split)
+                                   ,(substring label (1+ split)) ,@options))))
+        (('npm-source ('npm-archive package version) options ...)
+         (canonical `(npm-source ,package ,version ,@options)))
+        (('npm-source package version (? string? legacy-sri) options ...)
+         (let ((digest (verified-archive-sha256 http-fetch
+                                                (npm-archive-url package version)
+                                                legacy-sri)))
+           (canonical `(npm-source ,package ,version
+                                   (content-hash ,(bytevector->nix-base32-string digest) sha256)
+                                   ,@options))))
+        (('npm-source package version ('content-hash digest 'sha256) options ...)
+         (when register (register package version digest))
+         form)
         (('npm-source package version options ...)
-         (if register
-             (let* ((explicit? (and (pair? options) (string? (car options))))
-                    (digest (register package version (and explicit? (car options)))))
-               `(npm-source ,package ,version ,digest
-                            ,@(if explicit? (cdr options) options)))
-             form))
+         (let ((digest (register package version #f)))
+           `(npm-source ,package ,version (content-hash ,digest sha256) ,@options)))
         (_ form)))
     (define (register! name form)
       (hash-set! by-form
@@ -150,8 +156,9 @@
           `(define ,name
              ,(match form
                 (('npm-source package version digest options ...)
-                 (append (list 'npm-source package version)
-                         (if register '() (list digest))
+                 (append (if register
+                             `(npm-source ,(npm-origin-name package version))
+                             `(npm-source ,package ,version ,digest))
                          (if (assq name %node-source-exclusions)
                              (list #:exclude `(assq-ref %node-source-exclusions ',name))
                              '())))
@@ -163,6 +170,16 @@
         (lambda (port)
           (match (read port)
             ((? (lambda (header) (equal? header %header))) #t)
+            (('define-module '(roquix packages node-packages)
+              #:use-module '(guix packages)
+              #:use-module '(roquix build-system node)
+              #:use-module '(roquix packages npm-origins)
+              #:use-module '(roquix packages node-source-exclusions)
+              #:export '(lookup-node-inputs)) #t)
+            (('define-module '(roquix packages node-packages)
+              #:use-module '(roquix build-system node)
+              #:use-module '(roquix packages node-source-exclusions)
+              #:export '(lookup-node-inputs)) #t)
             (('define-module '(roquix packages node-packages)
               #:use-module '(roquix build-system node) #:export '(lookup-node-inputs)) #t)
             (('define-module '(roquix packages node-packages)
@@ -189,7 +206,7 @@
                (loop))
               (('define name form) (register! name (canonical form)) (loop))
               (('define-node-inputs 'lookup-node-inputs entries ...)
-               (unless (eof-object? (read port)) (error "unexpected data after input map"))
+               (set! bun-section (get-string-all port))
                (set! groups (alist-delete group entries)))
               (other (error "unexpected catalog expression" other)))))))
     (when legacy-recipes?
@@ -220,12 +237,13 @@
      groups)
     (values (append (definitions live) (definitions named-recipes))
             `(define-node-inputs lookup-node-inputs
-               ,@(sort groups (lambda (a b) (symbol<? (car a) (car b))))))))
+               ,@(sort groups (lambda (a b) (symbol<? (car a) (car b)))))
+            bun-section)))
 
 (define (insert-node-inputs! file group sources)
   (define (generate register save)
     (call-with-values (lambda () (catalog-forms file (string->symbol group) sources register))
-      (lambda (definitions lookup)
+      (lambda (definitions lookup bun-section)
         (if file
             (begin
               (save)
@@ -238,10 +256,12 @@
                               (newline port) (newline port))
                             (cons %header definitions))
                   (pretty-print-with-comments port lookup)
-                  (newline port)))
+                  (if (string-null? (string-trim-both bun-section))
+                      (display "\n\n(define-bun-lock-inputs lookup-bun-lock-inputs)\n" port)
+                      (display bun-section port))))
               '())
             definitions))))
   (unless (string-match "^[a-z][a-z0-9-]*$" group) (error "invalid group" group))
   (if file
-      (with-npm-archive-catalog file generate)
+      (with-npm-origins file generate)
       (generate #f (lambda () #t))))

@@ -42,7 +42,7 @@
                                                       form)
                                        (not (string-contains source form))))
                         forbidden-network-fetch-forms)))
-          '("channel/roquix/packages/bun-bootstrap.scm"
+          '("channel/roquix/packages/bun-bootstrap/stages.scm"
             "channel/roquix/build-system/bun.scm"
             "channel/roquix/packages/opencode.scm"))
 

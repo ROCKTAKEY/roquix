@@ -5,8 +5,8 @@
   #:use-module (gnu packages guile)
   #:use-module (gnu packages gnupg)
   #:use-module (gnu packages node)
-  #:use-module ((roquix build-system bun) #:select (bun-node-modules-from-layout))
-  #:use-module (roquix npm-archive)
+  #:use-module ((roquix build-system bun) #:select (bun-workspace-installer))
+  #:use-module (roquix packages npm-registry)
   #:use-module (guix build-system)
   #:use-module (guix build-system node)
   #:use-module (guix utils)
@@ -24,8 +24,11 @@
 ;; Guix verifies the archive using the imported digest. Git dependencies can
 ;; have a different URL for the source archive.
 (define* (node-source locked-url sri #:optional (url locked-url) #:key (exclude '()))
-  (let ((source (url-archive url sri)))
-    (list locked-url sri
+  (prepare-node-source (url-archive url sri) locked-url exclude))
+
+(define (prepare-node-source source locked-url exclude)
+  (let ((url (origin-uri source)))
+    (list locked-url (archive-integrity source)
           (computed-file
            (string-append (basename url) "-source.tgz")
            (with-imported-modules
@@ -57,9 +60,10 @@
                  (invoke "tar" "--sort=name" "--mtime=@1" "--owner=0" "--group=0"
                          "--numeric-owner" "-czf" #$output "package")))))))
 
-(define* (npm-source name version #:optional (sri (npm-archive-integrity name version)) #:key (exclude '()))
-  (let ((url (npm-archive-url name version)))
-    (node-source url sri url #:exclude exclude)))
+(define* (npm-source source #:optional version sri #:key (exclude '()))
+  (let ((archive (if (origin? source) source
+                     (url-archive (npm-archive-url source version) sri))))
+    (prepare-node-source archive (origin-uri archive) exclude)))
 
 (define-syntax with-node-archive
   (syntax-rules (@)
@@ -113,18 +117,24 @@
             (let ((digests (hashv-ref by-size (stat:size (stat file)))))
               (and digests (member ((@ (gcrypt hash) file-sha256) file) digests))))))))
 
-(define* (bun-lock-inputs group #:key lockfile
-                         (module '(roquix packages bun-lock-inputs)))
+(define (workspace-installer-input group label installer)
+  (list (list label (file-union (string-append (symbol->string group) "-node-input")
+                                `(("libexec/install" ,installer))))))
+
+(define* (bun-lock-inputs group #:key lockfile (label "node-install") (directory ".")
+                          (install-flags '()) (command #~'()) (manager #~'("bun"))
+                          (module '(roquix packages node-packages)))
   (let* ((lookup (module-ref (resolve-interface module) 'lookup-bun-lock-inputs))
-         (packages (or (lookup group) (error "missing Bun lock inputs" group lockfile)))
-         (name (string-append "node-modules-" (string-trim (symbol->string group) #\%))))
-    (list (list "node_modules" (bun-node-modules-from-layout packages #:name name)))))
+         (packages (or (lookup group) (error "missing Bun lock inputs" group lockfile))))
+    (workspace-installer-input
+     group label (bun-workspace-installer group packages #:directory directory
+                                          #:flags install-flags #:command command #:manager manager))))
 
 (define* (node-inputs group #:key lockfile module #:allow-other-keys #:rest options)
   "Select the installer registered for GROUP. An explicit lockfile or custom
 catalog can disambiguate groups that share a name."
   (define (bun-group?)
-    (let ((bun ((@ (roquix packages bun-lock-inputs) lookup-bun-lock-inputs) group)))
+    (let ((bun ((@ (roquix packages node-packages) lookup-bun-lock-inputs) group)))
       (when (and bun ((@ (roquix packages node-packages) lookup-node-inputs) group))
         (error "ambiguous dependency group; specify its lockfile" group))
       bun))
@@ -158,8 +168,7 @@ The input named LABEL prepares the locked archives and executes its arguments."
                     #+(file-append node "/lib/node_modules/npm")
                     #:resolve? #$resolve? #:yq #+(file-append yq "/bin/yq") #:manager #$manager #:workspaces '#$workspaces #:flags #$install-flags
                     #:command (append #$command (cdr (command-line)))))))))
-  (list (list label (file-union (string-append (symbol->string group) "-node-input")
-                                `(("libexec/install" ,installer))))))
+  (workspace-installer-input group label installer))
 
 (define node-inputs-phase
   (with-imported-modules '((roquix build node-phases) (guix build utils))

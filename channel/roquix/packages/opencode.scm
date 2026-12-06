@@ -28,10 +28,6 @@
     (file-name (git-file-name "opencode" %opencode-version))
     (sha256 (base32 "1av092bdf7ri56ridpv6nzxxbhgs40p8nc7ajb6r6a1l9l7lniy8"))))
 
-(define %opencode-apply-patches
-  (local-file (canonicalize-path (search-path %load-path
-                                  "roquix/packages/opencode/apply-patches.ts"))))
-
 (define-public opencode
   (package
     (name "opencode")
@@ -85,11 +81,7 @@
                   (substitute* "packages/core/src/ripgrep/binary.ts"
                     (("const system = yield\\* Effect\\.sync\\(.*findExecutable.*\\)")
                      (string-append "const system = \"" rg "\""))))))
-            (add-after 'link-bun-workspaces 'apply-upstream-patches
-              (lambda* (#:key inputs #:allow-other-keys)
-                (invoke (search-input-file inputs "/bin/bun")
-                        #$%opencode-apply-patches)))
-            (add-after 'apply-upstream-patches 'build-native-dependencies
+            (add-after 'link-bun-workspaces 'build-native-dependencies
               (lambda _
                 (copy-file #$(file-append (make-opencode-pty %opencode-source)
                                           "/bin/opencode-pty")
@@ -144,8 +136,12 @@
                                         "roquix/packages/opencode/replace-inline-wasm.py"))
                          file loaders))
                 (with-directory-excursion "node_modules"
+                  (patch-shebang (canonicalize-path ".bin/vite"))
                   (with-directory-excursion "ghostty-web"
                     (let ((wasm #$(file-append opencode-ghostty-web-wasm "/ghostty-vt.wasm")))
+                      (for-each make-file-writable
+                                (find-files "." (lambda (file stat)
+                                                  (eq? (stat:type stat) 'regular))))
                       (copy-file wasm "ghostty-vt.wasm")
                       (copy-file wasm "dist/ghostty-vt.wasm")
                       (inline-wasm wasm "dist/ghostty-web.js" "dist/ghostty-web.umd.cjs")))
@@ -246,7 +242,11 @@
                                                             #$%opencode-version)))
                         (error "unexpected OpenCode version" actual)))))))))))
     (native-inputs
-     (modify-inputs (node-inputs 'opencode)
+     (modify-inputs (node-inputs 'opencode
+                                 #:lockfile "bun.lock"
+                                 #:manager #~(list "bun" #$(local-file
+                                     (search-path %load-path "roquix/packages/opencode/install-dependencies.ts")))
+                                 #:install-flags '("--linker" "hoisted"))
        (prepend node python)))
     (inputs (list icu4c ripgrep))
     (home-page "https://opencode.ai/")

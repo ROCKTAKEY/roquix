@@ -53,12 +53,8 @@ Update the release expectations in `tests/opencode-package-test.scm` and
 - Compile with the current Guix Bun template. A platform-qualified compile
   target can select/download an upstream executable and lose Guix's ELF
   interpreter and RUNPATH.
-- The lock-layout builder does not execute Bun installation lifecycle hooks.
-  Apply upstream `patchedDependencies` with the package's `apply-patches.ts`
-  helper, matching installed versions, including nested dependencies.
-  If a hunk fails, compare its context with the authenticated package source;
-  a release patch can itself contain incorrect indentation. Correct that
-  specific patch rather than silently skipping it.
+- The workspace installer runs Bun offline with a frozen lockfile and disabled
+  lifecycle scripts. Bun applies the upstream `patchedDependencies` during installation.
 - Bun embeds native libraries and the `opencode-pty` daemon as bytes. Patch
   their Guix library paths and executable interpreter **before** compilation.
   Changing the outer executable does not repair embedded ELF files.
@@ -70,8 +66,7 @@ Update the release expectations in `tests/opencode-package-test.scm` and
 Use `build-guix-packages` for full-build log handling and a GC root. Prefer
 the explicit package expression `(@ (roquix packages opencode) opencode)`.
 Run the package identity and generated-input Scheme tests with `guix repl
--L "$PWD/channel" -- FILE`, and the dependency-patch test with a Guix shell
-providing `patch` and the packaged Bun.
+-L "$PWD/channel" -- FILE`.
 
 The upstream `packages/cli/script/service-smoke.ts` exercises the compiled
 service, embedded web assets, authentication, and plugin reload. Also verify

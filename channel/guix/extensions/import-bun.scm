@@ -35,6 +35,7 @@ Import a Bun lockfile as authenticated bun-lock-package origins.\n"))
   -p, --project=DIRECTORY
                          prefix install paths with DIRECTORY"))
   (display (G_ "
+      --bootstrap-layout include installation paths for building Bun itself
       --group=NAME        register a stable lookup key with --insert
   -i, --insert=FILE       update definitions in an existing module"))
   (display (G_ "
@@ -51,6 +52,8 @@ Import a Bun lockfile as authenticated bun-lock-package origins.\n"))
              (if (file-exists? value)
                  (alist-cons 'file-to-insert value result)
                  (leave (G_ "file '~a' does not exist~%") value))))
+   (option '("bootstrap-layout") #f #f
+           (lambda (_ name value result) (alist-cons 'bootstrap? #t result)))
    (option '("group") #t #f
            (lambda (option name value result)
              (alist-cons 'group (string->symbol value) result)))
@@ -87,6 +90,7 @@ Import a Bun lockfile as authenticated bun-lock-package origins.\n"))
        (let ((expression
               (bun-lock->expression
                lock
+               #:bootstrap? (assoc-ref options 'bootstrap?)
                #:source (assoc-ref options 'source)
                #:project (or (assoc-ref options 'project)
                              "."))))

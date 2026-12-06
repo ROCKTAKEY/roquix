@@ -1,5 +1,5 @@
 (define-module (roquix packages opencode-npm-inputs)
-  #:use-module (roquix packages bun-lock-inputs)
+  #:use-module (roquix packages node-packages)
   #:export (%opencode-2.3.2-npm-inputs))
 
 (define %opencode-2.3.2-npm-inputs

@@ -1,6 +1,6 @@
 (use-modules (roquix build-system bun)
-             (roquix packages bun-bootstrap)
-             (roquix packages bun-npm-inputs)
+             (roquix packages bun-bootstrap stages)
+             (roquix packages bun-bootstrap npm-inputs)
              (srfi srfi-1)
              (srfi srfi-13)
              (srfi srfi-64))

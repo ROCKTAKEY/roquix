@@ -1,5 +1,5 @@
 (use-modules (gcrypt hash)
-             (guix base32)
+             (guix base32) (guix base64)
              (guix import bun)
              (ice-9 match)
              (ice-9 textual-ports)
@@ -45,18 +45,19 @@
 
 (let* ((contents (string->utf8 "downloaded fixture source"))
        (expected (bytevector->nix-base32-string (sha256 contents)))
+       (sri (string-append "sha512-" (base64-encode (bytevector-hash contents (hash-algorithm sha512)))))
        (git-hash "0000000000000000000000000000000000000000000000000000")
        (url-fetches 0)
        (git-fetches 0)
        (resolved
         (resolve-bun-lock-hashes
-         '(list
+         `(list
            (base32
             (bun-import-url-hash
-             "https://registry.example/fixture.tgz"))
+             "https://registry.example/fixture.tgz" ,sri))
            (base32
             (bun-import-url-hash
-             "https://registry.example/fixture.tgz"))
+             "https://registry.example/fixture.tgz" ,sri))
            (base32
             (bun-import-git-hash
              "https://example.org/fixture.git"
@@ -74,6 +75,9 @@
                      (base32 ,expected)
                      (base32 ,git-hash))
               resolved)
+  (test-error "rejects downloaded bytes that differ from the lockfile" #t
+    (resolve-bun-lock-hashes `(bun-import-url-hash "fixture" ,sri)
+                             #:fetch-url (lambda (_) (open-input-string "wrong"))))
   (test-equal "repeated URL is downloaded once" 1 url-fetches)
   (test-equal "Git source is downloaded once" 1 git-fetches))
 

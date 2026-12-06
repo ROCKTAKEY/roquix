@@ -24,11 +24,11 @@ declare -a CRATE_NAMES=(
 )
 
 declare -a SOURCE_EXPRESSIONS=(
-  '(cadr (assoc "lol-html" (@@ (roquix packages bun-bootstrap) %bun-1.0.7-dependency-sources)))'
-  '(cadr (assoc "lolhtml" (@@ (roquix packages bun-bootstrap) %bun-1.2.0-changed-sources)))'
-  '(cadr (assoc "lolhtml" (@@ (roquix packages bun-bootstrap) %bun-1.2.17-changed-sources)))'
-  '(cadr (assoc "lolhtml" (@@ (roquix packages bun-bootstrap) %bun-1.3.1-dependency-sources)))'
-  '(cadr (assoc "lolhtml" (@@ (roquix packages bun-bootstrap) %bun-1.3.13-changed-sources)))'
+  '(cadr (assoc "lol-html" (@@ (roquix packages bun-bootstrap stages) %bun-1.0.7-dependency-sources)))'
+  '(cadr (assoc "lolhtml" (@@ (roquix packages bun-bootstrap stages) %bun-1.2.0-changed-sources)))'
+  '(cadr (assoc "lolhtml" (@@ (roquix packages bun-bootstrap stages) %bun-1.2.17-changed-sources)))'
+  '(cadr (assoc "lolhtml" (@@ (roquix packages bun-bootstrap stages) %bun-1.3.1-dependency-sources)))'
+  '(cadr (assoc "lolhtml" (@@ (roquix packages bun-bootstrap stages) %bun-1.3.13-changed-sources)))'
 )
 
 for index in "${!CRATE_NAMES[@]}"; do

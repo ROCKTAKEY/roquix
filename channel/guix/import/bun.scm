@@ -11,8 +11,7 @@
 (define-module (guix import bun)
   #:use-module (gcrypt hash)
   #:use-module (guix base32)
-  #:use-module (guix base64)
-  #:use-module (roquix npm-archive)
+  #:use-module (roquix packages npm-registry)
   #:use-module (roquix import npm-archive)
   #:use-module (guix build utils)
   #:use-module (guix http-client)
@@ -48,20 +47,12 @@ memoized within one import so repeated lock entries do not download twice."
   (define url-hashes (make-hash-table))
   (define git-hashes (make-hash-table))
 
-  (define (url-hash url)
-    (or (hash-ref url-hashes url)
-        (let ((port (fetch-url url)))
-          (unless (port? port)
-            (leave (G_ "failed to download Bun source '~a'~%") url))
-          (let ((hash
-                 (dynamic-wind
-                   (const #t)
-                   (lambda ()
-                     (bytevector->nix-base32-string
-                      (port-sha256 port)))
-                   (lambda ()
-                     (close-port port)))))
-            (hash-set! url-hashes url hash)
+  (define (url-hash url integrity)
+    (let ((key (cons url integrity)))
+      (or (hash-ref url-hashes key)
+          (let ((hash (bytevector->nix-base32-string
+                       (verified-archive-sha256 fetch-url url integrity))))
+            (hash-set! url-hashes key hash)
             hash))))
 
   (define (git-hash url commit)
@@ -80,8 +71,8 @@ memoized within one import so repeated lock entries do not download twice."
 
   (let rewrite ((value expression))
     (match value
-      (('bun-import-url-hash (? string? url))
-       (url-hash url))
+      (('bun-import-url-hash (? string? url) (? string? integrity))
+       (url-hash url integrity))
       (('bun-import-git-hash (? string? url) (? string? commit))
        (git-hash url commit))
       ((head . tail)
@@ -89,26 +80,25 @@ memoized within one import so repeated lock entries do not download twice."
       (_ value))))
 
 (define* (bun-lock->expression lock
-                               #:key source (project ".")
+                               #:key source bootstrap? (project ".")
                                (fetch-url http-fetch)
                                (fetch-git download-git-commit)
                                bun-command)
   "Return an automatically named definition expression for Bun LOCK.
 
 Text locks are parsed entirely in Guile.  Legacy binary locks realize the
-channel's source-built Bun package for conversion.  Every source is downloaded
-and hashed by this importer; lockfile integrity values are not used as Guix
-origin hashes."
+channel's source-built Bun package for conversion.  Verify each tarball against
+its lockfile integrity and record the SHA-256 of the verified bytes."
   (resolve-bun-lock-hashes
    (if bun-command
        (bun-lock-file->expression
         lock
-        #:source source
+        #:bootstrap? bootstrap? #:source source
         #:project project
         #:bun-command bun-command)
        (bun-lock-file->expression
         lock
-        #:source source
+        #:bootstrap? bootstrap? #:source source
         #:project project))
    #:fetch-url fetch-url
    #:fetch-git fetch-git))
@@ -144,7 +134,7 @@ origin hashes."
   (string< (symbol->string a) (symbol->string b)))
 
 (define* (update-bun-lock-inputs! file expression #:key group)
-  (with-npm-archive-catalog file
+  (with-npm-origins file
     (lambda (register save)
       (write-bun-lock-inputs! file expression group register save))))
 
@@ -156,6 +146,8 @@ origin hashes."
         (aliases '())
         (header '())
         (module #f)
+        (node-forms '())
+        (reading-node? #f)
         (entry-name (car (bun-lock-expression->entry expression))))
     (define (local-reference origin)
       (let* ((digest (bytevector->nix-base32-string
@@ -178,20 +170,16 @@ origin hashes."
          (let ((parts (and register (npm-registry-parts url))))
            (if parts
                (begin
-                 (register (car parts) (cadr parts)
-                           (string-append "sha256-"
-                                          (base64-encode
-                                           (nix-base32-string->bytevector hash))))
-                 `(npm-archive ,@parts))
+                 (register (car parts) (cadr parts) hash)
+                 (apply npm-origin-name parts))
                (local-reference origin))))
         (_ (local-reference origin))))
     (define (rewrite form)
       (match form
-        (('source ('origin fields ...))
-         `(source ,(source-reference (cons 'origin fields))))
-        (('source (? symbol? name))
+        (('origin fields ...) (source-reference form))
+        ((? symbol? name)
          (let ((origin (hash-ref old-sources name)))
-           (if origin `(source ,(source-reference origin)) form)))
+           (if origin (source-reference origin) name)))
         ((head . tail) (cons (rewrite head) (rewrite tail)))
         (_ form)))
     (call-with-input-file file
@@ -205,7 +193,12 @@ origin hashes."
             ((? eof-object?) #t)
             (_
              (match form
-               (('define-module _ ...) (set! module form))
+               (('define-module name _ ...)
+                (set! module form)
+                (set! reading-node? (equal? name '(roquix packages node-packages))))
+               ((? (lambda (_) reading-node?))
+                (set! node-forms (cons form node-forms))
+                (when (eq? (car form) 'define-node-inputs) (set! reading-node? #f)))
                (('define name ('origin fields ...))
                 (hash-set! old-sources name (cons 'origin fields)))
                (('define name _)
@@ -236,9 +229,10 @@ origin hashes."
         (for-each (lambda (line) (display line port) (newline port))
                   (reverse header))
         (when module
-          (emit (if (and register (not (member '(roquix npm-archive) module)))
-                    (append module '(#:use-module (roquix npm-archive)))
+          (emit (if (and register (not (member '(roquix packages npm-origins) module)))
+                    (append module '(#:use-module (roquix packages npm-origins)))
                     module)))
+        (for-each emit (reverse node-forms))
         (for-each (lambda (name)
                     (emit `(define ,name ,(hash-ref sources name))))
                   (sort (hash-map->list (lambda (key value) key) sources)

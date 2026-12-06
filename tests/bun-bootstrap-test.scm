@@ -5,38 +5,38 @@
              (srfi srfi-64))
 
 (define bun-cargo-inputs
-  (@@ (roquix packages bun-bootstrap) bun-cargo-inputs))
+  (@@ (roquix packages bun-bootstrap stages) bun-cargo-inputs))
 
 (define bun-cargo-checksum-entries
-  (@@ (roquix packages bun-bootstrap) bun-cargo-checksum-entries))
+  (@@ (roquix packages bun-bootstrap stages) bun-cargo-checksum-entries))
 
 (define replace-bun-cargo-inputs
-  (@@ (roquix packages bun-bootstrap) replace-bun-cargo-inputs))
+  (@@ (roquix packages bun-bootstrap stages) replace-bun-cargo-inputs))
 
 (define call-with-limited-cpu-affinity
   (@ (roquix build bun-bootstrap affinity)
      call-with-limited-cpu-affinity))
 
 (define %bun-1.0.7-webkit-source
-  (@@ (roquix packages bun-bootstrap) %bun-1.0.7-webkit-source))
+  (@@ (roquix packages bun-bootstrap stages) %bun-1.0.7-webkit-source))
 
 (define bun-bootstrap-1.0.7
-  (@ (roquix packages bun-bootstrap) bun-bootstrap-1.0.7))
+  (@ (roquix packages bun-bootstrap stages) bun-bootstrap-1.0.7))
 
 (define bun-bootstrap-1.0.30
-  (@ (roquix packages bun-bootstrap) bun-bootstrap-1.0.30))
+  (@ (roquix packages bun-bootstrap stages) bun-bootstrap-1.0.30))
 
 (define bun-bootstrap-1.1.4
-  (@ (roquix packages bun-bootstrap) bun-bootstrap-1.1.4))
+  (@ (roquix packages bun-bootstrap stages) bun-bootstrap-1.1.4))
 
 (define bun-bootstrap-1.1.26
-  (@ (roquix packages bun-bootstrap) bun-bootstrap-1.1.26))
+  (@ (roquix packages bun-bootstrap stages) bun-bootstrap-1.1.26))
 
 (define bun-bootstrap-1.3.1-base
-  (@@ (roquix packages bun-bootstrap) bun-bootstrap-1.3.1-base))
+  (@@ (roquix packages bun-bootstrap stages) bun-bootstrap-1.3.1-base))
 
 (define bun-bootstrap-1.3.14
-  (@ (roquix packages bun-bootstrap) bun-bootstrap-1.3.14))
+  (@ (roquix packages bun-bootstrap stages) bun-bootstrap-1.3.14))
 
 (define %bootstrap-chain
   (list bun-bootstrap-1.0.30 bun-bootstrap-1.1.4 bun-bootstrap-1.1.26

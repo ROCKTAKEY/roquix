@@ -1,5 +1,5 @@
-(define-module (roquix packages bun-npm-inputs)
-  #:use-module (roquix packages bun-lock-inputs)
+(define-module (roquix packages bun-bootstrap npm-inputs)
+  #:use-module (roquix packages bun-bootstrap lock-inputs)
   #:export (%bun-1.0.7-npm-inputs %bun-1.0.30-npm-inputs
                                   %bun-1.1.4-npm-inputs
                                   %bun-1.1.26-npm-inputs

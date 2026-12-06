@@ -9,6 +9,7 @@
 ;;; your option) any later version.
 
 (define-module (guix import bun lock)
+  #:use-module (roquix packages npm-registry)
   #:use-module (guix base64)
   #:use-module (guix build syscalls)
   #:use-module (guix build utils)
@@ -165,8 +166,9 @@
 
 (define-record-type <locked-npm-package>
   (make-locked-npm-package kind name version url owner repository commit
-                           source-key cache-directory install-paths)
+                           source-key cache-directory install-paths integrity)
   locked-npm-package?
+  (integrity locked-npm-package-integrity)
   (kind locked-npm-package-kind)
   (name locked-npm-package-name)
   (version locked-npm-package-version)
@@ -189,7 +191,7 @@
    (locked-npm-package-commit package)
    (locked-npm-package-source-key package)
    (locked-npm-package-cache-directory package)
-   paths))
+   paths (locked-npm-package-integrity package)))
 
 (define (json-object value context)
   (unless (and (list? value)
@@ -409,7 +411,7 @@
        (assoc-ref full 'commit)
        (assoc-ref full 'source-key)
        (string-append "@GH@" resolved "@@@1")
-       '()))))
+       '() #f))))
 
 (define (parse-git-package name specifier items)
   (let ((match (string-match "^git\\+(.+)#([0-9a-f]{40})$" specifier)))
@@ -426,7 +428,7 @@
       (make-locked-npm-package
        'git name #f url #f
        (basename (uri-path uri) ".git") commit specifier
-       (string-append "@G@" commit) '()))))
+       (string-append "@G@" commit) '() #f))))
 
 (define (parse-fetched-package key resolution name specifier items)
   (let ((integrity
@@ -442,7 +444,7 @@
          'remote-tarball name #f specifier
          #f #f #f #f
          (remote-tarball-cache-directory specifier)
-         '())
+         '() integrity)
         (begin
           (unless (string-match
                    "^[0-9]+\\.[0-9]+\\.[0-9]+"
@@ -455,7 +457,7 @@
              url
              #f #f #f #f
              (registry-cache-directory name version url)
-             '()))))))
+             '() integrity))))))
 
 (define (parse-package key value github-by-name)
   (unless (and (vector? value)
@@ -534,7 +536,7 @@
         (hash-set! memo key result)
         result)))
 
-(define* (parse-bun-lock value #:optional (project-value "."))
+(define* (parse-bun-lock value #:optional (project-value ".") #:key (layout? #t))
   "Parse a Bun text lockfile Scheme VALUE without executing Bun."
   (let* ((lock (json-object value "Bun lockfile"))
          (_ (lockfile-version (assoc-ref lock "lockfileVersion")))
@@ -575,16 +577,16 @@
      (lambda (entry)
        (let* ((key (car entry))
               (package (cdr entry))
-              (path
-               (install-path key project packages-table
-                             workspaces-table memo))
+              (path (and layout? (install-path key project packages-table
+                                               workspaces-table memo)))
               (identity (package-identity package))
               (previous (hash-ref unique identity))
-              (paths
-               (cons path
-                     (if previous
-                         (locked-npm-package-install-paths previous)
-                         '()))))
+              (paths (if layout?
+                         (cons path (if previous (locked-npm-package-install-paths previous) '()))
+                         '())))
+         (when (and previous (not (equal? (locked-npm-package-integrity previous)
+                                          (locked-npm-package-integrity package))))
+           (error "conflicting lockfile integrity" identity))
          (hash-set!
           unique identity
           (locked-package-with-install-paths package paths))))
@@ -679,7 +681,7 @@
               (file-name ,(source-file-name package))
               (sha256
                (base32
-                (bun-import-url-hash ,url))))))))))
+                (bun-import-url-hash ,url ,(locked-npm-package-integrity package)))))))))))
 
 (define (npm-name->guix-fragment name)
   (let* ((unscoped
@@ -995,14 +997,23 @@ PROJECT's basename is appended to distinguish independent lockfiles."
       (lambda ()
         (delete-file-recursively temporary)))))
 
-(define (render-bun-lock-definition name packages)
-  `(define ,name
-     (list ,@(map locked-package->expression packages))))
+(define* (render-bun-lock-definition name packages #:key bootstrap?)
+  (define (input package)
+    (let ((entry (locked-package->expression package)))
+      (if bootstrap?
+          entry
+          (let ((source (cadr (assq 'source (cdr entry))))
+                (cache (locked-npm-package-cache-directory package)))
+            (if (and (eq? 'registry (locked-npm-package-kind package))
+                     (npm-registry-parts (locked-npm-package-url package)))
+                source
+                `(list ,cache ,source))))))
+  `(define ,name (list ,@(map input packages))))
 
 (define* (bun-lock-file->expression lock
                                     #:key
                                     (project ".")
-                                    source
+                                    bootstrap? source
                                     (bun-command built-bun-command))
   "Parse LOCK and return its generated Scheme definition.
 
@@ -1022,4 +1033,4 @@ executed only when LOCK is the legacy binary bun.lockb format."
                                     #:source source)))
     (render-bun-lock-definition
      name
-     (parse-bun-lock value project))))
+     (parse-bun-lock value project #:layout? bootstrap?) #:bootstrap? bootstrap?)))

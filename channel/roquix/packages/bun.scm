@@ -1,5 +1,5 @@
 (define-module (roquix packages bun)
-  #:use-module (roquix packages bun-bootstrap)
+  #:use-module (roquix packages bun-bootstrap stages)
   #:use-module (guix packages))
 
 ;; Keep the public package in a small, stable module while the complete

@@ -11,6 +11,9 @@
 (define other-integrity
   "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==")
 
+(define (render-bootstrap-definition name packages)
+  (render-bun-lock-definition name packages #:bootstrap? #t))
+
 (define (expression->string expression)
   (call-with-output-string
     (lambda (port)
@@ -53,7 +56,7 @@
                . #("workspace@workspace:packages/workspace"))))))
        (rendered
         (expression->string
-         (render-bun-lock-definition
+         (render-bootstrap-definition
           '%fixture-npm-inputs
           (parse-bun-lock lock)))))
   (test-assert "renders registry package URL"
@@ -76,7 +79,7 @@
    (let* ((url (string-append "https://registry.example/" name "/-/tool-1.2.3.tgz"))
           (rendered
            (expression->string
-            (render-bun-lock-definition
+            (render-bootstrap-definition
              '%custom-npm-inputs
              (parse-bun-lock
               (fixture-lock
@@ -88,6 +91,16 @@
                   (string-contains rendered
                                    (string-append name "@1.2.3@@registry.example@@@1")))))
  '("tool" "@scope/tool"))
+
+(let* ((lock (fixture-lock `(("tool" . #("tool@1.0.0" "" () ,integrity)))))
+       (definition (render-bun-lock-definition '%tool (parse-bun-lock lock))))
+  (test-equal "normal dependencies are plain origins"
+              'origin (car (cadr (caddr definition)))))
+
+(test-error "rejects conflicting checksums for the same tarball" #t
+  (parse-bun-lock
+   (fixture-lock `(("first" . #("tool@1.0.0" "" () ,integrity))
+                   ("second" . #("tool@1.0.0" "" () ,other-integrity))))))
 
 (test-error "rejects malformed integrity" #t
             (parse-bun-lock
@@ -113,7 +126,7 @@
                    ,integrity))))))
        (rendered
         (expression->string
-         (render-bun-lock-definition
+         (render-bootstrap-definition
           '%fixture-npm-inputs
           (parse-bun-lock lock)))))
   (test-assert "renders Git source"
@@ -131,7 +144,7 @@
             (resolution (string-append "tool@git+" url "#" commit))
             (rendered
              (expression->string
-              (render-bun-lock-definition
+              (render-bootstrap-definition
                '%git-npm-inputs
                (parse-bun-lock
                 (fixture-lock
@@ -147,7 +160,7 @@
   (let* ((commit "3a1288830817d13da39e9231302261896f8721ea")
          (rendered
           (expression->string
-           (render-bun-lock-definition
+           (render-bootstrap-definition
             '%scoped-git-inputs
             (parse-bun-lock
              (fixture-lock
@@ -183,10 +196,10 @@
                 ,integrity))
            ("duplicate"
             . #("is-number@7.0.0" "" ()
-                ,other-integrity)))))
+                ,integrity)))))
        (rendered
         (expression->string
-         (render-bun-lock-definition
+         (render-bootstrap-definition
           '%fixture-npm-inputs
           (parse-bun-lock lock)))))
   (test-equal "deduplicates one tarball origin"
@@ -230,7 +243,7 @@
                    ,integrity))))))
        (rendered
         (expression->string
-         (render-bun-lock-definition
+         (render-bootstrap-definition
           '%fixture-npm-inputs
           (parse-bun-lock lock)))))
   (test-assert "derives nested package install paths"

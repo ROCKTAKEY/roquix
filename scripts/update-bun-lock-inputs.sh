@@ -3,7 +3,7 @@ set -eu
 
 repository=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 channel="$repository/channel"
-output="$channel/roquix/packages/bun-lock-inputs.scm"
+
 
 source_origin()
 {
@@ -22,6 +22,9 @@ import_lock()
     group=${4:-}
     set -- guix repl -L "$channel" -- "$repository/scripts/import-bun.scm" \
         "--insert=$output" "$lock"
+    if test "$bootstrap" = yes; then
+        set -- "$@" --bootstrap-layout
+    fi
     if test -n "$group"; then
         set -- "$@" "--group=$group"
     fi
@@ -42,11 +45,13 @@ import_lock()
 
 import_bun_version()
 {
+    bootstrap=yes
+    output="$channel/roquix/packages/bun-bootstrap/lock-inputs.scm"
     version=$1
     root_lock=$2
     bun_error=$3
     node_fallbacks=$4
-    source=$(source_origin roquix\ packages\ bun-bootstrap \
+    source=$(source_origin roquix\ packages\ bun-bootstrap\ stages \
                            "%bun-$version-source")
 
     import_lock "$source" "$root_lock" .
@@ -80,6 +85,8 @@ for target in "$@"; do
             import_bun_version "$target" bun.lock yes yes
             ;;
         opencode)
+            bootstrap=no
+            output="$channel/roquix/packages/node-packages.scm"
             opencode_source=$(source_origin roquix\ packages\ opencode \
                                            %opencode-source)
             import_lock "$opencode_source" bun.lock . opencode
