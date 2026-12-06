@@ -3,7 +3,7 @@
   #:use-module (roquix packages opencode-native)
   #:use-module ((roquix packages node-xyz) #:select (node-ffi-rs-native))
   #:use-module ((roquix packages wasm) #:select (photon-wasm pierre-highlights-wasm))
-  #:use-module ((roquix packages node-wasm) #:select (opencode-docx opencode-pptx-xlsx))
+  #:use-module ((roquix packages node-wasm) #:select (opencode-docx opencode-pptx-xlsx shiki-oniguruma-wasm))
   #:use-module (gnu packages python)
   #:use-module (roquix build-system bun)
   #:use-module (guix packages)
@@ -150,7 +150,7 @@
                                "highlights.wasm")
                     (inline-wasm "highlights.wasm" "highlights.wasm.mjs"
                                  "../../diffs/dist/worker/worker-portable.js"))
-                  (inline-wasm #$(file-append opencode-oniguruma-wasm "/onig.wasm")
+                  (inline-wasm #$(file-append shiki-oniguruma-wasm "/onig.wasm")
                                "@shikijs/engine-oniguruma/dist/wasm-inlined.mjs"
                                "@pierre/diffs/dist/worker/worker-portable.js")
                   (for-each (lambda (name source)

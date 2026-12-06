@@ -138,10 +138,10 @@ from C sources for use by Marp's proxy auto-configuration resolver.")
                 (uri (string-append "https://codeload.github.com/microsoft/vscode-oniguruma/tar.gz/refs/tags/v" version))
                 (file-name (string-append name "-" version ".tar.gz"))
                 (sha256 (base32 "0q3av7bn5cqwjdrgw190skppmck1cr64d4q9lv7bc1zv072msard"))))
-      (build-system gnu-build-system)
+      (build-system node-emscripten-build-system)
       (native-inputs
-       (list (list "emscripten" emscripten-4) (list "cmake" cmake-minimal)
-             (list "esbuild" esbuild-0.28.2) (list "node" node) (list "python" python)
+       (list (list "cmake" cmake-minimal) (list "python" python)
+             (list "esbuild" esbuild-0.28.2)
              (list "oniguruma-source"
                    (origin
                      (method url-fetch)
@@ -151,8 +151,7 @@ from C sources for use by Marp's proxy auto-configuration resolver.")
       (arguments
        (list #:phases
              #~(modify-phases %standard-phases
-                 (add-after 'unpack 'prepare-emscripten #$%prepare-wasm-cache)
-                 (replace 'configure
+                 (add-before 'build 'configure-oniguruma
                    (lambda* (#:key inputs #:allow-other-keys)
                      (invoke "tar" "xf" (assoc-ref inputs "oniguruma-source")
                              "-C" "deps/oniguruma" "--strip-components=1")
@@ -183,6 +182,38 @@ from C sources for use by Marp's proxy auto-configuration resolver.")
       (synopsis "WebAssembly bindings for Oniguruma")
       (description "This package builds the Oniguruma regular expression engine for VS Code.")
       (license license:expat))))
+
+(define-public shiki-oniguruma-wasm
+  (package
+    (inherit vscode-oniguruma)
+    (name "shiki-oniguruma-wasm")
+    (version "1.7.0")
+    (source
+     (origin
+       (inherit (package-source vscode-oniguruma))
+       (uri (string-append "https://codeload.github.com/microsoft/vscode-oniguruma/tar.gz/v"
+                           version))
+       (file-name (string-append "vscode-oniguruma-" version ".tar.gz"))
+       (sha256 (base32 "1451rsqrk3cqqa2r229aq9wjgkhbhw4lrh1m8h102cqdcyfjliqf"))))
+    ;; Shiki calls the named C exports directly and supplies its own JS loader.
+    (arguments
+     (substitute-keyword-arguments (package-arguments vscode-oniguruma)
+       ((#:phases phases)
+        #~(modify-phases #$phases
+            (replace 'build
+              (lambda _
+                (invoke "cmake" "--build" "onig-build" "--target" "onig"
+                        "-j" (number->string (parallel-job-count)))
+                (invoke "em++" "-O2" "--minify" "0" "--no-entry"
+                        "src/onig.cc" "-Ideps/oniguruma/src" "-Ionig-build"
+                        (car (find-files "onig-build" "^libonig\\.a$"))
+                        "-sFILESYSTEM=0" "-sALLOW_MEMORY_GROWTH=1"
+                        "-o" "onig.js")))
+            (replace 'check
+              (lambda _
+                (invoke "node" "-e"
+                        "const m=new WebAssembly.Module(require('node:fs').readFileSync('onig.wasm')); if (!WebAssembly.Module.exports(m).some(x=>x.name==='createOnigScanner')) process.exit(1)")))
+            (replace 'install (lambda _ (install-file "onig.wasm" #$output)))))))))
 
 (define-public yoga-wasm
   (hidden-package
@@ -262,13 +293,11 @@ from C sources for use by Marp's proxy auto-configuration resolver.")
           (uri "https://codeload.github.com/guybedford/es-module-lexer/tar.gz/2.3.2")
           (file-name "es-module-lexer-2.3.2.tar.gz")
           (sha256 (base32 "0lr85ljdmk5nq7kmz7d6vflkagbzxx4cqj7vsmmis4gpwdcs4sc3"))))
-      (build-system gnu-build-system)
+      (build-system node-emscripten-build-system)
       (arguments
         (list
           #:phases
           #~(modify-phases %standard-phases
-              (delete 'configure)
-              (add-after 'unpack 'prepare-emscripten #$%prepare-wasm-cache)
               (replace 'build
                 (lambda _
                   (mkdir-p "lib")
@@ -296,7 +325,6 @@ from C sources for use by Marp's proxy auto-configuration resolver.")
                   (mkdir-p #$output)
                   (copy-file "lib/lexer.wasm" (string-append #$output "/lexer.wasm"))
                   (copy-file "lib/lexer.min.wasm" (string-append #$output "/lexer.min.wasm")))))))
-      (native-inputs (list emscripten-4 python node))
       (home-page "https://github.com/guybedford/es-module-lexer")
       (synopsis "Source-built ECMAScript module lexer WebAssembly")
       (description "This package compiles the full and minimal ECMAScript module lexers from C source for use by their JavaScript loaders.")
@@ -626,6 +654,38 @@ for T3 Code's browser database viewer.")
      (synopsis "Undici with its WebAssembly HTTP parser built from C")
      (description "This archive provides the Node.js HTTP client and its llhttp parser.")
      (license license:expat))))
+
+(define-public es-module-lexer-readers
+  (package
+    (inherit es-module-lexer-wasm)
+    (name "es-module-lexer-readers")
+    (build-system gnu-build-system)
+    (native-inputs (list esbuild node-lts))
+    (arguments
+     (list #:phases
+           #~(modify-phases %standard-phases
+               (delete 'configure)
+               (replace 'build
+                 (lambda _
+                   (mkdir "dist")
+                   (for-each
+                    (lambda (variant)
+                      (copy-file "src/lexer.ts" "reader.ts")
+                      (invoke "node" "-e"
+                              "const fs=require('node:fs');const [file,min]=process.argv.slice(1);fs.writeFileSync('reader.ts',fs.readFileSync('reader.ts','utf8').replace('WASM_BINARY',fs.readFileSync(file).toString('base64')).replace('MINIMAL = false','MINIMAL = '+min))"
+                              (string-append #$es-module-lexer-wasm (if (string-null? variant) "/lexer.wasm" "/lexer.min.wasm"))
+                              (if (string-null? variant) "false" "true"))
+                      (for-each
+                       (lambda (format ext)
+                         (invoke "esbuild" "reader.ts" "--minify" (string-append "--format=" format)
+                                 (string-append "--outfile=dist/lexer" variant ext)))
+                       '("esm" "cjs") '(".js" ".cjs")))
+                    '("" ".minimal"))))
+               (replace 'check
+                 (lambda _
+                   (invoke "node" "-e" "for(const p of ['./dist/lexer.cjs','./dist/lexer.minimal.cjs']){const m=require(p);m.initSync();if(m.parse(`import a from 'b'`)[0][0].n!=='b')throw Error(p)}")))
+               (replace 'install
+                 (lambda _ (copy-recursively "dist" #$output))))))))
 
 (define-public (es-module-lexer-release version hash)
   (package

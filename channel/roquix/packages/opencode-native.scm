@@ -9,7 +9,6 @@
   #:use-module (gnu packages python)
   #:use-module (gnu packages web)
   #:use-module (roquix packages wasm)
-  #:use-module ((roquix packages node-wasm) #:select (vscode-oniguruma))
   #:use-module ((roquix packages node-xyz) #:select (fff-native esbuild-0.28.2))
   #:use-module (guix git-download)
   #:use-module (gnu packages zig)
@@ -307,30 +306,3 @@ Markdown, and Zig in OpenCode's terminal interface.")
     (synopsis "Ghostty terminal emulator for the OpenCode web interface")
     (description "This module provides the WebAssembly ABI of the locked ghostty-web revision.")
     (license license:expat)))
-
-(define-public opencode-oniguruma-wasm
-  (package
-    (inherit vscode-oniguruma)
-    (name "opencode-oniguruma-wasm")
-    (version "1.7.0")
-    (source (github-archive "microsoft/vscode-oniguruma" "v1.7.0"
-                            "1451rsqrk3cqqa2r229aq9wjgkhbhw4lrh1m8h102cqdcyfjliqf"))
-    ;; Shiki calls the named C exports directly and supplies its own JS loader.
-    (arguments
-     (substitute-keyword-arguments (package-arguments vscode-oniguruma)
-       ((#:phases phases)
-        #~(modify-phases #$phases
-            (replace 'build
-              (lambda _
-                (invoke "cmake" "--build" "onig-build" "--target" "onig"
-                        "-j" (number->string (parallel-job-count)))
-                (invoke "em++" "-O2" "--minify" "0" "--no-entry"
-                        "src/onig.cc" "-Ideps/oniguruma/src" "-Ionig-build"
-                        (car (find-files "onig-build" "^libonig\\.a$"))
-                        "-sFILESYSTEM=0" "-sALLOW_MEMORY_GROWTH=1"
-                        "-o" "onig.js")))
-            (replace 'check
-              (lambda _
-                (invoke "node" "-e"
-                        "const m=new WebAssembly.Module(require('node:fs').readFileSync('onig.wasm')); if (!WebAssembly.Module.exports(m).some(x=>x.name==='createOnigScanner')) process.exit(1)")))
-            (replace 'install (lambda _ (install-file "onig.wasm" #$output)))))))))
