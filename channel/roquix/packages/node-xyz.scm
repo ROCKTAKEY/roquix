@@ -125,6 +125,9 @@
 (define-public esbuild-0.15.14
   (esbuild-release "0.15.14" "0xihj6qgkdgnvcr03ky3swqr446n5p93kp8021ww02426skjqkd7"))
 
+(define-public esbuild-0.18.20
+  (esbuild-release "0.18.20" "0vx89490k3lqbrcjxa7kx6spg64xb641ymg60cxk9n81vn1241zl"))
+
 (define-public esbuild-0.25.12
   (esbuild-release "0.25.12" "1d5arkh37ihgsr2hmcv40lmllqby8mqqqi97ygkbv3p68916x9gc"))
 
@@ -646,6 +649,40 @@
                  ((#:rust _) rust-1.96)))
     (inputs (cargo-inputs 'rollup-native-4.64
                           #:module '(roquix packages rust-crates)))))
+
+(define (locked-native-version base name version repository hash)
+  (package
+    (inherit base)
+    (name name)
+    (version version)
+    (source (origin
+              (method url-fetch)
+              (uri (string-append "https://codeload.github.com/" repository "/tar.gz/v" version))
+              (file-name (string-append name "-" version ".tar.gz"))
+              (sha256 (base32 hash))))
+    (inputs (cargo-inputs (string->symbol name) #:module '(roquix packages rust-crates)))))
+
+(define-public rollup-native-4.67.5
+  (package
+    (inherit (locked-native-version rollup-bootstrap-native "rollup-native-4.67.5" "4.67.5" "rollup/rollup"
+                                "02s7fwmq4acrg5d6fjbpssrlx99blxb4vdv2vww61w8pw5zh0blg"))
+    (arguments
+     (substitute-keyword-arguments (package-arguments rollup-bootstrap-native)
+       ((#:rust _) rust)
+       ((#:cargo-build-flags _) ''("--release" "--package" "bindings_napi" "--ignore-rust-version"))
+       ((#:phases phases)
+        #~(modify-phases #$phases
+            (add-before 'build 'configure-compiler
+              (lambda _
+                (setenv "RUSTC_BOOTSTRAP" "1")
+                (setenv "RUSTFLAGS" "--cfg tokio_unstable")
+                (setenv "WORKSPACE_DIR" (getcwd))
+                (setenv "CARGO_PROFILE_RELEASE_LTO" "false")
+                (setenv "CARGO_PROFILE_RELEASE_CODEGEN_UNITS" "16")))))))))
+
+(define-public tailwindcss-oxide-4.3.0
+  (locked-native-version tailwindcss-oxide "tailwindcss-oxide-4.3.0" "4.3.0" "tailwindlabs/tailwindcss"
+                     "1p4byxrckjlnp27ha2cx1vg8q6q2giw1s11ahqc3gppwhx2mk5f7"))
 
 (define-public rollup-native-4.68
   (package

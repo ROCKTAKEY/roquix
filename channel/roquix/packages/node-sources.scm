@@ -209,6 +209,12 @@
                  (archive-file #:source (file-append typescript-native "/bin/tsgo")
                                #:destination "lib/tsc"))))
 
+(define-public npm-rollup+rollup-linux-x64-gnu-4.67.5
+  (pack-npm-archive #:producer rollup-native-4.67.5
+                    #:npm-name "@rollup/rollup-linux-x64-gnu"
+                    #:native-entry "rollup.linux-x64-gnu.node"
+                    #:license "MIT"))
+
 (define-public npm-rollup+rollup-linux-x64-gnu-4.68.0
   (pack-npm-archive #:producer rollup-native-4.68
                     #:npm-name "@rollup/rollup-linux-x64-gnu"
@@ -281,6 +287,9 @@
    #:files (list (archive-file #:source (file-append esbuild-0.15.14 "/bin/esbuild")
                                #:destination "bin/esbuild"))))
 
+(define-public npm-esbuild+linux-x64-0.18.20
+  (esbuild-linux-archive esbuild-0.18.20 "0.18.20"))
+
 (define-public npm-esbuild+linux-x64-0.25.12
   (esbuild-linux-archive esbuild-0.25.12 "0.25.12"))
 
@@ -302,6 +311,13 @@
                     #:npm-name "@rolldown/binding-linux-x64-gnu"
                     #:native-entry "rolldown-binding.linux-x64-gnu.node"
                     #:engine "^20.19.0 || >=22.12.0"
+                    #:license "MIT"))
+
+(define-public npm-tailwindcss+oxide-linux-x64-gnu-4.3.0
+  (pack-npm-archive #:producer tailwindcss-oxide-4.3.0
+                    #:npm-name "@tailwindcss/oxide-linux-x64-gnu"
+                    #:native-entry "tailwindcss-oxide.linux-x64-gnu.node"
+                    #:engine ">= 20"
                     #:license "MIT"))
 
 (define-public npm-tailwindcss+oxide-linux-x64-gnu-4.3.3
@@ -560,6 +576,17 @@
 (define-public npm-pdfjs-dist-4.2.67
   (pack-npm-archive #:npm-name "pdfjs-dist" #:version "4.2.67"
                     #:directory pdfjs-dist-4.2))
+
+(define-public npm-es-module-lexer-2.3.2
+  (pack-npm-archive
+   #:npm-name "es-module-lexer" #:version "2.3.2"
+   #:source (@ (roquix packages npm-origins) npm-es-module-lexer@2.3.2)
+   #:source-files '("package.json" "LICENSE" "README.md" "lexer.js" "types"
+                    "dist/lexer.asm.js" "dist/lexer.minimal.asm.js")
+   #:files (map (lambda (name)
+                  (archive-file #:source (file-append es-module-lexer-readers "/" name)
+                                #:destination (string-append "dist/" name)))
+                '("lexer.js" "lexer.cjs" "lexer.minimal.js" "lexer.minimal.cjs"))))
 
 (define-public npm-es-module-lexer-0.9.3
   (pack-npm-archive #:npm-name "es-module-lexer" #:version "0.9.3"
