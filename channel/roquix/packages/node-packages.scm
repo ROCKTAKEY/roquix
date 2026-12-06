@@ -11,278 +11,277 @@
   #:export (lookup-node-inputs lookup-bun-lock-inputs))
 
 (define npm-babel+code-frame-7.14.5
-  (npm-source "@babel/code-frame" "7.14.5"))
+  (npm-source "@babel/code-frame" "7.14.5" "sha512-9pzDqyc6OLDaqe+zbACgFkb6fKMNG6CObKpnYXChRsvYGyEdc7CA2BaqeOM+vOtCS5ndmJicPJhKAwYRI6UfFw=="))
 
 (define npm-babel+compat-data-7.15.0
-  (npm-source "@babel/compat-data" "7.15.0"))
+  (npm-source "@babel/compat-data" "7.15.0" "sha512-0NqAC1IJE0S0+lL1SWFMxMkz1pKCNCjI4tr2Zx4LJSXxCLAdr6KyArnY+sno5m3yH9g737ygOyPABDsnXkpxiA=="))
 
 (define npm-babel+core-7.15.5
-  (npm-source "@babel/core" "7.15.5"))
+  (npm-source "@babel/core" "7.15.5" "sha512-pYgXxiwAgQpgM1bNkZsDEq85f0ggXMA5L7c+o3tskGMh2BunCI9QUwB9Z4jpvXUOuMdyGKiGKQiRe11VS6Jzvg=="))
 
 (define npm-babel+generator-7.15.4
-  (npm-source "@babel/generator" "7.15.4"))
+  (npm-source "@babel/generator" "7.15.4" "sha512-d3itta0tu+UayjEORPNz6e1T3FtvWlP5N4V5M+lhp/CxT4oAA7/NcScnpRyspUMLK6tu9MNHmQHxRykuN2R7hw=="))
 
 (define npm-babel+helper-annotate-as-pure-7.15.4
-  (npm-source "@babel/helper-annotate-as-pure" "7.15.4"))
+  (npm-source "@babel/helper-annotate-as-pure" "7.15.4" "sha512-QwrtdNvUNsPCj2lfNQacsGSQvGX8ee1ttrBrcozUP2Sv/jylewBP/8QFe6ZkBsC8T/GYWonNAWJV4aRR9AL2DA=="))
 
 (define npm-babel+helper-builder-binary-assignment-operator-visitor-7.15.4
-  (npm-source "@babel/helper-builder-binary-assignment-operator-visitor"
-              "7.15.4"))
+  (npm-source "@babel/helper-builder-binary-assignment-operator-visitor" "7.15.4" "sha512-P8o7JP2Mzi0SdC6eWr1zF+AEYvrsZa7GSY1lTayjF5XJhVH0kjLYUZPvTMflP7tBgZoe9gIhTa60QwFpqh/E0Q=="))
 
 (define npm-babel+helper-compilation-targets-7.15.4
-  (npm-source "@babel/helper-compilation-targets" "7.15.4"))
+  (npm-source "@babel/helper-compilation-targets" "7.15.4" "sha512-rMWPCirulnPSe4d+gwdWXLfAXTTBj8M3guAf5xFQJ0nvFY7tfNAFnWdqaHegHlgDZOCT4qvhF3BYlSJag8yhqQ=="))
 
 (define npm-babel+helper-create-class-features-plugin-7.15.4
-  (npm-source "@babel/helper-create-class-features-plugin" "7.15.4"))
+  (npm-source "@babel/helper-create-class-features-plugin" "7.15.4" "sha512-7ZmzFi+DwJx6A7mHRwbuucEYpyBwmh2Ca0RvI6z2+WLZYCqV0JOaLb+u0zbtmDicebgKBZgqbYfLaKNqSgv5Pw=="))
 
 (define npm-babel+helper-create-regexp-features-plugin-7.14.5
-  (npm-source "@babel/helper-create-regexp-features-plugin" "7.14.5"))
+  (npm-source "@babel/helper-create-regexp-features-plugin" "7.14.5" "sha512-TLawwqpOErY2HhWbGJ2nZT5wSkR192QpN+nBg1THfBfftrlvOh+WbhrxXCH4q4xJ9Gl16BGPR/48JA+Ryiho/A=="))
 
 (define npm-babel+helper-explode-assignable-expression-7.15.4
-  (npm-source "@babel/helper-explode-assignable-expression" "7.15.4"))
+  (npm-source "@babel/helper-explode-assignable-expression" "7.15.4" "sha512-J14f/vq8+hdC2KoWLIQSsGrC9EFBKE4NFts8pfMpymfApds+fPqR30AOUWc4tyr56h9l/GA1Sxv2q3dLZWbQ/g=="))
 
 (define npm-babel+helper-function-name-7.15.4
-  (npm-source "@babel/helper-function-name" "7.15.4"))
+  (npm-source "@babel/helper-function-name" "7.15.4" "sha512-Z91cOMM4DseLIGOnog+Z8OI6YseR9bua+HpvLAQ2XayUGU+neTtX+97caALaLdyu53I/fjhbeCnWnRH1O3jFOw=="))
 
 (define npm-babel+helper-get-function-arity-7.15.4
-  (npm-source "@babel/helper-get-function-arity" "7.15.4"))
+  (npm-source "@babel/helper-get-function-arity" "7.15.4" "sha512-1/AlxSF92CmGZzHnC515hm4SirTxtpDnLEJ0UyEMgTMZN+6bxXKg04dKhiRx5Enel+SUA1G1t5Ed/yQia0efrA=="))
 
 (define npm-babel+helper-hoist-variables-7.15.4
-  (npm-source "@babel/helper-hoist-variables" "7.15.4"))
+  (npm-source "@babel/helper-hoist-variables" "7.15.4" "sha512-VTy085egb3jUGVK9ycIxQiPbquesq0HUQ+tPO0uv5mPEBZipk+5FkRKiWq5apuyTE9FUrjENB0rCf8y+n+UuhA=="))
 
 (define npm-babel+helper-member-expression-to-functions-7.15.4
-  (npm-source "@babel/helper-member-expression-to-functions" "7.15.4"))
+  (npm-source "@babel/helper-member-expression-to-functions" "7.15.4" "sha512-cokOMkxC/BTyNP1AlY25HuBWM32iCEsLPI4BHDpJCHHm1FU2E7dKWWIXJgQgSFiu4lp8q3bL1BIKwqkSUviqtA=="))
 
 (define npm-babel+helper-module-imports-7.15.4
-  (npm-source "@babel/helper-module-imports" "7.15.4"))
+  (npm-source "@babel/helper-module-imports" "7.15.4" "sha512-jeAHZbzUwdW/xHgHQ3QmWR4Jg6j15q4w/gCfwZvtqOxoo5DKtLHk8Bsf4c5RZRC7NmLEs+ohkdq8jFefuvIxAA=="))
 
 (define npm-babel+helper-module-transforms-7.15.4
-  (npm-source "@babel/helper-module-transforms" "7.15.4"))
+  (npm-source "@babel/helper-module-transforms" "7.15.4" "sha512-9fHHSGE9zTC++KuXLZcB5FKgvlV83Ox+NLUmQTawovwlJ85+QMhk1CnVk406CQVj97LaWod6KVjl2Sfgw9Aktw=="))
 
 (define npm-babel+helper-optimise-call-expression-7.15.4
-  (npm-source "@babel/helper-optimise-call-expression" "7.15.4"))
+  (npm-source "@babel/helper-optimise-call-expression" "7.15.4" "sha512-E/z9rfbAOt1vDW1DR7k4SzhzotVV5+qMciWV6LaG1g4jeFrkDlJedjtV4h0i4Q/ITnUu+Pk08M7fczsB9GXBDw=="))
 
 (define npm-babel+helper-plugin-utils-7.14.5
-  (npm-source "@babel/helper-plugin-utils" "7.14.5"))
+  (npm-source "@babel/helper-plugin-utils" "7.14.5" "sha512-/37qQCE3K0vvZKwoK4XU/irIJQdIfCJuhU5eKnNxpFDsOkgFaUAwbv+RYw6eYgsC0E4hS7r5KqGULUogqui0fQ=="))
 
 (define npm-babel+helper-remap-async-to-generator-7.15.4
-  (npm-source "@babel/helper-remap-async-to-generator" "7.15.4"))
+  (npm-source "@babel/helper-remap-async-to-generator" "7.15.4" "sha512-v53MxgvMK/HCwckJ1bZrq6dNKlmwlyRNYM6ypaRTdXWGOE2c1/SCa6dL/HimhPulGhZKw9W0QhREM583F/t0vQ=="))
 
 (define npm-babel+helper-replace-supers-7.15.4
-  (npm-source "@babel/helper-replace-supers" "7.15.4"))
+  (npm-source "@babel/helper-replace-supers" "7.15.4" "sha512-/ztT6khaXF37MS47fufrKvIsiQkx1LBRvSJNzRqmbyeZnTwU9qBxXYLaaT/6KaxfKhjs2Wy8kG8ZdsFUuWBjzw=="))
 
 (define npm-babel+helper-simple-access-7.15.4
-  (npm-source "@babel/helper-simple-access" "7.15.4"))
+  (npm-source "@babel/helper-simple-access" "7.15.4" "sha512-UzazrDoIVOZZcTeHHEPYrr1MvTR/K+wgLg6MY6e1CJyaRhbibftF6fR2KU2sFRtI/nERUZR9fBd6aKgBlIBaPg=="))
 
 (define npm-babel+helper-skip-transparent-expression-wrappers-7.15.4
-  (npm-source "@babel/helper-skip-transparent-expression-wrappers" "7.15.4"))
+  (npm-source "@babel/helper-skip-transparent-expression-wrappers" "7.15.4" "sha512-BMRLsdh+D1/aap19TycS4eD1qELGrCBJwzaY9IE8LrpJtJb+H7rQkPIdsfgnMtLBA6DJls7X9z93Z4U8h7xw0A=="))
 
 (define npm-babel+helper-split-export-declaration-7.15.4
-  (npm-source "@babel/helper-split-export-declaration" "7.15.4"))
+  (npm-source "@babel/helper-split-export-declaration" "7.15.4" "sha512-HsFqhLDZ08DxCpBdEVtKmywj6PQbwnF6HHybur0MAnkAKnlS6uHkwnmRIkElB2Owpfb4xL4NwDmDLFubueDXsw=="))
 
 (define npm-babel+helper-validator-identifier-7.14.9
-  (npm-source "@babel/helper-validator-identifier" "7.14.9"))
+  (npm-source "@babel/helper-validator-identifier" "7.14.9" "sha512-pQYxPY0UP6IHISRitNe8bsijHex4TWZXi2HwKVsjPiltzlhse2znVcm9Ace510VT1kxIHjGJCZZQBX2gJDbo0g=="))
 
 (define npm-babel+helper-validator-option-7.14.5
-  (npm-source "@babel/helper-validator-option" "7.14.5"))
+  (npm-source "@babel/helper-validator-option" "7.14.5" "sha512-OX8D5eeX4XwcroVW45NMvoYaIuFI+GQpA2a8Gi+X/U/cDUIRsV37qQfF905F0htTRCREQIB4KqPeaveRJUl3Ow=="))
 
 (define npm-babel+helper-wrap-function-7.15.4
-  (npm-source "@babel/helper-wrap-function" "7.15.4"))
+  (npm-source "@babel/helper-wrap-function" "7.15.4" "sha512-Y2o+H/hRV5W8QhIfTpRIBwl57y8PrZt6JM3V8FOo5qarjshHItyH5lXlpMfBfmBefOqSCpKZs/6Dxqp0E/U+uw=="))
 
 (define npm-babel+helpers-7.15.4
-  (npm-source "@babel/helpers" "7.15.4"))
+  (npm-source "@babel/helpers" "7.15.4" "sha512-V45u6dqEJ3w2rlryYYXf6i9rQ5YMNu4FLS6ngs8ikblhu2VdR1AqAd6aJjBzmf2Qzh6KOLqKHxEN9+TFbAkAVQ=="))
 
 (define npm-babel+highlight-7.14.5
-  (npm-source "@babel/highlight" "7.14.5"))
+  (npm-source "@babel/highlight" "7.14.5" "sha512-qf9u2WFWVV0MppaL877j2dBtQIDgmidgjGk5VIMw3OadXvYaXn66U1BFlH2t4+t3i+8PhedppRv+i40ABzd+gg=="))
 
 (define npm-babel+parser-7.15.5
-  (npm-source "@babel/parser" "7.15.5"))
+  (npm-source "@babel/parser" "7.15.5" "sha512-2hQstc6I7T6tQsWzlboMh3SgMRPaS4H6H7cPQsJkdzTzEGqQrpLDsE2BGASU5sBPoEQyHzeqU6C8uKbFeEk6sg=="))
 
 (define npm-babel+plugin-proposal-async-generator-functions-7.15.4
-  (npm-source "@babel/plugin-proposal-async-generator-functions" "7.15.4"))
+  (npm-source "@babel/plugin-proposal-async-generator-functions" "7.15.4" "sha512-2zt2g5vTXpMC3OmK6uyjvdXptbhBXfA77XGrd3gh93zwG8lZYBLOBImiGBEG0RANu3JqKEACCz5CGk73OJROBw=="))
 
 (define npm-babel+plugin-proposal-class-properties-7.14.5
-  (npm-source "@babel/plugin-proposal-class-properties" "7.14.5"))
+  (npm-source "@babel/plugin-proposal-class-properties" "7.14.5" "sha512-q/PLpv5Ko4dVc1LYMpCY7RVAAO4uk55qPwrIuJ5QJ8c6cVuAmhu7I/49JOppXL6gXf7ZHzpRVEUZdYoPLM04Gg=="))
 
 (define npm-babel+plugin-proposal-dynamic-import-7.14.5
-  (npm-source "@babel/plugin-proposal-dynamic-import" "7.14.5"))
+  (npm-source "@babel/plugin-proposal-dynamic-import" "7.14.5" "sha512-ExjiNYc3HDN5PXJx+bwC50GIx/KKanX2HiggnIUAYedbARdImiCU4RhhHfdf0Kd7JNXGpsBBBCOm+bBVy3Gb0g=="))
 
 (define npm-babel+plugin-proposal-json-strings-7.14.5
-  (npm-source "@babel/plugin-proposal-json-strings" "7.14.5"))
+  (npm-source "@babel/plugin-proposal-json-strings" "7.14.5" "sha512-NSq2fczJYKVRIsUJyNxrVUMhB27zb7N7pOFGQOhBKJrChbGcgEAqyZrmZswkPk18VMurEeJAaICbfm57vUeTbQ=="))
 
 (define npm-babel+plugin-proposal-nullish-coalescing-operator-7.14.5
-  (npm-source "@babel/plugin-proposal-nullish-coalescing-operator" "7.14.5"))
+  (npm-source "@babel/plugin-proposal-nullish-coalescing-operator" "7.14.5" "sha512-gun/SOnMqjSb98Nkaq2rTKMwervfdAoz6NphdY0vTfuzMfryj+tDGb2n6UkDKwez+Y8PZDhE3D143v6Gepp4Hg=="))
 
 (define npm-babel+plugin-proposal-numeric-separator-7.14.5
-  (npm-source "@babel/plugin-proposal-numeric-separator" "7.14.5"))
+  (npm-source "@babel/plugin-proposal-numeric-separator" "7.14.5" "sha512-yiclALKe0vyZRZE0pS6RXgjUOt87GWv6FYa5zqj15PvhOGFO69R5DusPlgK/1K5dVnCtegTiWu9UaBSrLLJJBg=="))
 
 (define npm-babel+plugin-proposal-object-rest-spread-7.14.7
-  (npm-source "@babel/plugin-proposal-object-rest-spread" "7.14.7"))
+  (npm-source "@babel/plugin-proposal-object-rest-spread" "7.14.7" "sha512-082hsZz+sVabfmDWo1Oct1u1AgbKbUAyVgmX4otIc7bdsRgHBXwTwb3DpDmD4Eyyx6DNiuz5UAATT655k+kL5g=="))
 
 (define npm-babel+plugin-proposal-optional-catch-binding-7.14.5
-  (npm-source "@babel/plugin-proposal-optional-catch-binding" "7.14.5"))
+  (npm-source "@babel/plugin-proposal-optional-catch-binding" "7.14.5" "sha512-3Oyiixm0ur7bzO5ybNcZFlmVsygSIQgdOa7cTfOYCMY+wEPAYhZAJxi3mixKFCTCKUhQXuCTtQ1MzrpL3WT8ZQ=="))
 
 (define npm-babel+plugin-proposal-optional-chaining-7.14.5
-  (npm-source "@babel/plugin-proposal-optional-chaining" "7.14.5"))
+  (npm-source "@babel/plugin-proposal-optional-chaining" "7.14.5" "sha512-ycz+VOzo2UbWNI1rQXxIuMOzrDdHGrI23fRiz/Si2R4kv2XZQ1BK8ccdHwehMKBlcH/joGW/tzrUmo67gbJHlQ=="))
 
 (define npm-babel+plugin-proposal-private-methods-7.14.5
-  (npm-source "@babel/plugin-proposal-private-methods" "7.14.5"))
+  (npm-source "@babel/plugin-proposal-private-methods" "7.14.5" "sha512-838DkdUA1u+QTCplatfq4B7+1lnDa/+QMI89x5WZHBcnNv+47N8QEj2k9I2MUU9xIv8XJ4XvPCviM/Dj7Uwt9g=="))
 
 (define npm-babel+plugin-proposal-unicode-property-regex-7.14.5
-  (npm-source "@babel/plugin-proposal-unicode-property-regex" "7.14.5"))
+  (npm-source "@babel/plugin-proposal-unicode-property-regex" "7.14.5" "sha512-6axIeOU5LnY471KenAB9vI8I5j7NQ2d652hIYwVyRfgaZT5UpiqFKCuVXCDMSrU+3VFafnu2c5m3lrWIlr6A5Q=="))
 
 (define npm-babel+plugin-transform-arrow-functions-7.14.5
-  (npm-source "@babel/plugin-transform-arrow-functions" "7.14.5"))
+  (npm-source "@babel/plugin-transform-arrow-functions" "7.14.5" "sha512-KOnO0l4+tD5IfOdi4x8C1XmEIRWUjNRV8wc6K2vz/3e8yAOoZZvsRXRRIF/yo/MAOFb4QjtAw9xSxMXbSMRy8A=="))
 
 (define npm-babel+plugin-transform-async-to-generator-7.14.5
-  (npm-source "@babel/plugin-transform-async-to-generator" "7.14.5"))
+  (npm-source "@babel/plugin-transform-async-to-generator" "7.14.5" "sha512-szkbzQ0mNk0rpu76fzDdqSyPu0MuvpXgC+6rz5rpMb5OIRxdmHfQxrktL8CYolL2d8luMCZTR0DpIMIdL27IjA=="))
 
 (define npm-babel+plugin-transform-block-scoped-functions-7.14.5
-  (npm-source "@babel/plugin-transform-block-scoped-functions" "7.14.5"))
+  (npm-source "@babel/plugin-transform-block-scoped-functions" "7.14.5" "sha512-dtqWqdWZ5NqBX3KzsVCWfQI3A53Ft5pWFCT2eCVUftWZgjc5DpDponbIF1+c+7cSGk2wN0YK7HGL/ezfRbpKBQ=="))
 
 (define npm-babel+plugin-transform-block-scoping-7.15.3
-  (npm-source "@babel/plugin-transform-block-scoping" "7.15.3"))
+  (npm-source "@babel/plugin-transform-block-scoping" "7.15.3" "sha512-nBAzfZwZb4DkaGtOes1Up1nOAp9TDRRFw4XBzBBSG9QK7KVFmYzgj9o9sbPv7TX5ofL4Auq4wZnxCoPnI/lz2Q=="))
 
 (define npm-babel+plugin-transform-classes-7.15.4
-  (npm-source "@babel/plugin-transform-classes" "7.15.4"))
+  (npm-source "@babel/plugin-transform-classes" "7.15.4" "sha512-Yjvhex8GzBmmPQUvpXRPWQ9WnxXgAFuZSrqOK/eJlOGIXwvv8H3UEdUigl1gb/bnjTrln+e8bkZUYCBt/xYlBg=="))
 
 (define npm-babel+plugin-transform-computed-properties-7.14.5
-  (npm-source "@babel/plugin-transform-computed-properties" "7.14.5"))
+  (npm-source "@babel/plugin-transform-computed-properties" "7.14.5" "sha512-pWM+E4283UxaVzLb8UBXv4EIxMovU4zxT1OPnpHJcmnvyY9QbPPTKZfEj31EUvG3/EQRbYAGaYEUZ4yWOBC2xg=="))
 
 (define npm-babel+plugin-transform-destructuring-7.14.7
-  (npm-source "@babel/plugin-transform-destructuring" "7.14.7"))
+  (npm-source "@babel/plugin-transform-destructuring" "7.14.7" "sha512-0mDE99nK+kVh3xlc5vKwB6wnP9ecuSj+zQCa/n0voENtP/zymdT4HH6QEb65wjjcbqr1Jb/7z9Qp7TF5FtwYGw=="))
 
 (define npm-babel+plugin-transform-dotall-regex-7.14.5
-  (npm-source "@babel/plugin-transform-dotall-regex" "7.14.5"))
+  (npm-source "@babel/plugin-transform-dotall-regex" "7.14.5" "sha512-loGlnBdj02MDsFaHhAIJzh7euK89lBrGIdM9EAtHFo6xKygCUGuuWe07o1oZVk287amtW1n0808sQM99aZt3gw=="))
 
 (define npm-babel+plugin-transform-duplicate-keys-7.14.5
-  (npm-source "@babel/plugin-transform-duplicate-keys" "7.14.5"))
+  (npm-source "@babel/plugin-transform-duplicate-keys" "7.14.5" "sha512-iJjbI53huKbPDAsJ8EmVmvCKeeq21bAze4fu9GBQtSLqfvzj2oRuHVx4ZkDwEhg1htQ+5OBZh/Ab0XDf5iBZ7A=="))
 
 (define npm-babel+plugin-transform-exponentiation-operator-7.14.5
-  (npm-source "@babel/plugin-transform-exponentiation-operator" "7.14.5"))
+  (npm-source "@babel/plugin-transform-exponentiation-operator" "7.14.5" "sha512-jFazJhMBc9D27o9jDnIE5ZErI0R0m7PbKXVq77FFvqFbzvTMuv8jaAwLZ5PviOLSFttqKIW0/wxNSDbjLk0tYA=="))
 
 (define npm-babel+plugin-transform-for-of-7.15.4
-  (npm-source "@babel/plugin-transform-for-of" "7.15.4"))
+  (npm-source "@babel/plugin-transform-for-of" "7.15.4" "sha512-DRTY9fA751AFBDh2oxydvVm4SYevs5ILTWLs6xKXps4Re/KG5nfUkr+TdHCrRWB8C69TlzVgA9b3RmGWmgN9LA=="))
 
 (define npm-babel+plugin-transform-function-name-7.14.5
-  (npm-source "@babel/plugin-transform-function-name" "7.14.5"))
+  (npm-source "@babel/plugin-transform-function-name" "7.14.5" "sha512-vbO6kv0fIzZ1GpmGQuvbwwm+O4Cbm2NrPzwlup9+/3fdkuzo1YqOZcXw26+YUJB84Ja7j9yURWposEHLYwxUfQ=="))
 
 (define npm-babel+plugin-transform-literals-7.14.5
-  (npm-source "@babel/plugin-transform-literals" "7.14.5"))
+  (npm-source "@babel/plugin-transform-literals" "7.14.5" "sha512-ql33+epql2F49bi8aHXxvLURHkxJbSmMKl9J5yHqg4PLtdE6Uc48CH1GS6TQvZ86eoB/ApZXwm7jlA+B3kra7A=="))
 
 (define npm-babel+plugin-transform-member-expression-literals-7.14.5
-  (npm-source "@babel/plugin-transform-member-expression-literals" "7.14.5"))
+  (npm-source "@babel/plugin-transform-member-expression-literals" "7.14.5" "sha512-WkNXxH1VXVTKarWFqmso83xl+2V3Eo28YY5utIkbsmXoItO8Q3aZxN4BTS2k0hz9dGUloHK26mJMyQEYfkn/+Q=="))
 
 (define npm-babel+plugin-transform-modules-amd-7.14.5
-  (npm-source "@babel/plugin-transform-modules-amd" "7.14.5"))
+  (npm-source "@babel/plugin-transform-modules-amd" "7.14.5" "sha512-3lpOU8Vxmp3roC4vzFpSdEpGUWSMsHFreTWOMMLzel2gNGfHE5UWIh/LN6ghHs2xurUp4jRFYMUIZhuFbody1g=="))
 
 (define npm-babel+plugin-transform-modules-commonjs-7.15.4
-  (npm-source "@babel/plugin-transform-modules-commonjs" "7.15.4"))
+  (npm-source "@babel/plugin-transform-modules-commonjs" "7.15.4" "sha512-qg4DPhwG8hKp4BbVDvX1s8cohM8a6Bvptu4l6Iingq5rW+yRUAhe/YRup/YcW2zCOlrysEWVhftIcKzrEZv3sA=="))
 
 (define npm-babel+plugin-transform-modules-systemjs-7.15.4
-  (npm-source "@babel/plugin-transform-modules-systemjs" "7.15.4"))
+  (npm-source "@babel/plugin-transform-modules-systemjs" "7.15.4" "sha512-fJUnlQrl/mezMneR72CKCgtOoahqGJNVKpompKwzv3BrEXdlPspTcyxrZ1XmDTIr9PpULrgEQo3qNKp6dW7ssw=="))
 
 (define npm-babel+plugin-transform-modules-umd-7.14.5
-  (npm-source "@babel/plugin-transform-modules-umd" "7.14.5"))
+  (npm-source "@babel/plugin-transform-modules-umd" "7.14.5" "sha512-RfPGoagSngC06LsGUYyM9QWSXZ8MysEjDJTAea1lqRjNECE3y0qIJF/qbvJxc4oA4s99HumIMdXOrd+TdKaAAA=="))
 
 (define npm-babel+plugin-transform-named-capturing-groups-regex-7.14.9
-  (npm-source "@babel/plugin-transform-named-capturing-groups-regex" "7.14.9"))
+  (npm-source "@babel/plugin-transform-named-capturing-groups-regex" "7.14.9" "sha512-l666wCVYO75mlAtGFfyFwnWmIXQm3kSH0C3IRnJqWcZbWkoihyAdDhFm2ZWaxWTqvBvhVFfJjMRQ0ez4oN1yYA=="))
 
 (define npm-babel+plugin-transform-new-target-7.14.5
-  (npm-source "@babel/plugin-transform-new-target" "7.14.5"))
+  (npm-source "@babel/plugin-transform-new-target" "7.14.5" "sha512-Nx054zovz6IIRWEB49RDRuXGI4Gy0GMgqG0cII9L3MxqgXz/+rgII+RU58qpo4g7tNEx1jG7rRVH4ihZoP4esQ=="))
 
 (define npm-babel+plugin-transform-object-super-7.14.5
-  (npm-source "@babel/plugin-transform-object-super" "7.14.5"))
+  (npm-source "@babel/plugin-transform-object-super" "7.14.5" "sha512-MKfOBWzK0pZIrav9z/hkRqIk/2bTv9qvxHzPQc12RcVkMOzpIKnFCNYJip00ssKWYkd8Sf5g0Wr7pqJ+cmtuFg=="))
 
 (define npm-babel+plugin-transform-parameters-7.15.4
-  (npm-source "@babel/plugin-transform-parameters" "7.15.4"))
+  (npm-source "@babel/plugin-transform-parameters" "7.15.4" "sha512-9WB/GUTO6lvJU3XQsSr6J/WKvBC2hcs4Pew8YxZagi6GkTdniyqp8On5kqdK8MN0LMeu0mGbhPN+O049NV/9FQ=="))
 
 (define npm-babel+plugin-transform-property-literals-7.14.5
-  (npm-source "@babel/plugin-transform-property-literals" "7.14.5"))
+  (npm-source "@babel/plugin-transform-property-literals" "7.14.5" "sha512-r1uilDthkgXW8Z1vJz2dKYLV1tuw2xsbrp3MrZmD99Wh9vsfKoob+JTgri5VUb/JqyKRXotlOtwgu4stIYCmnw=="))
 
 (define npm-babel+plugin-transform-regenerator-7.14.5
-  (npm-source "@babel/plugin-transform-regenerator" "7.14.5"))
+  (npm-source "@babel/plugin-transform-regenerator" "7.14.5" "sha512-NVIY1W3ITDP5xQl50NgTKlZ0GrotKtLna08/uGY6ErQt6VEQZXla86x/CTddm5gZdcr+5GSsvMeTmWA5Ii6pkg=="))
 
 (define npm-babel+plugin-transform-reserved-words-7.14.5
-  (npm-source "@babel/plugin-transform-reserved-words" "7.14.5"))
+  (npm-source "@babel/plugin-transform-reserved-words" "7.14.5" "sha512-cv4F2rv1nD4qdexOGsRQXJrOcyb5CrgjUH9PKrrtyhSDBNWGxd0UIitjyJiWagS+EbUGjG++22mGH1Pub8D6Vg=="))
 
 (define npm-babel+plugin-transform-shorthand-properties-7.14.5
-  (npm-source "@babel/plugin-transform-shorthand-properties" "7.14.5"))
+  (npm-source "@babel/plugin-transform-shorthand-properties" "7.14.5" "sha512-xLucks6T1VmGsTB+GWK5Pl9Jl5+nRXD1uoFdA5TSO6xtiNjtXTjKkmPdFXVLGlK5A2/or/wQMKfmQ2Y0XJfn5g=="))
 
 (define npm-babel+plugin-transform-spread-7.14.6
-  (npm-source "@babel/plugin-transform-spread" "7.14.6"))
+  (npm-source "@babel/plugin-transform-spread" "7.14.6" "sha512-Zr0x0YroFJku7n7+/HH3A2eIrGMjbmAIbJSVv0IZ+t3U2WUQUA64S/oeied2e+MaGSjmt4alzBCsK9E8gh+fag=="))
 
 (define npm-babel+plugin-transform-sticky-regex-7.14.5
-  (npm-source "@babel/plugin-transform-sticky-regex" "7.14.5"))
+  (npm-source "@babel/plugin-transform-sticky-regex" "7.14.5" "sha512-Z7F7GyvEMzIIbwnziAZmnSNpdijdr4dWt+FJNBnBLz5mwDFkqIXU9wmBcWWad3QeJF5hMTkRe4dAq2sUZiG+8A=="))
 
 (define npm-babel+plugin-transform-template-literals-7.14.5
-  (npm-source "@babel/plugin-transform-template-literals" "7.14.5"))
+  (npm-source "@babel/plugin-transform-template-literals" "7.14.5" "sha512-22btZeURqiepOfuy/VkFr+zStqlujWaarpMErvay7goJS6BWwdd6BY9zQyDLDa4x2S3VugxFb162IZ4m/S/+Gg=="))
 
 (define npm-babel+plugin-transform-typeof-symbol-7.14.5
-  (npm-source "@babel/plugin-transform-typeof-symbol" "7.14.5"))
+  (npm-source "@babel/plugin-transform-typeof-symbol" "7.14.5" "sha512-lXzLD30ffCWseTbMQzrvDWqljvZlHkXU+CnseMhkMNqU1sASnCsz3tSzAaH3vCUXb9PHeUb90ZT1BdFTm1xxJw=="))
 
 (define npm-babel+plugin-transform-unicode-escapes-7.14.5
-  (npm-source "@babel/plugin-transform-unicode-escapes" "7.14.5"))
+  (npm-source "@babel/plugin-transform-unicode-escapes" "7.14.5" "sha512-crTo4jATEOjxj7bt9lbYXcBAM3LZaUrbP2uUdxb6WIorLmjNKSpHfIybgY4B8SRpbf8tEVIWH3Vtm7ayCrKocA=="))
 
 (define npm-babel+plugin-transform-unicode-regex-7.14.5
-  (npm-source "@babel/plugin-transform-unicode-regex" "7.14.5"))
+  (npm-source "@babel/plugin-transform-unicode-regex" "7.14.5" "sha512-UygduJpC5kHeCiRw/xDVzC+wj8VaYSoKl5JNVmbP7MadpNinAm3SvZCxZ42H37KZBKztz46YC73i9yV34d0Tzw=="))
 
 (define npm-babel+preset-env-7.10.2
-  (npm-source "@babel/preset-env" "7.10.2"))
+  (npm-source "@babel/preset-env" "7.10.2" "sha512-MjqhX0RZaEgK/KueRzh+3yPSk30oqDKJ5HP5tqTSB1e2gzGS3PLy7K0BIpnp78+0anFuSwOeuCf1zZO7RzRvEA=="))
 
 (define npm-babel+preset-modules-0.1.4
-  (npm-source "@babel/preset-modules" "0.1.4"))
+  (npm-source "@babel/preset-modules" "0.1.4" "sha512-J36NhwnfdzpmH41M1DrnkkgAqhZaqr/NBdPfQ677mLzlaXo+oDiv1deyCDtgAhz8p328otdob0Du7+xgHGZbKg=="))
 
 (define npm-babel+runtime-7.15.4
-  (npm-source "@babel/runtime" "7.15.4"))
+  (npm-source "@babel/runtime" "7.15.4" "sha512-99catp6bHCaxr4sJ/DbTGgHS4+Rs2RVd2g7iOap6SLGPDknRK9ztKNsE/Fg6QhSeh1FGE5f6gHGQmvvn3I3xhw=="))
 
 (define npm-babel+template-7.15.4
-  (npm-source "@babel/template" "7.15.4"))
+  (npm-source "@babel/template" "7.15.4" "sha512-UgBAfEa1oGuYgDIPM2G+aHa4Nlo9Lh6mGD2bDBGMTbYnc38vulXPuC1MGjYILIEmlwl6Rd+BPR9ee3gm20CBtg=="))
 
 (define npm-babel+traverse-7.15.4
-  (npm-source "@babel/traverse" "7.15.4"))
+  (npm-source "@babel/traverse" "7.15.4" "sha512-W6lQD8l4rUbQR/vYgSuCAE75ADyyQvOpFVsvPPdkhf6lATXAsQIG9YdtOcu8BB1dZ0LKu+Zo3c1wEcbKeuhdlA=="))
 
 (define npm-babel+types-7.15.4
-  (npm-source "@babel/types" "7.15.4"))
+  (npm-source "@babel/types" "7.15.4" "sha512-0f1HJFuGmmbrKTCZtbm3cU+b/AqdEYk5toj5iQur58xkVMlS0JWaKxTBSmCXd47uiN7vbcozAupm6Mvs80GNhw=="))
 
 (define npm-browserslist-4.17.0
-  (npm-source "browserslist" "4.17.0"))
+  (npm-source "browserslist" "4.17.0" "sha512-g2BJ2a0nEYvEFQC208q8mVAhfNwpZ5Mu8BwgtCdZKO3qx98HChmeg448fPdUzld8aFmfLgVh7yymqV+q1lJZ5g=="))
 
 (define npm-caniuse-lite-1.0.30001332
-  (npm-source "caniuse-lite" "1.0.30001332"))
+  (npm-source "caniuse-lite" "1.0.30001332" "sha512-10T30NYOEQtN6C11YGg411yebhvpnC6Z102+B95eAsN0oB6KUs01ivE8u+G6FMIRtIrVlYXhL+LUwQ3/hXwDWw=="))
 
 (define npm-colorette-1.3.0
-  (npm-source "colorette" "1.3.0"))
+  (npm-source "colorette" "1.3.0" "sha512-ecORCqbSFP7Wm8Y6lyqMJjexBQqXSF7SSeaTyGGphogUjBlFP9m9o08wy86HL2uB7fMTxtOUzLMk7ogKcxMg1w=="))
 
 (define npm-core-js-compat-3.17.2
-  (npm-source "core-js-compat" "3.17.2"))
+  (npm-source "core-js-compat" "3.17.2" "sha512-lHnt7A1Oqplebl5i0MrQyFv/yyEzr9p29OjlkcsFRDDgHwwQyVckfRGJ790qzXhkwM8ba4SFHHa2sO+T5f1zGg=="))
 
 (define npm-debug-4.1.1
-  (npm-source "debug" "4.1.1"))
+  (npm-source "debug" "4.1.1" "sha512-pYAIzeRo8J6KPEaJ0VWOh5Pzkbw/RetuzehGM7QRRX5he4fPHx2rdKMB256ehJCkX+XRQm16eZLqLNS8RSZXZw=="))
 
 (define npm-electron-to-chromium-1.3.830
-  (npm-source "electron-to-chromium" "1.3.830"))
+  (npm-source "electron-to-chromium" "1.3.830" "sha512-gBN7wNAxV5vl1430dG+XRcQhD4pIeYeak6p6rjdCtlz5wWNwDad8jwvphe5oi1chL5MV6RNRikfffBBiFuj+rQ=="))
 
 (define npm-has-symbols-1.0.2
-  (npm-source "has-symbols" "1.0.2"))
+  (npm-source "has-symbols" "1.0.2" "sha512-chXa79rL/UC2KlX17jo3vRGz0azaWEx5tGqZg5pO3NUyEJVB17dMruQlzCCOfUvElghKcm5194+BCRvi2Rv/Gw=="))
 
 (define npm-json5-2.2.0
-  (npm-source "json5" "2.2.0"))
+  (npm-source "json5" "2.2.0" "sha512-f+8cldu7X/y7RAJurMEJmdoKXGB/X550w2Nr3tTbezL6RwEE/iMcm+tZnXeoZtKuOq6ft8+CqzEkrIgx1fPoQA=="))
 
 (define npm-levenary-1.1.1
-  (npm-source "levenary" "1.1.1"))
+  (npm-source "levenary" "1.1.1" "sha512-mkAdOIt79FD6irqjYSs4rdbnlT5vRonMEvBVPVb3XmevfS8kgRXwfes0dhPdEtzTWD/1eNE/Bm/G1iRt6DcnQQ=="))
 
 (define npm-minimist-1.2.5
-  (npm-source "minimist" "1.2.5"))
+  (npm-source "minimist" "1.2.5" "sha512-FM9nNUYrRBAELZQT3xeZQ7fmMOBg6nWNmJKTcgsJeaLstP/UODVpGsr5OhXhhXg6f+qtJ8uiZ+PUxkDWcgIXLw=="))
 
 (define npm-node-releases-1.1.75
-  (npm-source "node-releases" "1.1.75"))
+  (npm-source "node-releases" "1.1.75" "sha512-Qe5OUajvqrqDSy6wrWFmMwfJ0jVgwiw4T3KqmbTcZ62qW0gQkheXYhcFM1+lOVcGUoRxcEcfyvFMAnDgaF1VWw=="))
 
 (define npm-regenerator-transform-0.14.5
-  (npm-source "regenerator-transform" "0.14.5"))
+  (npm-source "regenerator-transform" "0.14.5" "sha512-eOf6vka5IO151Jfsw2NO9WpGX58W6wWmefK3I1zEGr0lOD0u8rwPaNqQL1aRxUaxLeKO3ArNh3VYg1KbaD+FFw=="))
 
 (define npm-regexpu-core-4.7.1
-  (npm-source "regexpu-core" "4.7.1"))
+  (npm-source "regexpu-core" "4.7.1" "sha512-ywH2VUraA44DZQuRKzARmw6S66mr48pQVva4LBeRhcOltJ6hExvWly5ZjFLYo67xbIxb6W1q4bAGtgfEl20zfQ=="))
 
 (define npm-0no-co+graphql.web-1.2.0
   (npm-source npm-@0no-co/graphql.web@1.2.0))
@@ -5374,7 +5373,7 @@
    "sha512-gaqbzQPqOoamawKg0LGVd7SzLgXS+JH61oWprSLH+P+abTczqJbhTR8CmJ2u9/bUYNmHTGJx/UEmn6doAvvuig=="))
 
 (define npm-blobatar-2.0.0
-  (npm-source "blobatar" "2.0.0"))
+  (npm-source npm-blobatar@2.0.0))
 
 (define npm-bluebird-3.7.2
   (npm-source npm-bluebird@3.7.2))
@@ -19683,7 +19682,7 @@
    "sha512-i/+ZKXMDf6aqYtBhuOcej71YSlbjT3wCO/4H1j8rPvxDJEifdwgg5MaFyu6iYAT8GBZJg2z0dkgK4YMzvURALQ=="))
 
 (define npm-motion-12.42.2
-  (npm-source "motion" "12.42.2"))
+  (npm-source npm-motion@12.42.2))
 
 (define npm-motion-dom-12.35.2
   (npm-source npm-motion-dom@12.35.2))
@@ -26611,7 +26610,7 @@
    "sha512-ocDhYfPgFxaPvKdtouwIxNwGBWbCTTrzjY/wK941ng3XyfWd/wQOh/GnJRTMZpcjrKSnK7OgIVTbJZJRxM/QAA=="))
 
 (define npm-react-router-8.3.0
-  (npm-source "react-router" "8.3.0"))
+  (npm-source npm-react-router@8.3.0))
 
 (define npm-react-select-5.8.0
   (npm-source npm-react-select@5.8.0))
