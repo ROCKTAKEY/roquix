@@ -1,0 +1,257 @@
+diff --git a/apps/server/src/services/plugins/builtin-registry.ts b/apps/server/src/services/plugins/builtin-registry.ts
+index 7b8f53a..d70831d 100644
+--- a/apps/server/src/services/plugins/builtin-registry.ts
++++ b/apps/server/src/services/plugins/builtin-registry.ts
+@@ -125,11 +125,6 @@ export const BUILTIN_PLUGINS = [
+     pluginId: "provider-codex",
+     defaultEnabled: true,
+   },
+-  {
+-    name: "provider-claude-code",
+-    pluginId: "provider-claude-code",
+-    defaultEnabled: true,
+-  },
+   {
+     name: "provider-pi",
+     pluginId: "provider-pi",
+diff --git a/apps/web/src/marketplace/bundled-marketplace.ts b/apps/web/src/marketplace/bundled-marketplace.ts
+index 0a0baad..1b1162a 100644
+--- a/apps/web/src/marketplace/bundled-marketplace.ts
++++ b/apps/web/src/marketplace/bundled-marketplace.ts
+@@ -13,7 +13,6 @@ export const UNLISTED_BUNDLED_PLUGINS: ReadonlySet<string> = new Set([
+   "environment-project-checkout",
+   "plugin-api-tester",
+   "provider-acp",
+-  "provider-claude-code",
+   "provider-codex",
+   "provider-pi",
+ ]);
+diff --git a/packages/bundled-plugins/package.json b/packages/bundled-plugins/package.json
+index 2a6d820..06e3214 100644
+--- a/packages/bundled-plugins/package.json
++++ b/packages/bundled-plugins/package.json
+@@ -38,7 +38,6 @@
+     "bb-plugin-plugin-api-docs": "workspace:*",
+     "bb-plugin-plugin-api-tester": "workspace:*",
+     "bb-plugin-provider-acp": "workspace:*",
+-    "bb-plugin-provider-claude-code": "workspace:*",
+     "bb-plugin-provider-codex": "workspace:*",
+     "bb-plugin-provider-pi": "workspace:*",
+     "bb-plugin-provider-retry": "workspace:*",
+diff --git a/plugins/bb-official.json b/plugins/bb-official.json
+index 16c9382..a345873 100644
+--- a/plugins/bb-official.json
++++ b/plugins/bb-official.json
+@@ -58,10 +58,6 @@
+     "category": "agents-and-providers",
+     "screenshots": []
+   },
+-  "provider-claude-code": {
+-    "category": "agents-and-providers",
+-    "screenshots": []
+-  },
+   "provider-pi": {
+     "category": "agents-and-providers",
+     "screenshots": []
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index f22b9bd..7ad7e66 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -1861,9 +1861,6 @@ importers:
+       bb-plugin-provider-acp:
+         specifier: workspace:*
+         version: link:../../plugins/provider-acp
+-      bb-plugin-provider-claude-code:
+-        specifier: workspace:*
+-        version: link:../../plugins/provider-claude-code
+       bb-plugin-provider-codex:
+         specifier: workspace:*
+         version: link:../../plugins/provider-codex
+@@ -5524,52 +5521,6 @@ importers:
+         specifier: ^4.1.12
+         version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@22.20.5)(@vitest/coverage-v8@4.1.12)(jsdom@29.1.1(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@22.20.5)(@typescript/typescript6@6.0.2))(vite@8.3.6(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
+ 
+-  plugins/provider-claude-code:
+-    dependencies:
+-      '@anthropic-ai/claude-agent-sdk':
+-        specifier: ^0.3.318
+-        version: 0.3.318(@anthropic-ai/sdk@0.93.0(zod@4.6.7))(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(zod@4.6.7)
+-      '@get-bb/plugin-sdk':
+-        specifier: workspace:*
+-        version: link:../../packages/plugin-sdk
+-      '@modelcontextprotocol/sdk':
+-        specifier: ^1.32.2
+-        version: 1.32.2(zod@4.6.7)
+-      zod:
+-        specifier: 4.6.7
+-        version: 4.6.7
+-    devDependencies:
+-      '@anthropic-ai/sdk':
+-        specifier: ^0.93.0
+-        version: 0.93.0(zod@4.6.7)
+-      '@bb/plugin-build':
+-        specifier: workspace:*
+-        version: link:../../packages/plugin-build
+-      '@types/better-sqlite3':
+-        specifier: ^7.6.13
+-        version: 7.6.13
+-      '@types/node':
+-        specifier: ^22.20.5
+-        version: 22.20.5
+-      better-sqlite3:
+-        specifier: 12.11.1
+-        version: 12.11.1
+-      cron-parser:
+-        specifier: ^5.10.3
+-        version: 5.10.3
+-      hono:
+-        specifier: 4.13.16
+-        version: 4.13.16
+-      tsrs:
+-        specifier: 0.18.0-ts7.1.0-dev.20260929
+-        version: 0.18.0-ts7.1.0-dev.20260929
+-      typescript:
+-        specifier: npm:@typescript/typescript6@^6.0.2
+-        version: '@typescript/typescript6@6.0.2'
+-      vitest:
+-        specifier: ^4.1.12
+-        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@22.20.5)(@vitest/coverage-v8@4.1.12)(jsdom@29.1.1(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@22.20.5)(@typescript/typescript6@6.0.2))(vite@8.3.6(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
+-
+   plugins/provider-codex:
+     dependencies:
+       '@bb/shared-ui':
+@@ -6632,54 +6583,6 @@ packages:
+   '@antfu/install-pkg@2.1.0':
+     resolution: {integrity: sha512-sdg9NxU3zR4Mnawfbc/x6GB5Wf17WYud5qOuEuxXjaKpYpMkISSJEjItGebXJ2bQ4DIcly4NYH23mtkGJjvKUw==}
+ 
+-  '@anthropic-ai/claude-agent-sdk-darwin-arm64@0.3.318':
+-    resolution: {integrity: sha512-AWoXeDXzAMD3RaA21lWuHvCrKd8xmbTTmKjovninn4j07jheoVSMzFbCFjpp4kk5TdhT36JtWPkAxvjNMbcO8w==}
+-    cpu: [arm64]
+-    os: [darwin]
+-
+-  '@anthropic-ai/claude-agent-sdk-darwin-x64@0.3.318':
+-    resolution: {integrity: sha512-6CkZ5PCdebSY/LePp16sf/HYRtM6zVuxtn8qYICFS5KUZFsjccJJ9swVsOdHXNHi4SWZcSmIFTwoUbfFCzisRw==}
+-    cpu: [x64]
+-    os: [darwin]
+-
+-  '@anthropic-ai/claude-agent-sdk-linux-arm64-musl@0.3.318':
+-    resolution: {integrity: sha512-l4LSYFOrvlYCrUImGfxMTQ0wg+T3s9CBhrBvPF/0oJGKZg+QnxHHU8jUVm9e9/xYmDRTtqFIrr4id/5AfH4XGw==}
+-    cpu: [arm64]
+-    os: [linux]
+-
+-  '@anthropic-ai/claude-agent-sdk-linux-arm64@0.3.318':
+-    resolution: {integrity: sha512-mBm4su17aMitLBBCQj3bHdejyUDY6z/ormGih+HG24N689RSbdKECjGjkT87tDBIR/4jyoqmuSeHqM1DI8TJlg==}
+-    cpu: [arm64]
+-    os: [linux]
+-
+-  '@anthropic-ai/claude-agent-sdk-linux-x64-musl@0.3.318':
+-    resolution: {integrity: sha512-SAF3lj/2OzTU84p+OOA13QEKA9+5fYAw0M9E7AJjdnRmVFGqQfbV7Do1i1f9Sj0mIubB3rLTRphGRw8O4HZjgA==}
+-    cpu: [x64]
+-    os: [linux]
+-
+-  '@anthropic-ai/claude-agent-sdk-linux-x64@0.3.318':
+-    resolution: {integrity: sha512-+mE+ueBD3oRFdaG16rd0h+LMjdeivGxL0pr/+FZK7JeLWVu+yPSw/f/X02b9oK36/DWykiFTu2G6HnJ9/+YO6w==}
+-    cpu: [x64]
+-    os: [linux]
+-
+-  '@anthropic-ai/claude-agent-sdk-win32-arm64@0.3.318':
+-    resolution: {integrity: sha512-19iVSZ4379QbZU1XnGUtfFvhKS1WzS8H1sbU/DbrzqbJ5Kq1eB1drj+obB1fCxTh6m26tRPj0zMJmdeu/jk3Gw==}
+-    cpu: [arm64]
+-    os: [win32]
+-
+-  '@anthropic-ai/claude-agent-sdk-win32-x64@0.3.318':
+-    resolution: {integrity: sha512-ZdKVWpyVNVt0cXrOf8sUBaxcxLEAP+oGMdQDLBWr/BqOxTWLy7TBWOj1kzw+wVg/9WIkjkgQWeJzGXPWulR1sA==}
+-    cpu: [x64]
+-    os: [win32]
+-
+-  '@anthropic-ai/claude-agent-sdk@0.3.318':
+-    resolution: {integrity: sha512-z5WHCUeW52SKQ3rnvI3zt8X5h2QQ5o3Cgg5xarO5Rimfe67f3pOJt2aOh00S8t/nRzqfs+8nCb9o1EoXe+yccA==}
+-    engines: {node: '>=18.14.0'}
+-    peerDependencies:
+-      '@anthropic-ai/sdk': '>=0.93.0'
+-      '@modelcontextprotocol/sdk': ^1.29.0
+-      zod: 4.6.7
+-
+   '@anthropic-ai/sdk@0.91.1':
+     resolution: {integrity: sha512-LAmu761tSN9r66ixvmciswUj/ZC+1Q4iAfpedTfSVLeswRwnY3n2Nb6Tsk+cLPP28aLOPWeMgIuTuCcMC6W/iw==}
+     hasBin: true
+@@ -18374,45 +18277,6 @@ snapshots:
+       package-manager-detector: 1.9.0
+       tinyexec: 1.3.1
+ 
+-  '@anthropic-ai/claude-agent-sdk-darwin-arm64@0.3.318':
+-    optional: true
+-
+-  '@anthropic-ai/claude-agent-sdk-darwin-x64@0.3.318':
+-    optional: true
+-
+-  '@anthropic-ai/claude-agent-sdk-linux-arm64-musl@0.3.318':
+-    optional: true
+-
+-  '@anthropic-ai/claude-agent-sdk-linux-arm64@0.3.318':
+-    optional: true
+-
+-  '@anthropic-ai/claude-agent-sdk-linux-x64-musl@0.3.318':
+-    optional: true
+-
+-  '@anthropic-ai/claude-agent-sdk-linux-x64@0.3.318':
+-    optional: true
+-
+-  '@anthropic-ai/claude-agent-sdk-win32-arm64@0.3.318':
+-    optional: true
+-
+-  '@anthropic-ai/claude-agent-sdk-win32-x64@0.3.318':
+-    optional: true
+-
+-  '@anthropic-ai/claude-agent-sdk@0.3.318(@anthropic-ai/sdk@0.93.0(zod@4.6.7))(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(zod@4.6.7)':
+-    dependencies:
+-      '@anthropic-ai/sdk': 0.93.0(zod@4.6.7)
+-      '@modelcontextprotocol/sdk': 1.32.2(zod@4.6.7)
+-      zod: 4.6.7
+-    optionalDependencies:
+-      '@anthropic-ai/claude-agent-sdk-darwin-arm64': 0.3.318
+-      '@anthropic-ai/claude-agent-sdk-darwin-x64': 0.3.318
+-      '@anthropic-ai/claude-agent-sdk-linux-arm64': 0.3.318
+-      '@anthropic-ai/claude-agent-sdk-linux-arm64-musl': 0.3.318
+-      '@anthropic-ai/claude-agent-sdk-linux-x64': 0.3.318
+-      '@anthropic-ai/claude-agent-sdk-linux-x64-musl': 0.3.318
+-      '@anthropic-ai/claude-agent-sdk-win32-arm64': 0.3.318
+-      '@anthropic-ai/claude-agent-sdk-win32-x64': 0.3.318
+-
+   '@anthropic-ai/sdk@0.91.1(zod@4.6.7)':
+     dependencies:
+       json-schema-to-ts: 3.1.1
+diff --git a/pnpm-workspace.yaml b/pnpm-workspace.yaml
+index 8f11280..805a6fc 100644
+--- a/pnpm-workspace.yaml
++++ b/pnpm-workspace.yaml
+@@ -3,6 +3,7 @@ packages:
+   - "apps/*"
+   - "tests/*"
+   - "plugins/*"
++  - "!plugins/provider-claude-code"
+   - "!**/.bundled-stage-*"
+   # Bundled and example plugins are workspace members so their declared
+   # dependencies are installed into each plugin's own node_modules — plugins
+diff --git a/turbo.json b/turbo.json
+index a091ab3..c56c201 100644
+--- a/turbo.json
++++ b/turbo.json
+@@ -1604,17 +1604,6 @@
+         "$TURBO_ROOT$/packages/plugin-registry/flavors/**"
+       ]
+     },
+-    "bb-plugin-provider-claude-code#typecheck": {
+-      "dependsOn": ["@get-bb/plugin-sdk#build:types", "topo"]
+-    },
+-    "bb-plugin-provider-claude-code#test": {
+-      "env": ["VITEST_MAX_WORKERS"],
+-      "dependsOn": [
+-        "//#ensure-native-modules",
+-        "@get-bb/plugin-sdk#build",
+-        "topo"
+-      ]
+-    },
+     "bb-plugin-provider-codex#typecheck": {
+       "dependsOn": ["@get-bb/plugin-sdk#build:types", "topo"]
+     },

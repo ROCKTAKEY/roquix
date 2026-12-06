@@ -13,6 +13,9 @@
 (define npm-0no-co+graphql.web-1.2.0
   (npm-source npm-@0no-co/graphql.web@1.2.0))
 
+(define npm-0no-co+graphql.web-1.3.4
+  (npm-source npm-@0no-co/graphql.web@1.3.4))
+
 (define npm-2g-1.0.1
   (npm-source npm-2g@1.0.1))
 
@@ -49,6 +52,9 @@
 
 (define npm-abort-controller-3.0.0
   (npm-source npm-abort-controller@3.0.0))
+
+(define npm-abort-controller-x-0.5.0
+  (npm-source npm-abort-controller-x@0.5.0))
 
 (define npm-abortcontroller-polyfill-1.7.5
   (npm-source "abortcontroller-polyfill" "1.7.5"
@@ -253,6 +259,9 @@
 
 (define npm-agentclientprotocol+sdk-1.4.0
   (npm-source npm-@agentclientprotocol/sdk@1.4.0))
+
+(define npm-agentclientprotocol+sdk-1.9.0
+  (npm-source npm-@agentclientprotocol/sdk@1.9.0))
 
 (define npm-agentclientprotocol+sdk-2.0.2
   (npm-source "@agentclientprotocol/sdk" "2.0.2" "sha512-jLywRB42hZMRMc4aUgt0uRjkY9FQnMdybv4XgLl+ddi75QuJn8Vbl0+CHcVHJDC0+WDfi1KQXRWtHaR5vp6gHw=="))
@@ -461,6 +470,9 @@
 (define npm-alloc+quick-lru-5.2.0
   (npm-source npm-@alloc/quick-lru@5.2.0))
 
+(define npm-alloc+quick-lru-5.3.0
+  (npm-source npm-@alloc/quick-lru@5.3.0))
+
 (define npm-am-i-vibing-0.4.0
   (npm-source npm-am-i-vibing@0.4.0))
 
@@ -480,6 +492,9 @@
 
 (define npm-anser-1.4.10
   (npm-source npm-anser@1.4.10))
+
+(define npm-ansi-align-3.0.1
+  (npm-source npm-ansi-align@3.0.1))
 
 (define npm-ansi-colors-1.1.0
   (npm-source npm-ansi-colors@1.1.0))
@@ -537,6 +552,9 @@
 (define npm-ansi-regex-6.4.0
   (npm-source npm-ansi-regex@6.4.0))
 
+(define npm-ansi-regex-6.5.0
+  (npm-source npm-ansi-regex@6.5.0))
+
 (define npm-ansi-styles-2.2.1
   (npm-source npm-ansi-styles@2.2.1))
 
@@ -562,11 +580,17 @@
 (define npm-ansi-styles-7.0.0
   (npm-source npm-ansi-styles@7.0.0))
 
+(define npm-ansi-to-html-0.7.2
+  (npm-source npm-ansi-to-html@0.7.2))
+
 (define npm-ansi-wrap-0.1.0
   (npm-source npm-ansi-wrap@0.1.0))
 
 (define npm-ansicolors-0.3.2
   (npm-source npm-ansicolors@0.3.2))
+
+(define npm-ansis-3.17.0
+  (npm-source npm-ansis@3.17.0))
 
 (define npm-ansis-4.2.0
   (npm-source npm-ansis@4.2.0))
@@ -574,8 +598,14 @@
 (define npm-ansis-4.3.1
   (npm-source npm-ansis@4.3.1))
 
+(define npm-ansis-4.5.0
+  (npm-source npm-ansis@4.5.0))
+
 (define npm-antfu+install-pkg-1.1.0
   (npm-source npm-@antfu/install-pkg@1.1.0))
+
+(define npm-antfu+install-pkg-2.1.0
+  (npm-source npm-@antfu/install-pkg@2.1.0))
 
 (define npm-anthropic-ai+sandbox-runtime-0.0.81
   (npm-source "@anthropic-ai/sandbox-runtime" "0.0.81" "sha512-bjHDu87gjIR7+Oxy9jPiK3v8CvSELCzfpXa3fjqfSKdvlZET2iF51xcXILWPayTpowB3xtZeQVf2JR916nVW/w=="))
@@ -819,6 +849,9 @@
   (npm-source "array-sort" "1.0.0"
    "sha512-ihLeJkonmdiAsD7vpgN3CRcx2J2S0TiYW+IS/5zHBI7mKUq3ySvBdzzBfD236ubDBQFiiyG3SWCPc+msQ9KoYg=="))
 
+(define npm-array-timsort-1.0.3
+  (npm-source npm-array-timsort@1.0.3))
+
 (define npm-array-union-2.1.0
   (npm-source npm-array-union@2.1.0))
 
@@ -1029,8 +1062,14 @@
 (define npm-ast-types-flow-0.0.8
   (npm-source npm-ast-types-flow@0.0.8))
 
+(define npm-ast-v8-to-istanbul-1.0.7
+  (npm-source npm-ast-v8-to-istanbul@1.0.7))
+
 (define npm-astral-regex-2.0.0
   (npm-source npm-astral-regex@2.0.0))
+
+(define npm-astring-1.9.0
+  (npm-source npm-astring@1.9.0))
 
 (define npm-astro-7.3.5
   (npm-source npm-astro@7.3.5))
@@ -1364,6 +1403,9 @@
   (npm-source "@aws-crypto/sha256-browser" "2.0.0"
    "sha512-rYXOQ8BFOaqMEHJrLHul/25ckWH6GTJtdLSajhlqGMx0PmSueAuvboCuZCTqEKlxR8CQOwRarxYMZZSYlhRA1A=="))
 
+(define npm-aws-crypto+sha256-browser-5.2.0
+  (npm-source npm-@aws-crypto/sha256-browser@5.2.0))
+
 (define npm-aws-crypto+sha256-js-1.2.2
   (npm-source "@aws-crypto/sha256-js" "1.2.2"
    "sha512-Nr1QJIbW/afYYGzYvrF70LtaHrIRtd4TNAglX8BvlfxJLZ45SAmueIKYl5tWoNBPzp65ymXGFK0Bb1vZUpuc9g=="))
@@ -1376,6 +1418,9 @@
   (npm-source "@aws-crypto/sha256-js" "2.0.2"
    "sha512-iXLdKH19qPmIC73fVCrHWCSYjN/sxaAvZ3jNNyw6FclmHyjLKg0f69WlC9KTnyElxCR5MO9SKaG00VwlJwyAkQ=="))
 
+(define npm-aws-crypto+sha256-js-5.2.0
+  (npm-source npm-@aws-crypto/sha256-js@5.2.0))
+
 (define npm-aws-crypto+supports-web-crypto-1.0.0
   (npm-source "@aws-crypto/supports-web-crypto" "1.0.0"
    "sha512-IHLfv+WmVH89EW4n6a5eE8/hUlz6qkWGMn/v4r5ZgzcXdTC5nolii2z3k46y01hWRiC2PPhOdeSLzMUCUMco7g=="))
@@ -1384,6 +1429,9 @@
   (npm-source "@aws-crypto/supports-web-crypto" "2.0.2"
    "sha512-6mbSsLHwZ99CTOOswvCRP3C+VCWnzBf+1SnbWxzzJ9lR0mA0JnY2JEAhp8rqmTE0GPFy88rrM27ffgp62oErMQ=="))
 
+(define npm-aws-crypto+supports-web-crypto-5.2.0
+  (npm-source npm-@aws-crypto/supports-web-crypto@5.2.0))
+
 (define npm-aws-crypto+util-1.2.2
   (npm-source "@aws-crypto/util" "1.2.2"
    "sha512-H8PjG5WJ4wz0UXAFXeJjWCW1vkvIJ3qUUD+rGRwJ2/hj+xT58Qle2MTql/2MGzkU+1JLAFuR6aJpLAjHwhmwwg=="))
@@ -1391,6 +1439,9 @@
 (define npm-aws-crypto+util-2.0.2
   (npm-source "@aws-crypto/util" "2.0.2"
    "sha512-Lgu5v/0e/BcrZ5m/IWqzPUf3UYFTy/PpeED+uc9SWUR1iZQL8XXbGQg10UfllwwBryO3hFF5dizK+78aoXC1eA=="))
+
+(define npm-aws-crypto+util-5.2.0
+  (npm-source npm-@aws-crypto/util@5.2.0))
 
 (define npm-aws-sdk+abort-controller-3.186.0
   (npm-source "@aws-sdk/abort-controller" "3.186.0"
@@ -1407,6 +1458,9 @@
 (define npm-aws-sdk+chunked-blob-reader-native-3.6.1
   (npm-source "@aws-sdk/chunked-blob-reader-native" "3.6.1"
    "sha512-vP6bc2v9h442Srmo7t2QcIbPjk5IqLSf4jGnKDAes8z+7eyjCtKugRP3lOM1fJCfGlPIsJGYnexxYdEGw008vA=="))
+
+(define npm-aws-sdk+client-bedrock-runtime-3.1048.0
+  (npm-source npm-@aws-sdk/client-bedrock-runtime@3.1048.0))
 
 (define npm-aws-sdk+client-bedrock-runtime-3.1127.0
   (npm-source npm-@aws-sdk/client-bedrock-runtime@3.1127.0))
@@ -1497,6 +1551,9 @@
 (define npm-aws-sdk+core-3.978.1
   (npm-source "@aws-sdk/core" "3.978.1" "sha512-LbY9aGsEiznDWmUc30Nwv3aIX/+dbwTx8KfS0yOC3NPYMO+O91e6jkT1azf34FwjOndq8/Q+RcVVZz5xnerwdg=="))
 
+(define npm-aws-sdk+core-3.980.0
+  (npm-source npm-@aws-sdk/core@3.980.0))
+
 (define npm-aws-sdk+credential-provider-cognito-identity-3.6.1
   (npm-source "@aws-sdk/credential-provider-cognito-identity" "3.6.1"
    "sha512-uJ9q+yq+Dhdo32gcv0p/AT7sKSAUH0y4ts9XRK/vx0dW9Q3XJy99mOJlq/6fkh4LfWeavJJlaCo9lSHNMWXx4w=="))
@@ -1515,11 +1572,17 @@
 (define npm-aws-sdk+credential-provider-env-3.972.72
   (npm-source "@aws-sdk/credential-provider-env" "3.972.72" "sha512-xTKO/FWJPozTIXbozVnVGoNBhaGba8TBcx+KyUjRVeOlXE+dUc7GTR1cLvu0uTdIdmemzaFbqqCshXeZA1fZew=="))
 
+(define npm-aws-sdk+credential-provider-env-3.972.81
+  (npm-source npm-@aws-sdk/credential-provider-env@3.972.81))
+
 (define npm-aws-sdk+credential-provider-http-3.972.72
   (npm-source npm-@aws-sdk/credential-provider-http@3.972.72))
 
 (define npm-aws-sdk+credential-provider-http-3.972.74
   (npm-source "@aws-sdk/credential-provider-http" "3.972.74" "sha512-u91E/hT8f4d1xy0Jl7VG4nVKJ3lxbrZkoBTeSVoJdWBiSEUMwMS/9+e0H/aJVQV//Lt5wuzP+E69v4aRSsNTmw=="))
+
+(define npm-aws-sdk+credential-provider-http-3.972.83
+  (npm-source npm-@aws-sdk/credential-provider-http@3.972.83))
 
 (define npm-aws-sdk+credential-provider-imds-3.186.0
   (npm-source "@aws-sdk/credential-provider-imds" "3.186.0"
@@ -1543,11 +1606,17 @@
 (define npm-aws-sdk+credential-provider-ini-3.973.17
   (npm-source "@aws-sdk/credential-provider-ini" "3.973.17" "sha512-ged4KXdBkvIC81bLvNHHuQKdKak/VXhQTR1NWYTTqW0474nlmsxy9O/vlgTIohDDWH3xpBdtVMZRyjb+DnocDA=="))
 
+(define npm-aws-sdk+credential-provider-ini-3.973.26
+  (npm-source npm-@aws-sdk/credential-provider-ini@3.973.26))
+
 (define npm-aws-sdk+credential-provider-login-3.972.77
   (npm-source npm-@aws-sdk/credential-provider-login@3.972.77))
 
 (define npm-aws-sdk+credential-provider-login-3.972.79
   (npm-source "@aws-sdk/credential-provider-login" "3.972.79" "sha512-L+Z85anONJd8MaiuraO4wRxATCdEejBZ3K3eymzWI5JPXa9sOS9CkIm72PBKqXKX+Z9p9NGMX5AIMXm0LEflgw=="))
+
+(define npm-aws-sdk+credential-provider-login-3.972.88
+  (npm-source npm-@aws-sdk/credential-provider-login@3.972.88))
 
 (define npm-aws-sdk+credential-provider-node-3.186.0
   (npm-source "@aws-sdk/credential-provider-node" "3.186.0"
@@ -1563,6 +1632,9 @@
 (define npm-aws-sdk+credential-provider-node-3.972.84
   (npm-source "@aws-sdk/credential-provider-node" "3.972.84" "sha512-oHt854odINVwzwsh+c5x69j0ajm4DbqqqVJ+O1ECsCIZeMDAbzFpXItaqP7UZstJj/ATdTk/KFSH0LaNAgV+kA=="))
 
+(define npm-aws-sdk+credential-provider-node-3.972.93
+  (npm-source npm-@aws-sdk/credential-provider-node@3.972.93))
+
 (define npm-aws-sdk+credential-provider-process-3.186.0
   (npm-source "@aws-sdk/credential-provider-process" "3.186.0"
    "sha512-ATRU6gbXvWC1TLnjOEZugC/PBXHBoZgBADid4fDcEQY1vF5e5Ux1kmqkJxyHtV5Wl8sE2uJfwWn+FlpUHRX67g=="))
@@ -1577,6 +1649,9 @@
 (define npm-aws-sdk+credential-provider-process-3.972.72
   (npm-source "@aws-sdk/credential-provider-process" "3.972.72" "sha512-rLIp2xbMjX/k9/od7APpqq1ZgXXnV0pOL1Th3ZsL8Wu0TRtBsDTVS8iPqcfRFcHakFxPvR04OSTv2ka2qOb/2A=="))
 
+(define npm-aws-sdk+credential-provider-process-3.972.81
+  (npm-source npm-@aws-sdk/credential-provider-process@3.972.81))
+
 (define npm-aws-sdk+credential-provider-sso-3.186.0
   (npm-source "@aws-sdk/credential-provider-sso" "3.186.0"
    "sha512-mJ+IZljgXPx99HCmuLgBVDPLepHrwqnEEC/0wigrLCx6uz3SrAWmGZsNbxSEtb2CFSAaczlTHcU/kIl7XZIyeQ=="))
@@ -1587,6 +1662,9 @@
 (define npm-aws-sdk+credential-provider-sso-3.973.16
   (npm-source "@aws-sdk/credential-provider-sso" "3.973.16" "sha512-IGihaJfFZYacJJr/odqILCoK7W/mvrZ7cuK7ECn3sAu4vLC6u0V8bS7mCGbdugJ8Aum2tnvqmx0F2MRFp2rn9g=="))
 
+(define npm-aws-sdk+credential-provider-sso-3.973.25
+  (npm-source npm-@aws-sdk/credential-provider-sso@3.973.25))
+
 (define npm-aws-sdk+credential-provider-web-identity-3.186.0
   (npm-source "@aws-sdk/credential-provider-web-identity" "3.186.0"
    "sha512-KqzI5eBV72FE+8SuOQAu+r53RXGVHg4AuDJmdXyo7Gc4wS/B9FNElA8jVUjjYgVnf0FSiri+l41VzQ44dCopSA=="))
@@ -1596,6 +1674,9 @@
 
 (define npm-aws-sdk+credential-provider-web-identity-3.972.78
   (npm-source "@aws-sdk/credential-provider-web-identity" "3.972.78" "sha512-/y9WvNtlcPBGLR0qc1a+9J/xtYZfVczvLUOuXaVWylzttH7ewsxwHtjmiJSolNrVSDorIxHGHMU61CbonRkmwA=="))
+
+(define npm-aws-sdk+credential-provider-web-identity-3.972.87
+  (npm-source npm-@aws-sdk/credential-provider-web-identity@3.972.87))
 
 (define npm-aws-sdk+eventstream-codec-3.186.0
   (npm-source "@aws-sdk/eventstream-codec" "3.186.0"
@@ -1610,6 +1691,9 @@
 
 (define npm-aws-sdk+eventstream-handler-node-3.972.35
   (npm-source "@aws-sdk/eventstream-handler-node" "3.972.35" "sha512-a8xilRoRaalvSPZdfrs0VY3/BPc0uYhXW56Z/k6nmZ5Vk430LHeowf9APIPq8utM3tMJSNGSSuJMlB9YrPsN+A=="))
+
+(define npm-aws-sdk+eventstream-handler-node-3.972.40
+  (npm-source npm-@aws-sdk/eventstream-handler-node@3.972.40))
 
 (define npm-aws-sdk+eventstream-marshaller-3.6.1
   (npm-source "@aws-sdk/eventstream-marshaller" "3.6.1"
@@ -1717,6 +1801,9 @@
 (define npm-aws-sdk+middleware-eventstream-3.972.30
   (npm-source "@aws-sdk/middleware-eventstream" "3.972.30" "sha512-B6gvZlcnRBNWraKgyEjKsbhv+VjtbyHmpU7hmtTHzXpDSxHPpCJnYLpglEOOsF+SFne20DbZC5IVC1aNr2Pb4A=="))
 
+(define npm-aws-sdk+middleware-eventstream-3.972.36
+  (npm-source npm-@aws-sdk/middleware-eventstream@3.972.36))
+
 (define npm-aws-sdk+middleware-expect-continue-3.6.1
   (npm-source "@aws-sdk/middleware-expect-continue" "3.6.1"
    "sha512-vvMOqVYU3uvdJzg/X6NHewZUEBZhSqND1IEcdahLb6RmvDhsS39iS97VZmEFsjj/UFGoePtYjrrdEgRG9Rm1kQ=="))
@@ -1807,11 +1894,17 @@
 (define npm-aws-sdk+middleware-websocket-3.972.54
   (npm-source "@aws-sdk/middleware-websocket" "3.972.54" "sha512-bhESdru8u8KosziH8jcVta/NM/dNreeRz2+2aU86si5bfBYOiJ6IiqD+9U4URUcU5WJO3Yw+jO3GLDIHlscXMQ=="))
 
+(define npm-aws-sdk+middleware-websocket-3.972.63
+  (npm-source npm-@aws-sdk/middleware-websocket@3.972.63))
+
 (define npm-aws-sdk+nested-clients-3.997.44
   (npm-source npm-@aws-sdk/nested-clients@3.997.44))
 
 (define npm-aws-sdk+nested-clients-3.997.46
   (npm-source "@aws-sdk/nested-clients" "3.997.46" "sha512-oRxtBcka/JGHGs9l9p9IVajGoTP8vTPmoAzdHGy4Qcy9P5vPnDf6nhIeM/COQNY9k/OahImTRaLkHftoXvfcmQ=="))
+
+(define npm-aws-sdk+nested-clients-3.998.0
+  (npm-source npm-@aws-sdk/nested-clients@3.998.0))
 
 (define npm-aws-sdk+node-config-provider-3.186.0
   (npm-source "@aws-sdk/node-config-provider" "3.186.0"
@@ -1895,6 +1988,9 @@
 (define npm-aws-sdk+signature-v4-multi-region-3.996.47
   (npm-source "@aws-sdk/signature-v4-multi-region" "3.996.47" "sha512-Zk08macMvQTHzQJCLJVkOlviVoqwYMrpXv4lmLN7b7sAbiMoOK7Go0NYdR5UeF+MW8LIbRmwrNy9u/5VvX1U5g=="))
 
+(define npm-aws-sdk+signature-v4-multi-region-3.996.51
+  (npm-source npm-@aws-sdk/signature-v4-multi-region@3.996.51))
+
 (define npm-aws-sdk+smithy-client-3.186.0
   (npm-source "@aws-sdk/smithy-client" "3.186.0"
    "sha512-rdAxSFGSnrSprVJ6i1BXi65r4X14cuya6fYe8dSdgmFSa+U2ZevT97lb3tSINCUxBGeMXhENIzbVGkRZuMh+DQ=="))
@@ -1902,6 +1998,9 @@
 (define npm-aws-sdk+smithy-client-3.6.1
   (npm-source "@aws-sdk/smithy-client" "3.6.1"
    "sha512-AVpRK4/iUxNeDdAm8UqP0ZgtgJMQeWcagTylijwelhWXyXzHUReY1sgILsWcdWnoy6gq845W7K2VBhBleni8+w=="))
+
+(define npm-aws-sdk+token-providers-3.1048.0
+  (npm-source npm-@aws-sdk/token-providers@3.1048.0))
 
 (define npm-aws-sdk+token-providers-3.1116.0
   (npm-source npm-@aws-sdk/token-providers@3.1116.0))
@@ -1911,6 +2010,9 @@
 
 (define npm-aws-sdk+token-providers-3.1138.0
   (npm-source "@aws-sdk/token-providers" "3.1138.0" "sha512-GpyAr0DD63YOEmYFM6Df+gJuIgC92MMTiBK4FTKfxii5MJ9ge20epR7LyroulscYlG89J+ZB2ivFDPjvfQhzdw=="))
+
+(define npm-aws-sdk+token-providers-3.1162.0
+  (npm-source npm-@aws-sdk/token-providers@3.1162.0))
 
 (define npm-aws-sdk+types-3.186.0
   (npm-source "@aws-sdk/types" "3.186.0"
@@ -1929,6 +2031,9 @@
 
 (define npm-aws-sdk+types-3.974.6
   (npm-source "@aws-sdk/types" "3.974.6" "sha512-v/clNZzZnDxGyvpHMOGpJKVXFAExJzUNAAjaWGdcx8QAcXLGwTaOkw33p5SHAi0YAioK32xB3hWwOekRVfmfKg=="))
+
+(define npm-aws-sdk+types-3.975.0
+  (npm-source npm-@aws-sdk/types@3.975.0))
 
 (define npm-aws-sdk+url-parser-3.186.0
   (npm-source "@aws-sdk/url-parser" "3.186.0"
@@ -2018,6 +2123,9 @@
   (npm-source "@aws-sdk/util-locate-window" "3.208.0"
    "sha512-iua1A2+P7JJEDHVgvXrRJSvsnzG7stYSGQnBVphIUlemwl6nN5D+QrgbjECtrbxRz8asYFHSzhdhECqN+tFiBg=="))
 
+(define npm-aws-sdk+util-locate-window-3.965.10
+  (npm-source npm-@aws-sdk/util-locate-window@3.965.10))
+
 (define npm-aws-sdk+util-middleware-3.186.0
   (npm-source "@aws-sdk/util-middleware" "3.186.0"
    "sha512-fddwDgXtnHyL9mEZ4s1tBBsKnVQHqTUmFbZKUUKPrg9CxOh0Y/zZxEa5Olg/8dS/LzM1tvg0ATkcyd4/kEHIhg=="))
@@ -2080,6 +2188,9 @@
 (define npm-aws-sdk+xml-builder-3.972.41
   (npm-source "@aws-sdk/xml-builder" "3.972.41" "sha512-ctjVSyCMegrWfXlx6VqzSBFI6UqmQ5ZlnfMhdLIiWmhoH8UAQxSCP5N3OpG7X3k4LnS7ou74C4mt20+bfTW2aQ=="))
 
+(define npm-aws-sdk+xml-builder-3.972.42
+  (npm-source npm-@aws-sdk/xml-builder@3.972.42))
+
 (define npm-aws4-1.13.2
   (npm-source npm-aws4@1.13.2))
 
@@ -2093,6 +2204,9 @@
 (define npm-axe-core-4.10.3
   (npm-source "axe-core" "4.10.3"
    "sha512-Xm7bpRXnDSX2YE2YFfBk2FnF0ep6tmG7xPh8iHee8MIcrgq762Nkce856dYtJYLkuIoYZvGfTs/PbZhideTcEg=="))
+
+(define npm-axe-core-4.14.0
+  (npm-source npm-axe-core@4.14.0))
 
 (define npm-axe-core-4.6.3
   (npm-source "axe-core" "4.6.3"
@@ -2137,6 +2251,9 @@
 
 (define npm-b4a-1.8.1
   (npm-source npm-b4a@1.8.1))
+
+(define npm-b4a-1.9.0
+  (npm-source npm-b4a@1.9.0))
 
 (define npm-babel+cli-7.28.6
   (npm-source npm-@babel/cli@7.28.6))
@@ -2454,6 +2571,9 @@
 
 (define npm-babel+helper-create-class-features-plugin-7.28.6
   (npm-source npm-@babel/helper-create-class-features-plugin@7.28.6))
+
+(define npm-babel+helper-create-class-features-plugin-7.29.13
+  (npm-source npm-@babel/helper-create-class-features-plugin@7.29.13))
 
 (define npm-babel+helper-create-class-features-plugin-7.29.7
   (npm-source npm-@babel/helper-create-class-features-plugin@7.29.7))
@@ -2834,6 +2954,9 @@
 (define npm-babel+helper-skip-transparent-expression-wrappers-7.27.1
   (npm-source
    npm-@babel/helper-skip-transparent-expression-wrappers@7.27.1))
+
+(define npm-babel+helper-skip-transparent-expression-wrappers-7.29.13
+  (npm-source npm-@babel/helper-skip-transparent-expression-wrappers@7.29.13))
 
 (define npm-babel+helper-skip-transparent-expression-wrappers-7.29.7
   (npm-source
@@ -3639,6 +3762,9 @@
 (define npm-babel+plugin-transform-block-scoping-7.28.6
   (npm-source npm-@babel/plugin-transform-block-scoping@7.28.6))
 
+(define npm-babel+plugin-transform-block-scoping-7.29.13
+  (npm-source npm-@babel/plugin-transform-block-scoping@7.29.13))
+
 (define npm-babel+plugin-transform-block-scoping-7.29.7
   (npm-source npm-@babel/plugin-transform-block-scoping@7.29.7))
 
@@ -3690,6 +3816,9 @@
 (define npm-babel+plugin-transform-classes-7.28.6
   (npm-source npm-@babel/plugin-transform-classes@7.28.6))
 
+(define npm-babel+plugin-transform-classes-7.29.11
+  (npm-source npm-@babel/plugin-transform-classes@7.29.11))
+
 (define npm-babel+plugin-transform-classes-7.29.7
   (npm-source npm-@babel/plugin-transform-classes@7.29.7))
 
@@ -3735,6 +3864,9 @@
 
 (define npm-babel+plugin-transform-destructuring-7.28.5
   (npm-source npm-@babel/plugin-transform-destructuring@7.28.5))
+
+(define npm-babel+plugin-transform-destructuring-7.29.13
+  (npm-source npm-@babel/plugin-transform-destructuring@7.29.13))
 
 (define npm-babel+plugin-transform-destructuring-7.29.7
   (npm-source npm-@babel/plugin-transform-destructuring@7.29.7))
@@ -3877,6 +4009,9 @@
 
 (define npm-babel+plugin-transform-for-of-7.27.1
   (npm-source npm-@babel/plugin-transform-for-of@7.27.1))
+
+(define npm-babel+plugin-transform-for-of-7.29.13
+  (npm-source npm-@babel/plugin-transform-for-of@7.29.13))
 
 (define npm-babel+plugin-transform-for-of-7.29.7
   (npm-source npm-@babel/plugin-transform-for-of@7.29.7))
@@ -4737,6 +4872,9 @@
 (define npm-babel+runtime-7.29.10
   (npm-source npm-@babel/runtime@7.29.10))
 
+(define npm-babel+runtime-7.29.13
+  (npm-source npm-@babel/runtime@7.29.13))
+
 (define npm-babel+runtime-7.29.2
   (npm-source npm-@babel/runtime@7.29.2))
 
@@ -5040,6 +5178,9 @@
 (define npm-babel-plugin-react-compiler-1.0.0
   (npm-source npm-babel-plugin-react-compiler@1.0.0))
 
+(define npm-babel-plugin-react-compiler-19.1.0-rc.3
+  (npm-source npm-babel-plugin-react-compiler@19.1.0-rc.3))
+
 (define npm-babel-plugin-react-native-web-0.21.2
   (npm-source npm-babel-plugin-react-native-web@0.21.2))
 
@@ -5090,6 +5231,9 @@
 
 (define npm-babel-preset-expo-58.0.23
   (npm-source npm-babel-preset-expo@58.0.23))
+
+(define npm-babel-preset-expo-58.0.24
+  (npm-source npm-babel-preset-expo@58.0.24))
 
 (define npm-babel-preset-expo-58.0.26
   (npm-source npm-babel-preset-expo@58.0.26))
@@ -5173,6 +5317,9 @@
 (define npm-barcode-detector-3.2.3
   (npm-source "barcode-detector" "3.2.3" "sha512-PLinpWGiOQoQH4X+YObWZ6iXeffXKDM3d4vnOD86481SvukIfvkf7jEE/tud9oI4HTDxtDdlHaFilA5Kn7Xa7A=="))
 
+(define npm-bare-addon-resolve-1.11.1
+  (npm-source npm-bare-addon-resolve@1.11.1))
+
 (define npm-bare-events-2.2.2
   (npm-source "bare-events" "2.2.2"
    "sha512-h7z00dWdG0PYOQEvChhOSWvOfkIKsdZGkWr083FgN/HyoQuebSew/cgirYqh9SCuy/hRvxc5Vy6Fw8xAmYHLkQ=="))
@@ -5183,6 +5330,9 @@
 (define npm-bare-events-2.9.1
   (npm-source npm-bare-events@2.9.1))
 
+(define npm-bare-events-2.9.2
+  (npm-source npm-bare-events@2.9.2))
+
 (define npm-bare-fs-2.2.3
   (npm-source "bare-fs" "2.2.3"
    "sha512-amG72llr9pstfXOBOHve1WjiuKKAMnebcmMbPWDZ7BCevAoJLpugjuAPRsDINEyjT0a6tbaVx3DctkXIRbLuJw=="))
@@ -5191,6 +5341,9 @@
   (npm-source npm-bare-fs@4.7.3
               #:exclude (assq-ref %node-source-exclusions
                                   'npm-bare-fs-4.7.3)))
+
+(define npm-bare-module-resolve-1.12.6
+  (npm-source npm-bare-module-resolve@1.12.6))
 
 (define npm-bare-os-2.2.1
   (npm-source "bare-os" "2.2.1"
@@ -5207,6 +5360,9 @@
 
 (define npm-bare-path-3.0.1
   (npm-source npm-bare-path@3.0.1))
+
+(define npm-bare-semver-1.1.0
+  (npm-source npm-bare-semver@1.1.0))
 
 (define npm-bare-stream-2.13.3
   (npm-source npm-bare-stream@2.13.3))
@@ -5254,6 +5410,9 @@
 (define npm-base64-arraybuffer-es6-0.7.0
   (npm-source "base64-arraybuffer-es6" "0.7.0"
    "sha512-ESyU/U1CFZDJUdr+neHRhNozeCv72Y7Vm0m1DCbjX3KBjT6eYocvAJlSk6+8+HkVwXlT1FNxhGW6q3UKAlCvvw=="))
+
+(define npm-base64-js-0.0.8
+  (npm-source npm-base64-js@0.0.8))
 
 (define npm-base64-js-1.5.1
   (npm-source npm-base64-js@1.5.1))
@@ -5312,6 +5471,12 @@
 (define npm-bcoe+v8-coverage-0.2.3
   (npm-source npm-@bcoe/v8-coverage@0.2.3))
 
+(define npm-bcoe+v8-coverage-1.0.2
+  (npm-source npm-@bcoe/v8-coverage@1.0.2))
+
+(define npm-bcp-47-match-2.0.3
+  (npm-source npm-bcp-47-match@2.0.3))
+
 (define npm-bcrypt-pbkdf-1.0.2
   (npm-source npm-bcrypt-pbkdf@1.0.2))
 
@@ -5327,12 +5492,54 @@
    (content-hash "1g7davl86xvbbfwirjj66xfbavv9ld9250bbni84wlcj0jmhy7xm" sha256)
    "https://codeload.github.com/bespokejs/bespoke/tar.gz/5dd91d76ba088119836f60f514dc0a0b8b30e78d"))
 
+(define npm-better-auth+api-key-1.7.18
+  (npm-source npm-@better-auth/api-key@1.7.18))
+
+(define npm-better-auth+core-1.7.18
+  (npm-source npm-@better-auth/core@1.7.18))
+
+(define npm-better-auth+drizzle-adapter-1.7.18
+  (npm-source npm-@better-auth/drizzle-adapter@1.7.18))
+
+(define npm-better-auth+kysely-adapter-1.7.18
+  (npm-source npm-@better-auth/kysely-adapter@1.7.18))
+
+(define npm-better-auth+memory-adapter-1.7.18
+  (npm-source npm-@better-auth/memory-adapter@1.7.18))
+
+(define npm-better-auth+mongo-adapter-1.7.18
+  (npm-source npm-@better-auth/mongo-adapter@1.7.18))
+
+(define npm-better-auth+prisma-adapter-1.7.18
+  (npm-source npm-@better-auth/prisma-adapter@1.7.18))
+
+(define npm-better-auth+telemetry-1.7.18
+  (npm-source npm-@better-auth/telemetry@1.7.18))
+
+(define npm-better-auth+utils-0.5.1
+  (npm-source npm-@better-auth/utils@0.5.1))
+
+(define npm-better-auth-1.7.18
+  (npm-source npm-better-auth@1.7.18))
+
+(define npm-better-call-1.4.5
+  (npm-source npm-better-call@1.4.5))
+
+(define npm-better-fetch+fetch-1.3.3
+  (npm-source npm-@better-fetch/fetch@1.3.3))
+
 (define npm-better-opn-3.0.2
   (npm-source npm-better-opn@3.0.2))
+
+(define npm-better-sqlite3-12.11.1
+  (npm-source npm-better-sqlite3@12.11.1))
 
 (define npm-better-sqlite3-12.4.1
   (npm-source "better-sqlite3" "12.4.1"
    "sha512-3yVdyZhklTiNrtg+4WqHpJpFDd+WHTg2oM7UcR80GqL05AOV0xEJzc6qNvFYoEtE+hRp1n9MpN6/+4yhlGkDXQ=="))
+
+(define npm-better-sqlite3-13.0.3
+  (npm-source npm-better-sqlite3@13.0.3))
 
 (define npm-betteroffice+docx-0.5.1
   (npm-source npm-@betteroffice/docx@0.5.1))
@@ -5568,6 +5775,12 @@
 
 (define npm-bowser-2.14.1
   (npm-source npm-bowser@2.14.1))
+
+(define npm-bowser-2.15.0
+  (npm-source npm-bowser@2.15.0))
+
+(define npm-boxen-8.0.1
+  (npm-source npm-boxen@8.0.1))
 
 (define npm-bplist-creator-0.0.8
   (npm-source "bplist-creator" "0.0.8"
@@ -6018,6 +6231,9 @@
   (npm-source "cacache" "20.0.1"
    "sha512-+7LYcYGBYoNqTp1Rv7Ny1YjUo5E0/ftkQtraH3vkfAGgVHc+ouWdC8okAwQgQR7EVIdW6JTzTmhKFwzb+4okAQ=="))
 
+(define npm-cacache-20.0.4
+  (npm-source npm-cacache@20.0.4))
+
 (define npm-cacache-21.0.1
   (npm-source npm-cacache@21.0.1))
 
@@ -6103,6 +6319,9 @@
 (define npm-camelcase-6.3.0
   (npm-source npm-camelcase@6.3.0))
 
+(define npm-camelcase-8.0.0
+  (npm-source npm-camelcase@8.0.0))
+
 (define npm-camelcase-css-2.0.1
   (npm-source "camelcase-css" "2.0.1"
    "sha512-QOSvevhslijgYwRx6Rv7zKdMF8lbRmx+uQGx2+vDc+KI/eBnsy9kit5aj23AgGu3pa4t9AgwbnXWqS+iOY+2aA=="))
@@ -6182,6 +6401,9 @@
 
 (define npm-caniuse-lite-1.0.30001815
   (npm-source npm-caniuse-lite@1.0.30001815))
+
+(define npm-caniuse-lite-1.0.30001822
+  (npm-source npm-caniuse-lite@1.0.30001822))
 
 (define npm-caniuse-lite-1.0.30001823
   (npm-source npm-caniuse-lite@1.0.30001823))
@@ -6293,6 +6515,18 @@
 (define npm-catharsis-0.9.0
   (npm-source npm-catharsis@0.9.0))
 
+(define npm-cbor-extract+cbor-extract-linux-arm64-2.2.3
+  (npm-source npm-@cbor-extract/cbor-extract-linux-arm64@2.2.3))
+
+(define npm-cbor-extract+cbor-extract-linux-x64-2.2.3
+  (npm-source npm-@cbor-extract/cbor-extract-linux-x64@2.2.3))
+
+(define npm-cbor-extract-2.2.3
+  (npm-source npm-cbor-extract@2.2.3))
+
+(define npm-cbor-x-1.6.9
+  (npm-source npm-cbor-x@1.6.9))
+
 (define npm-cbor2-2.3.0
   (npm-source npm-cbor2@2.3.0))
 
@@ -6303,6 +6537,9 @@
   (npm-source "center-align" "0.1.3"
    "sha512-Baz3aNe2gd2LP2qk5U+sDk/m4oSuwSDcBfayTCTBoWpfIGO5XFxPmjILQII4NGiZjD6DoDI6kf7gKaxkf7s3VQ=="))
 
+(define npm-centrifuge-5.7.1
+  (npm-source npm-centrifuge@5.7.1))
+
 (define npm-cephes-1.2.0
   (npm-source "cephes" "1.2.0"
    "sha512-twuUuJRrIrsELHz6foJtZlqrz6FC36zoHZJvvThsrM1UWPKxyoilw1Rka6Hk0AmPFKHKUoGwGfAtvNZNtNZu0g=="))
@@ -6312,6 +6549,9 @@
 
 (define npm-cf-prefs-2.0.1
   (npm-source npm-cf-prefs@2.0.1))
+
+(define npm-cf-workers-og-3.0.1
+  (npm-source npm-cf-workers-og@3.0.1))
 
 (define npm-cfworker+json-schema-4.1.1
   (npm-source npm-@cfworker/json-schema@4.1.1))
@@ -6695,6 +6935,9 @@
 (define npm-cli-table-0.3.11
   (npm-source npm-cli-table@0.3.11))
 
+(define npm-cli-table3-0.6.5
+  (npm-source npm-cli-table3@0.6.5))
+
 (define npm-cli-truncate-2.1.0
   (npm-source npm-cli-truncate@2.1.0))
 
@@ -6780,6 +7023,9 @@
 (define npm-cloudflare+vite-plugin-1.36.3
   (npm-source npm-@cloudflare/vite-plugin@1.36.3))
 
+(define npm-cloudflare+vite-plugin-1.67.0
+  (npm-source npm-@cloudflare/vite-plugin@1.67.0))
+
 (define npm-cloudflare+vitest-plugin-1.4.10
   (npm-source npm-@cloudflare/vitest-plugin@1.4.10))
 
@@ -6819,6 +7065,9 @@
 (define npm-cloudflare+workerd-linux-64-1.20260625.1
   (npm-source npm-@cloudflare/workerd-linux-64@1.20260625.1))
 
+(define npm-cloudflare+workerd-linux-64-1.20260730.1
+  (npm-source npm-@cloudflare/workerd-linux-64@1.20260730.1))
+
 (define npm-cloudflare+workerd-linux-64-1.20261019.1
   (npm-source "@cloudflare/workerd-linux-64" "1.20261019.1" "sha512-4++VRi9vkQROYqrpZYOixIJuVDmujkwrT4kszsxNFlvcmsX6Mr2GumvxIN3gIixS3vJUh3Umdtkthqj5X0S3Xw=="))
 
@@ -6828,11 +7077,20 @@
 (define npm-cloudflare+workerd-linux-64-1.20261026.1
   (npm-source npm-@cloudflare/workerd-linux-64@1.20261026.1))
 
+(define npm-cloudflare+workerd-linux-64-1.20261101.1
+  (npm-source npm-@cloudflare/workerd-linux-64@1.20261101.1))
+
+(define npm-cloudflare+workerd-linux-64-1.20261104.1
+  (npm-source npm-@cloudflare/workerd-linux-64@1.20261104.1))
+
 (define npm-cloudflare+workerd-linux-arm64-1.20260507.1
   (npm-source npm-@cloudflare/workerd-linux-arm64@1.20260507.1))
 
 (define npm-cloudflare+workerd-linux-arm64-1.20260625.1
   (npm-source npm-@cloudflare/workerd-linux-arm64@1.20260625.1))
+
+(define npm-cloudflare+workerd-linux-arm64-1.20260730.1
+  (npm-source npm-@cloudflare/workerd-linux-arm64@1.20260730.1))
 
 (define npm-cloudflare+workerd-linux-arm64-1.20261019.1
   (npm-source "@cloudflare/workerd-linux-arm64" "1.20261019.1" "sha512-75PVtJOwfjScQ53sbLtQXI7D8yP1c21t+WEUPaYbqkzaz4ZqfR5wAd+zuWs8G5Q7kOj2SQIvEfY5Sn8Y+UVrnA=="))
@@ -6842,6 +7100,12 @@
 
 (define npm-cloudflare+workerd-linux-arm64-1.20261026.1
   (npm-source npm-@cloudflare/workerd-linux-arm64@1.20261026.1))
+
+(define npm-cloudflare+workerd-linux-arm64-1.20261101.1
+  (npm-source npm-@cloudflare/workerd-linux-arm64@1.20261101.1))
+
+(define npm-cloudflare+workerd-linux-arm64-1.20261104.1
+  (npm-source npm-@cloudflare/workerd-linux-arm64@1.20261104.1))
 
 (define npm-cloudflare+workerd-windows-64-1.20260507.1
   (npm-source npm-@cloudflare/workerd-windows-64@1.20260507.1))
@@ -6869,6 +7133,9 @@
 
 (define npm-cloudflare+workers-types-5.20261026.1
   (npm-source npm-@cloudflare/workers-types@5.20261026.1))
+
+(define npm-cloudflare+workers-types-5.20261104.1
+  (npm-source npm-@cloudflare/workers-types@5.20261104.1))
 
 (define npm-clsx-1.1.1
   (npm-source "clsx" "1.1.1"
@@ -7052,6 +7319,9 @@
   (npm-source "coffee-script" "1.12.7"
    "sha512-fLeEhqwymYat/MpTPUjSKHVYYl0ec2mOyALEMLmzr5i1isuG+6jfI2j2d5oBO3VIzgUXgBVIcOT9uH1TFxBckw=="))
 
+(define npm-collapse-white-space-2.1.0
+  (npm-source npm-collapse-white-space@2.1.0))
+
 (define npm-collect-v8-coverage-1.0.2
   (npm-source npm-collect-v8-coverage@1.0.2))
 
@@ -7143,9 +7413,15 @@
 (define npm-colorette-2.0.20
   (npm-source npm-colorette@2.0.20))
 
+(define npm-colorjs.io-0.7.0
+  (npm-source npm-colorjs.io@0.7.0))
+
 (define npm-colornames-1.1.1
   (npm-source "colornames" "1.1.1"
    "sha512-/pyV40IrsdulWv+wFPmERh9k/mjsPZ64yUMDmWrtj/k1nmgrzzIENWKdaVKyBbvFdQWqkcaRxr+polCo3VMe7A=="))
+
+(define npm-colors+colors-1.5.0
+  (npm-source npm-@colors/colors@1.5.0))
 
 (define npm-colors-1.0.3
   (npm-source npm-colors@1.0.3))
@@ -7234,6 +7510,9 @@
 
 (define npm-commander-9.5.0
   (npm-source npm-commander@9.5.0))
+
+(define npm-comment-json-4.6.2
+  (npm-source npm-comment-json@4.6.2))
 
 (define npm-comment-parser-1.3.1
   (npm-source "comment-parser" "1.3.1"
@@ -7474,6 +7753,9 @@
 (define npm-cookies-0.9.1
   (npm-source npm-cookies@0.9.1))
 
+(define npm-cookies-0.9.2
+  (npm-source npm-cookies@0.9.2))
+
 (define npm-copy-anything-4.1.0
   (npm-source npm-copy-anything@4.1.0))
 
@@ -7515,6 +7797,9 @@
 
 (define npm-core-js-3.50.0
   (npm-source npm-core-js@3.50.0))
+
+(define npm-core-js-3.51.0
+  (npm-source npm-core-js@3.51.0))
 
 (define npm-core-js-3.6.5
   (npm-source "core-js" "3.6.5"
@@ -7640,6 +7925,12 @@
 (define npm-cron-parser-5.10.2
   (npm-source "cron-parser" "5.10.2" "sha512-JfAYMY0LZaWQTuict8PhtF/ksSnq8xefSDmQUnnoqvkPYkU/y3UP0DTWzJKFBz0P1IXsDG8q0vY3zHkoFZOhvw=="))
 
+(define npm-cron-parser-5.10.3
+  (npm-source npm-cron-parser@5.10.3))
+
+(define npm-cronstrue-3.38.0
+  (npm-source npm-cronstrue@3.38.0))
+
 (define npm-cross-dirname-0.1.0
   (npm-source npm-cross-dirname@0.1.0))
 
@@ -7726,8 +8017,14 @@
   (npm-source "css" "3.0.0"
    "sha512-DG9pFfwOrzc+hawpmqX/dHYHJG+Bsdb0klhyi1sDneOgGOXy9wQIC8hzyVp1e4NRYDBdxcylvywPkkXCHAzTyQ=="))
 
+(define npm-css-background-parser-0.1.0
+  (npm-source npm-css-background-parser@0.1.0))
+
 (define npm-css-box-model-1.2.1
   (npm-source npm-css-box-model@1.2.1))
+
+(define npm-css-box-shadow-1.0.0-3
+  (npm-source npm-css-box-shadow@1.0.0-3))
 
 (define npm-css-color-keywords-1.0.0
   (npm-source npm-css-color-keywords@1.0.0))
@@ -7744,6 +8041,9 @@
 
 (define npm-css-functions-list-3.3.3
   (npm-source npm-css-functions-list@3.3.3))
+
+(define npm-css-gradient-parser-0.0.17
+  (npm-source npm-css-gradient-parser@0.0.17))
 
 (define npm-css-in-js-utils-3.1.0
   (npm-source npm-css-in-js-utils@3.1.0))
@@ -7769,6 +8069,9 @@
 
 (define npm-css-select-7.0.0
   (npm-source "css-select" "7.0.0" "sha512-snmjEVXy+1LnwXdxhYvTMj1d9tOh4HxkA1YmoayVBeeyR2C14Pum7fcxJIm4SswYspVy866eYNwlH6xC3/VH5g=="))
+
+(define npm-css-selector-parser-3.3.0
+  (npm-source npm-css-selector-parser@3.3.0))
 
 (define npm-css-to-react-native-3.2.0
   (npm-source npm-css-to-react-native@3.2.0))
@@ -7887,6 +8190,9 @@
 (define npm-csstools+css-color-parser-4.2.6
   (npm-source npm-@csstools/css-color-parser@4.2.6))
 
+(define npm-csstools+css-color-parser-4.2.7
+  (npm-source npm-@csstools/css-color-parser@4.2.7))
+
 (define npm-csstools+css-parser-algorithms-2.6.1
   (npm-source "@csstools/css-parser-algorithms" "2.6.1"
    "sha512-ubEkAaTfVZa+WwGhs5jbo5Xfqpeaybr/RvWzvFxRs4jfq16wH8l8Ty/QEEpINxll4xhuGfdMbipRyz5QZh9+FA=="))
@@ -7911,6 +8217,9 @@
 
 (define npm-csstools+css-syntax-patches-for-csstree-1.1.15
   (npm-source npm-@csstools/css-syntax-patches-for-csstree@1.1.15))
+
+(define npm-csstools+css-syntax-patches-for-csstree-1.1.16
+  (npm-source npm-@csstools/css-syntax-patches-for-csstree@1.1.16))
 
 (define npm-csstools+css-tokenizer-2.2.4
   (npm-source "@csstools/css-tokenizer" "2.2.4"
@@ -7997,6 +8306,9 @@
 (define npm-cytoscape-3.34.2
   (npm-source npm-cytoscape@3.34.2))
 
+(define npm-cytoscape-3.34.4
+  (npm-source npm-cytoscape@3.34.4))
+
 (define npm-cytoscape-cose-bilkent-4.1.0
   (npm-source npm-cytoscape-cose-bilkent@4.1.0))
 
@@ -8010,59 +8322,113 @@
 (define npm-d3-7.9.0
   (npm-source npm-d3@7.9.0))
 
+(define npm-d3-7.9.2
+  (npm-source npm-d3@7.9.2))
+
 (define npm-d3-array-2.12.1
   (npm-source npm-d3-array@2.12.1))
 
 (define npm-d3-array-3.2.4
   (npm-source npm-d3-array@3.2.4))
 
+(define npm-d3-array-3.2.5
+  (npm-source npm-d3-array@3.2.5))
+
 (define npm-d3-axis-3.0.0
   (npm-source npm-d3-axis@3.0.0))
+
+(define npm-d3-axis-3.0.1
+  (npm-source npm-d3-axis@3.0.1))
 
 (define npm-d3-brush-3.0.0
   (npm-source npm-d3-brush@3.0.0))
 
+(define npm-d3-brush-3.0.1
+  (npm-source npm-d3-brush@3.0.1))
+
 (define npm-d3-chord-3.0.1
   (npm-source npm-d3-chord@3.0.1))
+
+(define npm-d3-chord-3.0.2
+  (npm-source npm-d3-chord@3.0.2))
 
 (define npm-d3-color-3.1.0
   (npm-source npm-d3-color@3.1.0))
 
+(define npm-d3-color-3.1.1
+  (npm-source npm-d3-color@3.1.1))
+
 (define npm-d3-contour-4.0.2
   (npm-source npm-d3-contour@4.0.2))
+
+(define npm-d3-contour-4.0.3
+  (npm-source npm-d3-contour@4.0.3))
 
 (define npm-d3-delaunay-6.0.4
   (npm-source npm-d3-delaunay@6.0.4))
 
+(define npm-d3-delaunay-6.0.6
+  (npm-source npm-d3-delaunay@6.0.6))
+
 (define npm-d3-dispatch-3.0.1
   (npm-source npm-d3-dispatch@3.0.1))
+
+(define npm-d3-dispatch-3.0.2
+  (npm-source npm-d3-dispatch@3.0.2))
 
 (define npm-d3-drag-3.0.0
   (npm-source npm-d3-drag@3.0.0))
 
+(define npm-d3-drag-3.0.1
+  (npm-source npm-d3-drag@3.0.1))
+
 (define npm-d3-dsv-3.0.1
   (npm-source npm-d3-dsv@3.0.1))
+
+(define npm-d3-dsv-3.0.2
+  (npm-source npm-d3-dsv@3.0.2))
 
 (define npm-d3-ease-3.0.1
   (npm-source npm-d3-ease@3.0.1))
 
+(define npm-d3-ease-3.0.2
+  (npm-source npm-d3-ease@3.0.2))
+
 (define npm-d3-fetch-3.0.1
   (npm-source npm-d3-fetch@3.0.1))
+
+(define npm-d3-fetch-3.0.2
+  (npm-source npm-d3-fetch@3.0.2))
 
 (define npm-d3-force-3.0.0
   (npm-source npm-d3-force@3.0.0))
 
+(define npm-d3-force-3.0.1
+  (npm-source npm-d3-force@3.0.1))
+
 (define npm-d3-format-3.1.2
   (npm-source npm-d3-format@3.1.2))
+
+(define npm-d3-format-3.1.3
+  (npm-source npm-d3-format@3.1.3))
 
 (define npm-d3-geo-3.1.1
   (npm-source npm-d3-geo@3.1.1))
 
+(define npm-d3-geo-3.1.2
+  (npm-source npm-d3-geo@3.1.2))
+
 (define npm-d3-hierarchy-3.1.2
   (npm-source npm-d3-hierarchy@3.1.2))
 
+(define npm-d3-hierarchy-3.1.3
+  (npm-source npm-d3-hierarchy@3.1.3))
+
 (define npm-d3-interpolate-3.0.1
   (npm-source npm-d3-interpolate@3.0.1))
+
+(define npm-d3-interpolate-3.0.2
+  (npm-source npm-d3-interpolate@3.0.2))
 
 (define npm-d3-path-1.0.9
   (npm-source npm-d3-path@1.0.9))
@@ -8070,14 +8436,26 @@
 (define npm-d3-path-3.1.0
   (npm-source npm-d3-path@3.1.0))
 
+(define npm-d3-path-3.1.1
+  (npm-source npm-d3-path@3.1.1))
+
 (define npm-d3-polygon-3.0.1
   (npm-source npm-d3-polygon@3.0.1))
+
+(define npm-d3-polygon-3.0.2
+  (npm-source npm-d3-polygon@3.0.2))
 
 (define npm-d3-quadtree-3.0.1
   (npm-source npm-d3-quadtree@3.0.1))
 
+(define npm-d3-quadtree-3.0.2
+  (npm-source npm-d3-quadtree@3.0.2))
+
 (define npm-d3-random-3.0.1
   (npm-source npm-d3-random@3.0.1))
+
+(define npm-d3-random-3.0.2
+  (npm-source npm-d3-random@3.0.2))
 
 (define npm-d3-sankey-0.12.3
   (npm-source npm-d3-sankey@0.12.3))
@@ -8085,11 +8463,20 @@
 (define npm-d3-scale-4.0.2
   (npm-source npm-d3-scale@4.0.2))
 
+(define npm-d3-scale-4.0.3
+  (npm-source npm-d3-scale@4.0.3))
+
 (define npm-d3-scale-chromatic-3.1.0
   (npm-source npm-d3-scale-chromatic@3.1.0))
 
+(define npm-d3-scale-chromatic-3.1.1
+  (npm-source npm-d3-scale-chromatic@3.1.1))
+
 (define npm-d3-selection-3.0.0
   (npm-source npm-d3-selection@3.0.0))
+
+(define npm-d3-selection-3.0.1
+  (npm-source npm-d3-selection@3.0.1))
 
 (define npm-d3-shape-1.3.7
   (npm-source npm-d3-shape@1.3.7))
@@ -8097,20 +8484,38 @@
 (define npm-d3-shape-3.2.0
   (npm-source npm-d3-shape@3.2.0))
 
+(define npm-d3-shape-3.2.1
+  (npm-source npm-d3-shape@3.2.1))
+
 (define npm-d3-time-3.1.0
   (npm-source npm-d3-time@3.1.0))
+
+(define npm-d3-time-3.1.1
+  (npm-source npm-d3-time@3.1.1))
 
 (define npm-d3-time-format-4.1.0
   (npm-source npm-d3-time-format@4.1.0))
 
+(define npm-d3-time-format-4.1.1
+  (npm-source npm-d3-time-format@4.1.1))
+
 (define npm-d3-timer-3.0.1
   (npm-source npm-d3-timer@3.0.1))
+
+(define npm-d3-timer-3.0.2
+  (npm-source npm-d3-timer@3.0.2))
 
 (define npm-d3-transition-3.0.1
   (npm-source npm-d3-transition@3.0.1))
 
+(define npm-d3-transition-3.0.2
+  (npm-source npm-d3-transition@3.0.2))
+
 (define npm-d3-zoom-3.0.0
   (npm-source npm-d3-zoom@3.0.0))
+
+(define npm-d3-zoom-3.0.1
+  (npm-source npm-d3-zoom@3.0.1))
 
 (define npm-dagre-d3-es-7.0.14
   (npm-source npm-dagre-d3-es@7.0.14))
@@ -8268,6 +8673,9 @@
 (define npm-decimal.js-10.6.0
   (npm-source npm-decimal.js@10.6.0))
 
+(define npm-decimal.js-light-2.5.1
+  (npm-source npm-decimal.js-light@2.5.1))
+
 (define npm-decode-named-character-reference-1.0.2
   (npm-source "decode-named-character-reference" "1.0.2"
    "sha512-O8x12RzrUF8xyVcY0KJowWsmaJxQbmy0/EtnNtHRpsOcT7dFk5W598coHqBVpmWo1oQQfsCqfCmkZN5DJrZVdg=="))
@@ -8277,6 +8685,9 @@
 
 (define npm-decode-uri-component-0.2.2
   (npm-source npm-decode-uri-component@0.2.2))
+
+(define npm-decode-uri-component-0.5.1
+  (npm-source npm-decode-uri-component@0.5.1))
 
 (define npm-decompress-response-4.2.1
   (npm-source npm-decompress-response@4.2.1))
@@ -8618,6 +9029,9 @@
 (define npm-dir-glob-3.0.1
   (npm-source npm-dir-glob@3.0.1))
 
+(define npm-direction-2.0.1
+  (npm-source npm-direction@2.0.1))
+
 (define npm-discord-api-types-0.38.57
   (npm-source npm-discord-api-types@0.38.57))
 
@@ -8833,6 +9247,9 @@
 (define npm-domino-2.1.6
   (npm-source npm-domino@2.1.6))
 
+(define npm-domino-2.1.8
+  (npm-source npm-domino@2.1.8))
+
 (define npm-dompurify-2.4.0
   (npm-source "dompurify" "2.4.0"
    "sha512-Be9tbQMZds4a3C6xTmz68NlMfeONA//4dOavl/1rNw50E+/QO0KVpbcU0PcaW0nsQxurXls9ZocqFxk8R2mWEA=="))
@@ -8909,8 +9326,14 @@
   (npm-source "dotenv" "9.0.2"
    "sha512-I9OvvrHp4pIARv4+x9iuewrWycX6CcZtoAu1XrzPxc5UygMJXJZYmBsynku8IkrJwgypE5DGNjDPmPRhDCptUg=="))
 
+(define npm-dotenv-cli-11.1.0
+  (npm-source npm-dotenv-cli@11.1.0))
+
 (define npm-dotenv-expand-11.0.7
   (npm-source npm-dotenv-expand@11.0.7))
+
+(define npm-dotenv-expand-12.0.3
+  (npm-source npm-dotenv-expand@12.0.3))
 
 (define npm-dotenv-expand-5.1.0
   (npm-source "dotenv-expand" "5.1.0"
@@ -8922,11 +9345,20 @@
 (define npm-driver.js-1.9.0
   (npm-source npm-driver.js@1.9.0))
 
+(define npm-drizzle-kit-0.31.11
+  (npm-source npm-drizzle-kit@0.31.11))
+
 (define npm-drizzle-kit-1.0.0-rc.5
   (npm-source npm-drizzle-kit@1.0.0-rc.5))
 
+(define npm-drizzle-orm-0.45.4
+  (npm-source npm-drizzle-orm@0.45.4))
+
 (define npm-drizzle-orm-1.0.0-rc.5
   (npm-source npm-drizzle-orm@1.0.0-rc.5))
+
+(define npm-drizzle-team+brocli-0.10.2
+  (npm-source npm-@drizzle-team/brocli@0.10.2))
 
 (define npm-dry-uninstall-0.3.0
   (npm-source npm-dry-uninstall@0.3.0))
@@ -9042,14 +9474,26 @@
 (define npm-earendil-works+gondolin-krun-runner-linux-x64-0.14.0
   (npm-source npm-@earendil-works/gondolin-krun-runner-linux-x64@0.14.0))
 
+(define npm-earendil-works+pi-agent-core-0.84.4
+  (npm-source npm-@earendil-works/pi-agent-core@0.84.4))
+
 (define npm-earendil-works+pi-agent-core-1.4.0
   (npm-source "@earendil-works/pi-agent-core" "1.4.0" "sha512-PoKY84SKUwnt7S5QBZaGUqfNO1kjP3KHpHUA9QpFTj4cOjaVWMYIcBPJ6FDRCdE8Zen9OSECQUd0uUfVgtSmgA=="))
+
+(define npm-earendil-works+pi-ai-0.84.4
+  (npm-source npm-@earendil-works/pi-ai@0.84.4))
 
 (define npm-earendil-works+pi-ai-1.4.0
   (npm-source "@earendil-works/pi-ai" "1.4.0" "sha512-hQM/C4+1w8rHYACzDDf+0vQMnEnpzIop1tptIERVgR3ZeT/hHSzBNG8PaWPgxWQjqSeKCyBZSyp8uTT6eKK1pQ=="))
 
+(define npm-earendil-works+pi-client-0.84.4
+  (npm-source npm-@earendil-works/pi-client@0.84.4))
+
 (define npm-earendil-works+pi-codemode-1.4.0
   (npm-source "@earendil-works/pi-codemode" "1.4.0" "sha512-23CNAXpS9DuLzPMyYuvrXVVio46x4YhffCgCqaWmF7F5H8PooqjrQvX4ucF6M0BhUd+x2tV6r1J0dv8cCME4Cg=="))
+
+(define npm-earendil-works+pi-coding-agent-0.84.4
+  (npm-source npm-@earendil-works/pi-coding-agent@0.84.4))
 
 (define npm-earendil-works+pi-coding-agent-1.4.0
   (npm-source "@earendil-works/pi-coding-agent" "1.4.0" "sha512-Z41LpZ3yYHSC/UUps6Mr39UMFPwH8elhJBG9DY1P7kuzsE5qSK/6eMj2EHzO5evJRQWLbKSqUMw+4nCNtIyiQg=="))
@@ -9057,14 +9501,26 @@
 (define npm-earendil-works+pi-mcp-1.4.0
   (npm-source "@earendil-works/pi-mcp" "1.4.0" "sha512-92aZmmGsUpHHknYuKXZHRINQfahntw5hU9If0I0ZM49GojOaFHpkl5/GF3/aatqpt7v7GjZbBfpfSygGKW+pnw=="))
 
+(define npm-earendil-works+pi-protocol-0.84.4
+  (npm-source npm-@earendil-works/pi-protocol@0.84.4))
+
+(define npm-earendil-works+pi-telemetry-0.84.4
+  (npm-source npm-@earendil-works/pi-telemetry@0.84.4))
+
 (define npm-earendil-works+pi-telemetry-1.4.0
   (npm-source "@earendil-works/pi-telemetry" "1.4.0" "sha512-MLIfowwUYIY65jSjMX82paZOrX/NTvLk6D08h+3Jq42a99RzUOewzuCR0zOlPul3D6UBfddat76VT6LvsHEs1w=="))
+
+(define npm-earendil-works+pi-tui-0.84.4
+  (npm-source npm-@earendil-works/pi-tui@0.84.4))
 
 (define npm-earendil-works+pi-tui-1.4.0
   (npm-source "@earendil-works/pi-tui" "1.4.0" "sha512-4obPOjgOD7g4mGSlngIvxyujC1UPdmyI9zdVthbr8GufacFEX+Ce0+scPgHg++k2xj5+QjESM2d5TxvIuzCVmg=="))
 
 (define npm-eas-cli-16.32.0
   (npm-source npm-eas-cli@16.32.0))
+
+(define npm-eas-cli-27.4.1
+  (npm-source npm-eas-cli@27.4.1))
 
 (define npm-eastasianwidth-0.2.0
   (npm-source npm-eastasianwidth@0.2.0))
@@ -9154,8 +9610,14 @@
   (npm-source "ejs" "3.1.9"
    "sha512-rC+QVNMJWv+MtPgkt0y+0rVEIdbtxVADApW9JXrUVlzHetgcyczP/E7DJmWJ4fJCZF2cPcBk0laWO9ZHMG3DmQ=="))
 
+(define npm-ejs-6.0.1
+  (npm-source npm-ejs@6.0.1))
+
 (define npm-electric-sql+pglite-0.3.15
   (npm-source npm-@electric-sql/pglite@0.3.15))
+
+(define npm-electric-sql+pglite-0.5.15
+  (npm-source npm-@electric-sql/pglite@0.5.15))
 
 (define npm-electron+asar-3.2.18
   (npm-source "@electron/asar" "3.2.18"
@@ -9659,6 +10121,9 @@
 (define npm-electron-to-chromium-1.5.452
   (npm-source npm-electron-to-chromium@1.5.452))
 
+(define npm-electron-to-chromium-1.5.477
+  (npm-source npm-electron-to-chromium@1.5.477))
+
 (define npm-electron-to-chromium-1.5.478
   (npm-source npm-electron-to-chromium@1.5.478))
 
@@ -9670,6 +10135,9 @@
 
 (define npm-electron-updater-6.8.10
   (npm-source npm-electron-updater@6.8.10))
+
+(define npm-electron-updater-6.8.11
+  (npm-source npm-electron-updater@6.8.11))
 
 (define npm-electron-updater-6.8.12
   (npm-source npm-electron-updater@6.8.12))
@@ -9724,6 +10192,15 @@
 (define npm-elliptic-6.6.1
   (npm-source "elliptic" "6.6.1"
    "sha512-RaddvvMatK2LJHqFJ+YA4WysVN5Ita9E35botqIYspQ4TkRAlCicdzKOjlyv/1Za5RyTNn7di//eEV0uTAfe3g=="))
+
+(define npm-embla-carousel-8.6.0
+  (npm-source npm-embla-carousel@8.6.0))
+
+(define npm-embla-carousel-react-8.6.0
+  (npm-source npm-embla-carousel-react@8.6.0))
+
+(define npm-embla-carousel-reactive-utils-8.6.0
+  (npm-source npm-embla-carousel-reactive-utils@8.6.0))
 
 (define npm-emittery-0.13.1
   (npm-source npm-emittery@0.13.1))
@@ -9830,6 +10307,9 @@
 (define npm-emoji-regex-xs-1.0.0
   (npm-source npm-emoji-regex-xs@1.0.0))
 
+(define npm-emoji-regex-xs-2.0.1
+  (npm-source npm-emoji-regex-xs@2.0.1))
+
 (define npm-emojibase-17.0.0
   (npm-source npm-emojibase@17.0.0))
 
@@ -9894,6 +10374,9 @@
 
 (define npm-encodeurl-2.0.0
   (npm-source npm-encodeurl@2.0.0))
+
+(define npm-encodeurl-2.0.1
+  (npm-source npm-encodeurl@2.0.1))
 
 (define npm-encoding-0.1.13
   (npm-source npm-encoding@0.1.13))
@@ -9962,6 +10445,9 @@
 (define npm-enhanced-resolve-5.26.0
   (npm-source npm-enhanced-resolve@5.26.0))
 
+(define npm-enhanced-resolve-5.26.1
+  (npm-source npm-enhanced-resolve@5.26.1))
+
 (define npm-enhanced-resolve-5.9.3
   (npm-source npm-enhanced-resolve@5.9.3))
 
@@ -10006,6 +10492,9 @@
 
 (define npm-entities-8.1.0
   (npm-source npm-entities@8.1.0))
+
+(define npm-entities-9.0.0
+  (npm-source npm-entities@9.0.0))
 
 (define npm-env-paths-2.2.0
   (npm-source npm-env-paths@2.2.0))
@@ -10197,6 +10686,9 @@
 (define npm-es-toolkit-1.52.0
   (npm-source npm-es-toolkit@1.52.0))
 
+(define npm-es-toolkit-1.53.1
+  (npm-source npm-es-toolkit@1.53.1))
+
 (define npm-es5-ext-0.10.64
   (npm-source "es5-ext" "0.10.64"
    "sha512-p2snDhiLaXe6dahss1LddxqEm+SkuDvV8dnIQG0MWjyHpcMNfXKPE+/Cc0y+PhxJX3A4xGNeFCj5oc0BUh6deg=="))
@@ -10228,6 +10720,12 @@
 (define npm-es6-weak-map-2.0.3
   (npm-source "es6-weak-map" "2.0.3"
    "sha512-p5um32HOTO1kP+w7PRnB+5lQ43Z6muuMuIMffvDN8ZB4GcnjLBV6zGStpbASIMk4DCAvEaamhe2zhyCb/QXXsA=="))
+
+(define npm-esast-util-from-estree-2.0.0
+  (npm-source npm-esast-util-from-estree@2.0.0))
+
+(define npm-esast-util-from-js-2.0.1
+  (npm-source npm-esast-util-from-js@2.0.1))
 
 (define npm-esbuild+aix-ppc64-0.25.12
   (npm-source npm-@esbuild/aix-ppc64@0.25.12))
@@ -10413,6 +10911,9 @@
   (npm-source "@esbuild/linux-arm64" "0.18.11"
    "sha512-c6Vh2WS9VFKxKZ2TvJdA7gdy0n6eSy+yunBvv4aqNCEhSWVor1TU43wNRp2YLO9Vng2G+W94aRz+ILDSwAiYog=="))
 
+(define npm-esbuild+linux-arm64-0.18.20
+  (npm-source npm-@esbuild/linux-arm64@0.18.20))
+
 (define npm-esbuild+linux-arm64-0.25.12
   (npm-source npm-@esbuild/linux-arm64@0.25.12))
 
@@ -10556,6 +11057,9 @@
 (define npm-esbuild+linux-x64-0.18.11
   (npm-source "@esbuild/linux-x64" "0.18.11"
    "sha512-xcncej+wF16WEmIwPtCHi0qmx1FweBqgsRtEL1mSHLFR6/mb3GEZfLQnx+pUDfRDEM4DQF8dpXIW7eDOZl1IbA=="))
+
+(define npm-esbuild+linux-x64-0.18.20
+  (npm-source npm-@esbuild/linux-x64@0.18.20))
 
 (define npm-esbuild+linux-x64-0.25.12
   (npm-source npm-@esbuild/linux-x64@0.25.12))
@@ -10737,6 +11241,9 @@
   (npm-source "esbuild" "0.18.11"
    "sha512-i8u6mQF0JKJUlGR3OdFLKldJQMMs8OqM9Cc3UCi9XXziJ9WERM5bfkHaEAy0YAvPRMgqSW55W7xYn84XtEFTtA=="))
 
+(define npm-esbuild-0.18.20
+  (npm-source npm-esbuild@0.18.20))
+
 (define npm-esbuild-0.25.12
   (npm-source npm-esbuild@0.25.12))
 
@@ -10772,6 +11279,12 @@
 (define npm-esbuild-freebsd-arm64-0.15.14
   (npm-source "esbuild-freebsd-arm64" "0.15.14"
    "sha512-8XH96sOQ4b1LhMlO10eEWOjEngmZ2oyw3pW4o8kvBcpF6pULr56eeYVP5radtgw54g3T8nKHDHYEI5AItvskZg=="))
+
+(define npm-esbuild-kit+core-utils-3.3.2
+  (npm-source npm-@esbuild-kit/core-utils@3.3.2))
+
+(define npm-esbuild-kit+esm-loader-2.6.5
+  (npm-source npm-@esbuild-kit/esm-loader@2.6.5))
 
 (define npm-esbuild-linux-32-0.15.14
   (npm-source "esbuild-linux-32" "0.15.14"
@@ -11351,8 +11864,20 @@
 (define npm-estraverse-5.3.0
   (npm-source npm-estraverse@5.3.0))
 
+(define npm-estree-util-attach-comments-3.0.0
+  (npm-source npm-estree-util-attach-comments@3.0.0))
+
+(define npm-estree-util-build-jsx-3.0.1
+  (npm-source npm-estree-util-build-jsx@3.0.1))
+
 (define npm-estree-util-is-identifier-name-3.0.0
   (npm-source npm-estree-util-is-identifier-name@3.0.0))
+
+(define npm-estree-util-scope-1.0.1
+  (npm-source npm-estree-util-scope@1.0.1))
+
+(define npm-estree-util-to-js-2.0.0
+  (npm-source npm-estree-util-to-js@2.0.0))
 
 (define npm-estree-util-visit-2.0.0
   (npm-source npm-estree-util-visit@2.0.0))
@@ -11388,6 +11913,9 @@
 
 (define npm-event-stream-3.3.4
   (npm-source npm-event-stream@3.3.4))
+
+(define npm-event-target-polyfill-0.0.4
+  (npm-source npm-event-target-polyfill@0.0.4))
 
 (define npm-event-target-shim-5.0.1
   (npm-source npm-event-target-shim@5.0.1))
@@ -11534,6 +12062,9 @@
 (define npm-expo+apple-utils-2.1.13
   (npm-source npm-@expo/apple-utils@2.1.13))
 
+(define npm-expo+apple-utils-2.3.0
+  (npm-source npm-@expo/apple-utils@2.3.0))
+
 (define npm-expo+bunyan-4.0.1
   (npm-source npm-@expo/bunyan@4.0.1))
 
@@ -11545,6 +12076,9 @@
 
 (define npm-expo+cli-58.1.18
   (npm-source npm-@expo/cli@58.1.18))
+
+(define npm-expo+cli-58.1.19
+  (npm-source npm-@expo/cli@58.1.19))
 
 (define npm-expo+cli-58.1.21
   (npm-source npm-@expo/cli@58.1.21))
@@ -11561,8 +12095,14 @@
 (define npm-expo+config-10.0.6
   (npm-source npm-@expo/config@10.0.6))
 
+(define npm-expo+config-11.0.13
+  (npm-source npm-@expo/config@11.0.13))
+
 (define npm-expo+config-12.0.14
   (npm-source npm-@expo/config@12.0.14))
+
+(define npm-expo+config-55.0.10
+  (npm-source npm-@expo/config@55.0.10))
 
 (define npm-expo+config-57.0.10
   (npm-source npm-@expo/config@57.0.10))
@@ -11570,20 +12110,32 @@
 (define npm-expo+config-58.0.10
   (npm-source npm-@expo/config@58.0.10))
 
+(define npm-expo+config-58.0.11
+  (npm-source npm-@expo/config@58.0.11))
+
 (define npm-expo+config-58.0.12
   (npm-source npm-@expo/config@58.0.12))
 
 (define npm-expo+config-58.0.6
   (npm-source "@expo/config" "58.0.6" "sha512-PT1qv4s/R5A/NxXb4efGlFsYF5Consi7F8xSsJBAN090EGDr6U1EDQGOijFqzDc3JA2epD8zjKLJLOVB9YOewg=="))
 
+(define npm-expo+config-plugins-10.1.2
+  (npm-source npm-@expo/config-plugins@10.1.2))
+
 (define npm-expo+config-plugins-54.0.6
   (npm-source npm-@expo/config-plugins@54.0.6))
+
+(define npm-expo+config-plugins-55.0.7
+  (npm-source npm-@expo/config-plugins@55.0.7))
 
 (define npm-expo+config-plugins-57.0.10
   (npm-source npm-@expo/config-plugins@57.0.10))
 
 (define npm-expo+config-plugins-58.0.11
   (npm-source npm-@expo/config-plugins@58.0.11))
+
+(define npm-expo+config-plugins-58.0.12
+  (npm-source npm-@expo/config-plugins@58.0.12))
 
 (define npm-expo+config-plugins-58.0.13
   (npm-source npm-@expo/config-plugins@58.0.13))
@@ -11597,8 +12149,14 @@
 (define npm-expo+config-types-52.0.5
   (npm-source npm-@expo/config-types@52.0.5))
 
+(define npm-expo+config-types-53.0.5
+  (npm-source npm-@expo/config-types@53.0.5))
+
 (define npm-expo+config-types-54.0.10
   (npm-source npm-@expo/config-types@54.0.10))
+
+(define npm-expo+config-types-55.0.6
+  (npm-source npm-@expo/config-types@55.0.6))
 
 (define npm-expo+config-types-57.0.2
   (npm-source npm-@expo/config-types@57.0.2))
@@ -11627,8 +12185,14 @@
 (define npm-expo+eas-build-job-1.0.243
   (npm-source npm-@expo/eas-build-job@1.0.243))
 
+(define npm-expo+eas-build-job-27.4.1
+  (npm-source npm-@expo/eas-build-job@27.4.1))
+
 (define npm-expo+eas-json-16.30.0
   (npm-source npm-@expo/eas-json@16.30.0))
+
+(define npm-expo+eas-json-27.4.1
+  (npm-source npm-@expo/eas-json@27.4.1))
 
 (define npm-expo+env-1.0.7
   (npm-source npm-@expo/env@1.0.7))
@@ -11642,8 +12206,14 @@
 (define npm-expo+env-2.5.3
   (npm-source npm-@expo/env@2.5.3))
 
+(define npm-expo+env-2.5.4
+  (npm-source npm-@expo/env@2.5.4))
+
 (define npm-expo+env-2.6.0
   (npm-source npm-@expo/env@2.6.0))
+
+(define npm-expo+experimentation-0.0.5
+  (npm-source npm-@expo/experimentation@0.0.5))
 
 (define npm-expo+expo-modules-macros-plugin-0.6.1
   (npm-source npm-@expo/expo-modules-macros-plugin@0.6.1))
@@ -11660,6 +12230,9 @@
 (define npm-expo+fingerprint-0.21.8
   (npm-source npm-@expo/fingerprint@0.21.8))
 
+(define npm-expo+fingerprint-0.21.9
+  (npm-source npm-@expo/fingerprint@0.21.9))
+
 (define npm-expo+image-utils-0.11.6
   (npm-source npm-@expo/image-utils@0.11.6))
 
@@ -11675,8 +12248,14 @@
 (define npm-expo+image-utils-0.6.5
   (npm-source npm-@expo/image-utils@0.6.5))
 
+(define npm-expo+image-utils-0.7.6
+  (npm-source npm-@expo/image-utils@0.7.6))
+
 (define npm-expo+image-utils-0.8.14
   (npm-source npm-@expo/image-utils@0.8.14))
+
+(define npm-expo+image-utils-0.8.17
+  (npm-source npm-@expo/image-utils@0.8.17))
 
 (define npm-expo+inline-modules-0.1.8
   (npm-source npm-@expo/inline-modules@0.1.8))
@@ -11689,6 +12268,9 @@
 
 (define npm-expo+inline-modules-0.2.8
   (npm-source npm-@expo/inline-modules@0.2.8))
+
+(define npm-expo+inline-modules-0.2.9
+  (npm-source npm-@expo/inline-modules@0.2.9))
 
 (define npm-expo+json-file-10.0.12
   (npm-source npm-@expo/json-file@10.0.12))
@@ -11720,6 +12302,9 @@
 (define npm-expo+local-build-cache-provider-58.0.10
   (npm-source npm-@expo/local-build-cache-provider@58.0.10))
 
+(define npm-expo+local-build-cache-provider-58.0.11
+  (npm-source npm-@expo/local-build-cache-provider@58.0.11))
+
 (define npm-expo+local-build-cache-provider-58.0.12
   (npm-source npm-@expo/local-build-cache-provider@58.0.12))
 
@@ -11741,6 +12326,9 @@
 (define npm-expo+log-box-utils-58.0.2
   (npm-source npm-@expo/log-box-utils@58.0.2))
 
+(define npm-expo+logger-27.4.1
+  (npm-source npm-@expo/logger@27.4.1))
+
 (define npm-expo+metro-56.0.2
   (npm-source npm-@expo/metro@56.0.2))
 
@@ -11755,6 +12343,9 @@
 
 (define npm-expo+metro-config-58.0.20
   (npm-source npm-@expo/metro-config@58.0.20))
+
+(define npm-expo+metro-config-58.0.21
+  (npm-source npm-@expo/metro-config@58.0.21))
 
 (define npm-expo+metro-config-58.0.23
   (npm-source npm-@expo/metro-config@58.0.23))
@@ -11786,6 +12377,9 @@
 (define npm-expo+modules-macros-linux-arm64-0.27.1
   (npm-source npm-@expo/modules-macros-linux-arm64@0.27.1))
 
+(define npm-expo+modules-macros-linux-arm64-0.29.0
+  (npm-source npm-@expo/modules-macros-linux-arm64@0.29.0))
+
 (define npm-expo+modules-macros-linux-arm64-0.33.0
   (npm-source npm-@expo/modules-macros-linux-arm64@0.33.0))
 
@@ -11794,6 +12388,9 @@
 
 (define npm-expo+modules-macros-linux-x64-0.27.1
   (npm-source npm-@expo/modules-macros-linux-x64@0.27.1))
+
+(define npm-expo+modules-macros-linux-x64-0.29.0
+  (npm-source npm-@expo/modules-macros-linux-x64@0.29.0))
 
 (define npm-expo+modules-macros-linux-x64-0.33.0
   (npm-source npm-@expo/modules-macros-linux-x64@0.33.0))
@@ -11849,8 +12446,14 @@
 (define npm-expo+plist-0.2.0
   (npm-source npm-@expo/plist@0.2.0))
 
+(define npm-expo+plist-0.3.5
+  (npm-source npm-@expo/plist@0.3.5))
+
 (define npm-expo+plist-0.4.9
   (npm-source npm-@expo/plist@0.4.9))
+
+(define npm-expo+plist-0.5.4
+  (npm-source npm-@expo/plist@0.5.4))
 
 (define npm-expo+plist-0.8.1
   (npm-source npm-@expo/plist@0.8.1))
@@ -11870,14 +12473,23 @@
 (define npm-expo+prebuild-config-58.0.18
   (npm-source npm-@expo/prebuild-config@58.0.18))
 
+(define npm-expo+prebuild-config-58.0.19
+  (npm-source npm-@expo/prebuild-config@58.0.19))
+
 (define npm-expo+prebuild-config-58.0.20
   (npm-source npm-@expo/prebuild-config@58.0.20))
 
 (define npm-expo+prebuild-config-8.0.17
   (npm-source npm-@expo/prebuild-config@8.0.17))
 
+(define npm-expo+prebuild-config-9.0.12
+  (npm-source npm-@expo/prebuild-config@9.0.12))
+
 (define npm-expo+require-utils-55.0.5
   (npm-source npm-@expo/require-utils@55.0.5))
+
+(define npm-expo+require-utils-55.0.8
+  (npm-source npm-@expo/require-utils@55.0.8))
 
 (define npm-expo+require-utils-57.0.6
   (npm-source npm-@expo/require-utils@57.0.6))
@@ -11902,6 +12514,9 @@
 
 (define npm-expo+router-server-58.0.20
   (npm-source npm-@expo/router-server@58.0.20))
+
+(define npm-expo+router-server-58.0.21
+  (npm-source npm-@expo/router-server@58.0.21))
 
 (define npm-expo+router-server-58.0.23
   (npm-source npm-@expo/router-server@58.0.23))
@@ -11930,14 +12545,23 @@
 (define npm-expo+spawn-async-1.8.0
   (npm-source npm-@expo/spawn-async@1.8.0))
 
+(define npm-expo+steps-27.4.1
+  (npm-source npm-@expo/steps@27.4.1))
+
 (define npm-expo+sudo-prompt-9.3.2
   (npm-source npm-@expo/sudo-prompt@9.3.2))
 
 (define npm-expo+timeago.js-1.0.0
   (npm-source npm-@expo/timeago.js@1.0.0))
 
+(define npm-expo+turtle-spawn-27.4.1
+  (npm-source npm-@expo/turtle-spawn@27.4.1))
+
 (define npm-expo+ui-57.0.25
   (npm-source npm-@expo/ui@57.0.25))
+
+(define npm-expo+ui-58.0.27
+  (npm-source npm-@expo/ui@58.0.27))
 
 (define npm-expo+ui-58.0.29
   (npm-source npm-@expo/ui@58.0.29))
@@ -11956,6 +12580,9 @@
 
 (define npm-expo-58.0.22
   (npm-source npm-expo@58.0.22))
+
+(define npm-expo-58.0.23
+  (npm-source npm-expo@58.0.23))
 
 (define npm-expo-58.0.26
   (npm-source npm-expo@58.0.26))
@@ -11977,6 +12604,9 @@
 
 (define npm-expo-asset-58.0.19
   (npm-source npm-expo-asset@58.0.19))
+
+(define npm-expo-asset-58.0.20
+  (npm-source npm-expo-asset@58.0.20))
 
 (define npm-expo-asset-58.0.21
   (npm-source npm-expo-asset@58.0.21))
@@ -12031,6 +12661,9 @@
 
 (define npm-expo-constants-58.0.14
   (npm-source npm-expo-constants@58.0.14))
+
+(define npm-expo-constants-58.0.15
+  (npm-source npm-expo-constants@58.0.15))
 
 (define npm-expo-constants-58.0.16
   (npm-source npm-expo-constants@58.0.16))
@@ -12203,6 +12836,9 @@
 (define npm-expo-linking-58.0.15
   (npm-source npm-expo-linking@58.0.15))
 
+(define npm-expo-linking-58.0.16
+  (npm-source npm-expo-linking@58.0.16))
+
 (define npm-expo-linking-58.0.17
   (npm-source npm-expo-linking@58.0.17))
 
@@ -12239,6 +12875,9 @@
 (define npm-expo-modules-autolinking-58.0.16
   (npm-source npm-expo-modules-autolinking@58.0.16))
 
+(define npm-expo-modules-autolinking-58.0.17
+  (npm-source npm-expo-modules-autolinking@58.0.17))
+
 (define npm-expo-modules-autolinking-58.1.0
   (npm-source npm-expo-modules-autolinking@58.1.0))
 
@@ -12263,6 +12902,9 @@
 (define npm-expo-modules-core-58.0.29
   (npm-source npm-expo-modules-core@58.0.29))
 
+(define npm-expo-modules-core-58.0.30
+  (npm-source npm-expo-modules-core@58.0.30))
+
 (define npm-expo-modules-core-58.1.0
   (npm-source npm-expo-modules-core@58.1.0))
 
@@ -12275,6 +12917,9 @@
 (define npm-expo-modules-jsi-58.0.21
   (npm-source npm-expo-modules-jsi@58.0.21))
 
+(define npm-expo-modules-jsi-58.0.22
+  (npm-source npm-expo-modules-jsi@58.0.22))
+
 (define npm-expo-modules-jsi-58.0.23
   (npm-source npm-expo-modules-jsi@58.0.23))
 
@@ -12283,6 +12928,9 @@
 
 (define npm-expo-modules-macros-0.27.1
   (npm-source npm-expo-modules-macros@0.27.1))
+
+(define npm-expo-modules-macros-0.29.0
+  (npm-source npm-expo-modules-macros@0.29.0))
 
 (define npm-expo-modules-macros-0.33.0
   (npm-source npm-expo-modules-macros@0.33.0))
@@ -12301,6 +12949,9 @@
 
 (define npm-expo-notifications-58.1.7
   (npm-source npm-expo-notifications@58.1.7))
+
+(define npm-expo-notifications-58.1.8
+  (npm-source npm-expo-notifications@58.1.8))
 
 (define npm-expo-notifications-58.1.9
   (npm-source npm-expo-notifications@58.1.9))
@@ -12322,6 +12973,9 @@
 
 (define npm-expo-router-58.0.29
   (npm-source npm-expo-router@58.0.29))
+
+(define npm-expo-router-58.0.30
+  (npm-source npm-expo-router@58.0.30))
 
 (define npm-expo-secure-store-58.0.2
   (npm-source npm-expo-secure-store@58.0.2))
@@ -12362,6 +13016,9 @@
 (define npm-expo-splash-screen-58.0.12
   (npm-source npm-expo-splash-screen@58.0.12))
 
+(define npm-expo-splash-screen-58.0.13
+  (npm-source npm-expo-splash-screen@58.0.13))
+
 (define npm-expo-splash-screen-58.0.14
   (npm-source npm-expo-splash-screen@58.0.14))
 
@@ -12388,6 +13045,9 @@
 
 (define npm-expo-system-ui-57.0.4
   (npm-source npm-expo-system-ui@57.0.4))
+
+(define npm-expo-system-ui-58.0.7
+  (npm-source npm-expo-system-ui@58.0.7))
 
 (define npm-expo-task-manager-58.0.12
   (npm-source "expo-task-manager" "58.0.12" "sha512-SLvNkkFJhkHwVzI1xfNiBxS3tNH2zxTUQXVFxpyMXtbc5GRIwRvgv/KYpheV3SjlIqiEh1yy6qG5kMmqKXcsMw=="))
@@ -12451,6 +13111,9 @@
 (define npm-express-rate-limit-8.5.2
   (npm-source npm-express-rate-limit@8.5.2))
 
+(define npm-express-rate-limit-8.7.3
+  (npm-source npm-express-rate-limit@8.7.3))
+
 (define npm-express-ws-5.0.2
   (npm-source npm-express-ws@5.0.2))
 
@@ -12501,6 +13164,9 @@
 
 (define npm-fake-indexeddb-6.2.6
   (npm-source npm-fake-indexeddb@6.2.6))
+
+(define npm-fake-indexeddb-6.2.7
+  (npm-source npm-fake-indexeddb@6.2.7))
 
 (define npm-fal-works+esbuild-plugin-global-externals-2.1.2
   (npm-source npm-@fal-works/esbuild-plugin-global-externals@2.1.2))
@@ -12556,6 +13222,9 @@
 
 (define npm-fast-equals-5.4.2
   (npm-source npm-fast-equals@5.4.2))
+
+(define npm-fast-equals-5.4.5
+  (npm-source npm-fast-equals@5.4.5))
 
 (define npm-fast-fifo-1.2.0
   (npm-source "fast-fifo" "1.2.0"
@@ -12807,6 +13476,9 @@
 (define npm-fetchdts-0.1.7
   (npm-source npm-fetchdts@0.1.7))
 
+(define npm-fetchdts-0.2.0
+  (npm-source npm-fetchdts@0.2.0))
+
 (define npm-ff-labs+fff-bin-android-arm64-0.11.0
   (npm-source npm-@ff-labs/fff-bin-android-arm64@0.11.0))
 
@@ -12844,6 +13516,9 @@
   (npm-source "fflate" "0.4.8"
    "sha512-FJqqoDBR00Mdj9ppamLa/Y7vxm+PRmNWA67N846RvsoYVMKB4q3y/de5PA7gUmRMYK/8CMz2GDZQmCRN1wBcWA=="))
 
+(define npm-fflate-0.4.9
+  (npm-source npm-fflate@0.4.9))
+
 (define npm-fflate-0.7.3
   (npm-source "fflate" "0.7.3"
    "sha512-0Zz1jOzJWERhyhsimS54VTqOteCNwRtIlh8isdL0AXLo0g7xNTfTL7oWrkmCnPhZGocKIkWHBistBrrpoNH3aw=="))
@@ -12851,6 +13526,9 @@
 (define npm-fflate-0.7.4
   (npm-source "fflate" "0.7.4"
    "sha512-5u2V/CDW15QM1XbbgS+0DfPxVB+jUKhWEKuuFuHncbk3tEEqzmoXL+2KyOFuKGqOnmdIy0/davWF1CkuwtibCw=="))
+
+(define npm-fflate-0.7.5
+  (npm-source npm-fflate@0.7.5))
 
 (define npm-fflate-0.8.2
   (npm-source npm-fflate@0.8.2))
@@ -12912,6 +13590,9 @@
 
 (define npm-filter-obj-1.1.0
   (npm-source npm-filter-obj@1.1.0))
+
+(define npm-filter-obj-5.1.0
+  (npm-source npm-filter-obj@5.1.0))
 
 (define npm-finalhandler-1.1.2
   (npm-source npm-finalhandler@1.1.2))
@@ -13590,6 +14271,9 @@
 (define npm-fs-monkey-1.0.6
   (npm-source npm-fs-monkey@1.0.6))
 
+(define npm-fs-native-extensions-1.5.0
+  (npm-source npm-fs-native-extensions@1.5.0))
+
 (define npm-fs-readdir-recursive-1.1.0
   (npm-source npm-fs-readdir-recursive@1.1.0))
 
@@ -13661,6 +14345,9 @@
   (npm-source "fx" "27.0.0"
    "sha512-am6jTZW1vTfdc42QH63qqtN5QoNb7JiD+DH40SokzVKSofKCcqSAq1V6ASCR/d3R2YyLFD68h6nWaSVt/BZqDA=="))
 
+(define npm-fzf-0.5.2
+  (npm-source npm-fzf@0.5.2))
+
 (define npm-galactus-1.0.0
   (npm-source npm-galactus@1.0.0))
 
@@ -13690,6 +14377,9 @@
 
 (define npm-gcp-metadata-8.1.2
   (npm-source npm-gcp-metadata@8.1.2))
+
+(define npm-gel-2.2.1
+  (npm-source npm-gel@2.2.1))
 
 (define npm-generaltranslation+api-0.5.6
   (npm-source npm-@generaltranslation/api@0.5.6))
@@ -13819,6 +14509,9 @@
 (define npm-get-port-6.1.2
   (npm-source npm-get-port@6.1.2))
 
+(define npm-get-port-7.2.0
+  (npm-source npm-get-port@7.2.0))
+
 (define npm-get-port-cli-3.0.0
   (npm-source npm-get-port-cli@3.0.0))
 
@@ -13942,6 +14635,9 @@
 
 (define npm-glob-13.0.7
   (npm-source npm-glob@13.0.7))
+
+(define npm-glob-14.0.3
+  (npm-source npm-glob@14.0.3))
 
 (define npm-glob-6.0.4
   (npm-source npm-glob@6.0.4))
@@ -14076,6 +14772,9 @@
   (npm-source "globby" "13.2.2"
    "sha512-Y1zNGV+pzQdh7H39l9zgB4PJqjRNqydvdYCDG4HFXM4XuvSaQQlEc91IU1yALL8gUTDomgBAfz3XJdmUS+oo0w=="))
 
+(define npm-globby-14.1.0
+  (npm-source npm-globby@14.1.0))
+
 (define npm-globby-16.2.4
   (npm-source npm-globby@16.2.4))
 
@@ -14102,6 +14801,9 @@
 (define npm-gonzales-pe-4.3.0
   (npm-source "gonzales-pe" "4.3.0"
    "sha512-otgSPpUmdWJ43VXyiNgEYE4luzHCL2pz4wQ0OnDluC6Eg4Ko3Vexy/SrSynglw/eR+OhkzmqFCZa/OFa/RgAOQ=="))
+
+(define npm-google+genai-1.52.0
+  (npm-source npm-@google/genai@1.52.0))
 
 (define npm-google+genai-2.21.0
   (npm-source "@google/genai" "2.21.0" "sha512-+PDtco2/Z0ONdzCGekCoCT+O1VJS9xJQNN4XzQpXG/t3El/SWWMkCWlFRO1KmivOHPa4Q0VjUYu1HBKCZ/v33Q=="))
@@ -14170,6 +14872,9 @@
 (define npm-graphql-16.14.2
   (npm-source npm-graphql@16.14.2))
 
+(define npm-graphql-16.15.0
+  (npm-source npm-graphql@16.15.0))
+
 (define npm-graphql-16.8.1
   (npm-source npm-graphql@16.8.1))
 
@@ -14186,11 +14891,17 @@
   (npm-source "grid-index" "1.1.0"
    "sha512-HZRwumpOGUrHyxO5bqKZL0B0GlUpwtCAzZ42sgxUPniu33R1LSFH5yrIcBCHjkctCAh3mtWKcKd9J4vDDdeVHA=="))
 
+(define npm-grok-mermaid-0.2.2
+  (npm-source npm-grok-mermaid@0.2.2))
+
 (define npm-grok-mermaid-0.2.3
   (npm-source npm-grok-mermaid@0.2.3))
 
 (define npm-growl-1.10.5
   (npm-source npm-growl@1.10.5))
+
+(define npm-grpc+grpc-js-1.14.7
+  (npm-source npm-@grpc/grpc-js@1.14.7))
 
 (define npm-grpc+grpc-js-1.8.13
   (npm-source "@grpc/grpc-js" "1.8.13"
@@ -14203,6 +14914,9 @@
 (define npm-grpc+proto-loader-0.7.6
   (npm-source "@grpc/proto-loader" "0.7.6"
    "sha512-QyAXR8Hyh7uMDmveWxDSUcJr9NAWaZ2I6IXgAYvQmfflwouTM+rArE2eEaCtLlRqO81j7pRLCt81IefUei6Zbw=="))
+
+(define npm-grpc+proto-loader-0.8.1
+  (npm-source npm-@grpc/proto-loader@0.8.1))
 
 (define npm-gsap-3.15.0
   (npm-source npm-gsap@3.15.0))
@@ -14466,6 +15180,9 @@
 (define npm-hasown-2.0.4
   (npm-source npm-hasown@2.0.4))
 
+(define npm-hast-util-classnames-3.0.0
+  (npm-source npm-hast-util-classnames@3.0.0))
+
 (define npm-hast-util-from-dom-5.0.1
   (npm-source npm-hast-util-from-dom@5.0.1))
 
@@ -14477,6 +15194,12 @@
 
 (define npm-hast-util-from-parse5-8.0.3
   (npm-source npm-hast-util-from-parse5@8.0.3))
+
+(define npm-hast-util-from-parse5-8.0.4
+  (npm-source npm-hast-util-from-parse5@8.0.4))
+
+(define npm-hast-util-has-property-3.0.0
+  (npm-source npm-hast-util-has-property@3.0.0))
 
 (define npm-hast-util-heading-rank-3.0.0
   (npm-source npm-hast-util-heading-rank@3.0.0))
@@ -14492,6 +15215,12 @@
 
 (define npm-hast-util-sanitize-5.0.2
   (npm-source npm-hast-util-sanitize@5.0.2))
+
+(define npm-hast-util-select-6.0.4
+  (npm-source npm-hast-util-select@6.0.4))
+
+(define npm-hast-util-to-estree-3.1.3
+  (npm-source npm-hast-util-to-estree@3.1.3))
 
 (define npm-hast-util-to-html-9.0.5
   (npm-source npm-hast-util-to-html@9.0.5))
@@ -14522,6 +15251,9 @@
 
 (define npm-hastscript-9.0.1
   (npm-source npm-hastscript@9.0.1))
+
+(define npm-hastscript-9.0.3
+  (npm-source npm-hastscript@9.0.3))
 
 (define npm-hat-0.0.3
   (npm-source "hat" "0.0.3"
@@ -14591,6 +15323,9 @@
 (define npm-hermes-parser-0.36.1
   (npm-source npm-hermes-parser@0.36.1))
 
+(define npm-hex-rgb-4.3.0
+  (npm-source npm-hex-rgb@4.3.0))
+
 (define npm-hexy-0.2.11
   (npm-source npm-hexy@0.2.11))
 
@@ -14614,6 +15349,9 @@
   (npm-source "@highlightjs/cdn-assets" "10.4.1"
    "sha512-dJ6ZNFZ0TIatflV7h+5S6swUrc+hfivRgylKCcUk4+sb2Gi7uj5rSSv3x0p/fwIpyYlrKhxA2LqtdVBZ1Evk5Q=="))
 
+(define npm-history-5.3.0
+  (npm-source npm-history@5.3.0))
+
 (define npm-hmac-drbg-1.0.1
   (npm-source "hmac-drbg" "1.0.1"
    "sha512-Tti3gMqLdZfhOQY1Mzf/AanLiqh1WTiJgEj26ZuYQ9fbkLomzGchCws4FyrSd4VkpBfiNhaE1On+lOz894jvXg=="))
@@ -14630,8 +15368,14 @@
 (define npm-hono+node-server-1.19.14
   (npm-source npm-@hono/node-server@1.19.14))
 
+(define npm-hono+node-server-1.19.18
+  (npm-source npm-@hono/node-server@1.19.18))
+
 (define npm-hono+node-server-2.1.8
   (npm-source npm-@hono/node-server@2.1.8))
+
+(define npm-hono+node-ws-1.3.1
+  (npm-source npm-@hono/node-ws@1.3.1))
 
 (define npm-hono-4.12.18
   (npm-source npm-hono@4.12.18))
@@ -14641,6 +15385,9 @@
 
 (define npm-hono-4.13.12
   (npm-source npm-hono@4.13.12))
+
+(define npm-hono-4.13.16
+  (npm-source npm-hono@4.13.16))
 
 (define npm-hono-4.13.18
   (npm-source npm-hono@4.13.18))
@@ -14806,6 +15553,9 @@
 (define npm-http-proxy-1.18.1
   (npm-source npm-http-proxy@1.18.1))
 
+(define npm-http-proxy-3-1.23.3
+  (npm-source npm-http-proxy-3@1.23.3))
+
 (define npm-http-proxy-agent-5.0.0
   (npm-source npm-http-proxy-agent@5.0.0))
 
@@ -14864,6 +15614,15 @@
 
 (define npm-httpxy-0.5.5
   (npm-source npm-httpxy@0.5.5))
+
+(define npm-hugeicons+core-free-icons-4.3.5
+  (npm-source npm-@hugeicons/core-free-icons@4.3.5))
+
+(define npm-hugeicons+react-1.1.10
+  (npm-source npm-@hugeicons/react@1.1.10))
+
+(define npm-hugeicons+react-native-1.0.16
+  (npm-source npm-@hugeicons/react-native@1.0.16))
 
 (define npm-human-signals-1.1.1
   (npm-source "human-signals" "1.1.1"
@@ -14985,6 +15744,9 @@
 (define npm-iconify+utils-3.1.4
   (npm-source npm-@iconify/utils@3.1.4))
 
+(define npm-iconify+utils-3.1.7
+  (npm-source npm-@iconify/utils@3.1.7))
+
 (define npm-iconify-json+simple-icons-1.2.93
   (npm-source npm-@iconify-json/simple-icons@1.2.93))
 
@@ -15030,6 +15792,9 @@
 
 (define npm-idb-keyval-6.2.1
   (npm-source npm-idb-keyval@6.2.1))
+
+(define npm-idb-keyval-6.3.0
+  (npm-source npm-idb-keyval@6.3.0))
 
 (define npm-identifier-regex-1.1.0
   (npm-source npm-identifier-regex@1.1.0))
@@ -15464,8 +16229,14 @@
 (define npm-inline-style-prefixer-7.0.1
   (npm-source npm-inline-style-prefixer@7.0.1))
 
+(define npm-input-otp-1.5.0
+  (npm-source npm-input-otp@1.5.0))
+
 (define npm-inquirer+ansi-1.0.2
   (npm-source npm-@inquirer/ansi@1.0.2))
+
+(define npm-inquirer+ansi-2.0.10
+  (npm-source npm-@inquirer/ansi@2.0.10))
 
 (define npm-inquirer+ansi-2.0.8
   (npm-source npm-@inquirer/ansi@2.0.8))
@@ -15488,11 +16259,17 @@
 (define npm-inquirer+confirm-6.3.2
   (npm-source npm-@inquirer/confirm@6.3.2))
 
+(define npm-inquirer+confirm-6.3.5
+  (npm-source npm-@inquirer/confirm@6.3.5))
+
 (define npm-inquirer+core-10.3.2
   (npm-source npm-@inquirer/core@10.3.2))
 
 (define npm-inquirer+core-12.0.3
   (npm-source npm-@inquirer/core@12.0.3))
+
+(define npm-inquirer+core-12.0.6
+  (npm-source npm-@inquirer/core@12.0.6))
 
 (define npm-inquirer+core-9.2.1
   (npm-source npm-@inquirer/core@9.2.1))
@@ -15526,6 +16303,9 @@
 
 (define npm-inquirer+figures-1.0.15
   (npm-source npm-@inquirer/figures@1.0.15))
+
+(define npm-inquirer+figures-2.0.10
+  (npm-source npm-@inquirer/figures@2.0.10))
 
 (define npm-inquirer+figures-2.0.9
   (npm-source npm-@inquirer/figures@2.0.9))
@@ -15604,6 +16384,9 @@
 
 (define npm-inquirer+type-4.1.1
   (npm-source npm-@inquirer/type@4.1.1))
+
+(define npm-inquirer+type-4.2.1
+  (npm-source npm-@inquirer/type@4.2.1))
 
 (define npm-inquirer-14.2.2
   (npm-source npm-inquirer@14.2.2))
@@ -16384,6 +17167,9 @@
 (define npm-isbot-5.1.40
   (npm-source npm-isbot@5.1.40))
 
+(define npm-isbot-5.2.2
+  (npm-source npm-isbot@5.2.2))
+
 (define npm-isexe-2.0.0
   (npm-source npm-isexe@2.0.0))
 
@@ -16973,6 +17759,12 @@
 (define npm-jiti-2.7.0
   (npm-source npm-jiti@2.7.0))
 
+(define npm-jitl+quickjs-ffi-types-0.32.0
+  (npm-source npm-@jitl/quickjs-ffi-types@0.32.0))
+
+(define npm-jitl+quickjs-singlefile-cjs-release-sync-0.32.0
+  (npm-source npm-@jitl/quickjs-singlefile-cjs-release-sync@0.32.0))
+
 (define npm-jks-js-1.1.0
   (npm-source npm-jks-js@1.1.0))
 
@@ -16988,6 +17780,9 @@
 (define npm-joi-17.13.3
   (npm-source npm-joi@17.13.3))
 
+(define npm-joi-17.13.9
+  (npm-source npm-joi@17.13.9))
+
 (define npm-joi-18.0.2
   (npm-source npm-joi@18.0.2))
 
@@ -16999,6 +17794,9 @@
 
 (define npm-jose-6.2.12
   (npm-source "jose" "6.2.12" "sha512-9NiFmJEex0sy2Dk58j2UGBSHgUs2ypF9eZSu4L6vjOX3Dp96Sw1F3uL+H+D1sx02jZZdzUT0HgvCy59CuvXcWw=="))
+
+(define npm-jose-6.2.15
+  (npm-source npm-jose@6.2.15))
 
 (define npm-jose-6.2.17
   (npm-source npm-jose@6.2.17))
@@ -17018,6 +17816,12 @@
 
 (define npm-jotai-2.20.2
   (npm-source npm-jotai@2.20.2))
+
+(define npm-jotai-2.20.3
+  (npm-source npm-jotai@2.20.3))
+
+(define npm-jotai-family-1.1.0
+  (npm-source npm-jotai-family@1.1.0))
 
 (define npm-joycon-3.1.1
   (npm-source npm-joycon@3.1.1))
@@ -17165,6 +17969,9 @@
 
 (define npm-js-md4-0.3.2
   (npm-source npm-js-md4@0.3.2))
+
+(define npm-js-sdsl+ordered-map-4.4.2
+  (npm-source npm-@js-sdsl/ordered-map@4.4.2))
 
 (define npm-js-sdsl-4.1.4
   (npm-source "js-sdsl" "4.1.4"
@@ -17786,9 +18593,18 @@
 (define npm-kwsites+promise-deferred-1.1.1
   (npm-source npm-@kwsites/promise-deferred@1.1.1))
 
+(define npm-kysely-0.29.8
+  (npm-source npm-kysely@0.29.8))
+
 (define npm-labeled-stream-splicer-2.0.2
   (npm-source "labeled-stream-splicer" "2.0.2"
    "sha512-Ca4LSXFFZUjPScRaqOcFxneA0VpKZr4MMYCljyQr4LIewTLb3Y0IUTIsnBBsVubIeEfxeSZpSjSsRM8APEQaAw=="))
+
+(define npm-ladle+react-5.1.1
+  (npm-source npm-@ladle/react@5.1.1))
+
+(define npm-ladle+react-context-1.0.1
+  (npm-source npm-@ladle/react-context@1.0.1))
 
 (define npm-lan-network-0.2.1
   (npm-source npm-lan-network@0.2.1))
@@ -18300,8 +19116,14 @@
 (define npm-lilconfig-3.1.3
   (npm-source npm-lilconfig@3.1.3))
 
+(define npm-lilconfig-3.1.4
+  (npm-source npm-lilconfig@3.1.4))
+
 (define npm-linear+sdk-97.0.0
   (npm-source npm-@linear/sdk@97.0.0))
+
+(define npm-linebreak-1.1.0
+  (npm-source npm-linebreak@1.1.0))
 
 (define npm-lines-and-columns-1.1.6
   (npm-source "lines-and-columns" "1.1.6"
@@ -18329,6 +19151,9 @@
 
 (define npm-linkifyjs-4.3.3
   (npm-source npm-linkifyjs@4.3.3))
+
+(define npm-linkifyjs-4.4.0
+  (npm-source npm-linkifyjs@4.4.0))
 
 (define npm-lint-staged-12.3.7
   (npm-source "lint-staged" "12.3.7"
@@ -18986,8 +19811,26 @@
 (define npm-marijn+find-cluster-break-1.0.4
   (npm-source npm-@marijn/find-cluster-break@1.0.4))
 
+(define npm-mariozechner+clipboard-0.3.9
+  (npm-source npm-@mariozechner/clipboard@0.3.9))
+
+(define npm-mariozechner+clipboard-linux-arm64-gnu-0.3.9
+  (npm-source npm-@mariozechner/clipboard-linux-arm64-gnu@0.3.9))
+
+(define npm-mariozechner+clipboard-linux-arm64-musl-0.3.9
+  (npm-source npm-@mariozechner/clipboard-linux-arm64-musl@0.3.9))
+
+(define npm-mariozechner+clipboard-linux-x64-gnu-0.3.9
+  (npm-source npm-@mariozechner/clipboard-linux-x64-gnu@0.3.9))
+
+(define npm-mariozechner+clipboard-linux-x64-musl-0.3.9
+  (npm-source npm-@mariozechner/clipboard-linux-x64-musl@0.3.9))
+
 (define npm-mark.js-8.11.1
   (npm-source npm-mark.js@8.11.1))
+
+(define npm-markdown-extensions-2.0.0
+  (npm-source npm-markdown-extensions@2.0.0))
 
 (define npm-markdown-it-10.0.0
   (npm-source npm-markdown-it@10.0.0))
@@ -19025,6 +19868,9 @@
 (define npm-markdown-it-front-matter-0.2.4
   (npm-source npm-markdown-it-front-matter@0.2.4))
 
+(define npm-markdown-it-task-lists-2.1.1
+  (npm-source npm-markdown-it-task-lists@2.1.1))
+
 (define npm-markdown-table-3.0.4
   (npm-source npm-markdown-table@3.0.4))
 
@@ -19052,6 +19898,9 @@
 
 (define npm-marked-18.0.14
   (npm-source npm-marked@18.0.14))
+
+(define npm-marked-18.0.5
+  (npm-source npm-marked@18.0.5))
 
 (define npm-marked-18.1.0
   (npm-source npm-marked@18.1.0))
@@ -19140,6 +19989,9 @@
 
 (define npm-mdast-util-directive-3.1.0
   (npm-source npm-mdast-util-directive@3.1.0))
+
+(define npm-mdast-util-directive-3.2.0
+  (npm-source npm-mdast-util-directive@3.2.0))
 
 (define npm-mdast-util-find-and-replace-3.0.2
   (npm-source npm-mdast-util-find-and-replace@3.0.2))
@@ -19234,6 +20086,9 @@
 (define npm-mdast-util-to-markdown-2.2.0
   (npm-source npm-mdast-util-to-markdown@2.2.0))
 
+(define npm-mdast-util-to-markdown-2.2.2
+  (npm-source npm-mdast-util-to-markdown@2.2.2))
+
 (define npm-mdast-util-to-markdown-2.2.3
   (npm-source npm-mdast-util-to-markdown@2.2.3))
 
@@ -19277,6 +20132,12 @@
 
 (define npm-mdurl-2.1.0
   (npm-source npm-mdurl@2.1.0))
+
+(define npm-mdx-js+mdx-3.1.1
+  (npm-source npm-@mdx-js/mdx@3.1.1))
+
+(define npm-mdx-js+react-3.1.1
+  (npm-source npm-@mdx-js/react@3.1.1))
 
 (define npm-media-typer-0.3.0
   (npm-source npm-media-typer@0.3.0))
@@ -19425,6 +20286,9 @@
 (define npm-metro-0.87.2
   (npm-source npm-metro@0.87.2))
 
+(define npm-metro-0.87.3
+  (npm-source npm-metro@0.87.3))
+
 (define npm-metro-babel-transformer-0.84.5
   (npm-source npm-metro-babel-transformer@0.84.5))
 
@@ -19436,6 +20300,9 @@
 
 (define npm-metro-babel-transformer-0.87.2
   (npm-source npm-metro-babel-transformer@0.87.2))
+
+(define npm-metro-babel-transformer-0.87.3
+  (npm-source npm-metro-babel-transformer@0.87.3))
 
 (define npm-metro-cache-0.84.5
   (npm-source npm-metro-cache@0.84.5))
@@ -19449,6 +20316,9 @@
 (define npm-metro-cache-0.87.2
   (npm-source npm-metro-cache@0.87.2))
 
+(define npm-metro-cache-0.87.3
+  (npm-source npm-metro-cache@0.87.3))
+
 (define npm-metro-cache-key-0.84.5
   (npm-source npm-metro-cache-key@0.84.5))
 
@@ -19460,6 +20330,9 @@
 
 (define npm-metro-cache-key-0.87.2
   (npm-source npm-metro-cache-key@0.87.2))
+
+(define npm-metro-cache-key-0.87.3
+  (npm-source npm-metro-cache-key@0.87.3))
 
 (define npm-metro-config-0.84.5
   (npm-source npm-metro-config@0.84.5))
@@ -19473,6 +20346,9 @@
 (define npm-metro-config-0.87.2
   (npm-source npm-metro-config@0.87.2))
 
+(define npm-metro-config-0.87.3
+  (npm-source npm-metro-config@0.87.3))
+
 (define npm-metro-core-0.84.5
   (npm-source npm-metro-core@0.84.5))
 
@@ -19484,6 +20360,9 @@
 
 (define npm-metro-core-0.87.2
   (npm-source npm-metro-core@0.87.2))
+
+(define npm-metro-core-0.87.3
+  (npm-source npm-metro-core@0.87.3))
 
 (define npm-metro-file-map-0.84.5
   (npm-source npm-metro-file-map@0.84.5))
@@ -19497,6 +20376,9 @@
 (define npm-metro-file-map-0.87.2
   (npm-source npm-metro-file-map@0.87.2))
 
+(define npm-metro-file-map-0.87.3
+  (npm-source npm-metro-file-map@0.87.3))
+
 (define npm-metro-minify-terser-0.84.5
   (npm-source npm-metro-minify-terser@0.84.5))
 
@@ -19508,6 +20390,9 @@
 
 (define npm-metro-minify-terser-0.87.2
   (npm-source npm-metro-minify-terser@0.87.2))
+
+(define npm-metro-minify-terser-0.87.3
+  (npm-source npm-metro-minify-terser@0.87.3))
 
 (define npm-metro-resolver-0.84.5
   (npm-source npm-metro-resolver@0.84.5))
@@ -19521,6 +20406,9 @@
 (define npm-metro-resolver-0.87.2
   (npm-source npm-metro-resolver@0.87.2))
 
+(define npm-metro-resolver-0.87.3
+  (npm-source npm-metro-resolver@0.87.3))
+
 (define npm-metro-runtime-0.84.5
   (npm-source npm-metro-runtime@0.84.5))
 
@@ -19532,6 +20420,9 @@
 
 (define npm-metro-runtime-0.87.2
   (npm-source npm-metro-runtime@0.87.2))
+
+(define npm-metro-runtime-0.87.3
+  (npm-source npm-metro-runtime@0.87.3))
 
 (define npm-metro-source-map-0.84.5
   (npm-source npm-metro-source-map@0.84.5))
@@ -19545,6 +20436,9 @@
 (define npm-metro-source-map-0.87.2
   (npm-source npm-metro-source-map@0.87.2))
 
+(define npm-metro-source-map-0.87.3
+  (npm-source npm-metro-source-map@0.87.3))
+
 (define npm-metro-symbolicate-0.84.5
   (npm-source npm-metro-symbolicate@0.84.5))
 
@@ -19556,6 +20450,9 @@
 
 (define npm-metro-symbolicate-0.87.2
   (npm-source npm-metro-symbolicate@0.87.2))
+
+(define npm-metro-symbolicate-0.87.3
+  (npm-source npm-metro-symbolicate@0.87.3))
 
 (define npm-metro-transform-plugins-0.84.5
   (npm-source npm-metro-transform-plugins@0.84.5))
@@ -19569,6 +20466,9 @@
 (define npm-metro-transform-plugins-0.87.2
   (npm-source npm-metro-transform-plugins@0.87.2))
 
+(define npm-metro-transform-plugins-0.87.3
+  (npm-source npm-metro-transform-plugins@0.87.3))
+
 (define npm-metro-transform-worker-0.84.5
   (npm-source npm-metro-transform-worker@0.84.5))
 
@@ -19580,6 +20480,9 @@
 
 (define npm-metro-transform-worker-0.87.2
   (npm-source npm-metro-transform-worker@0.87.2))
+
+(define npm-metro-transform-worker-0.87.3
+  (npm-source npm-metro-transform-worker@0.87.3))
 
 (define npm-mhchemparser-4.2.1
   (npm-source npm-mhchemparser@4.2.1))
@@ -19925,11 +20828,20 @@
 (define npm-miniflare-4.20260625.0
   (npm-source npm-miniflare@4.20260625.0))
 
+(define npm-miniflare-4.20260730.0
+  (npm-source npm-miniflare@4.20260730.0))
+
 (define npm-miniflare-5.20261019.1-beta
   (npm-source "miniflare" "5.20261019.1-beta" "sha512-1n7MN2UqZnPniyYAqNuV1YEAaja66ozKGVCc5ZTmYQhTubnoAwGLccwb+ZWYLOajuw3pOaJ70u//bZMuURlRew=="))
 
 (define npm-miniflare-5.20261023.2-beta
   (npm-source npm-miniflare@5.20261023.2-beta))
+
+(define npm-miniflare-5.20261101.0-beta
+  (npm-source npm-miniflare@5.20261101.0-beta))
+
+(define npm-miniflare-5.20261104.0-beta
+  (npm-source npm-miniflare@5.20261104.0-beta))
 
 (define npm-minimalistic-assert-1.0.1
   (npm-source npm-minimalistic-assert@1.0.1))
@@ -19956,6 +20868,9 @@
 
 (define npm-minimatch-11.0.3
   (npm-source npm-minimatch@11.0.3))
+
+(define npm-minimatch-11.0.4
+  (npm-source npm-minimatch@11.0.4))
 
 (define npm-minimatch-3.1.2
   (npm-source npm-minimatch@3.1.2))
@@ -20155,6 +21070,9 @@
 (define npm-mocha-9.2.2
   (npm-source npm-mocha@9.2.2))
 
+(define npm-modal-0.10.1
+  (npm-source npm-modal@0.10.1))
+
 (define npm-modelcontextprotocol+client-2.3.1
   (npm-source "@modelcontextprotocol/client" "2.3.1" "sha512-mIGZXpHsjnZ6lD+gD/WCMpR5k8yVQQ8nNFH1N0Srf7AvnwTUMYD6pvTY8ng2+He5FfV7YMZLmrjL7cLa/cc3dQ=="))
 
@@ -20178,6 +21096,9 @@
 
 (define npm-modelcontextprotocol+sdk-1.32.1
   (npm-source npm-@modelcontextprotocol/sdk@1.32.1))
+
+(define npm-modelcontextprotocol+sdk-1.32.2
+  (npm-source npm-@modelcontextprotocol/sdk@1.32.2))
 
 (define npm-modelcontextprotocol+server-2.3.1
   (npm-source "@modelcontextprotocol/server" "2.3.1" "sha512-e59MfWuSssj6DoQ96JCTqdW1AXT5/XtnTl0WWd6MU1Ka434fFUGGosCLJbGNySDhHGvxQWoRWK137FXYFkYNWw=="))
@@ -20207,6 +21128,9 @@
 
 (define npm-moment-2.30.1
   (npm-source npm-moment@2.30.1))
+
+(define npm-moment-2.31.0
+  (npm-source npm-moment@2.31.0))
 
 (define npm-monaco-editor+loader-1.7.0
   (npm-source npm-@monaco-editor/loader@1.7.0))
@@ -20335,6 +21259,9 @@
 (define npm-msw-2.14.3
   (npm-source npm-msw@2.14.3))
 
+(define npm-msw-2.15.0
+  (npm-source npm-msw@2.15.0))
+
 (define npm-mswjs+interceptors-0.41.3
   (npm-source npm-@mswjs/interceptors@0.41.3))
 
@@ -20361,6 +21288,9 @@
 
 (define npm-multipasta-0.2.7
   (npm-source npm-multipasta@0.2.7))
+
+(define npm-multipasta-0.2.9
+  (npm-source npm-multipasta@0.2.9))
 
 (define npm-multistream-4.1.0
   (npm-source npm-multistream@4.1.0))
@@ -20431,6 +21361,9 @@
 (define npm-nan-2.27.0
   (npm-source npm-nan@2.27.0))
 
+(define npm-nan-2.30.0
+  (npm-source npm-nan@2.30.0))
+
 (define npm-nanoid-3.3.1
   (npm-source npm-nanoid@3.3.1))
 
@@ -20491,6 +21424,9 @@
 
 (define npm-nanostores-1.4.2
   (npm-source npm-nanostores@1.4.2))
+
+(define npm-nanostores-1.5.5
+  (npm-source npm-nanostores@1.5.5))
 
 (define npm-napi-build-utils-1.0.2
   (npm-source npm-napi-build-utils@1.0.2))
@@ -20934,6 +21870,9 @@
   (npm-source "native-run" "2.0.1"
    "sha512-XfG1FBZLM50J10xH9361whJRC9SHZ0Bub4iNRhhI61C8Jv0e1ud19muex6sNKB51ibQNUJNuYn25MuYET/rE6w=="))
 
+(define npm-nativewind-5.0.0-rc.0
+  (npm-source npm-nativewind@5.0.0-rc.0))
+
 (define npm-natural-compare-1.4.0
   (npm-source npm-natural-compare@1.4.0))
 
@@ -21023,6 +21962,12 @@
   (npm-source "next-tick" "1.1.0"
    "sha512-CXdUiJembsNjuToQvxayPZF9Vqht7hewsvy2sOWafLvi2awflj9mOC6bHIg50orX8IJvWKY9wYQ/zB2kogPslQ=="))
 
+(define npm-nice-grpc-2.1.18
+  (npm-source npm-nice-grpc@2.1.18))
+
+(define npm-nice-grpc-common-2.0.4
+  (npm-source npm-nice-grpc-common@2.0.4))
+
 (define npm-nice-try-1.0.5
   (npm-source npm-nice-try@1.0.5))
 
@@ -21083,6 +22028,9 @@
 
 (define npm-node-abi-2.30.1
   (npm-source npm-node-abi@2.30.1))
+
+(define npm-node-abi-3.101.0
+  (npm-source npm-node-abi@3.101.0))
 
 (define npm-node-abi-3.51.0
   (npm-source "node-abi" "3.51.0"
@@ -21271,6 +22219,9 @@
 (define npm-node-gyp-build-optional-packages-5.0.7
   (npm-source "node-gyp-build-optional-packages" "5.0.7"
    "sha512-YlCCc6Wffkx0kHkmam79GKvDQ6x+QZkMjFGrIMxgFNILFvGSbCp2fCBC55pGTT9gVaz8Na5CLmxt/urtzRv36w=="))
+
+(define npm-node-gyp-build-optional-packages-5.1.1
+  (npm-source npm-node-gyp-build-optional-packages@5.1.1))
 
 (define npm-node-gyp-build-optional-packages-5.2.2
   (npm-source npm-node-gyp-build-optional-packages@5.2.2))
@@ -21526,6 +22477,9 @@
 (define npm-noxcturnal-0.1.7
   (npm-source "noxcturnal" "0.1.7" "sha512-RVIIdLx9Q6EsoHmTeg+n23ZeswbZozH3zNDXA3fw3tCS6i4PDNXhHwcNqzObDaS0Ak5BGZdOk5nb3QPl7H9r2Q=="))
 
+(define npm-npm-11.21.2
+  (npm-source npm-npm@11.21.2))
+
 (define npm-npm-6.14.18
   (npm-source "npm" "6.14.18"
    "sha512-p3SjqSchSuNQUqbJBgwdv0L3O6bKkaSfQrQzJsskNpNKLg0g37c5xTXFV0SqTlX9GWvoGxBELVJMRWq0J8oaLA=="))
@@ -21606,6 +22560,9 @@
 
 (define npm-npmcli+fs-4.0.0
   (npm-source npm-@npmcli/fs@4.0.0))
+
+(define npm-npmcli+fs-5.0.0
+  (npm-source npm-@npmcli/fs@5.0.0))
 
 (define npm-npmcli+fs-6.0.0
   (npm-source npm-@npmcli/fs@6.0.0))
@@ -21707,6 +22664,9 @@
 
 (define npm-ob1-0.87.2
   (npm-source npm-ob1@0.87.2))
+
+(define npm-ob1-0.87.3
+  (npm-source npm-ob1@0.87.3))
 
 (define npm-objc-js-1.5.0
   (npm-source npm-objc-js@1.5.0))
@@ -21877,11 +22837,17 @@
 (define npm-oclif+core-2.16.0
   (npm-source npm-@oclif/core@2.16.0))
 
+(define npm-oclif+core-4.14.0
+  (npm-source npm-@oclif/core@4.14.0))
+
 (define npm-oclif+linewrap-1.0.0
   (npm-source npm-@oclif/linewrap@1.0.0))
 
 (define npm-oclif+plugin-autocomplete-2.3.10
   (npm-source npm-@oclif/plugin-autocomplete@2.3.10))
+
+(define npm-oclif+plugin-autocomplete-3.3.0
+  (npm-source npm-@oclif/plugin-autocomplete@3.3.0))
 
 (define npm-oclif+screen-3.0.8
   (npm-source npm-@oclif/screen@3.0.8))
@@ -21960,6 +22926,9 @@
 
 (define npm-on-finished-2.4.1
   (npm-source npm-on-finished@2.4.1))
+
+(define npm-on-finished-2.4.2
+  (npm-source npm-on-finished@2.4.2))
 
 (define npm-on-headers-1.0.2
   (npm-source "on-headers" "1.0.2"
@@ -22052,6 +23021,9 @@
 (define npm-open-draft+until-2.1.0
   (npm-source npm-@open-draft/until@2.1.0))
 
+(define npm-openai-6.40.0
+  (npm-source npm-openai@6.40.0))
+
 (define npm-openai-6.44.0
   (npm-source npm-openai@6.44.0))
 
@@ -22093,6 +23065,9 @@
 
 (define npm-openpgp+web-stream-tools-0.3.1
   (npm-source npm-@openpgp/web-stream-tools@0.3.1))
+
+(define npm-opentelemetry+api-1.10.0
+  (npm-source npm-@opentelemetry/api@1.10.0))
 
 (define npm-opentelemetry+api-1.9.0
   (npm-source npm-@opentelemetry/api@1.9.0))
@@ -22900,6 +23875,9 @@
 (define npm-oxfmt+binding-linux-arm64-gnu-0.46.0
   (npm-source npm-@oxfmt/binding-linux-arm64-gnu@0.46.0))
 
+(define npm-oxfmt+binding-linux-arm64-gnu-0.64.0
+  (npm-source npm-@oxfmt/binding-linux-arm64-gnu@0.64.0))
+
 (define npm-oxfmt+binding-linux-arm64-gnu-0.74.0
   (npm-source npm-@oxfmt/binding-linux-arm64-gnu@0.74.0))
 
@@ -22911,6 +23889,9 @@
 
 (define npm-oxfmt+binding-linux-arm64-musl-0.46.0
   (npm-source npm-@oxfmt/binding-linux-arm64-musl@0.46.0))
+
+(define npm-oxfmt+binding-linux-arm64-musl-0.64.0
+  (npm-source npm-@oxfmt/binding-linux-arm64-musl@0.64.0))
 
 (define npm-oxfmt+binding-linux-arm64-musl-0.74.0
   (npm-source npm-@oxfmt/binding-linux-arm64-musl@0.74.0))
@@ -22972,6 +23953,9 @@
 (define npm-oxfmt+binding-linux-x64-gnu-0.46.0
   (npm-source npm-@oxfmt/binding-linux-x64-gnu@0.46.0))
 
+(define npm-oxfmt+binding-linux-x64-gnu-0.64.0
+  (npm-source npm-@oxfmt/binding-linux-x64-gnu@0.64.0))
+
 (define npm-oxfmt+binding-linux-x64-gnu-0.74.0
   (npm-source npm-@oxfmt/binding-linux-x64-gnu@0.74.0))
 
@@ -22983,6 +23967,9 @@
 
 (define npm-oxfmt+binding-linux-x64-musl-0.46.0
   (npm-source npm-@oxfmt/binding-linux-x64-musl@0.46.0))
+
+(define npm-oxfmt+binding-linux-x64-musl-0.64.0
+  (npm-source npm-@oxfmt/binding-linux-x64-musl@0.64.0))
 
 (define npm-oxfmt+binding-linux-x64-musl-0.74.0
   (npm-source npm-@oxfmt/binding-linux-x64-musl@0.74.0))
@@ -23043,6 +24030,9 @@
 
 (define npm-oxfmt-0.46.0
   (npm-source npm-oxfmt@0.46.0))
+
+(define npm-oxfmt-0.64.0
+  (npm-source npm-oxfmt@0.64.0))
 
 (define npm-oxfmt-0.74.0
   (npm-source npm-oxfmt@0.74.0))
@@ -23317,11 +24307,17 @@
 (define npm-oxlint-tsgolint+linux-arm64-7.0.2005
   (npm-source npm-@oxlint-tsgolint/linux-arm64@7.0.2005))
 
+(define npm-oxlint-tsgolint+linux-arm64-7.0.2006
+  (npm-source npm-@oxlint-tsgolint/linux-arm64@7.0.2006))
+
 (define npm-oxlint-tsgolint+linux-x64-0.22.1
   (npm-source npm-@oxlint-tsgolint/linux-x64@0.22.1))
 
 (define npm-oxlint-tsgolint+linux-x64-7.0.2005
   (npm-source npm-@oxlint-tsgolint/linux-x64@7.0.2005))
+
+(define npm-oxlint-tsgolint+linux-x64-7.0.2006
+  (npm-source npm-@oxlint-tsgolint/linux-x64@7.0.2006))
 
 (define npm-oxlint-tsgolint+win32-arm64-0.22.1
   (npm-source npm-@oxlint-tsgolint/win32-arm64@0.22.1))
@@ -23340,6 +24336,9 @@
 
 (define npm-oxlint-tsgolint-7.0.2005
   (npm-source npm-oxlint-tsgolint@7.0.2005))
+
+(define npm-oxlint-tsgolint-7.0.2006
+  (npm-source npm-oxlint-tsgolint@7.0.2006))
 
 (define npm-p-cancelable-2.1.1
   (npm-source npm-p-cancelable@2.1.1))
@@ -23408,6 +24407,9 @@
 (define npm-p-map-7.0.5
   (npm-source npm-p-map@7.0.5))
 
+(define npm-p-map-7.1.1
+  (npm-source npm-p-map@7.1.1))
+
 (define npm-p-memoize-8.0.0
   (npm-source npm-p-memoize@8.0.0))
 
@@ -23473,6 +24475,9 @@
 (define npm-package-manager-detector-1.8.0
   (npm-source npm-package-manager-detector@1.8.0))
 
+(define npm-package-manager-detector-1.9.0
+  (npm-source npm-package-manager-detector@1.9.0))
+
 (define npm-package-name-regex-2.0.6
   (npm-source npm-package-name-regex@2.0.6))
 
@@ -23485,6 +24490,9 @@
 (define npm-paho-mqtt-1.1.0
   (npm-source "paho-mqtt" "1.1.0"
    "sha512-KPbL9KAB0ASvhSDbOrZBaccXS+/s7/LIofbPyERww8hM5Ko71GUJQ6Nmg0BWqj8phAIT8zdf/Sd/RftHU9i2HA=="))
+
+(define npm-pako-0.2.9
+  (npm-source npm-pako@0.2.9))
 
 (define npm-pako-1.0.11
   (npm-source npm-pako@1.0.11))
@@ -23814,6 +24822,9 @@
   (npm-source "parse-color" "1.0.0"
    "sha512-fuDHYgFHJGbpGMgw9skY/bj3HL/Jrn4l/5rSspy00DoT4RyLnDcRvPxdZ+r6OFwIsgAuhDh4I09tAId4mI12bw=="))
 
+(define npm-parse-css-color-0.2.1
+  (npm-source npm-parse-css-color@0.2.1))
+
 (define npm-parse-entities-2.0.0
   (npm-source "parse-entities" "2.0.0"
    "sha512-kkywGpCcRYhqQIchaWqZ875wzpS/bMKhz5HnN3p7wveJTkTtyAB/AlnS0f8DFSqYW1T82t6yEAkEcB+A1I3MbQ=="))
@@ -23871,6 +24882,9 @@
 (define npm-parse5-8.0.1
   (npm-source npm-parse5@8.0.1))
 
+(define npm-parse5-8.1.0
+  (npm-source npm-parse5@8.1.0))
+
 (define npm-parse5-htmlparser2-tree-adapter-7.1.0
   (npm-source npm-parse5-htmlparser2-tree-adapter@7.1.0))
 
@@ -23890,6 +24904,9 @@
 
 (define npm-partial-json-0.1.7
   (npm-source npm-partial-json@0.1.7))
+
+(define npm-partysocket-1.3.0
+  (npm-source npm-partysocket@1.3.0))
 
 (define npm-pascal-case-3.1.2
   (npm-source npm-pascal-case@3.1.2))
@@ -23991,6 +25008,9 @@
 (define npm-path-scurry-2.0.2
   (npm-source npm-path-scurry@2.0.2))
 
+(define npm-path-scurry-3.0.0
+  (npm-source npm-path-scurry@3.0.0))
+
 (define npm-path-to-regexp-0.1.13
   (npm-source npm-path-to-regexp@0.1.13))
 
@@ -24022,6 +25042,9 @@
 
 (define npm-path-type-4.0.0
   (npm-source npm-path-type@4.0.0))
+
+(define npm-path-type-6.0.0
+  (npm-source npm-path-type@6.0.0))
 
 (define npm-path2d-0.2.0
   (npm-source "path2d" "0.2.0"
@@ -24165,14 +25188,26 @@
   (npm-source "perfect-freehand" "1.2.0"
    "sha512-h/0ikF1M3phW7CwpZ5MMvKnfpHficWoOEyr//KVNTxV4F6deRK1eYMtHyBKEAKFK0aXIEUK9oBvlF6PNXMDsAw=="))
 
+(define npm-petamoriken+float16-3.9.3
+  (npm-source npm-@petamoriken/float16@3.9.3))
+
 (define npm-pg-8.23.0
   (npm-source npm-pg@8.23.0))
+
+(define npm-pg-8.23.1
+  (npm-source npm-pg@8.23.1))
 
 (define npm-pg-cloudflare-1.4.0
   (npm-source npm-pg-cloudflare@1.4.0))
 
+(define npm-pg-cloudflare-1.4.1
+  (npm-source npm-pg-cloudflare@1.4.1))
+
 (define npm-pg-connection-string-2.14.0
   (npm-source npm-pg-connection-string@2.14.0))
+
+(define npm-pg-connection-string-2.14.1
+  (npm-source npm-pg-connection-string@2.14.1))
 
 (define npm-pg-int8-1.0.1
   (npm-source npm-pg-int8@1.0.1))
@@ -24185,6 +25220,9 @@
 
 (define npm-pg-protocol-1.16.0
   (npm-source npm-pg-protocol@1.16.0))
+
+(define npm-pg-protocol-1.16.1
+  (npm-source npm-pg-protocol@1.16.1))
 
 (define npm-pg-types-2.2.0
   (npm-source npm-pg-types@2.2.0))
@@ -24249,6 +25287,9 @@
 (define npm-pidtree-1.0.0
   (npm-source npm-pidtree@1.0.0))
 
+(define npm-pierre+diffs-1.2.12
+  (npm-source npm-@pierre/diffs@1.2.12))
+
 (define npm-pierre+diffs-1.7.0-beta.4
   (npm-source npm-@pierre/diffs@1.7.0-beta.4))
 
@@ -24261,8 +25302,14 @@
 (define npm-pierre+patches-0.0.1
   (npm-source npm-@pierre/patches@0.0.1))
 
+(define npm-pierre+theme-1.1.0
+  (npm-source npm-@pierre/theme@1.1.0))
+
 (define npm-pierre+theme-2.0.0
   (npm-source npm-@pierre/theme@2.0.0))
+
+(define npm-pierre+theming-0.0.2
+  (npm-source npm-@pierre/theming@0.0.2))
 
 (define npm-pierre+theming-1.0.2
   (npm-source npm-@pierre/theming@1.0.2))
@@ -24299,6 +25346,9 @@
 (define npm-pino-10.4.0
   (npm-source npm-pino@10.4.0))
 
+(define npm-pino-9.14.0
+  (npm-source npm-pino@9.14.0))
+
 (define npm-pino-9.6.0
   (npm-source "pino" "9.6.0"
    "sha512-i85pKRCt4qMjZ1+L7sy2Ag4t1atFcdbEt76+7iRJn1g2BvsnRMGu9p8pivl9fs63M2kF/A0OacFZhTub+m/qMg=="))
@@ -24315,6 +25365,9 @@
 
 (define npm-pino-pretty-13.2.0
   (npm-source npm-pino-pretty@13.2.0))
+
+(define npm-pino-roll-4.0.0
+  (npm-source npm-pino-roll@4.0.0))
 
 (define npm-pino-std-serializers-7.0.0
   (npm-source "pino-std-serializers" "7.0.0"
@@ -24542,6 +25595,9 @@
 
 (define npm-pkijs-3.4.2
   (npm-source npm-pkijs@3.4.2))
+
+(define npm-pkijs-3.4.3
+  (npm-source npm-pkijs@3.4.3))
 
 (define npm-playwright+test-1.51.0
   (npm-source "@playwright/test" "1.51.0"
@@ -25145,15 +26201,27 @@
 (define npm-postgres-interval-1.2.0
   (npm-source npm-postgres-interval@1.2.0))
 
+(define npm-posthog+browser-common-0.10.7
+  (npm-source npm-@posthog/browser-common@0.10.7))
+
 (define npm-posthog+core-1.55.1
   (npm-source npm-@posthog/core@1.55.1))
+
+(define npm-posthog+core-1.63.2
+  (npm-source npm-@posthog/core@1.63.2))
 
 (define npm-posthog+types-1.412.4
   (npm-source npm-@posthog/types@1.412.4))
 
+(define npm-posthog+types-1.420.0
+  (npm-source npm-@posthog/types@1.420.0))
+
 (define npm-posthog-js-1.10.2
   (npm-source "posthog-js" "1.10.2"
    "sha512-JNjWstHEexhj5CEKldSeYNyPJbtOvZQ3ZPL55fxU7+f+gTBL8RlOb8eFohCPYIk0VhMf2UM1rXxwVBOeMQQQFw=="))
+
+(define npm-posthog-js-1.446.3
+  (npm-source npm-posthog-js@1.446.3))
 
 (define npm-posthog-node-5.52.5
   (npm-source npm-posthog-node@5.52.5))
@@ -25320,9 +26388,15 @@
 (define npm-pretty-ms-9.3.0
   (npm-source npm-pretty-ms@9.3.0))
 
+(define npm-pretty-ms-9.3.1
+  (npm-source npm-pretty-ms@9.3.1))
+
 (define npm-pretty-quick-3.1.3
   (npm-source "pretty-quick" "3.1.3"
    "sha512-kOCi2FJabvuh1as9enxYmrnBC6tVMoVOenMaBqRfsvBHB0cbpYHjdQEpSglpASDFEXVwplpcGR4CLEaisYAFcA=="))
+
+(define npm-prism-react-renderer-2.4.1
+  (npm-source npm-prism-react-renderer@2.4.1))
 
 (define npm-prisma+instrumentation-7.6.0
   (npm-source npm-@prisma/instrumentation@7.6.0))
@@ -25435,6 +26509,12 @@
 (define npm-prosemirror-changeset-2.4.2
   (npm-source npm-prosemirror-changeset@2.4.2))
 
+(define npm-prosemirror-changeset-2.4.6
+  (npm-source npm-prosemirror-changeset@2.4.6))
+
+(define npm-prosemirror-collab-1.3.1
+  (npm-source npm-prosemirror-collab@1.3.1))
+
 (define npm-prosemirror-commands-1.7.1
   (npm-source npm-prosemirror-commands@1.7.1))
 
@@ -25447,11 +26527,17 @@
 (define npm-prosemirror-dropcursor-1.8.3
   (npm-source npm-prosemirror-dropcursor@1.8.3))
 
+(define npm-prosemirror-dropcursor-1.8.4
+  (npm-source npm-prosemirror-dropcursor@1.8.4))
+
 (define npm-prosemirror-gapcursor-1.4.1
   (npm-source npm-prosemirror-gapcursor@1.4.1))
 
 (define npm-prosemirror-history-1.5.0
   (npm-source npm-prosemirror-history@1.5.0))
+
+(define npm-prosemirror-history-1.5.1
+  (npm-source npm-prosemirror-history@1.5.1))
 
 (define npm-prosemirror-inputrules-1.5.1
   (npm-source npm-prosemirror-inputrules@1.5.1))
@@ -25459,11 +26545,26 @@
 (define npm-prosemirror-keymap-1.2.3
   (npm-source npm-prosemirror-keymap@1.2.3))
 
+(define npm-prosemirror-markdown-1.13.9
+  (npm-source npm-prosemirror-markdown@1.13.9))
+
+(define npm-prosemirror-menu-1.3.2
+  (npm-source npm-prosemirror-menu@1.3.2))
+
 (define npm-prosemirror-model-1.25.11
   (npm-source npm-prosemirror-model@1.25.11))
 
+(define npm-prosemirror-model-1.25.12
+  (npm-source npm-prosemirror-model@1.25.12))
+
+(define npm-prosemirror-schema-basic-1.2.5
+  (npm-source npm-prosemirror-schema-basic@1.2.5))
+
 (define npm-prosemirror-schema-list-1.5.1
   (npm-source npm-prosemirror-schema-list@1.5.1))
+
+(define npm-prosemirror-schema-list-1.6.0
+  (npm-source npm-prosemirror-schema-list@1.6.0))
 
 (define npm-prosemirror-state-1.4.4
   (npm-source npm-prosemirror-state@1.4.4))
@@ -25471,14 +26572,23 @@
 (define npm-prosemirror-tables-1.8.5
   (npm-source npm-prosemirror-tables@1.8.5))
 
+(define npm-prosemirror-trailing-node-3.0.0
+  (npm-source npm-prosemirror-trailing-node@3.0.0))
+
 (define npm-prosemirror-transform-1.12.0
   (npm-source npm-prosemirror-transform@1.12.0))
 
 (define npm-prosemirror-transform-1.12.1
   (npm-source npm-prosemirror-transform@1.12.1))
 
+(define npm-prosemirror-transform-1.12.5
+  (npm-source npm-prosemirror-transform@1.12.5))
+
 (define npm-prosemirror-view-1.42.3
   (npm-source npm-prosemirror-view@1.42.3))
+
+(define npm-prosemirror-view-1.42.9
+  (npm-source npm-prosemirror-view@1.42.9))
 
 (define npm-protobufjs+aspromise-1.1.2
   (npm-source npm-@protobufjs/aspromise@1.1.2))
@@ -25853,8 +26963,14 @@
   (npm-source "qs" "6.17.1"
    "sha512-jd3COkaKVgGUW+ZHyEHCG9bH7RoaaiWuMgzsIBjUMVjLAaWGWpoUAVwljVvBHxRu/2qEHnadLGZrkutYUBPQJA=="))
 
+(define npm-query-selector-shadow-dom-1.0.1
+  (npm-source npm-query-selector-shadow-dom@1.0.1))
+
 (define npm-query-string-7.1.3
   (npm-source npm-query-string@7.1.3))
+
+(define npm-query-string-9.5.1
+  (npm-source npm-query-string@9.5.1))
 
 (define npm-querystring-0.2.0
   (npm-source "querystring" "0.2.0"
@@ -25893,6 +27009,9 @@
 
 (define npm-quick-lru-5.1.1
   (npm-source npm-quick-lru@5.1.1))
+
+(define npm-quickjs-emscripten-core-0.32.0
+  (npm-source npm-quickjs-emscripten-core@0.32.0))
 
 (define npm-quickjs-wasi-3.6.2
   (npm-source npm-quickjs-wasi@3.6.2))
@@ -25959,6 +27078,9 @@
 (define npm-radix-ui+react-accordion-1.2.21
   (npm-source npm-@radix-ui/react-accordion@1.2.21))
 
+(define npm-radix-ui+react-accordion-1.3.1
+  (npm-source npm-@radix-ui/react-accordion@1.3.1))
+
 (define npm-radix-ui+react-alert-dialog-1.1.15
   (npm-source npm-@radix-ui/react-alert-dialog@1.1.15))
 
@@ -25967,6 +27089,9 @@
 
 (define npm-radix-ui+react-alert-dialog-1.1.24
   (npm-source npm-@radix-ui/react-alert-dialog@1.1.24))
+
+(define npm-radix-ui+react-alert-dialog-1.2.1
+  (npm-source npm-@radix-ui/react-alert-dialog@1.2.1))
 
 (define npm-radix-ui+react-arrow-1.0.0
   (npm-source "@radix-ui/react-arrow" "1.0.0"
@@ -25986,6 +27111,9 @@
 (define npm-radix-ui+react-arrow-1.1.16
   (npm-source npm-@radix-ui/react-arrow@1.1.16))
 
+(define npm-radix-ui+react-arrow-1.1.17
+  (npm-source npm-@radix-ui/react-arrow@1.1.17))
+
 (define npm-radix-ui+react-arrow-1.1.7
   (npm-source npm-@radix-ui/react-arrow@1.1.7))
 
@@ -25998,6 +27126,9 @@
 (define npm-radix-ui+react-aspect-ratio-1.1.7
   (npm-source npm-@radix-ui/react-aspect-ratio@1.1.7))
 
+(define npm-radix-ui+react-aspect-ratio-1.2.0
+  (npm-source npm-@radix-ui/react-aspect-ratio@1.2.0))
+
 (define npm-radix-ui+react-avatar-1.1.10
   (npm-source npm-@radix-ui/react-avatar@1.1.10))
 
@@ -26007,6 +27138,9 @@
 (define npm-radix-ui+react-avatar-1.2.7
   (npm-source npm-@radix-ui/react-avatar@1.2.7))
 
+(define npm-radix-ui+react-avatar-1.3.1
+  (npm-source npm-@radix-ui/react-avatar@1.3.1))
+
 (define npm-radix-ui+react-checkbox-1.3.11
   (npm-source npm-@radix-ui/react-checkbox@1.3.11))
 
@@ -26015,6 +27149,9 @@
 
 (define npm-radix-ui+react-checkbox-1.3.3
   (npm-source npm-@radix-ui/react-checkbox@1.3.3))
+
+(define npm-radix-ui+react-checkbox-1.4.1
+  (npm-source npm-@radix-ui/react-checkbox@1.4.1))
 
 (define npm-radix-ui+react-collapsible-1.0.0
   (npm-source "@radix-ui/react-collapsible" "1.0.0"
@@ -26028,6 +27165,9 @@
 
 (define npm-radix-ui+react-collapsible-1.1.21
   (npm-source npm-@radix-ui/react-collapsible@1.1.21))
+
+(define npm-radix-ui+react-collapsible-1.2.1
+  (npm-source npm-@radix-ui/react-collapsible@1.2.1))
 
 (define npm-radix-ui+react-collection-1.0.0
   (npm-source "@radix-ui/react-collection" "1.0.0"
@@ -26095,6 +27235,9 @@
 (define npm-radix-ui+react-context-menu-2.3.8
   (npm-source npm-@radix-ui/react-context-menu@2.3.8))
 
+(define npm-radix-ui+react-context-menu-2.4.1
+  (npm-source npm-@radix-ui/react-context-menu@2.4.1))
+
 (define npm-radix-ui+react-dialog-1.1.15
   (npm-source npm-@radix-ui/react-dialog@1.1.15))
 
@@ -26106,6 +27249,9 @@
 
 (define npm-radix-ui+react-dialog-1.2.0
   (npm-source npm-@radix-ui/react-dialog@1.2.0))
+
+(define npm-radix-ui+react-dialog-1.3.1
+  (npm-source npm-@radix-ui/react-dialog@1.3.1))
 
 (define npm-radix-ui+react-direction-1.0.0
   (npm-source "@radix-ui/react-direction" "1.0.0"
@@ -26147,6 +27293,9 @@
 (define npm-radix-ui+react-dismissable-layer-1.1.20
   (npm-source npm-@radix-ui/react-dismissable-layer@1.1.20))
 
+(define npm-radix-ui+react-dismissable-layer-1.2.1
+  (npm-source npm-@radix-ui/react-dismissable-layer@1.2.1))
+
 (define npm-radix-ui+react-dropdown-menu-1.0.0
   (npm-source "@radix-ui/react-dropdown-menu" "1.0.0"
    "sha512-Ptben3TxPWrZLbInO7zjAK73kmjYuStsxfg6ujgt+EywJyREoibhZYnsSNqC+UiOtl4PdW/MOHhxVDtew5fouQ=="))
@@ -26164,6 +27313,9 @@
 (define npm-radix-ui+react-dropdown-menu-2.1.25
   (npm-source npm-@radix-ui/react-dropdown-menu@2.1.25))
 
+(define npm-radix-ui+react-dropdown-menu-2.2.1
+  (npm-source npm-@radix-ui/react-dropdown-menu@2.2.1))
+
 (define npm-radix-ui+react-focus-guards-1.0.0
   (npm-source "@radix-ui/react-focus-guards" "1.0.0"
    "sha512-UagjDk4ijOAnGu4WMUPj9ahi7/zJJqNZ9ZAiGPp7waUWJO0O1aWXi/udPphI0IUjvrhBsZJGSN66dR2dsueLWQ=="))
@@ -26176,6 +27328,9 @@
 
 (define npm-radix-ui+react-focus-guards-1.1.6
   (npm-source npm-@radix-ui/react-focus-guards@1.1.6))
+
+(define npm-radix-ui+react-focus-guards-1.2.0
+  (npm-source npm-@radix-ui/react-focus-guards@1.2.0))
 
 (define npm-radix-ui+react-focus-scope-1.0.0
   (npm-source "@radix-ui/react-focus-scope" "1.0.0"
@@ -26201,6 +27356,9 @@
 (define npm-radix-ui+react-focus-scope-1.2.0
   (npm-source npm-@radix-ui/react-focus-scope@1.2.0))
 
+(define npm-radix-ui+react-focus-scope-1.3.1
+  (npm-source npm-@radix-ui/react-focus-scope@1.3.1))
+
 (define npm-radix-ui+react-form-0.1.16
   (npm-source npm-@radix-ui/react-form@0.1.16))
 
@@ -26218,6 +27376,9 @@
 
 (define npm-radix-ui+react-hover-card-1.1.24
   (npm-source npm-@radix-ui/react-hover-card@1.1.24))
+
+(define npm-radix-ui+react-hover-card-1.2.1
+  (npm-source npm-@radix-ui/react-hover-card@1.2.1))
 
 (define npm-radix-ui+react-id-1.0.0
   (npm-source "@radix-ui/react-id" "1.0.0"
@@ -26237,6 +27398,9 @@
 
 (define npm-radix-ui+react-label-2.1.16
   (npm-source npm-@radix-ui/react-label@2.1.16))
+
+(define npm-radix-ui+react-label-2.1.17
+  (npm-source npm-@radix-ui/react-label@2.1.17))
 
 (define npm-radix-ui+react-label-2.1.7
   (npm-source npm-@radix-ui/react-label@2.1.7))
@@ -26258,6 +27422,9 @@
 (define npm-radix-ui+react-menu-2.1.25
   (npm-source npm-@radix-ui/react-menu@2.1.25))
 
+(define npm-radix-ui+react-menu-2.2.1
+  (npm-source npm-@radix-ui/react-menu@2.2.1))
+
 (define npm-radix-ui+react-menubar-1.1.16
   (npm-source npm-@radix-ui/react-menubar@1.1.16))
 
@@ -26267,6 +27434,9 @@
 (define npm-radix-ui+react-menubar-1.1.25
   (npm-source npm-@radix-ui/react-menubar@1.1.25))
 
+(define npm-radix-ui+react-menubar-1.2.1
+  (npm-source npm-@radix-ui/react-menubar@1.2.1))
+
 (define npm-radix-ui+react-navigation-menu-1.2.14
   (npm-source npm-@radix-ui/react-navigation-menu@1.2.14))
 
@@ -26275,6 +27445,9 @@
 
 (define npm-radix-ui+react-navigation-menu-1.3.0
   (npm-source npm-@radix-ui/react-navigation-menu@1.3.0))
+
+(define npm-radix-ui+react-navigation-menu-1.4.1
+  (npm-source npm-@radix-ui/react-navigation-menu@1.4.1))
 
 (define npm-radix-ui+react-one-time-password-field-0.1.16
   (npm-source npm-@radix-ui/react-one-time-password-field@0.1.16))
@@ -26311,6 +27484,9 @@
 (define npm-radix-ui+react-popover-1.2.0
   (npm-source npm-@radix-ui/react-popover@1.2.0))
 
+(define npm-radix-ui+react-popover-1.3.1
+  (npm-source npm-@radix-ui/react-popover@1.3.1))
+
 (define npm-radix-ui+react-popper-1.0.0
   (npm-source "@radix-ui/react-popper" "1.0.0"
    "sha512-k2dDd+1Wl0XWAMs9ZvAxxYsB9sOsEhrFQV4CINd7IUZf0wfdye4OHen9siwxvZImbzhgVeKTJi68OQmPRvVdMg=="))
@@ -26336,6 +27512,9 @@
 (define npm-radix-ui+react-popper-1.3.8
   (npm-source npm-@radix-ui/react-popper@1.3.8))
 
+(define npm-radix-ui+react-popper-1.4.0
+  (npm-source npm-@radix-ui/react-popper@1.4.0))
+
 (define npm-radix-ui+react-portal-1.0.0
   (npm-source "@radix-ui/react-portal" "1.0.0"
    "sha512-a8qyFO/Xb99d8wQdu4o7qnigNjTPG123uADNecz0eX4usnQEj7o+cG4ZX4zkqq98NYekT7UoEQIjxBNWIFuqTA=="))
@@ -26359,6 +27538,9 @@
 
 (define npm-radix-ui+react-portal-1.1.9
   (npm-source npm-@radix-ui/react-portal@1.1.9))
+
+(define npm-radix-ui+react-portal-1.2.0
+  (npm-source npm-@radix-ui/react-portal@1.2.0))
 
 (define npm-radix-ui+react-presence-1.0.0
   (npm-source "@radix-ui/react-presence" "1.0.0"
@@ -26412,6 +27594,9 @@
 (define npm-radix-ui+react-progress-1.1.7
   (npm-source npm-@radix-ui/react-progress@1.1.7))
 
+(define npm-radix-ui+react-progress-1.2.1
+  (npm-source npm-@radix-ui/react-progress@1.2.1))
+
 (define npm-radix-ui+react-radio-group-1.3.8
   (npm-source npm-@radix-ui/react-radio-group@1.3.8))
 
@@ -26420,6 +27605,9 @@
 
 (define npm-radix-ui+react-radio-group-1.4.8
   (npm-source npm-@radix-ui/react-radio-group@1.4.8))
+
+(define npm-radix-ui+react-radio-group-1.5.1
+  (npm-source npm-@radix-ui/react-radio-group@1.5.1))
 
 (define npm-radix-ui+react-roving-focus-1.0.0
   (npm-source "@radix-ui/react-roving-focus" "1.0.0"
@@ -26454,6 +27642,9 @@
 (define npm-radix-ui+react-scroll-area-1.3.0
   (npm-source npm-@radix-ui/react-scroll-area@1.3.0))
 
+(define npm-radix-ui+react-scroll-area-1.4.0
+  (npm-source npm-@radix-ui/react-scroll-area@1.4.0))
+
 (define npm-radix-ui+react-select-1.2.1
   (npm-source "@radix-ui/react-select" "1.2.1"
    "sha512-GULRMITaOHNj79BZvQs3iZO0+f2IgI8g5HDhMi7Bnc13t7IlG86NFtOCfTLme4PNZdEtU+no+oGgcl6IFiphpQ=="))
@@ -26467,6 +27658,9 @@
 (define npm-radix-ui+react-select-2.3.8
   (npm-source npm-@radix-ui/react-select@2.3.8))
 
+(define npm-radix-ui+react-select-2.4.1
+  (npm-source npm-@radix-ui/react-select@2.4.1))
+
 (define npm-radix-ui+react-separator-1.0.1
   (npm-source "@radix-ui/react-separator" "1.0.1"
    "sha512-uc6Izot0D8uVz6T2nSb/HI7OaxkeaD50GgKr3W6HORnbfGVrG7LWuy+g6Fd58n8wHbrRblSYJZEfcjgymMlJjw=="))
@@ -26479,6 +27673,9 @@
 
 (define npm-radix-ui+react-separator-1.1.7
   (npm-source npm-@radix-ui/react-separator@1.1.7))
+
+(define npm-radix-ui+react-separator-1.2.0
+  (npm-source npm-@radix-ui/react-separator@1.2.0))
 
 (define npm-radix-ui+react-slider-1.0.0
   (npm-source "@radix-ui/react-slider" "1.0.0"
@@ -26496,6 +27693,9 @@
 
 (define npm-radix-ui+react-slider-1.5.0
   (npm-source npm-@radix-ui/react-slider@1.5.0))
+
+(define npm-radix-ui+react-slider-1.6.1
+  (npm-source npm-@radix-ui/react-slider@1.6.1))
 
 (define npm-radix-ui+react-slot-1.0.0
   (npm-source "@radix-ui/react-slot" "1.0.0"
@@ -26581,6 +27781,9 @@
 (define npm-radix-ui+react-toggle-1.1.19
   (npm-source npm-@radix-ui/react-toggle@1.1.19))
 
+(define npm-radix-ui+react-toggle-1.2.1
+  (npm-source npm-@radix-ui/react-toggle@1.2.1))
+
 (define npm-radix-ui+react-toggle-group-1.0.1
   (npm-source "@radix-ui/react-toggle-group" "1.0.1"
    "sha512-eye/gYvzy82xtoSSeu5Pwlzrh6N2rOcDIwAI7xMatu622Qjlg64LtwB0PSh3iWdmn6Wqy1Fjo5twNPQsp0guiw=="))
@@ -26593,6 +27796,9 @@
 
 (define npm-radix-ui+react-toggle-group-1.1.20
   (npm-source npm-@radix-ui/react-toggle-group@1.1.20))
+
+(define npm-radix-ui+react-toggle-group-1.2.1
+  (npm-source npm-@radix-ui/react-toggle-group@1.2.1))
 
 (define npm-radix-ui+react-toolbar-1.1.11
   (npm-source npm-@radix-ui/react-toolbar@1.1.11))
@@ -26615,6 +27821,9 @@
 
 (define npm-radix-ui+react-tooltip-1.3.0
   (npm-source npm-@radix-ui/react-tooltip@1.3.0))
+
+(define npm-radix-ui+react-tooltip-1.4.1
+  (npm-source npm-@radix-ui/react-tooltip@1.4.1))
 
 (define npm-radix-ui+react-use-callback-ref-1.0.0
   (npm-source "@radix-ui/react-use-callback-ref" "1.0.0"
@@ -26736,6 +27945,9 @@
 
 (define npm-radix-ui+react-visually-hidden-1.2.12
   (npm-source npm-@radix-ui/react-visually-hidden@1.2.12))
+
+(define npm-radix-ui+react-visually-hidden-1.2.13
+  (npm-source npm-@radix-ui/react-visually-hidden@1.2.13))
 
 (define npm-radix-ui+react-visually-hidden-1.2.3
   (npm-source npm-@radix-ui/react-visually-hidden@1.2.3))
@@ -26859,6 +28071,9 @@
 (define npm-react-day-picker-10.0.1
   (npm-source npm-react-day-picker@10.0.1))
 
+(define npm-react-day-picker-10.0.2
+  (npm-source npm-react-day-picker@10.0.2))
+
 (define npm-react-devtools-core-6.1.5
   (npm-source npm-react-devtools-core@6.1.5))
 
@@ -26946,11 +28161,20 @@
   (npm-source "react-grid-layout" "0.16.6"
    "sha512-h2EsYgsqcESLJeevQSJsEKp8hhh+phOlXDJoMhlV2e7T3VWQL+S6iCF3iD/LK19r4oyRyOMDEir0KV+eLXrAyw=="))
 
+(define npm-react-hook-form-7.91.0
+  (npm-source npm-react-hook-form@7.91.0))
+
+(define npm-react-hotkeys-hook-4.6.2
+  (npm-source npm-react-hotkeys-hook@4.6.2))
+
 (define npm-react-i18next-17.0.19
   (npm-source npm-react-i18next@17.0.19))
 
 (define npm-react-i18next-17.0.8
   (npm-source npm-react-i18next@17.0.8))
+
+(define npm-react-inspector-6.0.2
+  (npm-source npm-react-inspector@6.0.2))
 
 (define npm-react-intersection-observer-9.16.0
   (npm-source "react-intersection-observer" "9.16.0"
@@ -27116,6 +28340,9 @@
 (define npm-react-native+normalize-colors-0.76.2
   (npm-source npm-@react-native/normalize-colors@0.76.2))
 
+(define npm-react-native+normalize-colors-0.79.6
+  (npm-source npm-@react-native/normalize-colors@0.79.6))
+
 (define npm-react-native+normalize-colors-0.86.3
   (npm-source npm-@react-native/normalize-colors@0.86.3))
 
@@ -27146,6 +28373,12 @@
 (define npm-react-native-async-storage+async-storage-2.2.0
   (npm-source npm-@react-native-async-storage/async-storage@2.2.0))
 
+(define npm-react-native-cookies+cookies-6.2.1
+  (npm-source npm-@react-native-cookies/cookies@6.2.1))
+
+(define npm-react-native-css-3.1.0-rc.0
+  (npm-source npm-react-native-css@3.1.0-rc.0))
+
 (define npm-react-native-draggable-flatlist-4.0.3
   (npm-source npm-react-native-draggable-flatlist@4.0.3))
 
@@ -27160,6 +28393,9 @@
 
 (define npm-react-native-gesture-handler-2.32.0
   (npm-source npm-react-native-gesture-handler@2.32.0))
+
+(define npm-react-native-gesture-handler-3.3.0
+  (npm-source npm-react-native-gesture-handler@3.3.0))
 
 (define npm-react-native-gesture-handler-3.4.0
   (npm-source npm-react-native-gesture-handler@3.4.0))
@@ -27180,6 +28416,9 @@
 (define npm-react-native-keyboard-controller-1.21.12
   (npm-source npm-react-native-keyboard-controller@1.21.12))
 
+(define npm-react-native-keyboard-controller-1.22.7
+  (npm-source npm-react-native-keyboard-controller@1.22.7))
+
 (define npm-react-native-keyboard-controller-1.23.0
   (npm-source npm-react-native-keyboard-controller@1.23.0))
 
@@ -27195,8 +28434,14 @@
 (define npm-react-native-menu+menu-2.0.0
   (npm-source npm-@react-native-menu/menu@2.0.0))
 
+(define npm-react-native-mmkv-4.3.2
+  (npm-source npm-react-native-mmkv@4.3.2))
+
 (define npm-react-native-nitro-modules-0.35.5
   (npm-source npm-react-native-nitro-modules@0.35.5))
+
+(define npm-react-native-nitro-modules-0.37.1
+  (npm-source npm-react-native-nitro-modules@0.37.1))
 
 (define npm-react-native-nitro-modules-0.37.2
   (npm-source npm-react-native-nitro-modules@0.37.2))
@@ -27364,6 +28609,9 @@
   (npm-source "react-resizable" "1.11.1"
    "sha512-S70gbLaAYqjuAd49utRHibtHLrHXInh7GuOR+6OO6RO6uleQfuBnWmZjRABfqNEx3C3Z6VPLg0/0uOYFrkfu9Q=="))
 
+(define npm-react-resizable-panels-2.1.9
+  (npm-source npm-react-resizable-panels@2.1.9))
+
 (define npm-react-resizable-panels-4.7.6
   (npm-source npm-react-resizable-panels@4.7.6))
 
@@ -27371,17 +28619,26 @@
   (npm-source "react-resize-context" "3.0.0"
    "sha512-ocDhYfPgFxaPvKdtouwIxNwGBWbCTTrzjY/wK941ng3XyfWd/wQOh/GnJRTMZpcjrKSnK7OgIVTbJZJRxM/QAA=="))
 
+(define npm-react-router-7.18.5
+  (npm-source npm-react-router@7.18.5))
+
 (define npm-react-router-8.3.0
   (npm-source npm-react-router@8.3.0))
 
 (define npm-react-router-8.4.0
   (npm-source npm-react-router@8.4.0))
 
+(define npm-react-router-dom-7.18.5
+  (npm-source npm-react-router-dom@7.18.5))
+
 (define npm-react-select-5.8.0
   (npm-source npm-react-select@5.8.0))
 
 (define npm-react-shiki-0.11.2
   (npm-source npm-react-shiki@0.11.2))
+
+(define npm-react-smooth-4.0.4
+  (npm-source npm-react-smooth@4.0.4))
 
 (define npm-react-stately-3.49.0
   (npm-source npm-react-stately@3.49.0))
@@ -27531,6 +28788,9 @@
 (define npm-readdirp-5.0.0
   (npm-source npm-readdirp@5.0.0))
 
+(define npm-readdirp-5.1.1
+  (npm-source npm-readdirp@5.1.1))
+
 (define npm-readline-sync-1.4.10
   (npm-source npm-readline-sync@1.4.10))
 
@@ -27547,6 +28807,12 @@
 (define npm-recast-0.23.11
   (npm-source npm-recast@0.23.11))
 
+(define npm-recharts-2.15.4
+  (npm-source npm-recharts@2.15.4))
+
+(define npm-recharts-scale-0.4.5
+  (npm-source npm-recharts-scale@0.4.5))
+
 (define npm-rechoir-0.6.2
   (npm-source npm-rechoir@0.6.2))
 
@@ -27559,6 +28825,18 @@
 
 (define npm-rechoir-0.8.0
   (npm-source npm-rechoir@0.8.0))
+
+(define npm-recma-build-jsx-1.0.0
+  (npm-source npm-recma-build-jsx@1.0.0))
+
+(define npm-recma-jsx-1.0.1
+  (npm-source npm-recma-jsx@1.0.1))
+
+(define npm-recma-parse-1.0.0
+  (npm-source npm-recma-parse@1.0.0))
+
+(define npm-recma-stringify-1.0.0
+  (npm-source npm-recma-stringify@1.0.0))
 
 (define npm-redent-3.0.0
   (npm-source npm-redent@3.0.0))
@@ -27728,6 +29006,9 @@
 (define npm-regexpu-core-6.5.3
   (npm-source "regexpu-core" "6.5.3" "sha512-E8VgUoSK+LMQrLboDxavm76MTBGrQhx9RiNuomRmYnZ10Uw12HrI8fkxOOncktb2hBpzIZ9SV/347euQHG5z+g=="))
 
+(define npm-regexpu-core-6.5.4
+  (npm-source npm-regexpu-core@6.5.4))
+
 (define npm-registry-js-1.16.1
   (npm-source npm-registry-js@1.16.1))
 
@@ -27760,6 +29041,9 @@
 (define npm-regjsparser-0.13.4
   (npm-source "regjsparser" "0.13.4" "sha512-EWV80YgFaVgFrjGCAsV7oybp4GOxbls5RzBg8OB0nKEVXsBJR1JlV8Di1JhCROg3MzTfe1RI8yitIm1eOs68iA=="))
 
+(define npm-regjsparser-0.14.1
+  (npm-source npm-regjsparser@0.14.1))
+
 (define npm-regjsparser-0.6.9
   (npm-source npm-regjsparser@0.6.9))
 
@@ -27772,6 +29056,9 @@
 
 (define npm-rehype-autolink-headings-7.1.0
   (npm-source npm-rehype-autolink-headings@7.1.0))
+
+(define npm-rehype-class-names-2.0.0
+  (npm-source npm-rehype-class-names@2.0.0))
 
 (define npm-rehype-harden-1.1.8
   (npm-source npm-rehype-harden@1.1.8))
@@ -27790,6 +29077,9 @@
 
 (define npm-rehype-raw-7.0.0
   (npm-source npm-rehype-raw@7.0.0))
+
+(define npm-rehype-recma-1.0.0
+  (npm-source npm-rehype-recma@1.0.0))
 
 (define npm-rehype-sanitize-6.0.0
   (npm-source npm-rehype-sanitize@6.0.0))
@@ -27848,8 +29138,14 @@
 (define npm-remend-1.3.0
   (npm-source npm-remend@1.3.0))
 
+(define npm-remend-1.3.1
+  (npm-source npm-remend@1.3.1))
+
 (define npm-remend-1.4.0
   (npm-source npm-remend@1.4.0))
+
+(define npm-remirror+core-constants-3.0.0
+  (npm-source npm-@remirror/core-constants@3.0.0))
 
 (define npm-remix-run+route-pattern-0.22.1
   (npm-source npm-@remix-run/route-pattern@0.22.1))
@@ -27914,6 +29210,9 @@
 
 (define npm-request-light-0.7.0
   (npm-source npm-request-light@0.7.0))
+
+(define npm-require-addon-1.3.0
+  (npm-source npm-require-addon@1.3.0))
 
 (define npm-require-directory-2.1.1
   (npm-source npm-require-directory@2.1.1))
@@ -28114,6 +29413,9 @@
 (define npm-resvg+resvg-js-win32-x64-msvc-2.6.2
   (npm-source "@resvg/resvg-js-win32-x64-msvc" "2.6.2" "sha512-ZXtYhtUr5SSaBrUDq7DiyjOFJqBVL/dOBN7N/qmi/pO0IgiWW/f/ue3nbvu9joWE5aAKDoIzy/CxsY0suwGosQ=="))
 
+(define npm-resvg+resvg-wasm-2.6.2
+  (npm-source npm-@resvg/resvg-wasm@2.6.2))
+
 (define npm-ret-0.1.15
   (npm-source "ret" "0.1.15"
    "sha512-TTlYpa+OL+vMMNG24xSlQGEJ3B/RzEfUlLct7b5G/ytav+wPrplCpVMFuwzXbkecJrb6IYo1iFb0S9v37754mg=="))
@@ -28139,6 +29441,9 @@
 
 (define npm-rettime-0.11.11
   (npm-source npm-rettime@0.11.11))
+
+(define npm-rettime-0.11.12
+  (npm-source npm-rettime@0.11.12))
 
 (define npm-reusify-1.0.4
   (npm-source npm-reusify@1.0.4))
@@ -28194,6 +29499,9 @@
 
 (define npm-rimraf-6.1.3
   (npm-source npm-rimraf@6.1.3))
+
+(define npm-rimraf-6.1.4
+  (npm-source npm-rimraf@6.1.4))
 
 (define npm-ripemd160-2.0.2
   (npm-source "ripemd160" "2.0.2"
@@ -28688,6 +29996,9 @@
 (define npm-rollup+rollup-linux-arm64-gnu-4.64.3
   (npm-source "@rollup/rollup-linux-arm64-gnu" "4.64.3" "sha512-QZrrwHnznTv6y4iiHtCqDN+ZsF4qNFQObMOLgPrbxhh9O5o4rgoUe5OnkqG/ceCObMrAjhQt+eQ6HSDzBFgVMw=="))
 
+(define npm-rollup+rollup-linux-arm64-gnu-4.67.5
+  (npm-source npm-@rollup/rollup-linux-arm64-gnu@4.67.5))
+
 (define npm-rollup+rollup-linux-arm64-gnu-4.68.0
   (npm-source npm-@rollup/rollup-linux-arm64-gnu@4.68.0))
 
@@ -28705,6 +30016,9 @@
 
 (define npm-rollup+rollup-linux-arm64-musl-4.64.3
   (npm-source "@rollup/rollup-linux-arm64-musl" "4.64.3" "sha512-4vLehpXSwlkltnvk5ETB+Hz+d3xayZS3NamZ5Vq4bSo+IUoIALovEJF1YgWPMjHwN7R5o/R4BpP9h3q8EK1xAA=="))
+
+(define npm-rollup+rollup-linux-arm64-musl-4.67.5
+  (npm-source npm-@rollup/rollup-linux-arm64-musl@4.67.5))
 
 (define npm-rollup+rollup-linux-arm64-musl-4.68.0
   (npm-source npm-@rollup/rollup-linux-arm64-musl@4.68.0))
@@ -28850,6 +30164,9 @@
 (define npm-rollup+rollup-linux-x64-gnu-4.64.3
   (npm-source "@rollup/rollup-linux-x64-gnu" "4.64.3" "sha512-vMh+mt0cw1BHldd8cqaU6A5s1W4EUKl6+8MRsv86mj954L4xyruKD7qPXMUI2icImadAZARK10h0onaGTLmCVg=="))
 
+(define npm-rollup+rollup-linux-x64-gnu-4.67.5
+  (npm-source npm-@rollup/rollup-linux-x64-gnu@4.67.5))
+
 (define npm-rollup+rollup-linux-x64-gnu-4.68.0
   (npm-source npm-@rollup/rollup-linux-x64-gnu@4.68.0))
 
@@ -28867,6 +30184,9 @@
 
 (define npm-rollup+rollup-linux-x64-musl-4.64.3
   (npm-source "@rollup/rollup-linux-x64-musl" "4.64.3" "sha512-PpiKU+sWbqDGc0U0su8oXiyeyqm0UQjmaaPKHktX+DaLe6YKJwW2YVD0f2AXHdVvblZbRqpwRVClWP2F5HCqrQ=="))
+
+(define npm-rollup+rollup-linux-x64-musl-4.67.5
+  (npm-source npm-@rollup/rollup-linux-x64-musl@4.67.5))
 
 (define npm-rollup+rollup-linux-x64-musl-4.68.0
   (npm-source npm-@rollup/rollup-linux-x64-musl@4.68.0))
@@ -29010,6 +30330,9 @@
 (define npm-rollup-4.64.3
   (npm-source "rollup" "4.64.3" "sha512-iIMWbptLYsZdGTJMH8ngApXdsCatE6bCMv2eqGIfGE1++kwh7TCWBdWKK0FKC0yx++196vGK5VdagzRXSLMa8A=="))
 
+(define npm-rollup-4.67.5
+  (npm-source npm-rollup@4.67.5))
+
 (define npm-rollup-4.68.0
   (npm-source npm-rollup@4.68.0))
 
@@ -29040,6 +30363,9 @@
 
 (define npm-rou3-0.8.1
   (npm-source npm-rou3@0.8.1))
+
+(define npm-rou3-0.9.2
+  (npm-source npm-rou3@0.9.2))
 
 (define npm-roughjs-4.5.2
   (npm-source "roughjs" "4.5.2"
@@ -29202,6 +30528,9 @@
 (define npm-sass-loader-16.0.2
   (npm-source npm-sass-loader@16.0.2))
 
+(define npm-satori-0.18.3
+  (npm-source npm-satori@0.18.3))
+
 (define npm-satteri-0.10.5
   (npm-source npm-satteri@0.10.5))
 
@@ -29279,6 +30608,9 @@
 
 (define npm-schema-utils-4.5.0
   (npm-source npm-schema-utils@4.5.0))
+
+(define npm-schema-utils-4.8.2
+  (npm-source npm-schema-utils@4.8.2))
 
 (define npm-scslre-0.3.0
   (npm-source npm-scslre@0.3.0))
@@ -29372,6 +30704,9 @@
 (define npm-semver-7.7.4
   (npm-source npm-semver@7.7.4))
 
+(define npm-semver-7.8.0
+  (npm-source npm-semver@7.8.0))
+
 (define npm-semver-7.8.1
   (npm-source npm-semver@7.8.1))
 
@@ -29454,6 +30789,9 @@
   (npm-source "@sentry/core" "6.7.1"
    "sha512-VAv8OR/7INn2JfiLcuop4hfDcyC7mfL9fdPndQEhlacjmw8gRrgXjR7qyhnCTgzFLkHI7V5bcdIzA83TRPYQpA=="))
 
+(define npm-sentry+core-7.77.0
+  (npm-source npm-@sentry/core@7.77.0))
+
 (define npm-sentry+electron-2.5.1
   (npm-source "@sentry/electron" "2.5.1"
    "sha512-1rVE1IgGZTAy2qlLQxDsuhv7/0sT88oHYyD4f6ZTDzge3lsReeMu4xA32M4ldo4yRlRQM5gpdSS/D7Q/4huH0A=="))
@@ -29505,6 +30843,9 @@
   (npm-source "@sentry/node" "6.7.1"
    "sha512-rtZo1O8ROv4lZwuljQz3iFZW89oXSlgXCG2VqkxQyRspPWu89abROpxLjYzsWwQ8djnur1XjFv51kOLDUTS6Qw=="))
 
+(define npm-sentry+node-7.77.0
+  (npm-source npm-@sentry/node@7.77.0))
+
 (define npm-sentry+node-core-10.47.0
   (npm-source npm-@sentry/node-core@10.47.0))
 
@@ -29550,6 +30891,9 @@
   (npm-source "@sentry/types" "6.7.1"
    "sha512-9AO7HKoip2MBMNQJEd6+AKtjj2+q9Ze4ooWUdEvdOVSt5drg7BGpK221/p9JEOyJAZwEPEXdcMd3VAIMiOb4MA=="))
 
+(define npm-sentry+types-7.77.0
+  (npm-source npm-@sentry/types@7.77.0))
+
 (define npm-sentry+utils-6.19.7
   (npm-source "@sentry/utils" "6.19.7"
    "sha512-z95ECmE3i9pbWoXQrD/7PgkBAzJYR+iXtPuTkpBjDKs86O3mT+PXOT3BAn79w2wkn7/i3vOGD2xVr1uiMl26dA=="))
@@ -29562,6 +30906,9 @@
   (npm-source "@sentry/utils" "6.7.1"
    "sha512-Tq2otdbWlHAkctD+EWTYKkEx6BL1Qn3Z/imkO06/PvzpWvVhJWQ5qHAzz5XnwwqNHyV03KVzYB6znq1Bea9HuA=="))
 
+(define npm-sentry+utils-7.77.0
+  (npm-source npm-@sentry/utils@7.77.0))
+
 (define npm-sentry-internal+browser-utils-10.47.0
   (npm-source npm-@sentry-internal/browser-utils@10.47.0))
 
@@ -29573,6 +30920,9 @@
 
 (define npm-sentry-internal+replay-canvas-10.47.0
   (npm-source npm-@sentry-internal/replay-canvas@10.47.0))
+
+(define npm-sentry-internal+tracing-7.77.0
+  (npm-source npm-@sentry-internal/tracing@7.77.0))
 
 (define npm-serialize-error-2.1.0
   (npm-source npm-serialize-error@2.1.0))
@@ -29606,8 +30956,14 @@
 (define npm-seroval-1.7.10
   (npm-source npm-seroval@1.7.10))
 
+(define npm-seroval-1.7.7
+  (npm-source npm-seroval@1.7.7))
+
 (define npm-seroval-plugins-1.5.4
   (npm-source npm-seroval-plugins@1.5.4))
+
+(define npm-seroval-plugins-1.7.7
+  (npm-source npm-seroval-plugins@1.7.7))
 
 (define npm-seroval-plugins-1.7.8
   (npm-source npm-seroval-plugins@1.7.8))
@@ -29649,8 +31005,14 @@
   (npm-source "set-cookie-parser" "2.7.1"
    "sha512-IOc8uWeOZgnb3ptbCURJWNjWUPcO3ZnTTdzsurqERrP6nPyv+paC55vJM0LpOlT2ne+Ix+9+CRG1MNLlyZ4GjQ=="))
 
+(define npm-set-cookie-parser-2.7.3
+  (npm-source npm-set-cookie-parser@2.7.3))
+
 (define npm-set-cookie-parser-3.1.2
   (npm-source npm-set-cookie-parser@3.1.2))
+
+(define npm-set-cookie-parser-3.2.2
+  (npm-source npm-set-cookie-parser@3.2.2))
 
 (define npm-set-function-length-1.2.2
   (npm-source npm-set-function-length@1.2.2))
@@ -29940,6 +31302,9 @@
 (define npm-shikijs+transformers-2.5.0
   (npm-source npm-@shikijs/transformers@2.5.0))
 
+(define npm-shikijs+transformers-4.6.0
+  (npm-source npm-@shikijs/transformers@4.6.0))
+
 (define npm-shikijs+twoslash-4.4.3
   (npm-source npm-@shikijs/twoslash@4.4.3))
 
@@ -29996,6 +31361,9 @@
 
 (define npm-should-util-1.0.1
   (npm-source npm-should-util@1.0.1))
+
+(define npm-shuding+opentype.js-1.4.0-beta.0
+  (npm-source npm-@shuding/opentype.js@1.4.0-beta.0))
 
 (define npm-shx-0.4.0
   (npm-source npm-shx@0.4.0))
@@ -30139,6 +31507,9 @@
 (define npm-sindresorhus+is-7.2.0
   (npm-source npm-@sindresorhus/is@7.2.0))
 
+(define npm-sindresorhus+merge-streams-2.3.0
+  (npm-source npm-@sindresorhus/merge-streams@2.3.0))
+
 (define npm-sindresorhus+merge-streams-4.0.0
   (npm-source npm-@sindresorhus/merge-streams@4.0.0))
 
@@ -30245,14 +31616,29 @@
 (define npm-smithy+core-3.35.2
   (npm-source "@smithy/core" "3.35.2" "sha512-ejTukBuP/Pg3t9N8Ux+0zKsXeHWm7p6W3HbXFOyltKasSxZwCFmvTut7kBdZSCF3m9y1bXXyVu6p2xuMFcsTyQ=="))
 
+(define npm-smithy+core-3.39.0
+  (npm-source npm-@smithy/core@3.39.0))
+
 (define npm-smithy+credential-provider-imds-4.5.2
   (npm-source npm-@smithy/credential-provider-imds@4.5.2))
 
 (define npm-smithy+fetch-http-handler-5.8.0
   (npm-source npm-@smithy/fetch-http-handler@5.8.0))
 
+(define npm-smithy+fetch-http-handler-5.8.1
+  (npm-source npm-@smithy/fetch-http-handler@5.8.1))
+
+(define npm-smithy+is-array-buffer-2.2.0
+  (npm-source npm-@smithy/is-array-buffer@2.2.0))
+
 (define npm-smithy+node-http-handler-4.12.1
   (npm-source npm-@smithy/node-http-handler@4.12.1))
+
+(define npm-smithy+node-http-handler-4.14.2
+  (npm-source npm-@smithy/node-http-handler@4.14.2))
+
+(define npm-smithy+node-http-handler-4.7.3
+  (npm-source npm-@smithy/node-http-handler@4.7.3))
 
 (define npm-smithy+signature-v4-5.7.3
   (npm-source npm-@smithy/signature-v4@5.7.3))
@@ -30260,11 +31646,23 @@
 (define npm-smithy+signature-v4-5.7.4
   (npm-source "@smithy/signature-v4" "5.7.4" "sha512-tHy0K0VtqNd5Y7Y41h0a0Lhh0L1GzC08dTWg0F7vRJWFtTENg7IZikf3wQkanYIRdb7ngoIPMTmqgUi401fEeQ=="))
 
+(define npm-smithy+signature-v4-5.7.5
+  (npm-source npm-@smithy/signature-v4@5.7.5))
+
 (define npm-smithy+types-4.18.0
   (npm-source npm-@smithy/types@4.18.0))
 
 (define npm-smithy+types-4.19.0
   (npm-source "@smithy/types" "4.19.0" "sha512-r7jh49VJxGerfAcTQA6gXcKc+98zOp/tqRwzYjgOE+iSQsP6cEU1hq2QzbuipmP68QtYdY9wKEhiCQZIzHgZ4Q=="))
+
+(define npm-smithy+types-4.20.0
+  (npm-source npm-@smithy/types@4.20.0))
+
+(define npm-smithy+util-buffer-from-2.2.0
+  (npm-source npm-@smithy/util-buffer-from@2.2.0))
+
+(define npm-smithy+util-utf8-2.3.0
+  (npm-source npm-@smithy/util-utf8@2.3.0))
 
 (define npm-smob-1.6.1
   (npm-source npm-smob@1.6.1))
@@ -30352,11 +31750,17 @@
 (define npm-sonic-boom-5.0.2
   (npm-source npm-sonic-boom@5.0.2))
 
+(define npm-sonner-1.7.4
+  (npm-source npm-sonner@1.7.4))
+
 (define npm-sonner-2.0.7
   (npm-source npm-sonner@2.0.7))
 
 (define npm-sonner-2.0.8
   (npm-source npm-sonner@2.0.8))
+
+(define npm-sonner-native-0.27.0
+  (npm-source npm-sonner-native@0.27.0))
 
 (define npm-sort-json-2.0.0
   (npm-source npm-sort-json@2.0.0))
@@ -30540,6 +31944,9 @@
 (define npm-split-on-first-1.1.0
   (npm-source npm-split-on-first@1.1.0))
 
+(define npm-split-on-first-3.0.0
+  (npm-source npm-split-on-first@3.0.0))
+
 (define npm-split-string-3.1.0
   (npm-source npm-split-string@3.1.0))
 
@@ -30562,6 +31969,9 @@
 (define npm-srvx-0.11.15
   (npm-source npm-srvx@0.11.15))
 
+(define npm-srvx-1.0.8
+  (npm-source npm-srvx@1.0.8))
+
 (define npm-ssh2-1.17.0
   (npm-source npm-ssh2@1.17.0))
 
@@ -30577,6 +31987,9 @@
 (define npm-ssri-13.0.0
   (npm-source "ssri" "13.0.0"
    "sha512-yizwGBpbCn4YomB2lzhZqrHLJoqFGXihNbib3ozhqF/cIp5ue+xSmOQrjNasEE62hFxsCcg/V/z23t4n8jMEng=="))
+
+(define npm-ssri-13.0.1
+  (npm-source npm-ssri@13.0.1))
 
 (define npm-ssri-14.0.0
   (npm-source npm-ssri@14.0.0))
@@ -30780,6 +32193,9 @@
 (define npm-streamx-2.28.0
   (npm-source npm-streamx@2.28.0))
 
+(define npm-streamx-2.28.1
+  (npm-source npm-streamx@2.28.1))
+
 (define npm-strict-event-emitter-0.5.1
   (npm-source npm-strict-event-emitter@0.5.1))
 
@@ -30837,6 +32253,9 @@
 
 (define npm-string-width-8.3.0
   (npm-source npm-string-width@8.3.0))
+
+(define npm-string.prototype.codepointat-0.2.1
+  (npm-source npm-string.prototype.codepointat@0.2.1))
 
 (define npm-string.prototype.matchall-4.0.10
   (npm-source "string.prototype.matchall" "4.0.10"
@@ -31143,6 +32562,9 @@
 (define npm-sucrase-3.35.1
   (npm-source npm-sucrase@3.35.1))
 
+(define npm-sugar-high-2.6.4
+  (npm-source npm-sugar-high@2.6.4))
+
 (define npm-sugarss-2.0.0
   (npm-source "sugarss" "2.0.0"
    "sha512-WfxjozUk0UVA4jm+U1d736AUpzSrNsQcIbyOkoE364GrtWmIrFdk5lksEupgWMD4VaT/0kVx1dobpiDumSgmJQ=="))
@@ -31315,6 +32737,9 @@
 (define npm-swc+core-1.16.2
   (npm-source npm-@swc/core@1.16.2))
 
+(define npm-swc+core-1.16.22
+  (npm-source npm-@swc/core@1.16.22))
+
 (define npm-swc+core-1.3.102
   (npm-source "@swc/core" "1.3.102"
    "sha512-OAjNLY/f6QWKSDzaM3bk31A+OYHu6cPa9P/rFIx8X5d24tHXUpRiiq6/PYI6SQRjUPlB72GjsjoEU8F+ALadHg=="))
@@ -31355,6 +32780,9 @@
 (define npm-swc+core-linux-arm64-gnu-1.16.2
   (npm-source npm-@swc/core-linux-arm64-gnu@1.16.2))
 
+(define npm-swc+core-linux-arm64-gnu-1.16.22
+  (npm-source npm-@swc/core-linux-arm64-gnu@1.16.22))
+
 (define npm-swc+core-linux-arm64-gnu-1.3.102
   (npm-source "@swc/core-linux-arm64-gnu" "1.3.102"
    "sha512-flQP2WDyCgO24WmKA1wjjTx+xfCmavUete2Kp6yrM+631IHLGnr17eu7rYJ/d4EnDBId/ytMyrnWbTVkaVrpbQ=="))
@@ -31364,6 +32792,9 @@
 
 (define npm-swc+core-linux-arm64-musl-1.16.2
   (npm-source npm-@swc/core-linux-arm64-musl@1.16.2))
+
+(define npm-swc+core-linux-arm64-musl-1.16.22
+  (npm-source npm-@swc/core-linux-arm64-musl@1.16.22))
 
 (define npm-swc+core-linux-arm64-musl-1.3.102
   (npm-source "@swc/core-linux-arm64-musl" "1.3.102"
@@ -31387,6 +32818,9 @@
 (define npm-swc+core-linux-x64-gnu-1.16.2
   (npm-source npm-@swc/core-linux-x64-gnu@1.16.2))
 
+(define npm-swc+core-linux-x64-gnu-1.16.22
+  (npm-source npm-@swc/core-linux-x64-gnu@1.16.22))
+
 (define npm-swc+core-linux-x64-gnu-1.3.102
   (npm-source "@swc/core-linux-x64-gnu" "1.3.102"
    "sha512-dFvnhpI478svQSxqISMt00MKTDS0e4YtIr+ioZDG/uJ/q+RpcNy3QI2KMm05Fsc8Y0d4krVtvCKWgfUMsJZXAg=="))
@@ -31396,6 +32830,9 @@
 
 (define npm-swc+core-linux-x64-musl-1.16.2
   (npm-source npm-@swc/core-linux-x64-musl@1.16.2))
+
+(define npm-swc+core-linux-x64-musl-1.16.22
+  (npm-source npm-@swc/core-linux-x64-musl@1.16.22))
 
 (define npm-swc+core-linux-x64-musl-1.3.102
   (npm-source "@swc/core-linux-x64-musl" "1.3.102"
@@ -31546,6 +32983,9 @@
 (define npm-tailwindcss+node-4.2.2
   (npm-source npm-@tailwindcss/node@4.2.2))
 
+(define npm-tailwindcss+node-4.3.0
+  (npm-source npm-@tailwindcss/node@4.3.0))
+
 (define npm-tailwindcss+node-4.3.3
   (npm-source npm-@tailwindcss/node@4.3.3))
 
@@ -31557,6 +32997,9 @@
 
 (define npm-tailwindcss+oxide-4.2.2
   (npm-source npm-@tailwindcss/oxide@4.2.2))
+
+(define npm-tailwindcss+oxide-4.3.0
+  (npm-source npm-@tailwindcss/oxide@4.3.0))
 
 (define npm-tailwindcss+oxide-4.3.3
   (npm-source npm-@tailwindcss/oxide@4.3.3))
@@ -31630,6 +33073,9 @@
 (define npm-tailwindcss+oxide-linux-arm64-gnu-4.2.2
   (npm-source npm-@tailwindcss/oxide-linux-arm64-gnu@4.2.2))
 
+(define npm-tailwindcss+oxide-linux-arm64-gnu-4.3.0
+  (npm-source npm-@tailwindcss/oxide-linux-arm64-gnu@4.3.0))
+
 (define npm-tailwindcss+oxide-linux-arm64-gnu-4.3.3
   (npm-source npm-@tailwindcss/oxide-linux-arm64-gnu@4.3.3))
 
@@ -31641,6 +33087,9 @@
 
 (define npm-tailwindcss+oxide-linux-arm64-musl-4.2.2
   (npm-source npm-@tailwindcss/oxide-linux-arm64-musl@4.2.2))
+
+(define npm-tailwindcss+oxide-linux-arm64-musl-4.3.0
+  (npm-source npm-@tailwindcss/oxide-linux-arm64-musl@4.3.0))
 
 (define npm-tailwindcss+oxide-linux-arm64-musl-4.3.3
   (npm-source npm-@tailwindcss/oxide-linux-arm64-musl@4.3.3))
@@ -31654,6 +33103,9 @@
 (define npm-tailwindcss+oxide-linux-x64-gnu-4.2.2
   (npm-source npm-@tailwindcss/oxide-linux-x64-gnu@4.2.2))
 
+(define npm-tailwindcss+oxide-linux-x64-gnu-4.3.0
+  (npm-source npm-@tailwindcss/oxide-linux-x64-gnu@4.3.0))
+
 (define npm-tailwindcss+oxide-linux-x64-gnu-4.3.3
   (npm-source npm-@tailwindcss/oxide-linux-x64-gnu@4.3.3))
 
@@ -31665,6 +33117,9 @@
 
 (define npm-tailwindcss+oxide-linux-x64-musl-4.2.2
   (npm-source npm-@tailwindcss/oxide-linux-x64-musl@4.2.2))
+
+(define npm-tailwindcss+oxide-linux-x64-musl-4.3.0
+  (npm-source npm-@tailwindcss/oxide-linux-x64-musl@4.3.0))
 
 (define npm-tailwindcss+oxide-linux-x64-musl-4.3.3
   (npm-source npm-@tailwindcss/oxide-linux-x64-musl@4.3.3))
@@ -31711,6 +33166,9 @@
 (define npm-tailwindcss+postcss-4.2.2
   (npm-source npm-@tailwindcss/postcss@4.2.2))
 
+(define npm-tailwindcss+postcss-4.3.3
+  (npm-source npm-@tailwindcss/postcss@4.3.3))
+
 (define npm-tailwindcss+typography-0.5.20
   (npm-source npm-@tailwindcss/typography@0.5.20))
 
@@ -31720,6 +33178,9 @@
 
 (define npm-tailwindcss+vite-4.2.1
   (npm-source npm-@tailwindcss/vite@4.2.1))
+
+(define npm-tailwindcss+vite-4.3.0
+  (npm-source npm-@tailwindcss/vite@4.3.0))
 
 (define npm-tailwindcss+vite-4.3.3
   (npm-source npm-@tailwindcss/vite@4.3.3))
@@ -31741,6 +33202,9 @@
 (define npm-tailwindcss-4.2.2
   (npm-source npm-tailwindcss@4.2.2))
 
+(define npm-tailwindcss-4.3.0
+  (npm-source npm-tailwindcss@4.3.0))
+
 (define npm-tailwindcss-4.3.3
   (npm-source npm-tailwindcss@4.3.3))
 
@@ -31751,11 +33215,17 @@
   (npm-source "tailwindcss-animate" "1.0.7"
    "sha512-bl6mpH3T7I3UFxuvDEXLxy/VuFxBk5bbzplh7tXI68mwMokNYd1t9qPBHlnyTwfa4JGC4zP516I1hYYtQ/vspA=="))
 
+(define npm-tailwindcss-safe-area-1.3.0
+  (npm-source npm-tailwindcss-safe-area@1.3.0))
+
 (define npm-tanstack+devtools-event-client-0.4.3
   (npm-source npm-@tanstack/devtools-event-client@0.4.3))
 
 (define npm-tanstack+history-1.162.0
   (npm-source npm-@tanstack/history@1.162.0))
+
+(define npm-tanstack+history-1.162.5
+  (npm-source npm-@tanstack/history@1.162.5))
 
 (define npm-tanstack+pacer-0.18.0
   (npm-source npm-@tanstack/pacer@0.18.0))
@@ -31765,6 +33235,9 @@
 
 (define npm-tanstack+query-core-5.104.1
   (npm-source npm-@tanstack/query-core@5.104.1))
+
+(define npm-tanstack+query-core-5.106.1
+  (npm-source npm-@tanstack/query-core@5.106.1))
 
 (define npm-tanstack+query-core-5.107.1
   (npm-source npm-@tanstack/query-core@5.107.1))
@@ -31781,6 +33254,9 @@
 (define npm-tanstack+react-query-5.104.1
   (npm-source npm-@tanstack/react-query@5.104.1))
 
+(define npm-tanstack+react-query-5.106.1
+  (npm-source npm-@tanstack/react-query@5.106.1))
+
 (define npm-tanstack+react-query-5.107.1
   (npm-source npm-@tanstack/react-query@5.107.1))
 
@@ -31793,17 +33269,35 @@
 (define npm-tanstack+react-router-1.170.16
   (npm-source npm-@tanstack/react-router@1.170.16))
 
+(define npm-tanstack+react-router-1.170.46
+  (npm-source npm-@tanstack/react-router@1.170.46))
+
 (define npm-tanstack+react-start-1.168.26
   (npm-source npm-@tanstack/react-start@1.168.26))
+
+(define npm-tanstack+react-start-1.169.4
+  (npm-source npm-@tanstack/react-start@1.169.4))
 
 (define npm-tanstack+react-start-client-1.168.14
   (npm-source npm-@tanstack/react-start-client@1.168.14))
 
+(define npm-tanstack+react-start-client-1.168.44
+  (npm-source npm-@tanstack/react-start-client@1.168.44))
+
 (define npm-tanstack+react-start-rsc-0.1.25
   (npm-source npm-@tanstack/react-start-rsc@0.1.25))
 
+(define npm-tanstack+react-start-rsc-0.1.65
+  (npm-source npm-@tanstack/react-start-rsc@0.1.65))
+
 (define npm-tanstack+react-start-server-1.167.20
   (npm-source npm-@tanstack/react-start-server@1.167.20))
+
+(define npm-tanstack+react-start-server-1.167.52
+  (npm-source npm-@tanstack/react-start-server@1.167.52))
+
+(define npm-tanstack+react-store-0.11.2
+  (npm-source npm-@tanstack/react-store@0.11.2))
 
 (define npm-tanstack+react-store-0.8.1
   (npm-source npm-@tanstack/react-store@0.8.1))
@@ -31823,8 +33317,14 @@
 (define npm-tanstack+react-virtual-3.14.14
   (npm-source npm-@tanstack/react-virtual@3.14.14))
 
+(define npm-tanstack+react-virtual-3.14.20
+  (npm-source npm-@tanstack/react-virtual@3.14.20))
+
 (define npm-tanstack+router-core-1.171.13
   (npm-source npm-@tanstack/router-core@1.171.13))
+
+(define npm-tanstack+router-core-1.171.39
+  (npm-source npm-@tanstack/router-core@1.171.39))
 
 (define npm-tanstack+router-core-1.171.8
   (npm-source npm-@tanstack/router-core@1.171.8))
@@ -31835,11 +33335,17 @@
 (define npm-tanstack+router-generator-1.167.17
   (npm-source npm-@tanstack/router-generator@1.167.17))
 
+(define npm-tanstack+router-generator-1.167.46
+  (npm-source npm-@tanstack/router-generator@1.167.46))
+
 (define npm-tanstack+router-plugin-1.168.13
   (npm-source npm-@tanstack/router-plugin@1.168.13))
 
 (define npm-tanstack+router-plugin-1.168.18
   (npm-source npm-@tanstack/router-plugin@1.168.18))
+
+(define npm-tanstack+router-plugin-1.168.48
+  (npm-source npm-@tanstack/router-plugin@1.168.48))
 
 (define npm-tanstack+router-utils-1.162.1
   (npm-source npm-@tanstack/router-utils@1.162.1))
@@ -31847,8 +33353,14 @@
 (define npm-tanstack+router-utils-1.162.2
   (npm-source npm-@tanstack/router-utils@1.162.2))
 
+(define npm-tanstack+router-utils-1.162.4
+  (npm-source npm-@tanstack/router-utils@1.162.4))
+
 (define npm-tanstack+start-client-core-1.170.12
   (npm-source npm-@tanstack/start-client-core@1.170.12))
+
+(define npm-tanstack+start-client-core-1.170.39
+  (npm-source npm-@tanstack/start-client-core@1.170.39))
 
 (define npm-tanstack+start-fn-stubs-1.162.0
   (npm-source npm-@tanstack/start-fn-stubs@1.162.0))
@@ -31856,11 +33368,23 @@
 (define npm-tanstack+start-plugin-core-1.171.18
   (npm-source npm-@tanstack/start-plugin-core@1.171.18))
 
+(define npm-tanstack+start-plugin-core-1.171.55
+  (npm-source npm-@tanstack/start-plugin-core@1.171.55))
+
 (define npm-tanstack+start-server-core-1.169.15
   (npm-source npm-@tanstack/start-server-core@1.169.15))
 
+(define npm-tanstack+start-server-core-1.169.45
+  (npm-source npm-@tanstack/start-server-core@1.169.45))
+
 (define npm-tanstack+start-storage-context-1.167.15
   (npm-source npm-@tanstack/start-storage-context@1.167.15))
+
+(define npm-tanstack+start-storage-context-1.167.41
+  (npm-source npm-@tanstack/start-storage-context@1.167.41))
+
+(define npm-tanstack+store-0.11.2
+  (npm-source npm-@tanstack/store@0.11.2))
 
 (define npm-tanstack+store-0.8.1
   (npm-source npm-@tanstack/store@0.8.1))
@@ -31879,6 +33403,9 @@
 
 (define npm-tanstack+virtual-core-3.18.0
   (npm-source npm-@tanstack/virtual-core@3.18.0))
+
+(define npm-tanstack+virtual-core-3.19.5
+  (npm-source npm-@tanstack/virtual-core@3.19.5))
 
 (define npm-tanstack+virtual-file-routes-1.162.0
   (npm-source npm-@tanstack/virtual-file-routes@1.162.0))
@@ -31937,6 +33464,9 @@
 
 (define npm-tar-fs-2.1.4
   (npm-source npm-tar-fs@2.1.4))
+
+(define npm-tar-fs-2.1.5
+  (npm-source npm-tar-fs@2.1.5))
 
 (define npm-tar-fs-3.0.5
   (npm-source "tar-fs" "3.0.5"
@@ -32233,6 +33763,9 @@
   (npm-source "thread-stream" "3.1.0"
    "sha512-OqyPZ9u96VohAyMfJykzmivOrY2wfMSf3C5TtFJVgN+Hm6aj+voFhlK+kZEIv2FBh1X6Xp3DlnCOfEQ3B2J86A=="))
 
+(define npm-thread-stream-3.2.0
+  (npm-source npm-thread-stream@3.2.0))
+
 (define npm-thread-stream-4.0.0
   (npm-source npm-thread-stream@4.0.0))
 
@@ -32422,23 +33955,53 @@
   (npm-source "@tippyjs/react" "4.2.5"
    "sha512-YBLgy+1zznBNbx4JOoOdFXWMLXjBh9hLPwRtq3s8RRdrez2l3tPBRt2m2909wZd9S1KUeKjOOYYsnitccI9I3A=="))
 
+(define npm-tiptap+core-2.27.3
+  (npm-source npm-@tiptap/core@2.27.3))
+
 (define npm-tiptap+core-3.31.3
   (npm-source npm-@tiptap/core@3.31.3))
+
+(define npm-tiptap+core-3.32.3
+  (npm-source npm-@tiptap/core@3.32.3))
+
+(define npm-tiptap+extension-blockquote-2.27.3
+  (npm-source npm-@tiptap/extension-blockquote@2.27.3))
 
 (define npm-tiptap+extension-blockquote-3.31.3
   (npm-source npm-@tiptap/extension-blockquote@3.31.3))
 
+(define npm-tiptap+extension-blockquote-3.32.3
+  (npm-source npm-@tiptap/extension-blockquote@3.32.3))
+
+(define npm-tiptap+extension-bold-2.27.3
+  (npm-source npm-@tiptap/extension-bold@2.27.3))
+
 (define npm-tiptap+extension-bold-3.31.3
   (npm-source npm-@tiptap/extension-bold@3.31.3))
+
+(define npm-tiptap+extension-bubble-menu-2.27.3
+  (npm-source npm-@tiptap/extension-bubble-menu@2.27.3))
 
 (define npm-tiptap+extension-bubble-menu-3.31.3
   (npm-source npm-@tiptap/extension-bubble-menu@3.31.3))
 
+(define npm-tiptap+extension-bubble-menu-3.32.3
+  (npm-source npm-@tiptap/extension-bubble-menu@3.32.3))
+
+(define npm-tiptap+extension-bullet-list-2.27.3
+  (npm-source npm-@tiptap/extension-bullet-list@2.27.3))
+
 (define npm-tiptap+extension-bullet-list-3.31.3
   (npm-source npm-@tiptap/extension-bullet-list@3.31.3))
 
+(define npm-tiptap+extension-code-2.27.3
+  (npm-source npm-@tiptap/extension-code@2.27.3))
+
 (define npm-tiptap+extension-code-3.31.3
   (npm-source npm-@tiptap/extension-code@3.31.3))
+
+(define npm-tiptap+extension-code-block-2.27.3
+  (npm-source npm-@tiptap/extension-code-block@2.27.3))
 
 (define npm-tiptap+extension-code-block-3.31.3
   (npm-source npm-@tiptap/extension-code-block@3.31.3))
@@ -32449,8 +34012,17 @@
 (define npm-tiptap+extension-details-3.31.3
   (npm-source npm-@tiptap/extension-details@3.31.3))
 
+(define npm-tiptap+extension-document-2.27.3
+  (npm-source npm-@tiptap/extension-document@2.27.3))
+
 (define npm-tiptap+extension-document-3.31.3
   (npm-source npm-@tiptap/extension-document@3.31.3))
+
+(define npm-tiptap+extension-document-3.32.3
+  (npm-source npm-@tiptap/extension-document@3.32.3))
+
+(define npm-tiptap+extension-dropcursor-2.27.3
+  (npm-source npm-@tiptap/extension-dropcursor@2.27.3))
 
 (define npm-tiptap+extension-dropcursor-3.31.3
   (npm-source npm-@tiptap/extension-dropcursor@3.31.3))
@@ -32458,29 +34030,62 @@
 (define npm-tiptap+extension-floating-menu-3.31.3
   (npm-source npm-@tiptap/extension-floating-menu@3.31.3))
 
+(define npm-tiptap+extension-floating-menu-3.32.3
+  (npm-source npm-@tiptap/extension-floating-menu@3.32.3))
+
+(define npm-tiptap+extension-gapcursor-2.27.3
+  (npm-source npm-@tiptap/extension-gapcursor@2.27.3))
+
 (define npm-tiptap+extension-gapcursor-3.31.3
   (npm-source npm-@tiptap/extension-gapcursor@3.31.3))
+
+(define npm-tiptap+extension-hard-break-2.27.3
+  (npm-source npm-@tiptap/extension-hard-break@2.27.3))
 
 (define npm-tiptap+extension-hard-break-3.31.3
   (npm-source npm-@tiptap/extension-hard-break@3.31.3))
 
+(define npm-tiptap+extension-hard-break-3.32.3
+  (npm-source npm-@tiptap/extension-hard-break@3.32.3))
+
+(define npm-tiptap+extension-heading-2.27.3
+  (npm-source npm-@tiptap/extension-heading@2.27.3))
+
 (define npm-tiptap+extension-heading-3.31.3
   (npm-source npm-@tiptap/extension-heading@3.31.3))
+
+(define npm-tiptap+extension-history-2.27.3
+  (npm-source npm-@tiptap/extension-history@2.27.3))
+
+(define npm-tiptap+extension-horizontal-rule-2.27.3
+  (npm-source npm-@tiptap/extension-horizontal-rule@2.27.3))
 
 (define npm-tiptap+extension-horizontal-rule-3.31.3
   (npm-source npm-@tiptap/extension-horizontal-rule@3.31.3))
 
+(define npm-tiptap+extension-image-2.27.3
+  (npm-source npm-@tiptap/extension-image@2.27.3))
+
 (define npm-tiptap+extension-image-3.31.3
   (npm-source npm-@tiptap/extension-image@3.31.3))
 
+(define npm-tiptap+extension-italic-2.27.3
+  (npm-source npm-@tiptap/extension-italic@2.27.3))
+
 (define npm-tiptap+extension-italic-3.31.3
   (npm-source npm-@tiptap/extension-italic@3.31.3))
+
+(define npm-tiptap+extension-link-2.27.3
+  (npm-source npm-@tiptap/extension-link@2.27.3))
 
 (define npm-tiptap+extension-link-3.31.3
   (npm-source npm-@tiptap/extension-link@3.31.3))
 
 (define npm-tiptap+extension-list-3.31.3
   (npm-source npm-@tiptap/extension-list@3.31.3))
+
+(define npm-tiptap+extension-list-item-2.27.3
+  (npm-source npm-@tiptap/extension-list-item@2.27.3))
 
 (define npm-tiptap+extension-list-item-3.31.3
   (npm-source npm-@tiptap/extension-list-item@3.31.3))
@@ -32491,29 +34096,74 @@
 (define npm-tiptap+extension-mathematics-3.31.3
   (npm-source npm-@tiptap/extension-mathematics@3.31.3))
 
+(define npm-tiptap+extension-mention-3.32.3
+  (npm-source npm-@tiptap/extension-mention@3.32.3))
+
+(define npm-tiptap+extension-ordered-list-2.27.3
+  (npm-source npm-@tiptap/extension-ordered-list@2.27.3))
+
 (define npm-tiptap+extension-ordered-list-3.31.3
   (npm-source npm-@tiptap/extension-ordered-list@3.31.3))
+
+(define npm-tiptap+extension-paragraph-2.27.3
+  (npm-source npm-@tiptap/extension-paragraph@2.27.3))
 
 (define npm-tiptap+extension-paragraph-3.31.3
   (npm-source npm-@tiptap/extension-paragraph@3.31.3))
 
+(define npm-tiptap+extension-paragraph-3.32.3
+  (npm-source npm-@tiptap/extension-paragraph@3.32.3))
+
+(define npm-tiptap+extension-placeholder-2.27.3
+  (npm-source npm-@tiptap/extension-placeholder@2.27.3))
+
 (define npm-tiptap+extension-placeholder-3.31.3
   (npm-source npm-@tiptap/extension-placeholder@3.31.3))
+
+(define npm-tiptap+extension-strike-2.27.3
+  (npm-source npm-@tiptap/extension-strike@2.27.3))
 
 (define npm-tiptap+extension-strike-3.31.3
   (npm-source npm-@tiptap/extension-strike@3.31.3))
 
+(define npm-tiptap+extension-table-2.27.3
+  (npm-source npm-@tiptap/extension-table@2.27.3))
+
 (define npm-tiptap+extension-table-3.31.3
   (npm-source npm-@tiptap/extension-table@3.31.3))
+
+(define npm-tiptap+extension-table-cell-2.27.3
+  (npm-source npm-@tiptap/extension-table-cell@2.27.3))
+
+(define npm-tiptap+extension-table-header-2.27.3
+  (npm-source npm-@tiptap/extension-table-header@2.27.3))
+
+(define npm-tiptap+extension-table-row-2.27.3
+  (npm-source npm-@tiptap/extension-table-row@2.27.3))
+
+(define npm-tiptap+extension-task-item-2.27.3
+  (npm-source npm-@tiptap/extension-task-item@2.27.3))
 
 (define npm-tiptap+extension-task-item-3.31.3
   (npm-source npm-@tiptap/extension-task-item@3.31.3))
 
+(define npm-tiptap+extension-task-list-2.27.3
+  (npm-source npm-@tiptap/extension-task-list@2.27.3))
+
 (define npm-tiptap+extension-task-list-3.31.3
   (npm-source npm-@tiptap/extension-task-list@3.31.3))
 
+(define npm-tiptap+extension-text-2.27.3
+  (npm-source npm-@tiptap/extension-text@2.27.3))
+
 (define npm-tiptap+extension-text-3.31.3
   (npm-source npm-@tiptap/extension-text@3.31.3))
+
+(define npm-tiptap+extension-text-3.32.3
+  (npm-source npm-@tiptap/extension-text@3.32.3))
+
+(define npm-tiptap+extension-text-style-2.27.3
+  (npm-source npm-@tiptap/extension-text-style@2.27.3))
 
 (define npm-tiptap+extension-text-style-3.31.3
   (npm-source npm-@tiptap/extension-text-style@3.31.3))
@@ -32524,17 +34174,41 @@
 (define npm-tiptap+extensions-3.31.3
   (npm-source npm-@tiptap/extensions@3.31.3))
 
+(define npm-tiptap+extensions-3.32.3
+  (npm-source npm-@tiptap/extensions@3.32.3))
+
 (define npm-tiptap+markdown-3.31.3
   (npm-source npm-@tiptap/markdown@3.31.3))
+
+(define npm-tiptap+pm-2.27.3
+  (npm-source npm-@tiptap/pm@2.27.3))
 
 (define npm-tiptap+pm-3.31.3
   (npm-source npm-@tiptap/pm@3.31.3))
 
+(define npm-tiptap+pm-3.32.3
+  (npm-source npm-@tiptap/pm@3.32.3))
+
 (define npm-tiptap+react-3.31.3
   (npm-source npm-@tiptap/react@3.31.3))
 
+(define npm-tiptap+react-3.32.3
+  (npm-source npm-@tiptap/react@3.32.3))
+
+(define npm-tiptap+starter-kit-2.27.3
+  (npm-source npm-@tiptap/starter-kit@2.27.3))
+
 (define npm-tiptap+starter-kit-3.31.3
   (npm-source npm-@tiptap/starter-kit@3.31.3))
+
+(define npm-tiptap+suggestion-2.27.3
+  (npm-source npm-@tiptap/suggestion@2.27.3))
+
+(define npm-tiptap+suggestion-3.32.3
+  (npm-source npm-@tiptap/suggestion@3.32.3))
+
+(define npm-tiptap-markdown-0.8.10
+  (npm-source npm-tiptap-markdown@0.8.10))
 
 (define npm-tldraw+vec-1.7.1
   (npm-source "@tldraw/vec" "1.7.1"
@@ -32886,6 +34560,9 @@
 (define npm-ts-deepmerge-6.2.0
   (npm-source npm-ts-deepmerge@6.2.0))
 
+(define npm-ts-error-1.0.6
+  (npm-source npm-ts-error@1.0.6))
+
 (define npm-ts-interface-checker-0.1.13
   (npm-source npm-ts-interface-checker@0.1.13))
 
@@ -32954,6 +34631,9 @@
 (define npm-tsconfig+node10-1.0.12
   (npm-source npm-@tsconfig/node10@1.0.12))
 
+(define npm-tsconfig+node10-1.0.13
+  (npm-source npm-@tsconfig/node10@1.0.13))
+
 (define npm-tsconfig+node10-1.0.8
   (npm-source npm-@tsconfig/node10@1.0.8))
 
@@ -33018,6 +34698,9 @@
 (define npm-tslib-2.8.1
   (npm-source npm-tslib@2.8.1))
 
+(define npm-tslib-2.9.1
+  (npm-source npm-tslib@2.9.1))
+
 (define npm-tslint-6.1.3
   (npm-source npm-tslint@6.1.3))
 
@@ -33033,11 +34716,17 @@
 (define npm-tsrs+darwin-x64-7.1.0-beta.tsrs4
   (npm-source npm-@tsrs/darwin-x64@7.1.0-beta.tsrs4))
 
+(define npm-tsrs+linux-arm64-gnu-0.18.0-ts7.1.0-dev.20260929
+  (npm-source npm-@tsrs/linux-arm64-gnu@0.18.0-ts7.1.0-dev.20260929))
+
 (define npm-tsrs+linux-arm64-gnu-0.23.0-ts7.1.0-beta
   (npm-source npm-@tsrs/linux-arm64-gnu@0.23.0-ts7.1.0-beta))
 
 (define npm-tsrs+linux-arm64-gnu-7.1.0-beta.tsrs4
   (npm-source npm-@tsrs/linux-arm64-gnu@7.1.0-beta.tsrs4))
+
+(define npm-tsrs+linux-arm64-musl-0.18.0-ts7.1.0-dev.20260929
+  (npm-source npm-@tsrs/linux-arm64-musl@0.18.0-ts7.1.0-dev.20260929))
 
 (define npm-tsrs+linux-arm64-musl-0.23.0-ts7.1.0-beta
   (npm-source npm-@tsrs/linux-arm64-musl@0.23.0-ts7.1.0-beta))
@@ -33045,11 +34734,17 @@
 (define npm-tsrs+linux-arm64-musl-7.1.0-beta.tsrs4
   (npm-source npm-@tsrs/linux-arm64-musl@7.1.0-beta.tsrs4))
 
+(define npm-tsrs+linux-x64-gnu-0.18.0-ts7.1.0-dev.20260929
+  (npm-source npm-@tsrs/linux-x64-gnu@0.18.0-ts7.1.0-dev.20260929))
+
 (define npm-tsrs+linux-x64-gnu-0.23.0-ts7.1.0-beta
   (npm-source npm-@tsrs/linux-x64-gnu@0.23.0-ts7.1.0-beta))
 
 (define npm-tsrs+linux-x64-gnu-7.1.0-beta.tsrs4
   (npm-source npm-@tsrs/linux-x64-gnu@7.1.0-beta.tsrs4))
+
+(define npm-tsrs+linux-x64-musl-0.18.0-ts7.1.0-dev.20260929
+  (npm-source npm-@tsrs/linux-x64-musl@0.18.0-ts7.1.0-dev.20260929))
 
 (define npm-tsrs+linux-x64-musl-0.23.0-ts7.1.0-beta
   (npm-source npm-@tsrs/linux-x64-musl@0.23.0-ts7.1.0-beta))
@@ -33065,6 +34760,9 @@
 
 (define npm-tsrs+win32-x64-7.1.0-beta.tsrs4
   (npm-source npm-@tsrs/win32-x64@7.1.0-beta.tsrs4))
+
+(define npm-tsrs-0.18.0-ts7.1.0-dev.20260929
+  (npm-source npm-tsrs@0.18.0-ts7.1.0-dev.20260929))
 
 (define npm-tsrs-0.23.0-ts7.1.0-beta
   (npm-source npm-tsrs@0.23.0-ts7.1.0-beta))
@@ -33129,6 +34827,15 @@
 (define npm-tunnel-rat-0.1.2
   (npm-source "tunnel-rat" "0.1.2"
    "sha512-lR5VHmkPhzdhrM092lI2nACsLO4QubF0/yoOhzX7c+wIpbN1GjHNzCc91QlpxBi+cnx8vVJ+Ur6vL5cEoQPFpQ=="))
+
+(define npm-turbo+linux-64-2.11.10
+  (npm-source npm-@turbo/linux-64@2.11.10))
+
+(define npm-turbo+linux-arm64-2.11.10
+  (npm-source npm-@turbo/linux-arm64@2.11.10))
+
+(define npm-turbo-2.11.10
+  (npm-source npm-turbo@2.11.10))
 
 (define npm-turf+along-6.5.0
   (npm-source "@turf/along" "6.5.0"
@@ -33318,6 +35025,12 @@
 (define npm-typebox-1.3.27
   (npm-source npm-typebox@1.3.27))
 
+(define npm-typebox-1.3.7
+  (npm-source npm-typebox@1.3.7))
+
+(define npm-typebox-1.4.4
+  (npm-source npm-typebox@1.4.4))
+
 (define npm-typed-array-buffer-1.0.0
   (npm-source "typed-array-buffer" "1.0.0"
    "sha512-Y8KTSIglk9OZEr8zywiIHG/kmQ7KWyjseXs1CbSo8vC42w7hg2HgYTxSWwP0+is7bWDc1H+Fo026CpHFwm8tkw=="))
@@ -33446,6 +35159,9 @@
   (npm-source "@types/babylon" "6.16.4"
    "sha512-8dZMcGPno3g7pJ/d0AyJERo+lXh9i1JhDuCUs+4lNIN9eUe5Yh6UCLrpgSEi05Ve2JMLauL2aozdvKwNL0px1Q=="))
 
+(define npm-types+better-sqlite3-7.6.13
+  (npm-source npm-@types/better-sqlite3@7.6.13))
+
 (define npm-types+body-parser-1.19.2
   (npm-source "@types/body-parser" "1.19.2"
    "sha512-ALYone6pm6QmwZoAgeyNksccT9Q4AWZQ6PvfwR37GT6r6FWUPguq6sUmNGSMV2Wr761oQoBxwGGa6DR5o1DC9g=="))
@@ -33468,6 +35184,9 @@
 
 (define npm-types+bunyan-1.8.11
   (npm-source npm-@types/bunyan@1.8.11))
+
+(define npm-types+cacache-20.0.1
+  (npm-source npm-@types/cacache@20.0.1))
 
 (define npm-types+cacheable-request-6.0.3
   (npm-source npm-@types/cacheable-request@6.0.3))
@@ -33625,8 +35344,14 @@
 (define npm-types+d3-selection-3.0.11
   (npm-source npm-@types/d3-selection@3.0.11))
 
+(define npm-types+d3-selection-3.0.12
+  (npm-source npm-@types/d3-selection@3.0.12))
+
 (define npm-types+d3-shape-3.1.8
   (npm-source npm-@types/d3-shape@3.1.8))
+
+(define npm-types+d3-shape-3.2.0
+  (npm-source npm-@types/d3-shape@3.2.0))
 
 (define npm-types+d3-time-3.0.4
   (npm-source npm-@types/d3-time@3.0.4))
@@ -33642,6 +35367,9 @@
 
 (define npm-types+d3-zoom-3.0.8
   (npm-source npm-@types/d3-zoom@3.0.8))
+
+(define npm-types+d3-zoom-3.0.9
+  (npm-source npm-@types/d3-zoom@3.0.9))
 
 (define npm-types+debug-4.1.12
   (npm-source npm-@types/debug@4.1.12))
@@ -33959,6 +35687,9 @@
   (npm-source "@types/linkify-it" "3.0.2"
    "sha512-HZQYqbiFVWufzCwexrvh694SOim8z2d+xJl5UNamcvQFejLY/2YUtzXHYi3cHdI7PMlS8ejH2slRAOJQ32aNbA=="))
 
+(define npm-types+linkify-it-3.0.5
+  (npm-source npm-@types/linkify-it@3.0.5))
+
 (define npm-types+linkify-it-5.0.0
   (npm-source npm-@types/linkify-it@5.0.0))
 
@@ -33990,6 +35721,9 @@
   (npm-source "@types/markdown-it" "12.2.3"
    "sha512-GKMHFfv3458yYy+v/N8gjufHO6MSZKCOXpZc5GXIWWy8uldwfmPn98vp81gZ5f9SVw8YYBctgfJ22a2d7AOMeQ=="))
 
+(define npm-types+markdown-it-13.0.9
+  (npm-source npm-@types/markdown-it@13.0.9))
+
 (define npm-types+markdown-it-14.1.2
   (npm-source npm-@types/markdown-it@14.1.2))
 
@@ -34017,8 +35751,14 @@
   (npm-source "@types/mdurl" "1.0.2"
    "sha512-eC4U9MlIcu2q0KQmXszyn5Akca/0jrQmwDRgpAMJai7qBWq4amIQhZyNau4VYGtCeALvW1/NtjzJJ567aZxfKA=="))
 
+(define npm-types+mdurl-1.0.5
+  (npm-source npm-@types/mdurl@1.0.5))
+
 (define npm-types+mdurl-2.0.0
   (npm-source npm-@types/mdurl@2.0.0))
+
+(define npm-types+mdx-2.0.14
+  (npm-source npm-@types/mdx@2.0.14))
 
 (define npm-types+methods-1.1.4
   (npm-source npm-@types/methods@1.1.4))
@@ -34223,6 +35963,9 @@
 (define npm-types+pg-8.15.6
   (npm-source npm-@types/pg@8.15.6))
 
+(define npm-types+pg-8.23.1
+  (npm-source npm-@types/pg@8.23.1))
+
 (define npm-types+pg-pool-2.0.7
   (npm-source npm-@types/pg-pool@2.0.7))
 
@@ -34245,6 +35988,9 @@
 
 (define npm-types+pngjs-6.0.5
   (npm-source npm-@types/pngjs@6.0.5))
+
+(define npm-types+prismjs-1.26.6
+  (npm-source npm-@types/prismjs@1.26.6))
 
 (define npm-types+progress-2.0.7
   (npm-source npm-@types/progress@2.0.7))
@@ -34380,6 +36126,9 @@
 
 (define npm-types+react-test-renderer-19.3.0
   (npm-source npm-@types/react-test-renderer@19.3.0))
+
+(define npm-types+react-test-renderer-19.3.1
+  (npm-source npm-@types/react-test-renderer@19.3.1))
 
 (define npm-types+react-transition-group-4.4.10
   (npm-source npm-@types/react-transition-group@4.4.10))
@@ -35430,6 +37179,9 @@
 (define npm-unicode-property-aliases-ecmascript-2.2.0
   (npm-source npm-unicode-property-aliases-ecmascript@2.2.0))
 
+(define npm-unicode-trie-2.0.0
+  (npm-source npm-unicode-trie@2.0.0))
+
 (define npm-unicorn-magic-0.3.0
   (npm-source npm-unicorn-magic@0.3.0))
 
@@ -35573,6 +37325,9 @@
 
 (define npm-unplugin-3.0.0
   (npm-source npm-unplugin@3.0.0))
+
+(define npm-unplugin-3.7.0
+  (npm-source npm-unplugin@3.7.0))
 
 (define npm-unplugin-swc-1.3.2
   (npm-source "unplugin-swc" "1.3.2"
@@ -35974,6 +37729,9 @@
 (define npm-uuid-14.0.2
   (npm-source npm-uuid@14.0.2))
 
+(define npm-uuid-14.0.3
+  (npm-source npm-uuid@14.0.3))
+
 (define npm-uuid-3.4.0
   (npm-source npm-uuid@3.4.0))
 
@@ -36122,6 +37880,9 @@
 (define npm-vhtml-2.2.0
   (npm-source npm-vhtml@2.2.0))
 
+(define npm-victory-vendor-36.9.2
+  (npm-source npm-victory-vendor@36.9.2))
+
 (define npm-vinyl-2.2.1
   (npm-source npm-vinyl@2.2.1))
 
@@ -36171,6 +37932,9 @@
 (define npm-vite-4.4.2
   (npm-source "vite" "4.4.2"
    "sha512-zUcsJN+UvdSyHhYa277UHhiJ3iq4hUBwHavOpsNUGsTgjBeoBlK8eDt+iT09pBq0h9/knhG/SPrZiM7cGmg7NA=="))
+
+(define npm-vite-6.4.5
+  (npm-source npm-vite@6.4.5))
 
 (define npm-vite-7.3.3
   (npm-source npm-vite@7.3.3))
@@ -36255,6 +38019,12 @@
 (define npm-vitejs+plugin-react-6.1.2
   (npm-source npm-@vitejs/plugin-react@6.1.2))
 
+(define npm-vitejs+plugin-react-6.2.1
+  (npm-source npm-@vitejs/plugin-react@6.2.1))
+
+(define npm-vitejs+plugin-react-swc-3.11.0
+  (npm-source npm-@vitejs/plugin-react-swc@3.11.0))
+
 (define npm-vitejs+plugin-vue-5.2.4
   (npm-source npm-@vitejs/plugin-vue@5.2.4))
 
@@ -36279,6 +38049,9 @@
 (define npm-vitest+coverage-v8-0.33.0
   (npm-source "@vitest/coverage-v8" "0.33.0"
    "sha512-Rj5IzoLF7FLj6yR7TmqsfRDSeaFki6NAJ/cQexqhbWkHEV2htlVGrmuOde3xzvFsCbLCagf4omhcIaVmfU8Okg=="))
+
+(define npm-vitest+coverage-v8-4.1.12
+  (npm-source npm-@vitest/coverage-v8@4.1.12))
 
 (define npm-vitest+expect-0.34.1
   (npm-source "@vitest/expect" "0.34.1"
@@ -36926,6 +38699,12 @@
 (define npm-web-tree-sitter-0.27.1
   (npm-source "web-tree-sitter" "0.27.1" "sha512-qtx0VyUyNRHtL3ze7+v0hCKB/sLcAmY7ZAVp/ZK/bCj0yED8ptvNrr7Vd7DwDyKDWN9baqcUx4uaD2r2ql+6IA=="))
 
+(define npm-web-vitals-6.2.1
+  (npm-source npm-web-vitals@6.2.1))
+
+(define npm-web-vitals-6.2.3
+  (npm-source npm-web-vitals@6.2.3))
+
 (define npm-web-worker-1.5.0
   (npm-source npm-web-worker@1.5.0))
 
@@ -37392,6 +39171,9 @@
 (define npm-which-pm-runs-1.1.0
   (npm-source npm-which-pm-runs@1.1.0))
 
+(define npm-which-runtime-1.4.0
+  (npm-source npm-which-runtime@1.4.0))
+
 (define npm-which-typed-array-1.1.11
   (npm-source "which-typed-array" "1.1.11"
    "sha512-qe9UWWpkeG5yzZ0tNYxDmd7vo58HDBc39mZ0xWWpolAGADdFOzkfamWLDxkOWcvHQKVmdTyQdLD4NOfjLWTKew=="))
@@ -37436,6 +39218,9 @@
 (define npm-widest-line-3.1.0
   (npm-source npm-widest-line@3.1.0))
 
+(define npm-widest-line-5.0.0
+  (npm-source npm-widest-line@5.0.0))
+
 (define npm-widest-line-6.0.0
   (npm-source npm-widest-line@6.0.0))
 
@@ -37476,6 +39261,9 @@
 
 (define npm-wonka-6.3.5
   (npm-source npm-wonka@6.3.5))
+
+(define npm-wonka-6.3.6
+  (npm-source npm-wonka@6.3.6))
 
 (define npm-word-wrap-1.2.5
   (npm-source npm-word-wrap@1.2.5))
@@ -37557,6 +39345,9 @@
 (define npm-workerd-1.20260625.1
   (npm-source npm-workerd@1.20260625.1))
 
+(define npm-workerd-1.20260730.1
+  (npm-source npm-workerd@1.20260730.1))
+
 (define npm-workerd-1.20261019.1
   (npm-source "workerd" "1.20261019.1" "sha512-UUYRUq/7DmeCl11YriNbcVbjUZVLtt8uuCXFu+nz77hGFf8d4DEVXoCYtnA+MlBatE4+wxoj47DVqzK3xGBAiw=="))
 
@@ -37565,6 +39356,12 @@
 
 (define npm-workerd-1.20261026.1
   (npm-source npm-workerd@1.20261026.1))
+
+(define npm-workerd-1.20261101.1
+  (npm-source npm-workerd@1.20261101.1))
+
+(define npm-workerd-1.20261104.1
+  (npm-source npm-workerd@1.20261104.1))
 
 (define npm-workerpool-6.2.0
   (npm-source npm-workerpool@6.2.0))
@@ -37580,6 +39377,9 @@
 
 (define npm-wrangler-4.155.0
   (npm-source npm-wrangler@4.155.0))
+
+(define npm-wrangler-4.158.0
+  (npm-source npm-wrangler@4.158.0))
 
 (define npm-wrangler-4.90.0
   (npm-source npm-wrangler@4.90.0))
@@ -37662,11 +39462,17 @@
 (define npm-ws-8.21.0
   (npm-source npm-ws@8.21.0))
 
+(define npm-ws-8.21.1
+  (npm-source npm-ws@8.21.1))
+
 (define npm-ws-8.21.3
   (npm-source npm-ws@8.21.3))
 
 (define npm-ws-8.22.0
   (npm-source npm-ws@8.22.0))
+
+(define npm-ws-8.22.1
+  (npm-source npm-ws@8.22.1))
 
 (define npm-ws-8.22.2
   (npm-source npm-ws@8.22.2))
@@ -37684,6 +39490,9 @@
 
 (define npm-wsl-utils-0.3.1
   (npm-source npm-wsl-utils@0.3.1))
+
+(define npm-wsl-utils-0.4.0
+  (npm-source npm-wsl-utils@0.4.0))
 
 (define npm-wsl-utils-1.0.0
   (npm-source npm-wsl-utils@1.0.0))
@@ -37818,6 +39627,9 @@
 (define npm-xterm+addon-fit-0.12.0-beta.213
   (npm-source npm-@xterm/addon-fit@0.12.0-beta.213))
 
+(define npm-xterm+addon-fit-0.12.0-beta.292
+  (npm-source npm-@xterm/addon-fit@0.12.0-beta.292))
+
 (define npm-xterm+addon-fit-0.12.0-beta.332
   (npm-source npm-@xterm/addon-fit@0.12.0-beta.332))
 
@@ -37838,6 +39650,9 @@
 
 (define npm-xterm+addon-search-0.17.0-beta.213
   (npm-source npm-@xterm/addon-search@0.17.0-beta.213))
+
+(define npm-xterm+addon-search-0.17.0-beta.292
+  (npm-source npm-@xterm/addon-search@0.17.0-beta.292))
 
 (define npm-xterm+addon-search-0.17.0-beta.330
   (npm-source npm-@xterm/addon-search@0.17.0-beta.330))
@@ -37878,6 +39693,9 @@
 (define npm-xterm+addon-web-links-0.13.0-beta.213
   (npm-source npm-@xterm/addon-web-links@0.13.0-beta.213))
 
+(define npm-xterm+addon-web-links-0.13.0-beta.292
+  (npm-source npm-@xterm/addon-web-links@0.13.0-beta.292))
+
 (define npm-xterm+addon-web-links-0.13.0-beta.330
   (npm-source npm-@xterm/addon-web-links@0.13.0-beta.330))
 
@@ -37886,6 +39704,9 @@
 
 (define npm-xterm+addon-webgl-0.19.0
   (npm-source npm-@xterm/addon-webgl@0.19.0))
+
+(define npm-xterm+addon-webgl-0.20.0-beta.291
+  (npm-source npm-@xterm/addon-webgl@0.20.0-beta.291))
 
 (define npm-xterm+addon-webgl-0.20.0-beta.329
   (npm-source npm-@xterm/addon-webgl@0.20.0-beta.329))
@@ -37904,6 +39725,9 @@
 
 (define npm-xterm+xterm-6.0.0
   (npm-source npm-@xterm/xterm@6.0.0))
+
+(define npm-xterm+xterm-6.1.0-beta.292
+  (npm-source npm-@xterm/xterm@6.1.0-beta.292))
 
 (define npm-xterm+xterm-6.1.0-beta.336
   (npm-source npm-@xterm/xterm@6.1.0-beta.336))
@@ -38119,6 +39943,9 @@
 
 (define npm-yoctocolors-2.1.2
   (npm-source npm-yoctocolors@2.1.2))
+
+(define npm-yoctocolors-2.2.0
+  (npm-source npm-yoctocolors@2.2.0))
 
 (define npm-yoctocolors-cjs-2.1.2
   (npm-source npm-yoctocolors-cjs@2.1.2))
@@ -38371,6 +40198,16 @@
                      (@ (roquix packages node-sources)
                         npm-es-module-lexer-1.7.0)))
 
+(define built-npm-es-module-lexer-2.3.2
+  (with-node-archive npm-es-module-lexer-2.3.2
+                     (@ (roquix packages node-sources)
+                        npm-es-module-lexer-2.3.2)))
+
+(define built-npm-esbuild+linux-x64-0.18.20
+  (with-node-archive npm-esbuild+linux-x64-0.18.20
+                     (@ (roquix packages node-sources)
+                        npm-esbuild+linux-x64-0.18.20)))
+
 (define built-npm-esbuild+linux-x64-0.25.12
   (with-node-archive npm-esbuild+linux-x64-0.25.12
                      (@ (roquix packages node-sources)
@@ -38551,6 +40388,11 @@
                      (@ (roquix packages node-sources)
                         npm-rollup+rollup-linux-x64-gnu-4.64.3)))
 
+(define built-npm-rollup+rollup-linux-x64-gnu-4.67.5
+  (with-node-archive npm-rollup+rollup-linux-x64-gnu-4.67.5
+                     (@ (roquix packages node-sources)
+                        npm-rollup+rollup-linux-x64-gnu-4.67.5)))
+
 (define built-npm-rollup+rollup-linux-x64-gnu-4.68.0
   (with-node-archive npm-rollup+rollup-linux-x64-gnu-4.68.0
                      (@ (roquix packages node-sources)
@@ -38593,6 +40435,11 @@
   (with-node-archive npm-tailwindcss+oxide-linux-x64-gnu-4.2.2
                      (@ (roquix packages node-sources)
                         npm-tailwindcss+oxide-linux-x64-gnu-4.2.2)))
+
+(define built-npm-tailwindcss+oxide-linux-x64-gnu-4.3.0
+  (with-node-archive npm-tailwindcss+oxide-linux-x64-gnu-4.3.0
+                     (@ (roquix packages node-sources)
+                        npm-tailwindcss+oxide-linux-x64-gnu-4.3.0)))
 
 (define built-npm-tailwindcss+oxide-linux-x64-gnu-4.3.3
   (with-node-archive npm-tailwindcss+oxide-linux-x64-gnu-4.3.3
@@ -39506,6 +41353,2280 @@
                                               npm-zod-4.6.5
                                               npm-zod-to-json-schema-3.25.1
                                               npm-zwitch-2.0.4))
+                    (bb =>
+                        (list npm-0no-co+graphql.web-1.3.4
+                         npm-2g-1.0.1
+                         npm-abbrev-4.0.0
+                         npm-abort-controller-3.0.0
+                         npm-abort-controller-x-0.5.0
+                         npm-accepts-1.3.8
+                         npm-accepts-2.0.0
+                         npm-acorn-8.19.0
+                         npm-acorn-jsx-5.3.2
+                         npm-acorn-walk-8.3.5
+                         npm-agent-base-6.0.2
+                         npm-agent-base-7.1.4
+                         npm-agent-cli-detector-0.1.7
+                         npm-agentclientprotocol+sdk-1.9.0
+                         npm-ajv-8.20.0
+                         npm-ajv-formats-2.1.1
+                         npm-ajv-formats-3.0.1
+                         npm-ajv-keywords-5.1.0
+                         npm-alloc+quick-lru-5.3.0
+                         npm-anser-1.4.10
+                         npm-ansi-align-3.0.1
+                         npm-ansi-escapes-4.3.2
+                         npm-ansi-regex-4.1.1
+                         npm-ansi-regex-5.0.1
+                         npm-ansi-regex-6.5.0
+                         npm-ansi-styles-3.2.1
+                         npm-ansi-styles-4.3.0
+                         npm-ansi-styles-5.2.0
+                         npm-ansi-styles-6.2.3
+                         npm-ansi-to-html-0.7.2
+                         npm-ansicolors-0.3.2
+                         npm-ansis-3.17.0
+                         npm-ansis-4.5.0
+                         npm-antfu+install-pkg-2.1.0
+                         npm-anthropic-ai+sdk-0.91.1
+                         npm-any-promise-1.3.0
+                         npm-app-builder-lib-26.18.0
+                         npm-arg-4.1.3
+                         npm-arg-5.0.2
+                         npm-argparse-1.0.10
+                         npm-argparse-2.0.1
+                         npm-aria-hidden-1.2.6
+                         npm-aria-query-5.3.0
+                         npm-array-timsort-1.0.3
+                         npm-array-union-2.1.0
+                         npm-asamuzakjp+css-color-5.1.11
+                         npm-asamuzakjp+dom-selector-7.1.1
+                         npm-asamuzakjp+generational-cache-1.0.1
+                         npm-asamuzakjp+nwsapi-2.3.9
+                         npm-asap-2.0.6
+                         npm-asn1-0.2.6
+                         npm-asn1js-3.1.0
+                         npm-assertion-error-2.0.1
+                         npm-ast-v8-to-istanbul-1.0.7
+                         npm-astral-regex-2.0.0
+                         npm-astring-1.9.0
+                         npm-async-3.2.6
+                         npm-async-exit-hook-2.0.1
+                         npm-asynckit-0.4.0
+                         npm-at-least-node-1.0.0
+                         npm-atomic-sleep-1.0.0
+                         npm-aws+lambda-invoke-store-0.3.0
+                         npm-aws-crypto+sha256-browser-5.2.0
+                         npm-aws-crypto+sha256-js-5.2.0
+                         npm-aws-crypto+supports-web-crypto-5.2.0
+                         npm-aws-crypto+util-5.2.0
+                         npm-aws-sdk+client-bedrock-runtime-3.1048.0
+                         npm-aws-sdk+core-3.980.0
+                         npm-aws-sdk+credential-provider-env-3.972.81
+                         npm-aws-sdk+credential-provider-http-3.972.83
+                         npm-aws-sdk+credential-provider-ini-3.973.26
+                         npm-aws-sdk+credential-provider-login-3.972.88
+                         npm-aws-sdk+credential-provider-node-3.972.93
+                         npm-aws-sdk+credential-provider-process-3.972.81
+                         npm-aws-sdk+credential-provider-sso-3.973.25
+                         npm-aws-sdk+credential-provider-web-identity-3.972.87
+                         npm-aws-sdk+eventstream-handler-node-3.972.40
+                         npm-aws-sdk+middleware-eventstream-3.972.36
+                         npm-aws-sdk+middleware-websocket-3.972.63
+                         npm-aws-sdk+nested-clients-3.998.0
+                         npm-aws-sdk+signature-v4-multi-region-3.996.51
+                         npm-aws-sdk+token-providers-3.1048.0
+                         npm-aws-sdk+token-providers-3.1162.0
+                         npm-aws-sdk+types-3.975.0
+                         npm-aws-sdk+util-locate-window-3.965.10
+                         npm-aws-sdk+xml-builder-3.972.42
+                         npm-aws4-1.13.2
+                         npm-axe-core-4.14.0
+                         npm-b4a-1.9.0
+                         npm-babel+code-frame-7.10.4
+                         npm-babel+code-frame-7.23.5
+                         npm-babel+code-frame-7.29.7
+                         npm-babel+code-frame-8.0.6
+                         npm-babel+compat-data-7.29.7
+                         npm-babel+core-7.29.13
+                         npm-babel+generator-7.29.13
+                         npm-babel+helper-annotate-as-pure-7.29.7
+                         npm-babel+helper-compilation-targets-7.29.13
+                         npm-babel+helper-create-class-features-plugin-7.29.13
+                         npm-babel+helper-create-regexp-features-plugin-7.29.10
+                         npm-babel+helper-define-polyfill-provider-0.6.8
+                         npm-babel+helper-globals-7.29.7
+                         npm-babel+helper-member-expression-to-functions-7.29.7
+                         npm-babel+helper-module-imports-7.29.7
+                         npm-babel+helper-module-transforms-7.29.13
+                         npm-babel+helper-optimise-call-expression-7.29.7
+                         npm-babel+helper-plugin-utils-7.29.7
+                         npm-babel+helper-remap-async-to-generator-7.29.7
+                         npm-babel+helper-replace-supers-7.29.7
+                         npm-babel+helper-skip-transparent-expression-wrappers-7.29.13
+                         npm-babel+helper-string-parser-7.29.13
+                         npm-babel+helper-validator-identifier-7.29.7
+                         npm-babel+helper-validator-identifier-8.0.6
+                         npm-babel+helper-validator-option-7.29.7
+                         npm-babel+helper-wrap-function-7.29.7
+                         npm-babel+helpers-7.29.13
+                         npm-babel+highlight-7.25.9
+                         npm-babel+parser-7.29.13
+                         npm-babel+plugin-proposal-decorators-7.29.7
+                         npm-babel+plugin-proposal-export-default-from-7.29.7
+                         npm-babel+plugin-syntax-decorators-7.29.7
+                         npm-babel+plugin-syntax-dynamic-import-7.8.3
+                         npm-babel+plugin-syntax-export-default-from-7.29.7
+                         npm-babel+plugin-syntax-flow-7.29.7
+                         npm-babel+plugin-syntax-jsx-7.29.7
+                         npm-babel+plugin-syntax-nullish-coalescing-operator-7.8.3
+                         npm-babel+plugin-syntax-optional-chaining-7.8.3
+                         npm-babel+plugin-syntax-typescript-7.29.7
+                         npm-babel+plugin-transform-arrow-functions-7.29.7
+                         npm-babel+plugin-transform-async-generator-functions-7.29.7
+                         npm-babel+plugin-transform-async-to-generator-7.29.7
+                         npm-babel+plugin-transform-block-scoping-7.29.13
+                         npm-babel+plugin-transform-class-properties-7.29.7
+                         npm-babel+plugin-transform-class-static-block-7.29.7
+                         npm-babel+plugin-transform-classes-7.29.11
+                         npm-babel+plugin-transform-destructuring-7.29.13
+                         npm-babel+plugin-transform-export-namespace-from-7.29.7
+                         npm-babel+plugin-transform-flow-strip-types-7.29.7
+                         npm-babel+plugin-transform-for-of-7.29.13
+                         npm-babel+plugin-transform-logical-assignment-operators-7.29.7
+                         npm-babel+plugin-transform-modules-commonjs-7.29.7
+                         npm-babel+plugin-transform-named-capturing-groups-regex-7.29.7
+                         npm-babel+plugin-transform-nullish-coalescing-operator-7.29.7
+                         npm-babel+plugin-transform-object-rest-spread-7.29.7
+                         npm-babel+plugin-transform-optional-catch-binding-7.29.7
+                         npm-babel+plugin-transform-optional-chaining-7.29.7
+                         npm-babel+plugin-transform-parameters-7.29.7
+                         npm-babel+plugin-transform-private-methods-7.29.7
+                         npm-babel+plugin-transform-private-property-in-object-7.29.7
+                         npm-babel+plugin-transform-react-display-name-7.29.7
+                         npm-babel+plugin-transform-react-jsx-7.29.7
+                         npm-babel+plugin-transform-react-jsx-development-7.29.7
+                         npm-babel+plugin-transform-react-jsx-self-7.29.7
+                         npm-babel+plugin-transform-react-jsx-source-7.29.7
+                         npm-babel+plugin-transform-react-pure-annotations-7.29.7
+                         npm-babel+plugin-transform-regenerator-7.29.8
+                         npm-babel+plugin-transform-runtime-7.29.7
+                         npm-babel+plugin-transform-shorthand-properties-7.29.7
+                         npm-babel+plugin-transform-template-literals-7.29.7
+                         npm-babel+plugin-transform-typescript-7.29.9
+                         npm-babel+plugin-transform-unicode-regex-7.29.7
+                         npm-babel+preset-typescript-7.29.7
+                         npm-babel+runtime-7.29.13
+                         npm-babel+template-7.29.7
+                         npm-babel+traverse-7.29.13
+                         npm-babel+types-7.29.11
+                         npm-babel-dead-code-elimination-1.0.12
+                         npm-babel-plugin-polyfill-corejs2-0.4.17
+                         npm-babel-plugin-polyfill-corejs3-0.13.0
+                         npm-babel-plugin-polyfill-regenerator-0.6.8
+                         npm-babel-plugin-react-compiler-1.0.0
+                         npm-babel-plugin-react-compiler-19.1.0-rc.3
+                         npm-babel-plugin-react-native-web-0.21.4
+                         npm-babel-plugin-syntax-hermes-parser-0.36.1
+                         npm-babel-plugin-transform-flow-enums-0.0.2
+                         npm-babel-preset-expo-58.0.24
+                         npm-badgin-1.2.3
+                         npm-bail-2.0.2
+                         npm-balanced-match-1.0.2
+                         npm-balanced-match-4.0.4
+                         npm-barcode-detector-3.2.3
+                         npm-bare-addon-resolve-1.11.1
+                         npm-bare-events-2.9.2
+                         npm-bare-module-resolve-1.12.6
+                         npm-bare-semver-1.1.0
+                         npm-base64-js-0.0.8
+                         npm-base64-js-1.5.1
+                         npm-baseline-browser-mapping-2.11.35
+                         npm-bcoe+v8-coverage-1.0.2
+                         npm-bcp-47-match-2.0.3
+                         npm-better-auth+api-key-1.7.18
+                         npm-better-auth+core-1.7.18
+                         npm-better-auth+drizzle-adapter-1.7.18
+                         npm-better-auth+kysely-adapter-1.7.18
+                         npm-better-auth+memory-adapter-1.7.18
+                         npm-better-auth+mongo-adapter-1.7.18
+                         npm-better-auth+prisma-adapter-1.7.18
+                         npm-better-auth+telemetry-1.7.18
+                         npm-better-auth+utils-0.5.1
+                         npm-better-auth-1.7.18
+                         npm-better-call-1.4.5
+                         npm-better-fetch+fetch-1.3.3
+                         npm-better-opn-3.0.2
+                         npm-better-sqlite3-12.11.1
+                         npm-better-sqlite3-13.0.3
+                         npm-bidi-js-1.1.0
+                         npm-big-integer-1.6.52
+                         npm-bignumber.js-9.3.1
+                         npm-bindings-1.5.0
+                         npm-bl-4.1.0
+                         npm-blake3-wasm-2.1.5
+                         npm-bluebird-3.7.2
+                         npm-body-parser-2.4.0
+                         npm-boolbase-1.0.0
+                         npm-boolean-3.2.0
+                         npm-bowser-2.15.0
+                         npm-boxen-8.0.1
+                         npm-bplist-creator-0.1.0
+                         npm-bplist-parser-0.3.1
+                         npm-bplist-parser-0.3.2
+                         npm-brace-expansion-1.1.21
+                         npm-brace-expansion-2.1.7
+                         npm-brace-expansion-5.0.12
+                         npm-braces-3.0.3
+                         npm-braintree+sanitize-url-7.1.2
+                         npm-bramus+specificity-2.4.3
+                         npm-browserslist-4.29.5
+                         npm-bser-2.1.2
+                         npm-buffer-5.7.1
+                         npm-buffer-equal-constant-time-1.0.1
+                         npm-buffer-from-1.1.2
+                         npm-builder-util-26.16.0
+                         npm-builder-util-runtime-9.7.0
+                         npm-bundle-name-4.1.1
+                         npm-bunyan-1.8.15
+                         npm-bytes-3.1.2
+                         npm-bytestreamjs-2.0.1
+                         npm-cacache-20.0.4
+                         npm-cache-content-type-1.0.1
+                         npm-cacheable-lookup-5.0.4
+                         npm-cacheable-request-7.0.4
+                         npm-call-bind-apply-helpers-1.0.2
+                         npm-call-bound-1.0.4
+                         npm-camelcase-5.3.1
+                         npm-camelcase-6.3.0
+                         npm-camelcase-8.0.0
+                         npm-camelize-1.0.1
+                         npm-caniuse-lite-1.0.30001822
+                         npm-cardinal-2.1.1
+                         npm-cbor-extract+cbor-extract-linux-arm64-2.2.3
+                         npm-cbor-extract+cbor-extract-linux-x64-2.2.3
+                         npm-cbor-extract-2.2.3
+                         npm-cbor-x-1.6.9
+                         npm-ccount-2.0.1
+                         npm-centrifuge-5.7.1
+                         npm-cf-workers-og-3.0.1
+                         npm-chai-6.3.0
+                         npm-chalk-2.4.2
+                         npm-chalk-4.1.2
+                         npm-chalk-5.6.2
+                         npm-character-entities-2.0.2
+                         npm-character-entities-html4-2.1.0
+                         npm-character-entities-legacy-3.0.0
+                         npm-character-reference-invalid-2.0.1
+                         npm-charenc-0.0.2
+                         npm-chevrotain+types-11.1.2
+                         npm-chokidar-4.0.3
+                         npm-chokidar-5.0.0
+                         npm-chownr-1.1.4
+                         npm-chownr-3.0.0
+                         npm-chromium-pickle-js-0.2.0
+                         npm-ci-info-3.9.0
+                         npm-ci-info-4.3.1
+                         npm-ci-info-4.4.0
+                         npm-class-variance-authority-0.7.1
+                         npm-classnames-2.5.1
+                         npm-clean-stack-3.0.1
+                         npm-cli-boxes-3.0.0
+                         npm-cli-cursor-2.1.0
+                         npm-cli-cursor-3.1.0
+                         npm-cli-progress-3.12.0
+                         npm-cli-spinners-2.9.2
+                         npm-cli-table3-0.6.5
+                         npm-cli-width-4.1.0
+                         npm-client-only-0.0.1
+                         npm-cliui-6.0.0
+                         npm-cliui-8.0.1
+                         npm-clone-1.0.4
+                         npm-clone-response-1.0.3
+                         npm-cloudflare+kv-asset-handler-0.5.0
+                         npm-cloudflare+unenv-preset-2.16.2
+                         npm-cloudflare+vite-plugin-1.67.0
+                         npm-cloudflare+workerd-linux-64-1.20260730.1
+                         npm-cloudflare+workerd-linux-64-1.20261101.1
+                         npm-cloudflare+workerd-linux-64-1.20261104.1
+                         npm-cloudflare+workerd-linux-arm64-1.20260730.1
+                         npm-cloudflare+workerd-linux-arm64-1.20261101.1
+                         npm-cloudflare+workerd-linux-arm64-1.20261104.1
+                         npm-cloudflare+workers-types-5.20261104.1
+                         npm-clsx-2.1.1
+                         npm-cmdk-1.1.1
+                         npm-co-4.6.0
+                         npm-collapse-white-space-2.1.0
+                         npm-color-4.2.3
+                         npm-color-convert-1.9.3
+                         npm-color-convert-2.0.1
+                         npm-color-name-1.1.3
+                         npm-color-name-1.1.4
+                         npm-color-string-1.9.1
+                         npm-colorette-2.0.20
+                         npm-colorjs.io-0.7.0
+                         npm-colors+colors-1.5.0
+                         npm-combined-stream-1.0.8
+                         npm-comma-separated-tokens-2.0.3
+                         npm-commander-12.1.0
+                         npm-commander-13.1.0
+                         npm-commander-2.20.3
+                         npm-commander-4.1.1
+                         npm-commander-5.1.0
+                         npm-commander-7.2.0
+                         npm-commander-8.3.0
+                         npm-commander-9.5.0
+                         npm-comment-json-4.6.2
+                         npm-compare-version-0.1.2
+                         npm-component-type-1.2.2
+                         npm-compressible-2.0.18
+                         npm-compression-1.8.2
+                         npm-concat-map-0.0.1
+                         npm-connect-3.7.0
+                         npm-content-disposition-0.5.4
+                         npm-content-disposition-2.0.1
+                         npm-content-type-1.0.5
+                         npm-content-type-2.1.0
+                         npm-convert-source-map-2.0.0
+                         npm-cookie-0.7.2
+                         npm-cookie-1.1.1
+                         npm-cookie-es-3.1.1
+                         npm-cookie-signature-1.2.2
+                         npm-cookies-0.9.2
+                         npm-core-js-3.51.0
+                         npm-core-js-compat-3.51.0
+                         npm-core-util-is-1.0.3
+                         npm-cors-2.8.6
+                         npm-cose-base-1.0.3
+                         npm-cose-base-2.2.0
+                         npm-create-require-1.1.1
+                         npm-crelt-1.0.7
+                         npm-cron-parser-5.10.3
+                         npm-cronstrue-3.38.0
+                         npm-cross-dirname-0.1.0
+                         npm-cross-env-10.1.0
+                         npm-cross-spawn-7.0.6
+                         npm-crypt-0.0.2
+                         npm-crypto-random-string-2.0.0
+                         npm-cspotcode+source-map-support-0.8.1
+                         npm-css-background-parser-0.1.0
+                         npm-css-box-shadow-1.0.0-3
+                         npm-css-color-keywords-1.0.0
+                         npm-css-gradient-parser-0.0.17
+                         npm-css-select-5.2.2
+                         npm-css-selector-parser-3.3.0
+                         npm-css-to-react-native-3.2.0
+                         npm-css-tree-1.1.3
+                         npm-css-tree-3.2.1
+                         npm-css-what-6.2.2
+                         npm-csstools+color-helpers-6.1.2
+                         npm-csstools+css-calc-3.4.3
+                         npm-csstools+css-color-parser-4.2.7
+                         npm-csstools+css-parser-algorithms-4.0.2
+                         npm-csstools+css-syntax-patches-for-csstree-1.1.16
+                         npm-csstools+css-tokenizer-4.0.2
+                         npm-csstype-3.2.3
+                         npm-culori-4.0.2
+                         npm-cytoscape-3.34.4
+                         npm-cytoscape-cose-bilkent-4.1.0
+                         npm-cytoscape-fcose-2.2.0
+                         npm-d3-7.9.2
+                         npm-d3-array-2.12.1
+                         npm-d3-array-3.2.5
+                         npm-d3-axis-3.0.1
+                         npm-d3-brush-3.0.1
+                         npm-d3-chord-3.0.2
+                         npm-d3-color-3.1.1
+                         npm-d3-contour-4.0.3
+                         npm-d3-delaunay-6.0.6
+                         npm-d3-dispatch-3.0.2
+                         npm-d3-drag-3.0.1
+                         npm-d3-dsv-3.0.2
+                         npm-d3-ease-3.0.2
+                         npm-d3-fetch-3.0.2
+                         npm-d3-force-3.0.1
+                         npm-d3-format-3.1.3
+                         npm-d3-geo-3.1.2
+                         npm-d3-hierarchy-3.1.3
+                         npm-d3-interpolate-3.0.2
+                         npm-d3-path-1.0.9
+                         npm-d3-path-3.1.1
+                         npm-d3-polygon-3.0.2
+                         npm-d3-quadtree-3.0.2
+                         npm-d3-random-3.0.2
+                         npm-d3-sankey-0.12.3
+                         npm-d3-scale-4.0.3
+                         npm-d3-scale-chromatic-3.1.1
+                         npm-d3-selection-3.0.1
+                         npm-d3-shape-1.3.7
+                         npm-d3-shape-3.2.1
+                         npm-d3-time-3.1.1
+                         npm-d3-time-format-4.1.1
+                         npm-d3-timer-3.0.2
+                         npm-d3-transition-3.0.2
+                         npm-d3-zoom-3.0.1
+                         npm-dagre-d3-es-7.0.14
+                         npm-data-uri-to-buffer-4.0.1
+                         npm-data-urls-7.0.0
+                         npm-date-fns+tz-1.5.0
+                         npm-date-fns-4.4.0
+                         npm-dateformat-4.6.3
+                         npm-dayjs-1.11.23
+                         npm-debug-2.6.9
+                         npm-debug-3.2.7
+                         npm-debug-4.4.3
+                         npm-decamelize-1.2.0
+                         npm-decimal.js-10.6.0
+                         npm-decimal.js-light-2.5.1
+                         npm-decode-named-character-reference-1.3.0
+                         npm-decode-uri-component-0.5.1
+                         npm-decompress-response-6.0.0
+                         npm-deep-equal-1.0.1
+                         npm-deep-extend-0.6.0
+                         npm-deepmerge-4.3.1
+                         npm-default-browser-5.5.1
+                         npm-default-browser-id-5.0.1
+                         npm-defaults-1.0.4
+                         npm-defer-to-connect-2.0.1
+                         npm-define-data-property-1.1.4
+                         npm-define-lazy-prop-2.0.0
+                         npm-define-lazy-prop-3.0.0
+                         npm-define-properties-1.2.1
+                         npm-defu-6.1.7
+                         npm-delaunator-5.1.0
+                         npm-delayed-stream-1.0.0
+                         npm-delegates-1.0.0
+                         npm-depd-1.1.2
+                         npm-depd-2.0.0
+                         npm-dequal-2.0.3
+                         npm-destroy-1.2.0
+                         npm-detect-libc-2.1.2
+                         npm-detect-node-2.1.0
+                         npm-detect-node-es-1.1.0
+                         npm-devlop-1.1.0
+                         npm-diff-4.0.4
+                         npm-diff-7.0.0
+                         npm-diff-8.0.4
+                         npm-diff-9.0.0
+                         npm-dijkstrajs-1.0.3
+                         npm-dir-compare-4.2.0
+                         npm-dir-glob-3.0.1
+                         npm-direction-2.0.1
+                         npm-dmg-builder-26.18.0
+                         npm-dnd-kit+accessibility-3.1.1
+                         npm-dnd-kit+core-6.3.1
+                         npm-dnd-kit+sortable-10.0.0
+                         npm-dnd-kit+utilities-3.2.2
+                         npm-dnssd-advertise-1.1.6
+                         npm-dom-accessibility-api-0.5.16
+                         npm-dom-helpers-5.2.1
+                         npm-dom-serializer-2.0.0
+                         npm-domelementtype-2.3.0
+                         npm-domhandler-5.0.3
+                         npm-domino-2.1.8
+                         npm-dompurify-3.4.17
+                         npm-domutils-3.2.2
+                         npm-dotenv-16.3.1
+                         npm-dotenv-16.4.7
+                         npm-dotenv-16.6.1
+                         npm-dotenv-17.4.2
+                         npm-dotenv-cli-11.1.0
+                         npm-dotenv-expand-11.0.7
+                         npm-dotenv-expand-12.0.3
+                         npm-drizzle-kit-0.31.11
+                         npm-drizzle-orm-0.45.4
+                         npm-drizzle-team+brocli-0.10.2
+                         npm-dtrace-provider-0.8.8
+                         npm-dunder-proto-1.0.1
+                         npm-duplexer2-0.1.4
+                         npm-earendil-works+pi-agent-core-0.84.4
+                         npm-earendil-works+pi-ai-0.84.4
+                         npm-earendil-works+pi-client-0.84.4
+                         npm-earendil-works+pi-coding-agent-0.84.4
+                         npm-earendil-works+pi-protocol-0.84.4
+                         npm-earendil-works+pi-telemetry-0.84.4
+                         npm-earendil-works+pi-tui-0.84.4
+                         npm-eas-cli-27.4.1
+                         npm-eastasianwidth-0.2.0
+                         npm-ecdsa-sig-formatter-1.0.11
+                         npm-ee-first-1.1.1
+                         npm-ejs-3.1.10
+                         npm-ejs-6.0.1
+                         npm-electric-sql+pglite-0.5.15
+                         npm-electron+asar-3.4.1
+                         npm-electron+fuses-1.8.0
+                         npm-electron+get-3.1.0
+                         npm-electron+get-5.1.0
+                         npm-electron+notarize-2.5.0
+                         npm-electron+osx-sign-1.3.3
+                         npm-electron+rebuild-4.2.1
+                         npm-electron+universal-2.0.3
+                         npm-electron+windows-sign-1.2.2
+                         npm-electron-44.10.2
+                         npm-electron-builder-26.18.0
+                         npm-electron-builder-squirrel-windows-26.18.0
+                         npm-electron-internal+extract-zip-1.0.8
+                         npm-electron-publish-26.18.0
+                         npm-electron-to-chromium-1.5.477
+                         npm-electron-updater-6.8.11
+                         npm-electron-winstaller-5.4.0
+                         npm-embla-carousel-8.6.0
+                         npm-embla-carousel-react-8.6.0
+                         npm-embla-carousel-reactive-utils-8.6.0
+                         npm-emnapi+runtime-1.11.3
+                         npm-emoji-regex-10.6.0
+                         npm-emoji-regex-8.0.0
+                         npm-emoji-regex-9.2.2
+                         npm-emoji-regex-xs-2.0.1
+                         npm-encodeurl-1.0.2
+                         npm-encodeurl-2.0.1
+                         npm-end-of-stream-1.4.5
+                         npm-enhanced-resolve-5.26.1
+                         npm-entities-2.2.0
+                         npm-entities-4.5.0
+                         npm-entities-6.0.1
+                         npm-entities-7.0.1
+                         npm-entities-9.0.0
+                         npm-env-paths-2.2.0
+                         npm-env-paths-2.2.1
+                         npm-env-paths-3.0.0
+                         npm-env-string-1.0.1
+                         npm-envinfo-7.11.0
+                         npm-epic-web+invariant-1.0.0
+                         npm-err-code-2.0.3
+                         npm-error-ex-1.3.4
+                         npm-error-stack-parser-2.1.4
+                         npm-error-stack-parser-es-1.0.5
+                         npm-es-define-property-1.0.1
+                         npm-es-errors-1.3.0
+                         built-npm-es-module-lexer-2.3.2
+                         npm-es-object-atoms-1.1.2
+                         npm-es-set-tostringtag-2.1.0
+                         npm-es-toolkit-1.53.1
+                         npm-es6-error-4.1.1
+                         npm-esast-util-from-estree-2.0.0
+                         npm-esast-util-from-js-2.0.1
+                         npm-esbuild+linux-arm64-0.18.20
+                         npm-esbuild+linux-arm64-0.25.12
+                         npm-esbuild+linux-arm64-0.28.2
+                         built-npm-esbuild+linux-x64-0.18.20
+                         built-npm-esbuild+linux-x64-0.25.12
+                         built-npm-esbuild+linux-x64-0.28.2
+                         npm-esbuild-0.18.20
+                         npm-esbuild-0.25.12
+                         npm-esbuild-0.28.2
+                         npm-esbuild-kit+core-utils-3.3.2
+                         npm-esbuild-kit+esm-loader-2.6.5
+                         npm-escalade-3.2.0
+                         npm-escape-html-1.0.3
+                         npm-escape-string-regexp-1.0.5
+                         npm-escape-string-regexp-4.0.0
+                         npm-escape-string-regexp-5.0.0
+                         npm-esprima-4.0.1
+                         npm-estree-util-attach-comments-3.0.0
+                         npm-estree-util-build-jsx-3.0.1
+                         npm-estree-util-is-identifier-name-3.0.0
+                         npm-estree-util-scope-1.0.1
+                         npm-estree-util-to-js-2.0.0
+                         npm-estree-util-visit-2.0.0
+                         npm-estree-walker-3.0.3
+                         npm-etag-1.8.1
+                         npm-event-target-polyfill-0.0.4
+                         npm-event-target-shim-5.0.1
+                         npm-eventemitter3-4.0.7
+                         npm-events-3.3.0
+                         npm-events-universal-1.0.1
+                         npm-eventsource-3.0.7
+                         npm-eventsource-parser-3.1.1
+                         npm-exec-async-2.2.0
+                         npm-execa-9.6.1
+                         npm-exodus+bytes-1.16.0
+                         npm-expand-template-2.0.3
+                         npm-expect-type-1.4.0
+                         npm-expo+apple-utils-2.3.0
+                         npm-expo+bunyan-4.0.1
+                         npm-expo+cli-58.1.19
+                         npm-expo+code-signing-certificates-0.0.5
+                         npm-expo+code-signing-certificates-0.0.7
+                         npm-expo+config-11.0.13
+                         npm-expo+config-55.0.10
+                         npm-expo+config-58.0.11
+                         npm-expo+config-plugins-10.1.2
+                         npm-expo+config-plugins-55.0.7
+                         npm-expo+config-plugins-58.0.12
+                         npm-expo+config-types-53.0.5
+                         npm-expo+config-types-55.0.6
+                         npm-expo+config-types-58.0.3
+                         npm-expo+devcert-1.2.2
+                         npm-expo+devtools-58.0.2
+                         npm-expo+dom-webview-58.0.2
+                         npm-expo+eas-build-job-27.4.1
+                         npm-expo+eas-json-27.4.1
+                         npm-expo+env-1.0.7
+                         npm-expo+env-2.5.4
+                         npm-expo+experimentation-0.0.5
+                         npm-expo+fingerprint-0.21.9
+                         npm-expo+image-utils-0.12.6
+                         npm-expo+image-utils-0.7.6
+                         npm-expo+image-utils-0.8.17
+                         npm-expo+inline-modules-0.2.9
+                         npm-expo+json-file-10.0.16
+                         npm-expo+json-file-10.2.0
+                         npm-expo+json-file-11.2.1
+                         npm-expo+json-file-8.3.3
+                         npm-expo+json-file-9.1.5
+                         npm-expo+local-build-cache-provider-58.0.11
+                         npm-expo+log-box-58.0.15
+                         npm-expo+log-box-utils-58.0.2
+                         npm-expo+logger-27.4.1
+                         npm-expo+metro-58.0.0
+                         npm-expo+metro-config-58.0.21
+                         npm-expo+metro-file-map-58.0.5
+                         npm-expo+metro-runtime-58.0.17
+                         npm-expo+modules-macros-linux-arm64-0.29.0
+                         npm-expo+modules-macros-linux-x64-0.29.0
+                         npm-expo+multipart-body-parser-2.0.0
+                         npm-expo+osascript-2.1.4
+                         npm-expo+osascript-2.8.1
+                         npm-expo+package-manager-1.14.2
+                         npm-expo+package-manager-1.9.10
+                         npm-expo+pkcs12-0.1.3
+                         npm-expo+platforms-58.0.1
+                         npm-expo+plist-0.10.1
+                         npm-expo+plist-0.3.5
+                         npm-expo+plist-0.5.4
+                         npm-expo+plugin-help-5.1.23
+                         npm-expo+plugin-warn-if-update-available-2.5.1
+                         npm-expo+prebuild-config-58.0.19
+                         npm-expo+prebuild-config-9.0.12
+                         npm-expo+require-utils-55.0.8
+                         npm-expo+require-utils-58.0.5
+                         npm-expo+results-1.0.0
+                         npm-expo+router-server-58.0.21
+                         npm-expo+rudder-sdk-node-1.1.1
+                         npm-expo+schema-utils-58.0.3
+                         npm-expo+sdk-runtime-versions-1.0.1
+                         npm-expo+spawn-async-1.7.2
+                         npm-expo+spawn-async-1.8.0
+                         npm-expo+steps-27.4.1
+                         npm-expo+sudo-prompt-9.3.2
+                         npm-expo+timeago.js-1.0.0
+                         npm-expo+turtle-spawn-27.4.1
+                         npm-expo+ui-58.0.27
+                         npm-expo+ws-tunnel-2.0.1
+                         npm-expo+xcpretty-4.4.7
+                         npm-expo-58.0.23
+                         npm-expo-application-58.1.2
+                         npm-expo-asset-58.0.20
+                         npm-expo-build-properties-58.0.12
+                         npm-expo-camera-58.0.14
+                         npm-expo-constants-58.0.15
+                         npm-expo-crypto-58.0.7
+                         npm-expo-dev-client-58.0.18
+                         npm-expo-dev-launcher-58.0.18
+                         npm-expo-dev-menu-58.0.12
+                         npm-expo-dev-menu-interface-58.0.1
+                         npm-expo-file-system-58.0.13
+                         npm-expo-font-58.0.11
+                         npm-expo-glass-effect-58.0.5
+                         npm-expo-haptics-58.0.7
+                         npm-expo-image-58.0.18
+                         npm-expo-json-utils-58.0.1
+                         npm-expo-keep-awake-58.0.3
+                         npm-expo-linking-58.0.16
+                         npm-expo-manifests-58.0.1
+                         npm-expo-modules-autolinking-58.0.17
+                         npm-expo-modules-cli-0.4.0
+                         npm-expo-modules-core-58.0.30
+                         npm-expo-modules-jsi-58.0.22
+                         npm-expo-modules-macros-0.29.0
+                         npm-expo-notifications-58.1.8
+                         npm-expo-quick-actions-6.0.2
+                         npm-expo-router-58.0.30
+                         npm-expo-secure-store-58.0.2
+                         npm-expo-server-58.0.6
+                         npm-expo-splash-screen-58.0.13
+                         npm-expo-status-bar-58.0.4
+                         npm-expo-system-ui-58.0.7
+                         npm-expo-task-manager-58.0.13
+                         npm-expo-updates-interface-58.0.1
+                         npm-exponential-backoff-3.1.3
+                         npm-express-5.3.0
+                         npm-express-rate-limit-8.7.3
+                         npm-exsolve-1.2.0
+                         npm-extend-3.0.2
+                         npm-extend-shallow-2.0.1
+                         npm-fake-indexeddb-6.2.7
+                         npm-fast-copy-4.3.1
+                         npm-fast-deep-equal-3.1.3
+                         npm-fast-equals-5.4.5
+                         npm-fast-fifo-1.3.2
+                         npm-fast-glob-3.3.2
+                         npm-fast-glob-3.3.3
+                         npm-fast-safe-stringify-2.1.1
+                         npm-fast-string-truncated-width-3.0.3
+                         npm-fast-string-width-3.0.2
+                         npm-fast-uri-3.1.9
+                         npm-fast-wrap-ansi-0.2.2
+                         npm-fastdom-1.0.12
+                         npm-fastq-1.20.3
+                         npm-fb-dotslash-0.5.8
+                         npm-fb-watchman-2.0.4
+                         npm-fdir-6.5.0
+                         npm-fetch-blob-3.2.0
+                         npm-fetch-nodeshim-0.4.10
+                         npm-fetch-retry-4.1.1
+                         npm-fetchdts-0.2.0
+                         npm-fflate-0.4.9
+                         npm-fflate-0.7.5
+                         npm-figures-3.2.0
+                         npm-figures-6.1.0
+                         npm-file-uri-to-path-1.0.0
+                         npm-filelist-1.0.6
+                         npm-fill-range-7.1.1
+                         npm-filter-obj-5.1.0
+                         npm-finalhandler-1.1.2
+                         npm-finalhandler-2.1.1
+                         npm-find-up-4.1.0
+                         npm-floating-ui+core-1.8.0
+                         npm-floating-ui+dom-1.8.0
+                         npm-floating-ui+react-dom-2.1.9
+                         npm-floating-ui+utils-0.2.12
+                         npm-flow-enums-runtime-0.0.6
+                         npm-flow-estree-0.327.0
+                         npm-flow-estree-0.331.0
+                         npm-flow-estree-0.336.0
+                         npm-flow-parser-0.327.0
+                         npm-flow-parser-0.331.0
+                         npm-flow-parser-0.336.0
+                         npm-follow-redirects-1.16.2
+                         npm-fontsource-variable+inter-5.3.0
+                         npm-foreground-child-3.3.1
+                         npm-form-data-4.0.6
+                         npm-formdata-polyfill-4.0.10
+                         npm-forwarded-0.2.0
+                         npm-fresh-0.5.2
+                         npm-fresh-2.0.0
+                         npm-fs-constants-1.0.0
+                         npm-fs-extra-10.1.0
+                         npm-fs-extra-11.2.0
+                         npm-fs-extra-11.3.1
+                         npm-fs-extra-11.4.1
+                         npm-fs-extra-7.0.1
+                         npm-fs-extra-8.1.0
+                         npm-fs-extra-9.1.0
+                         npm-fs-minipass-3.0.3
+                         npm-fs-native-extensions-1.5.0
+                         npm-fs.realpath-1.0.0
+                         npm-function-bind-1.1.2
+                         npm-fzf-0.5.2
+                         npm-gaxios-7.3.1
+                         npm-gcp-metadata-8.1.2
+                         npm-gel-2.2.1
+                         npm-generator-function-2.0.1
+                         npm-gensync-1.0.0-beta.2
+                         npm-get-caller-file-2.0.5
+                         npm-get-east-asian-width-1.6.0
+                         npm-get-east-asian-width-1.7.0
+                         npm-get-intrinsic-1.3.0
+                         npm-get-nonce-1.0.1
+                         npm-get-package-type-0.1.0
+                         npm-get-port-7.2.0
+                         npm-get-proto-1.0.1
+                         npm-get-stream-5.2.0
+                         npm-get-stream-9.0.1
+                         npm-get-tsconfig-4.14.3
+                         npm-getenv-1.0.0
+                         npm-getenv-2.0.0
+                         npm-github-from-package-0.0.0
+                         npm-glob-10.5.0
+                         npm-glob-13.0.6
+                         npm-glob-14.0.3
+                         npm-glob-6.0.4
+                         npm-glob-7.2.3
+                         npm-glob-parent-5.1.2
+                         npm-global-agent-3.0.0
+                         npm-globalthis-1.0.4
+                         npm-globby-11.1.0
+                         npm-globby-14.1.0
+                         npm-globrex-0.1.2
+                         npm-golden-fleece-1.0.9
+                         npm-google+genai-1.52.0
+                         npm-google-auth-library-10.9.1
+                         npm-google-logging-utils-1.1.3
+                         npm-gopd-1.2.0
+                         npm-gorhom+bottom-sheet-5.2.14
+                         npm-gorhom+portal-1.0.14
+                         npm-got-11.8.6
+                         npm-graceful-fs-4.2.11
+                         npm-gradle-to-js-2.0.1
+                         npm-graphql-16.15.0
+                         npm-graphql-16.8.1
+                         npm-graphql-tag-2.12.6
+                         npm-gray-matter-4.0.3
+                         npm-grok-mermaid-0.2.2
+                         npm-grpc+grpc-js-1.14.7
+                         npm-grpc+proto-loader-0.8.1
+                         npm-hachure-fill-0.5.2
+                         npm-handlebars-4.7.10
+                         npm-hapi+hoek-9.3.0
+                         npm-hapi+topo-5.1.0
+                         npm-has-flag-3.0.0
+                         npm-has-flag-4.0.0
+                         npm-has-property-descriptors-1.0.2
+                         npm-has-symbols-1.1.0
+                         npm-has-tostringtag-1.0.2
+                         npm-hasown-2.0.4
+                         npm-hast-util-classnames-3.0.0
+                         npm-hast-util-from-dom-5.0.1
+                         npm-hast-util-from-html-2.0.3
+                         npm-hast-util-from-html-isomorphic-2.0.0
+                         npm-hast-util-from-parse5-8.0.4
+                         npm-hast-util-has-property-3.0.0
+                         npm-hast-util-parse-selector-4.0.0
+                         npm-hast-util-raw-9.1.0
+                         npm-hast-util-sanitize-5.0.2
+                         npm-hast-util-select-6.0.4
+                         npm-hast-util-to-estree-3.1.3
+                         npm-hast-util-to-html-9.0.5
+                         npm-hast-util-to-html-9.0.6
+                         npm-hast-util-to-jsx-runtime-2.3.7
+                         npm-hast-util-to-parse5-8.0.1
+                         npm-hast-util-to-string-3.0.1
+                         npm-hast-util-to-text-4.0.3
+                         npm-hast-util-whitespace-3.0.0
+                         npm-hastscript-9.0.3
+                         npm-headers-polyfill-5.0.1
+                         npm-help-me-5.0.0
+                         npm-hermes-compiler-260318099.0.5
+                         npm-hermes-estree-0.36.1
+                         npm-hermes-parser-0.36.1
+                         npm-hex-rgb-4.3.0
+                         npm-highlight.js-10.7.3
+                         npm-history-5.3.0
+                         npm-hono+node-server-1.19.18
+                         npm-hono+node-ws-1.3.1
+                         npm-hono-4.13.16
+                         npm-hosted-git-info-4.1.0
+                         npm-hosted-git-info-7.0.2
+                         npm-hosted-git-info-9.0.3
+                         npm-html-encoding-sniffer-6.0.0
+                         npm-html-escaper-2.0.2
+                         npm-html-url-attributes-3.0.1
+                         npm-html-void-elements-3.0.0
+                         npm-htmlparser2-10.1.0
+                         npm-http-assert-1.5.0
+                         npm-http-cache-semantics-4.3.0
+                         npm-http-call-5.3.0
+                         npm-http-errors-1.8.1
+                         npm-http-errors-2.0.1
+                         npm-http-proxy-3-1.23.3
+                         npm-http-proxy-agent-7.0.2
+                         npm-http2-wrapper-1.0.3
+                         npm-https-proxy-agent-5.0.1
+                         npm-https-proxy-agent-7.0.6
+                         npm-hugeicons+core-free-icons-4.3.5
+                         npm-hugeicons+react-1.1.10
+                         npm-hugeicons+react-native-1.0.16
+                         npm-human-signals-8.0.1
+                         npm-hyperlinker-1.0.0
+                         npm-iconify+types-2.0.0
+                         npm-iconify+utils-3.1.7
+                         npm-iconv-lite-0.6.3
+                         npm-iconv-lite-0.7.3
+                         npm-idb-keyval-6.3.0
+                         npm-ieee754-1.2.1
+                         npm-ignore-5.3.0
+                         npm-ignore-5.3.2
+                         npm-ignore-7.0.14
+                         npm-ignore-7.0.5
+                         npm-img+colour-1.1.0
+                         npm-img+sharp-libvips-linux-arm64-1.3.4
+                         npm-img+sharp-libvips-linux-x64-1.3.4
+                         npm-img+sharp-libvips-linuxmusl-arm64-1.3.4
+                         npm-img+sharp-libvips-linuxmusl-x64-1.3.4
+                         npm-img+sharp-linux-arm64-0.35.5
+                         npm-img+sharp-linux-x64-0.35.5
+                         npm-img+sharp-linuxmusl-arm64-0.35.5
+                         npm-img+sharp-linuxmusl-x64-0.35.5
+                         npm-img+sharp-wasm32-0.35.5
+                         npm-import-meta-resolve-4.2.0
+                         npm-imurmurhash-0.1.4
+                         npm-indent-string-4.0.0
+                         npm-inflight-1.0.6
+                         npm-inherits-2.0.4
+                         npm-ini-1.3.8
+                         npm-inline-style-parser-0.2.7
+                         npm-inline-style-parser-0.2.9
+                         npm-input-otp-1.5.0
+                         npm-inquirer+ansi-2.0.10
+                         npm-inquirer+confirm-6.3.5
+                         npm-inquirer+core-12.0.6
+                         npm-inquirer+figures-2.0.10
+                         npm-inquirer+type-4.2.1
+                         npm-internmap-1.0.1
+                         npm-internmap-2.0.3
+                         npm-invariant-2.2.4
+                         npm-ip-address-10.7.6
+                         npm-ipaddr.js-1.9.1
+                         npm-is-alphabetical-2.0.1
+                         npm-is-alphanumerical-2.0.1
+                         npm-is-arrayish-0.2.1
+                         npm-is-arrayish-0.3.4
+                         npm-is-buffer-1.1.6
+                         npm-is-core-module-2.18.0
+                         npm-is-decimal-2.0.1
+                         npm-is-docker-2.2.1
+                         npm-is-docker-3.0.0
+                         npm-is-extendable-0.1.1
+                         npm-is-extglob-2.1.1
+                         npm-is-fullwidth-code-point-3.0.0
+                         npm-is-generator-function-1.1.2
+                         npm-is-glob-4.0.3
+                         npm-is-hexadecimal-2.0.1
+                         npm-is-inside-container-1.0.0
+                         npm-is-interactive-1.0.0
+                         npm-is-network-error-1.3.2
+                         npm-is-node-process-1.2.0
+                         npm-is-number-7.0.0
+                         npm-is-plain-obj-4.1.0
+                         npm-is-potential-custom-element-name-1.0.1
+                         npm-is-promise-4.0.0
+                         npm-is-regex-1.2.1
+                         npm-is-retry-allowed-1.2.0
+                         npm-is-stream-2.0.1
+                         npm-is-stream-4.0.1
+                         npm-is-unicode-supported-0.1.0
+                         npm-is-unicode-supported-2.1.0
+                         npm-is-wsl-2.2.0
+                         npm-is-wsl-3.1.1
+                         npm-isaacs+cliui-8.0.2
+                         npm-isaacs+fs-minipass-4.0.1
+                         npm-isaacs+nonrecursive-glob-match-1.0.3
+                         npm-isaacs+ttlcache-1.4.1
+                         npm-isarray-1.0.0
+                         npm-isbinaryfile-4.0.10
+                         npm-isbinaryfile-5.0.7
+                         npm-isbot-5.2.2
+                         npm-isexe-2.0.0
+                         npm-isexe-3.1.5
+                         npm-isexe-4.0.0
+                         npm-istanbul-lib-coverage-3.2.2
+                         npm-istanbul-lib-report-3.0.1
+                         npm-istanbul-reports-3.2.0
+                         npm-jackspeak-3.4.3
+                         npm-jake-10.9.4
+                         npm-jest+schemas-29.6.3
+                         npm-jest+types-29.6.3
+                         npm-jest-get-type-29.6.3
+                         npm-jest-util-29.7.0
+                         npm-jest-validate-29.7.0
+                         npm-jest-worker-29.7.0
+                         npm-jimp-compact-0.16.1
+                         npm-jiti-2.7.0
+                         npm-jitl+quickjs-ffi-types-0.32.0
+                         npm-jitl+quickjs-singlefile-cjs-release-sync-0.32.0
+                         npm-jks-js-1.1.0
+                         npm-joi-17.13.9
+                         npm-join-component-1.1.0
+                         npm-jose-6.2.15
+                         npm-jotai-2.20.3
+                         npm-jotai-family-1.1.0
+                         npm-joycon-3.1.1
+                         npm-jridgewell+gen-mapping-0.3.13
+                         npm-jridgewell+remapping-2.3.5
+                         npm-jridgewell+resolve-uri-3.1.2
+                         npm-jridgewell+source-map-0.3.11
+                         npm-jridgewell+sourcemap-codec-1.6.0
+                         npm-jridgewell+trace-mapping-0.3.31
+                         npm-jridgewell+trace-mapping-0.3.9
+                         npm-js-sdsl+ordered-map-4.4.2
+                         npm-js-tokens-10.0.0
+                         npm-js-tokens-4.0.0
+                         npm-js-yaml-3.15.2
+                         npm-js-yaml-4.3.2
+                         npm-jsc-safe-url-0.2.4
+                         npm-jsdom-29.1.1
+                         npm-jsep-1.6.0
+                         npm-jsesc-3.1.0
+                         npm-json-bigint-1.0.0
+                         npm-json-buffer-3.0.1
+                         npm-json-parse-better-errors-1.0.2
+                         npm-json-schema-to-ts-3.1.1
+                         npm-json-schema-traverse-1.0.0
+                         npm-json-schema-typed-8.0.2
+                         npm-json-stringify-safe-5.0.1
+                         npm-json5-2.2.3
+                         npm-jsonfile-4.0.0
+                         npm-jsonfile-6.2.1
+                         npm-jwa-2.0.1
+                         npm-jws-4.0.1
+                         npm-katex-0.16.47
+                         npm-keychain-1.5.0
+                         npm-keygrip-1.1.0
+                         npm-keyv-4.5.4
+                         npm-khroma-2.1.0
+                         npm-kind-of-6.0.3
+                         npm-kleur-3.0.3
+                         npm-kleur-4.1.5
+                         npm-koa-2.16.4
+                         npm-koa-compose-4.1.0
+                         npm-koa-convert-2.0.0
+                         npm-kysely-0.29.8
+                         npm-ladle+react-5.1.1
+                         npm-ladle+react-context-1.0.1
+                         npm-lan-network-0.2.1
+                         npm-layout-base-1.0.2
+                         npm-layout-base-2.0.1
+                         npm-lazy-val-1.0.5
+                         npm-leven-3.1.0
+                         npm-lightningcss-1.30.1
+                         npm-lightningcss-1.32.0
+                         npm-lightningcss-1.33.0
+                         npm-lightningcss-linux-arm64-gnu-1.30.1
+                         npm-lightningcss-linux-arm64-gnu-1.32.0
+                         npm-lightningcss-linux-arm64-gnu-1.33.0
+                         npm-lightningcss-linux-arm64-musl-1.30.1
+                         npm-lightningcss-linux-arm64-musl-1.32.0
+                         npm-lightningcss-linux-arm64-musl-1.33.0
+                         built-npm-lightningcss-linux-x64-gnu-1.30.1
+                         built-npm-lightningcss-linux-x64-gnu-1.32.0
+                         built-npm-lightningcss-linux-x64-gnu-1.33.0
+                         npm-lightningcss-linux-x64-musl-1.30.1
+                         npm-lightningcss-linux-x64-musl-1.32.0
+                         npm-lightningcss-linux-x64-musl-1.33.0
+                         npm-lilconfig-3.1.4
+                         npm-linebreak-1.1.0
+                         npm-lines-and-columns-1.2.4
+                         npm-linkify-it-5.0.2
+                         npm-linkifyjs-4.4.0
+                         npm-locate-path-5.0.0
+                         npm-lodash-4.18.1
+                         npm-lodash-es-4.18.1
+                         npm-lodash.camelcase-4.3.0
+                         npm-lodash.clonedeep-4.5.0
+                         npm-lodash.debounce-4.0.8
+                         npm-lodash.escaperegexp-4.1.2
+                         npm-lodash.isequal-4.5.0
+                         npm-lodash.merge-4.6.2
+                         npm-lodash.throttle-4.1.1
+                         npm-log-symbols-2.2.0
+                         npm-log-symbols-4.1.0
+                         npm-long-5.3.2
+                         npm-longest-streak-3.1.0
+                         npm-loose-envify-1.4.0
+                         npm-lowercase-keys-2.0.0
+                         npm-lru-cache-10.4.3
+                         npm-lru-cache-11.5.3
+                         npm-lru-cache-5.1.1
+                         npm-lru-cache-6.0.0
+                         npm-lru_map-0.4.1
+                         npm-luxon-3.7.2
+                         npm-lz-string-1.5.0
+                         npm-magic-string-0.30.21
+                         npm-magicast-0.5.5
+                         npm-make-dir-4.0.0
+                         npm-make-error-1.3.6
+                         npm-makeerror-1.0.12
+                         npm-malept+cross-spawn-promise-2.0.0
+                         npm-malept+flatpak-bundler-0.4.0
+                         npm-mariozechner+clipboard-0.3.9
+                         npm-mariozechner+clipboard-linux-arm64-gnu-0.3.9
+                         npm-mariozechner+clipboard-linux-arm64-musl-0.3.9
+                         npm-mariozechner+clipboard-linux-x64-gnu-0.3.9
+                         npm-mariozechner+clipboard-linux-x64-musl-0.3.9
+                         npm-markdown-extensions-2.0.0
+                         npm-markdown-it-14.3.3
+                         npm-markdown-it-task-lists-2.1.1
+                         npm-markdown-table-3.1.0
+                         npm-marked-14.0.0
+                         npm-marked-16.4.2
+                         npm-marked-18.0.5
+                         npm-matcher-3.0.0
+                         npm-math-intrinsics-1.1.0
+                         npm-md5-2.3.0
+                         npm-mdast-util-directive-3.2.0
+                         npm-mdast-util-find-and-replace-3.0.4
+                         npm-mdast-util-from-markdown-2.1.0
+                         npm-mdast-util-gfm-3.1.0
+                         npm-mdast-util-gfm-autolink-literal-2.0.1
+                         npm-mdast-util-gfm-footnote-2.1.0
+                         npm-mdast-util-gfm-strikethrough-2.0.1
+                         npm-mdast-util-gfm-table-2.0.1
+                         npm-mdast-util-gfm-task-list-item-2.0.0
+                         npm-mdast-util-math-3.0.0
+                         npm-mdast-util-mdx-3.0.0
+                         npm-mdast-util-mdx-expression-2.0.1
+                         npm-mdast-util-mdx-jsx-3.2.1
+                         npm-mdast-util-mdxjs-esm-2.0.1
+                         npm-mdast-util-newline-to-break-2.0.0
+                         npm-mdast-util-phrasing-4.1.0
+                         npm-mdast-util-to-hast-13.2.1
+                         npm-mdast-util-to-markdown-2.2.2
+                         npm-mdast-util-to-string-4.0.0
+                         npm-mdn-data-2.0.14
+                         npm-mdn-data-2.27.1
+                         npm-mdurl-2.1.0
+                         npm-mdx-js+mdx-3.1.1
+                         npm-mdx-js+react-3.1.1
+                         npm-media-typer-0.3.0
+                         npm-media-typer-1.1.1
+                         npm-memoize-one-5.2.1
+                         npm-merge-descriptors-2.0.0
+                         npm-merge-stream-2.0.0
+                         npm-merge2-1.4.1
+                         npm-mermaid-11.17.2
+                         npm-mermaid-js+parser-1.2.1
+                         npm-metro-0.87.1
+                         npm-metro-0.87.3
+                         npm-metro-babel-transformer-0.87.1
+                         npm-metro-babel-transformer-0.87.3
+                         npm-metro-cache-0.87.1
+                         npm-metro-cache-0.87.3
+                         npm-metro-cache-key-0.87.1
+                         npm-metro-cache-key-0.87.3
+                         npm-metro-config-0.87.1
+                         npm-metro-config-0.87.3
+                         npm-metro-core-0.87.1
+                         npm-metro-core-0.87.3
+                         npm-metro-file-map-0.87.1
+                         npm-metro-file-map-0.87.3
+                         npm-metro-minify-terser-0.87.1
+                         npm-metro-minify-terser-0.87.3
+                         npm-metro-resolver-0.87.1
+                         npm-metro-resolver-0.87.3
+                         npm-metro-runtime-0.87.1
+                         npm-metro-runtime-0.87.3
+                         npm-metro-source-map-0.87.1
+                         npm-metro-source-map-0.87.3
+                         npm-metro-symbolicate-0.87.1
+                         npm-metro-symbolicate-0.87.3
+                         npm-metro-transform-plugins-0.87.1
+                         npm-metro-transform-plugins-0.87.3
+                         npm-metro-transform-worker-0.87.1
+                         npm-metro-transform-worker-0.87.3
+                         npm-micromark-4.0.3
+                         npm-micromark-core-commonmark-2.0.4
+                         npm-micromark-extension-directive-4.0.0
+                         npm-micromark-extension-gfm-3.0.0
+                         npm-micromark-extension-gfm-autolink-literal-2.1.0
+                         npm-micromark-extension-gfm-footnote-2.1.0
+                         npm-micromark-extension-gfm-strikethrough-2.1.0
+                         npm-micromark-extension-gfm-table-2.1.2
+                         npm-micromark-extension-gfm-tagfilter-2.0.0
+                         npm-micromark-extension-gfm-task-list-item-2.1.0
+                         npm-micromark-extension-math-3.1.0
+                         npm-micromark-extension-mdx-expression-3.0.1
+                         npm-micromark-extension-mdx-jsx-3.0.2
+                         npm-micromark-extension-mdx-md-2.0.0
+                         npm-micromark-extension-mdxjs-3.0.0
+                         npm-micromark-extension-mdxjs-esm-3.0.0
+                         npm-micromark-factory-destination-2.0.1
+                         npm-micromark-factory-label-2.0.1
+                         npm-micromark-factory-mdx-expression-2.0.3
+                         npm-micromark-factory-space-2.1.0
+                         npm-micromark-factory-title-2.0.1
+                         npm-micromark-factory-whitespace-2.0.1
+                         npm-micromark-util-character-2.1.1
+                         npm-micromark-util-chunked-2.0.1
+                         npm-micromark-util-classify-character-2.0.1
+                         npm-micromark-util-combine-extensions-2.0.1
+                         npm-micromark-util-decode-numeric-character-reference-2.0.2
+                         npm-micromark-util-decode-string-2.0.1
+                         npm-micromark-util-edit-map-1.0.0
+                         npm-micromark-util-encode-2.0.1
+                         npm-micromark-util-events-to-acorn-2.0.3
+                         npm-micromark-util-html-tag-name-2.0.1
+                         npm-micromark-util-normalize-identifier-2.0.1
+                         npm-micromark-util-resolve-all-2.0.1
+                         npm-micromark-util-sanitize-uri-2.0.1
+                         npm-micromark-util-subtokenize-2.1.0
+                         npm-micromark-util-symbol-2.0.1
+                         npm-micromark-util-types-2.0.3
+                         npm-micromatch-4.0.8
+                         npm-mime-1.6.0
+                         npm-mime-2.6.0
+                         npm-mime-3.0.0
+                         npm-mime-db-1.52.0
+                         npm-mime-db-1.54.0
+                         npm-mime-types-2.1.35
+                         npm-mime-types-3.0.2
+                         npm-mimic-fn-1.2.0
+                         npm-mimic-fn-2.1.0
+                         npm-mimic-response-1.0.1
+                         npm-mimic-response-3.1.0
+                         npm-miniflare-4.20260730.0
+                         npm-miniflare-5.20261101.0-beta
+                         npm-miniflare-5.20261104.0-beta
+                         npm-minimatch-10.2.5
+                         npm-minimatch-10.2.6
+                         npm-minimatch-11.0.4
+                         npm-minimatch-3.1.5
+                         npm-minimatch-5.1.9
+                         npm-minimatch-9.0.9
+                         npm-minimist-1.2.8
+                         npm-minipass-3.3.6
+                         npm-minipass-7.1.3
+                         npm-minipass-collect-2.0.1
+                         npm-minipass-flush-1.0.7
+                         npm-minipass-pipeline-1.2.4
+                         npm-minizlib-3.1.0
+                         npm-mkdirp-0.5.6
+                         npm-mkdirp-classic-0.5.3
+                         npm-modal-0.10.1
+                         npm-modelcontextprotocol+client-2.4.0
+                         npm-modelcontextprotocol+core-2.4.0
+                         npm-modelcontextprotocol+sdk-1.32.2
+                         npm-modelcontextprotocol+server-2.4.0
+                         npm-moment-2.31.0
+                         npm-monaco-editor-0.57.0
+                         npm-ms-2.0.0
+                         npm-ms-2.1.3
+                         npm-msw-2.15.0
+                         npm-mswjs+interceptors-0.41.9
+                         npm-multipasta-0.2.9
+                         npm-multitars-1.0.2
+                         npm-mute-stream-0.0.8
+                         npm-mute-stream-3.0.0
+                         npm-mv-2.1.1
+                         npm-mz-2.7.0
+                         npm-nan-2.30.0
+                         npm-nanoid-3.3.20
+                         npm-nanoid-5.1.16
+                         npm-nanostores-1.5.5
+                         npm-napi-build-utils-2.0.0
+                         npm-nativewind-5.0.0-rc.0
+                         npm-natural-orderby-2.0.3
+                         npm-ncp-2.0.0
+                         npm-negotiator-0.6.3
+                         npm-negotiator-0.6.4
+                         npm-negotiator-1.1.0
+                         npm-neo-async-2.6.2
+                         npm-nice-grpc-2.1.18
+                         npm-nice-grpc-common-2.0.4
+                         npm-noble+ciphers-2.4.0
+                         npm-noble+hashes-1.8.0
+                         npm-noble+hashes-2.4.0
+                         npm-node-abi-3.101.0
+                         npm-node-abi-4.40.0
+                         npm-node-addon-api-7.1.1
+                         npm-node-addon-api-8.9.2
+                         npm-node-api-version-0.2.1
+                         npm-node-domexception-1.0.0
+                         npm-node-fetch-2.6.7
+                         npm-node-fetch-3.3.2
+                         npm-node-forge-1.4.3
+                         npm-node-gyp-12.4.0
+                         npm-node-gyp-build-optional-packages-5.1.1
+                         npm-node-int64-0.4.0
+                         npm-node-pty-1.2.0-beta.15
+                         npm-node-releases-2.0.63
+                         npm-node-rsa-1.1.1
+                         npm-node-stream-zip-1.15.0
+                         npm-nodelib+fs.scandir-2.1.5
+                         npm-nodelib+fs.stat-2.0.5
+                         npm-nodelib+fs.walk-1.2.8
+                         npm-nopt-9.0.0
+                         npm-normalize-url-6.1.0
+                         npm-noxcturnal+noxcturnal-linux-arm64-gnu-0.1.11
+                         npm-noxcturnal+noxcturnal-linux-arm64-musl-0.1.11
+                         npm-noxcturnal+noxcturnal-linux-x64-gnu-0.1.11
+                         npm-noxcturnal+noxcturnal-linux-x64-musl-0.1.11
+                         npm-noxcturnal-0.1.11
+                         npm-npm-11.21.2
+                         npm-npm-package-arg-11.0.3
+                         npm-npm-run-path-6.0.0
+                         npm-npmcli+fs-5.0.0
+                         npm-nth-check-2.1.1
+                         npm-nullthrows-1.1.1
+                         npm-ob1-0.87.1
+                         npm-ob1-0.87.3
+                         npm-object-assign-4.1.1
+                         npm-object-inspect-1.13.4
+                         npm-object-keys-1.1.1
+                         npm-object-treeify-1.1.33
+                         npm-obug-2.2.1
+                         npm-oclif+core-2.16.0
+                         npm-oclif+core-4.14.0
+                         npm-oclif+plugin-autocomplete-3.3.0
+                         npm-on-exit-leak-free-2.1.2
+                         npm-on-finished-2.3.0
+                         npm-on-finished-2.4.2
+                         npm-on-headers-1.1.0
+                         npm-once-1.4.0
+                         npm-onetime-2.0.1
+                         npm-onetime-5.1.2
+                         npm-oniguruma-parser-0.12.2
+                         npm-oniguruma-to-es-4.3.6
+                         npm-only-0.0.2
+                         npm-oozcitak+dom-2.0.2
+                         npm-oozcitak+infra-2.0.2
+                         npm-oozcitak+url-3.0.0
+                         npm-oozcitak+util-10.0.0
+                         npm-open-10.2.0
+                         npm-open-8.4.0
+                         npm-open-8.4.2
+                         npm-open-draft+deferred-promise-2.2.0
+                         npm-open-draft+deferred-promise-3.0.0
+                         npm-open-draft+logger-0.3.0
+                         npm-open-draft+until-2.1.0
+                         npm-openai-6.40.0
+                         npm-opentelemetry+api-1.10.0
+                         npm-ora-3.4.0
+                         npm-ora-5.1.0
+                         npm-orderedmap-2.1.1
+                         npm-outvariant-1.4.3
+                         npm-oxc-project+types-0.154.0
+                         npm-oxc-project+types-0.156.0
+                         npm-oxfmt+binding-linux-arm64-gnu-0.64.0
+                         npm-oxfmt+binding-linux-arm64-musl-0.64.0
+                         npm-oxfmt+binding-linux-x64-gnu-0.64.0
+                         npm-oxfmt+binding-linux-x64-musl-0.64.0
+                         npm-oxfmt-0.64.0
+                         npm-oxlint+binding-linux-arm64-gnu-1.91.0
+                         npm-oxlint+binding-linux-arm64-musl-1.91.0
+                         npm-oxlint+binding-linux-x64-gnu-1.91.0
+                         npm-oxlint+binding-linux-x64-musl-1.91.0
+                         npm-oxlint-1.91.0
+                         npm-oxlint-tsgolint+linux-arm64-7.0.2006
+                         npm-oxlint-tsgolint+linux-x64-7.0.2006
+                         npm-oxlint-tsgolint-7.0.2006
+                         npm-p-cancelable-2.1.1
+                         npm-p-limit-2.3.0
+                         npm-p-limit-3.1.0
+                         npm-p-locate-4.1.0
+                         npm-p-map-7.1.1
+                         npm-p-retry-4.6.2
+                         npm-p-retry-6.2.1
+                         npm-p-try-2.2.0
+                         npm-package-json-from-dist-1.0.1
+                         npm-package-manager-detector-1.9.0
+                         npm-pako-0.2.9
+                         npm-parcel+watcher-2.6.0
+                         npm-parcel+watcher-linux-arm64-glibc-2.6.0
+                         npm-parcel+watcher-linux-arm64-musl-2.6.0
+                         npm-parcel+watcher-linux-x64-glibc-2.6.0
+                         npm-parcel+watcher-linux-x64-musl-2.6.0
+                         npm-parse-css-color-0.2.1
+                         npm-parse-entities-4.0.2
+                         npm-parse-json-4.0.0
+                         npm-parse-ms-4.0.0
+                         npm-parse-png-2.1.0
+                         npm-parse5-7.3.0
+                         npm-parse5-8.1.0
+                         npm-parseurl-1.3.3
+                         npm-partial-json-0.1.7
+                         npm-partysocket-1.3.0
+                         npm-password-prompt-1.1.3
+                         npm-path-data-parser-0.1.0
+                         npm-path-exists-4.0.0
+                         npm-path-is-absolute-1.0.1
+                         npm-path-key-3.1.1
+                         npm-path-key-4.0.0
+                         npm-path-parse-1.0.7
+                         npm-path-scurry-1.11.1
+                         npm-path-scurry-2.0.2
+                         npm-path-scurry-3.0.0
+                         npm-path-to-regexp-6.3.0
+                         npm-path-to-regexp-8.4.2
+                         npm-path-type-4.0.0
+                         npm-path-type-6.0.0
+                         npm-pathe-2.0.3
+                         npm-pe-library-0.4.1
+                         npm-peculiar+asn1-schema-2.11.1
+                         npm-peculiar+json-schema-1.1.12
+                         npm-peculiar+utils-2.0.3
+                         npm-peculiar+webcrypto-1.7.2
+                         npm-petamoriken+float16-3.9.3
+                         npm-pg-8.23.1
+                         npm-pg-cloudflare-1.4.1
+                         npm-pg-connection-string-2.14.1
+                         npm-pg-int8-1.0.1
+                         npm-pg-pool-3.14.0
+                         npm-pg-protocol-1.16.1
+                         npm-pg-types-2.2.0
+                         npm-pgpass-1.0.5
+                         npm-picocolors-1.1.1
+                         npm-picomatch-2.3.2
+                         npm-picomatch-4.0.7
+                         npm-pierre+diffs-1.2.12
+                         npm-pierre+theme-1.1.0
+                         npm-pierre+theming-0.0.2
+                         npm-pino-9.14.0
+                         npm-pino-abstract-transport-2.0.0
+                         npm-pino-abstract-transport-3.0.0
+                         npm-pino-pretty-13.2.0
+                         npm-pino-roll-4.0.0
+                         npm-pino-std-serializers-7.1.0
+                         npm-pinojs+redact-0.4.0
+                         npm-pirates-4.0.7
+                         npm-pkce-challenge-5.0.1
+                         npm-pkg-dir-4.2.0
+                         npm-pkgjs+parseargs-0.11.0
+                         npm-pkijs-3.4.3
+                         npm-playwright-core-1.58.2
+                         npm-plist-3.1.0
+                         npm-plist-3.1.1
+                         npm-pngjs-3.4.0
+                         npm-pngjs-5.0.0
+                         npm-pngjs-7.0.0
+                         npm-points-on-curve-0.2.0
+                         npm-points-on-path-0.2.1
+                         npm-popperjs+core-2.11.8
+                         npm-poppinss+colors-4.1.6
+                         npm-poppinss+dumper-0.6.5
+                         npm-poppinss+exception-1.2.3
+                         npm-postcss-8.5.32
+                         npm-postcss-value-parser-4.2.0
+                         npm-postgres-array-2.0.0
+                         npm-postgres-bytea-1.0.1
+                         npm-postgres-date-1.0.7
+                         npm-postgres-interval-1.2.0
+                         npm-posthog+browser-common-0.10.7
+                         npm-posthog+core-1.63.2
+                         npm-posthog+types-1.420.0
+                         npm-posthog-js-1.446.3
+                         npm-postject-1.0.0-alpha.6
+                         npm-powershell-utils-0.1.0
+                         npm-preact-10.29.8
+                         npm-prebuild-install-7.1.3
+                         npm-prettier-3.9.10
+                         npm-pretty-format-27.5.1
+                         npm-pretty-format-29.7.0
+                         npm-pretty-ms-9.3.1
+                         npm-prism-react-renderer-2.4.1
+                         npm-proc-log-4.2.0
+                         npm-proc-log-6.1.0
+                         npm-process-nextick-args-2.0.1
+                         npm-process-warning-5.1.1
+                         npm-progress-2.0.3
+                         npm-promise-8.3.0
+                         npm-promise-limit-2.7.0
+                         npm-promise-retry-2.0.1
+                         npm-prompts-2.4.2
+                         npm-prop-types-15.8.1
+                         npm-proper-lockfile-4.1.2
+                         npm-property-information-7.2.0
+                         npm-prosemirror-changeset-2.4.6
+                         npm-prosemirror-collab-1.3.1
+                         npm-prosemirror-commands-1.7.2
+                         npm-prosemirror-dropcursor-1.8.4
+                         npm-prosemirror-gapcursor-1.4.1
+                         npm-prosemirror-history-1.5.1
+                         npm-prosemirror-inputrules-1.5.1
+                         npm-prosemirror-keymap-1.2.3
+                         npm-prosemirror-markdown-1.13.9
+                         npm-prosemirror-menu-1.3.2
+                         npm-prosemirror-model-1.25.12
+                         npm-prosemirror-schema-basic-1.2.5
+                         npm-prosemirror-schema-list-1.6.0
+                         npm-prosemirror-state-1.4.4
+                         npm-prosemirror-tables-1.8.5
+                         npm-prosemirror-trailing-node-3.0.0
+                         npm-prosemirror-transform-1.12.5
+                         npm-prosemirror-view-1.42.9
+                         npm-protobufjs+aspromise-1.1.2
+                         npm-protobufjs+base64-1.1.2
+                         npm-protobufjs+codegen-2.0.5
+                         npm-protobufjs+eventemitter-1.1.1
+                         npm-protobufjs+fetch-1.1.1
+                         npm-protobufjs+float-1.0.2
+                         npm-protobufjs+path-1.1.2
+                         npm-protobufjs+pool-1.1.0
+                         npm-protobufjs+utf8-1.1.2
+                         npm-protobufjs-7.6.6
+                         npm-proxy-addr-2.0.8
+                         npm-pump-3.0.4
+                         npm-punycode-2.3.1
+                         npm-punycode.js-2.3.1
+                         npm-pvtsutils-1.3.6
+                         npm-pvutils-1.2.0
+                         npm-qrcode-1.5.4
+                         npm-qrcode-terminal-0.12.0
+                         npm-qs-6.17.1
+                         npm-query-selector-shadow-dom-1.0.1
+                         npm-query-string-9.5.1
+                         npm-queue-microtask-1.2.3
+                         npm-quick-format-unescaped-4.0.4
+                         npm-quick-lru-5.1.1
+                         npm-quickjs-emscripten-core-0.32.0
+                         npm-radix-ui+number-1.1.3
+                         npm-radix-ui+primitive-1.2.0
+                         npm-radix-ui+react-accordion-1.3.1
+                         npm-radix-ui+react-alert-dialog-1.2.1
+                         npm-radix-ui+react-arrow-1.1.17
+                         npm-radix-ui+react-aspect-ratio-1.2.0
+                         npm-radix-ui+react-avatar-1.3.1
+                         npm-radix-ui+react-checkbox-1.4.1
+                         npm-radix-ui+react-collapsible-1.2.1
+                         npm-radix-ui+react-collection-1.2.0
+                         npm-radix-ui+react-compose-refs-1.1.5
+                         npm-radix-ui+react-context-1.3.0
+                         npm-radix-ui+react-context-menu-2.4.1
+                         npm-radix-ui+react-dialog-1.3.1
+                         npm-radix-ui+react-direction-1.2.0
+                         npm-radix-ui+react-dismissable-layer-1.2.1
+                         npm-radix-ui+react-dropdown-menu-2.2.1
+                         npm-radix-ui+react-focus-guards-1.2.0
+                         npm-radix-ui+react-focus-scope-1.3.1
+                         npm-radix-ui+react-hover-card-1.2.1
+                         npm-radix-ui+react-id-1.1.4
+                         npm-radix-ui+react-label-2.1.17
+                         npm-radix-ui+react-menu-2.2.1
+                         npm-radix-ui+react-menubar-1.2.1
+                         npm-radix-ui+react-navigation-menu-1.4.1
+                         npm-radix-ui+react-popover-1.3.1
+                         npm-radix-ui+react-popper-1.4.0
+                         npm-radix-ui+react-portal-1.2.0
+                         npm-radix-ui+react-presence-1.1.11
+                         npm-radix-ui+react-primitive-2.2.0
+                         npm-radix-ui+react-progress-1.2.1
+                         npm-radix-ui+react-radio-group-1.5.1
+                         npm-radix-ui+react-roving-focus-1.2.1
+                         npm-radix-ui+react-scroll-area-1.4.0
+                         npm-radix-ui+react-select-2.4.1
+                         npm-radix-ui+react-separator-1.2.0
+                         npm-radix-ui+react-slider-1.6.1
+                         npm-radix-ui+react-slot-1.5.0
+                         npm-radix-ui+react-tabs-1.2.1
+                         npm-radix-ui+react-toggle-1.2.1
+                         npm-radix-ui+react-toggle-group-1.2.1
+                         npm-radix-ui+react-tooltip-1.4.1
+                         npm-radix-ui+react-use-callback-ref-1.1.5
+                         npm-radix-ui+react-use-controllable-state-1.3.0
+                         npm-radix-ui+react-use-effect-event-0.0.5
+                         npm-radix-ui+react-use-is-hydrated-0.1.3
+                         npm-radix-ui+react-use-layout-effect-1.1.4
+                         npm-radix-ui+react-use-previous-1.1.4
+                         npm-radix-ui+react-use-rect-1.1.4
+                         npm-radix-ui+react-use-size-1.1.5
+                         npm-radix-ui+react-visually-hidden-1.2.13
+                         npm-radix-ui+rect-1.1.3
+                         npm-range-parser-1.2.1
+                         npm-range-parser-1.3.0
+                         npm-raw-body-3.0.2
+                         npm-rc-1.2.8
+                         npm-react-19.3.1
+                         npm-react-day-picker-10.0.2
+                         npm-react-devtools-core-6.1.5
+                         npm-react-dom-19.3.1
+                         npm-react-fast-compare-3.2.2
+                         npm-react-freeze-1.0.4
+                         npm-react-hook-form-7.91.0
+                         npm-react-hotkeys-hook-4.6.2
+                         npm-react-inspector-6.0.2
+                         npm-react-is-16.13.1
+                         npm-react-is-17.0.2
+                         npm-react-is-18.3.1
+                         npm-react-is-19.3.1
+                         npm-react-markdown-10.1.0
+                         npm-react-native+asset-utils-0.88.1
+                         npm-react-native+babel-plugin-codegen-0.88.1
+                         npm-react-native+babel-preset-0.88.1
+                         npm-react-native+codegen-0.88.1
+                         npm-react-native+community-cli-plugin-0.88.1
+                         npm-react-native+debugger-frontend-0.88.1
+                         npm-react-native+debugger-shell-0.88.1
+                         npm-react-native+dev-middleware-0.88.1
+                         npm-react-native+gradle-plugin-0.88.1
+                         npm-react-native+js-polyfills-0.88.1
+                         npm-react-native+metro-babel-transformer-0.88.1
+                         npm-react-native+metro-config-0.88.1
+                         npm-react-native+normalize-colors-0.79.6
+                         npm-react-native+normalize-colors-0.88.1
+                         npm-react-native+virtualized-lists-0.88.1
+                         npm-react-native-0.88.1
+                         npm-react-native-cookies+cookies-6.2.1
+                         npm-react-native-css-3.1.0-rc.0
+                         npm-react-native-drawer-layout-4.2.12
+                         npm-react-native-gesture-handler-3.3.0
+                         npm-react-native-is-edge-to-edge-1.3.1
+                         npm-react-native-keyboard-controller-1.22.7
+                         npm-react-native-masked-view+masked-view-0.3.2
+                         npm-react-native-mmkv-4.3.2
+                         npm-react-native-nitro-modules-0.37.1
+                         npm-react-native-reanimated-4.7.1
+                         npm-react-native-safe-area-context-5.11.1
+                         npm-react-native-screens-4.30.1
+                         npm-react-native-svg-15.16.0
+                         npm-react-native-webview-14.0.1
+                         npm-react-native-worklets-0.13.0
+                         npm-react-refresh-0.14.2
+                         npm-react-refresh-0.17.0
+                         npm-react-remove-scroll-2.7.2
+                         npm-react-remove-scroll-bar-2.3.8
+                         npm-react-resizable-panels-2.1.9
+                         npm-react-router-7.18.5
+                         npm-react-router-dom-7.18.5
+                         npm-react-smooth-4.0.4
+                         npm-react-style-singleton-2.2.3
+                         npm-react-transition-group-4.4.5
+                         npm-read-binary-file-arch-1.0.6
+                         npm-readable-stream-2.3.8
+                         npm-readable-stream-3.6.2
+                         npm-readdirp-4.1.2
+                         npm-readdirp-5.1.1
+                         npm-real-require-0.2.0
+                         npm-recharts-2.15.4
+                         npm-recharts-scale-0.4.5
+                         npm-recma-build-jsx-1.0.0
+                         npm-recma-jsx-1.0.1
+                         npm-recma-parse-1.0.0
+                         npm-recma-stringify-1.0.0
+                         npm-redeyed-2.1.1
+                         npm-regenerate-1.5.0
+                         npm-regenerate-unicode-properties-10.3.0
+                         npm-regenerator-runtime-0.13.11
+                         npm-regex-6.1.0
+                         npm-regex-recursion-6.0.2
+                         npm-regex-utilities-2.3.0
+                         npm-regexpu-core-6.5.4
+                         npm-regjsgen-0.8.0
+                         npm-regjsparser-0.14.1
+                         npm-rehype-class-names-2.0.0
+                         npm-rehype-katex-7.0.1
+                         npm-rehype-raw-7.0.0
+                         npm-rehype-recma-1.0.0
+                         npm-rehype-sanitize-6.0.0
+                         npm-remark-breaks-4.0.0
+                         npm-remark-directive-4.0.0
+                         npm-remark-gfm-4.0.1
+                         npm-remark-math-6.0.0
+                         npm-remark-mdx-3.1.1
+                         npm-remark-parse-11.0.0
+                         npm-remark-rehype-11.1.2
+                         npm-remark-stringify-11.0.0
+                         npm-remend-1.3.1
+                         npm-remirror+core-constants-3.0.0
+                         npm-remove-trailing-slash-0.1.1
+                         npm-require-addon-1.3.0
+                         npm-require-directory-2.1.1
+                         npm-require-from-string-2.0.2
+                         npm-require-main-filename-2.0.0
+                         npm-resedit-1.7.2
+                         npm-resolve-1.22.14
+                         npm-resolve-alpn-1.2.1
+                         npm-resolve-from-5.0.0
+                         npm-resolve-pkg-maps-1.0.0
+                         npm-resolve-workspace-root-2.0.1
+                         npm-responselike-2.0.1
+                         npm-restore-cursor-2.0.0
+                         npm-restore-cursor-3.1.0
+                         npm-resvg+resvg-wasm-2.6.2
+                         npm-retry-0.12.0
+                         npm-retry-0.13.1
+                         npm-rettime-0.11.12
+                         npm-reusify-1.1.0
+                         npm-rimraf-2.4.5
+                         npm-rimraf-2.6.3
+                         npm-rimraf-6.1.4
+                         npm-roarr-2.15.4
+                         npm-robust-predicates-3.0.3
+                         npm-rolldown+binding-linux-arm64-gnu-1.2.16
+                         npm-rolldown+binding-linux-arm64-musl-1.2.16
+                         built-npm-rolldown+binding-linux-x64-gnu-1.2.16
+                         npm-rolldown+binding-linux-x64-musl-1.2.16
+                         npm-rolldown+plugin-babel-0.2.4
+                         npm-rolldown+pluginutils-1.0.0-beta.27
+                         npm-rolldown+pluginutils-1.0.1
+                         npm-rolldown-1.2.16
+                         npm-rollup+rollup-linux-arm64-gnu-4.67.5
+                         npm-rollup+rollup-linux-arm64-musl-4.67.5
+                         built-npm-rollup+rollup-linux-x64-gnu-4.67.5
+                         npm-rollup+rollup-linux-x64-musl-4.67.5
+                         npm-rollup-4.67.5
+                         npm-rollup-plugin-dts-6.5.1
+                         npm-rope-sequence-1.3.4
+                         npm-rou3-0.9.2
+                         npm-roughjs-4.6.6
+                         npm-router-2.2.0
+                         npm-run-applescript-7.1.0
+                         npm-run-parallel-1.2.0
+                         npm-rw-1.3.3
+                         npm-safe-buffer-5.1.2
+                         npm-safe-buffer-5.2.1
+                         npm-safe-json-stringify-1.2.0
+                         npm-safe-regex-test-1.1.0
+                         npm-safe-stable-stringify-2.5.0
+                         npm-safer-buffer-2.1.2
+                         npm-sandbox-cli-detector-0.2.0
+                         npm-sanitize-filename-1.6.4
+                         npm-satori-0.18.3
+                         npm-sax-1.6.1
+                         npm-saxes-6.0.0
+                         npm-scheduler-0.28.0
+                         npm-schema-utils-4.8.2
+                         npm-sec-ant+readable-stream-0.4.1
+                         npm-section-matter-1.0.0
+                         npm-secure-json-parse-4.1.1
+                         npm-segment+ajv-human-errors-2.16.0
+                         npm-segment+loosely-validate-event-2.0.0
+                         npm-semver-5.7.3
+                         npm-semver-6.3.2
+                         npm-semver-7.5.2
+                         npm-semver-7.5.4
+                         npm-semver-7.7.4
+                         npm-semver-7.8.0
+                         npm-semver-7.8.6
+                         npm-semver-compare-1.0.0
+                         npm-send-0.19.2
+                         npm-send-1.2.1
+                         npm-sentry+core-7.77.0
+                         npm-sentry+node-7.77.0
+                         npm-sentry+types-7.77.0
+                         npm-sentry+utils-7.77.0
+                         npm-sentry-internal+tracing-7.77.0
+                         npm-serialize-error-2.1.0
+                         npm-serialize-error-7.0.1
+                         npm-seroval-1.7.7
+                         npm-seroval-plugins-1.7.7
+                         npm-serve-static-1.16.3
+                         npm-serve-static-2.2.1
+                         npm-server-only-0.0.1
+                         npm-set-blocking-2.0.0
+                         npm-set-cookie-parser-2.7.3
+                         npm-set-cookie-parser-3.2.2
+                         npm-set-interval-async-3.0.3
+                         npm-setprototypeof-1.2.0
+                         npm-sf-symbols-typescript-2.2.0
+                         npm-sharp-0.35.5
+                         npm-shebang-command-2.0.0
+                         npm-shebang-regex-3.0.0
+                         npm-shell-quote-1.12.0
+                         npm-shiki-4.6.0
+                         npm-shikijs+core-4.6.0
+                         npm-shikijs+engine-javascript-4.6.0
+                         npm-shikijs+engine-oniguruma-4.6.0
+                         npm-shikijs+langs-4.6.0
+                         npm-shikijs+primitive-4.6.0
+                         npm-shikijs+themes-4.6.0
+                         npm-shikijs+transformers-4.6.0
+                         npm-shikijs+types-4.6.0
+                         npm-shikijs+vscode-textmate-10.1.0
+                         npm-shuding+opentype.js-1.4.0-beta.0
+                         npm-side-channel-1.1.1
+                         npm-side-channel-list-1.0.1
+                         npm-side-channel-map-1.0.1
+                         npm-side-channel-weakmap-1.0.2
+                         npm-sideway+address-4.1.5
+                         npm-sideway+formula-3.0.1
+                         npm-sideway+pinpoint-2.0.0
+                         npm-siginfo-2.0.0
+                         npm-signal-exit-3.0.7
+                         npm-signal-exit-4.1.0
+                         npm-silvia-odwyer+photon-node-0.3.4
+                         npm-simple-concat-1.0.1
+                         npm-simple-get-4.0.1
+                         npm-simple-plist-1.3.1
+                         npm-simple-swizzle-0.2.4
+                         npm-simple-update-notifier-2.0.0
+                         npm-sinclair+typebox-0.27.12
+                         npm-sindresorhus+is-4.6.0
+                         npm-sindresorhus+is-7.2.0
+                         npm-sindresorhus+merge-streams-2.3.0
+                         npm-sindresorhus+merge-streams-4.0.0
+                         npm-sisteransi-1.0.5
+                         npm-slash-3.0.0
+                         npm-slash-5.1.0
+                         npm-slice-ansi-4.0.0
+                         npm-slugify-1.6.9
+                         npm-smithy+core-3.39.0
+                         npm-smithy+credential-provider-imds-4.5.2
+                         npm-smithy+fetch-http-handler-5.8.1
+                         npm-smithy+is-array-buffer-2.2.0
+                         npm-smithy+node-http-handler-4.14.2
+                         npm-smithy+node-http-handler-4.7.3
+                         npm-smithy+signature-v4-5.7.5
+                         npm-smithy+types-4.20.0
+                         npm-smithy+util-buffer-from-2.2.0
+                         npm-smithy+util-utf8-2.3.0
+                         npm-smol-toml-1.9.1
+                         npm-sonic-boom-4.2.1
+                         npm-sonic-boom-5.0.2
+                         npm-sonner-1.7.4
+                         npm-sonner-native-0.27.0
+                         npm-source-map-0.5.7
+                         npm-source-map-0.6.1
+                         npm-source-map-0.7.6
+                         npm-source-map-js-1.2.2
+                         npm-source-map-support-0.5.21
+                         npm-space-separated-tokens-2.0.2
+                         npm-speed-highlight+core-1.2.24
+                         npm-split-on-first-3.0.0
+                         npm-split2-4.2.0
+                         npm-sprintf-js-1.0.3
+                         npm-sprintf-js-1.1.3
+                         npm-srvx-1.0.8
+                         npm-ssri-13.0.1
+                         npm-stackback-0.0.2
+                         npm-stackframe-1.3.4
+                         npm-stacktrace-parser-0.1.11
+                         npm-standard-navigation-0.0.5
+                         npm-standard-schema+spec-1.1.0
+                         npm-stat-mode-1.0.0
+                         npm-statuses-1.5.0
+                         npm-statuses-2.0.2
+                         npm-std-env-4.3.0
+                         npm-stream-buffers-2.2.0
+                         npm-streamx-2.28.1
+                         npm-strict-event-emitter-0.5.1
+                         npm-strictdom-1.0.1
+                         npm-string-width-4.2.3
+                         npm-string-width-5.1.2
+                         npm-string-width-7.2.0
+                         npm-string.prototype.codepointat-0.2.1
+                         npm-string_decoder-1.1.1
+                         npm-string_decoder-1.3.0
+                         npm-stringify-entities-4.0.4
+                         npm-strip-ansi-5.2.0
+                         npm-strip-ansi-6.0.1
+                         npm-strip-ansi-7.2.0
+                         npm-strip-bom-string-1.0.0
+                         npm-strip-final-newline-4.0.0
+                         npm-strip-json-comments-2.0.1
+                         npm-strip-json-comments-5.0.3
+                         npm-structured-headers-0.4.1
+                         npm-style-to-js-1.1.21
+                         npm-style-to-object-1.0.14
+                         npm-style-to-object-2.0.2
+                         npm-stylis-4.4.0
+                         npm-sucrase-3.35.0
+                         npm-sugar-high-2.6.4
+                         npm-sumchecker-3.0.1
+                         npm-supports-color-10.2.2
+                         npm-supports-color-5.5.0
+                         npm-supports-color-7.2.0
+                         npm-supports-color-8.1.1
+                         npm-supports-hyperlinks-2.3.0
+                         npm-supports-preserve-symlinks-flag-1.0.0
+                         npm-swc+core-1.16.22
+                         npm-swc+core-linux-arm64-gnu-1.16.22
+                         npm-swc+core-linux-arm64-musl-1.16.22
+                         npm-swc+core-linux-x64-gnu-1.16.22
+                         npm-swc+core-linux-x64-musl-1.16.22
+                         npm-swc+counter-0.1.3
+                         npm-swc+types-0.1.28
+                         npm-symbol-tree-3.2.4
+                         npm-szmarczak+http-timer-4.0.6
+                         npm-tagged-tag-1.0.0
+                         npm-tailwind-merge-3.7.0
+                         npm-tailwindcss+node-4.3.0
+                         npm-tailwindcss+node-4.3.3
+                         npm-tailwindcss+oxide-4.3.0
+                         npm-tailwindcss+oxide-4.3.3
+                         npm-tailwindcss+oxide-linux-arm64-gnu-4.3.0
+                         npm-tailwindcss+oxide-linux-arm64-gnu-4.3.3
+                         npm-tailwindcss+oxide-linux-arm64-musl-4.3.0
+                         npm-tailwindcss+oxide-linux-arm64-musl-4.3.3
+                         built-npm-tailwindcss+oxide-linux-x64-gnu-4.3.0
+                         built-npm-tailwindcss+oxide-linux-x64-gnu-4.3.3
+                         npm-tailwindcss+oxide-linux-x64-musl-4.3.0
+                         npm-tailwindcss+oxide-linux-x64-musl-4.3.3
+                         npm-tailwindcss+postcss-4.3.3
+                         npm-tailwindcss+vite-4.3.0
+                         npm-tailwindcss-4.3.0
+                         npm-tailwindcss-4.3.3
+                         npm-tailwindcss-safe-area-1.3.0
+                         npm-tanstack+history-1.162.5
+                         npm-tanstack+query-core-5.106.1
+                         npm-tanstack+react-query-5.106.1
+                         npm-tanstack+react-router-1.170.46
+                         npm-tanstack+react-start-1.169.4
+                         npm-tanstack+react-start-client-1.168.44
+                         npm-tanstack+react-start-rsc-0.1.65
+                         npm-tanstack+react-start-server-1.167.52
+                         npm-tanstack+react-store-0.11.2
+                         npm-tanstack+react-virtual-3.14.20
+                         npm-tanstack+router-core-1.171.39
+                         npm-tanstack+router-generator-1.167.46
+                         npm-tanstack+router-plugin-1.168.48
+                         npm-tanstack+router-utils-1.162.4
+                         npm-tanstack+start-client-core-1.170.39
+                         npm-tanstack+start-fn-stubs-1.162.0
+                         npm-tanstack+start-plugin-core-1.171.55
+                         npm-tanstack+start-server-core-1.169.45
+                         npm-tanstack+start-storage-context-1.167.41
+                         npm-tanstack+store-0.11.2
+                         npm-tanstack+virtual-core-3.19.5
+                         npm-tanstack+virtual-file-routes-1.162.0
+                         npm-tapable-2.3.3
+                         npm-tar-7.5.22
+                         npm-tar-fs-2.1.5
+                         npm-tar-stream-2.2.0
+                         npm-tar-stream-3.1.7
+                         npm-temp-0.9.4
+                         npm-temp-dir-2.0.0
+                         npm-temp-file-3.4.0
+                         npm-terminal-link-2.1.1
+                         npm-terser-5.51.2
+                         npm-testing-library+dom-10.4.2
+                         npm-testing-library+react-16.3.3
+                         npm-text-decoder-1.2.7
+                         npm-thenify-3.3.1
+                         npm-thenify-all-1.6.0
+                         npm-thread-stream-3.2.0
+                         npm-throat-5.0.0
+                         npm-tiny-async-pool-1.3.0
+                         npm-tiny-inflate-1.0.3
+                         npm-tiny-invariant-1.3.3
+                         npm-tiny-typed-emitter-2.1.0
+                         npm-tinybench-2.9.0
+                         npm-tinyexec-1.3.1
+                         npm-tinyglobby-0.2.17
+                         npm-tinypool-2.2.0
+                         npm-tinyrainbow-3.2.0
+                         npm-tippy.js-6.3.7
+                         npm-tiptap+core-2.27.3
+                         npm-tiptap+core-3.32.3
+                         npm-tiptap+extension-blockquote-2.27.3
+                         npm-tiptap+extension-blockquote-3.32.3
+                         npm-tiptap+extension-bold-2.27.3
+                         npm-tiptap+extension-bubble-menu-2.27.3
+                         npm-tiptap+extension-bubble-menu-3.32.3
+                         npm-tiptap+extension-bullet-list-2.27.3
+                         npm-tiptap+extension-code-2.27.3
+                         npm-tiptap+extension-code-block-2.27.3
+                         npm-tiptap+extension-document-2.27.3
+                         npm-tiptap+extension-document-3.32.3
+                         npm-tiptap+extension-dropcursor-2.27.3
+                         npm-tiptap+extension-floating-menu-3.32.3
+                         npm-tiptap+extension-gapcursor-2.27.3
+                         npm-tiptap+extension-hard-break-2.27.3
+                         npm-tiptap+extension-hard-break-3.32.3
+                         npm-tiptap+extension-heading-2.27.3
+                         npm-tiptap+extension-history-2.27.3
+                         npm-tiptap+extension-horizontal-rule-2.27.3
+                         npm-tiptap+extension-image-2.27.3
+                         npm-tiptap+extension-italic-2.27.3
+                         npm-tiptap+extension-link-2.27.3
+                         npm-tiptap+extension-list-item-2.27.3
+                         npm-tiptap+extension-mention-3.32.3
+                         npm-tiptap+extension-ordered-list-2.27.3
+                         npm-tiptap+extension-paragraph-2.27.3
+                         npm-tiptap+extension-paragraph-3.32.3
+                         npm-tiptap+extension-placeholder-2.27.3
+                         npm-tiptap+extension-strike-2.27.3
+                         npm-tiptap+extension-table-2.27.3
+                         npm-tiptap+extension-table-cell-2.27.3
+                         npm-tiptap+extension-table-header-2.27.3
+                         npm-tiptap+extension-table-row-2.27.3
+                         npm-tiptap+extension-task-item-2.27.3
+                         npm-tiptap+extension-task-list-2.27.3
+                         npm-tiptap+extension-text-2.27.3
+                         npm-tiptap+extension-text-3.32.3
+                         npm-tiptap+extension-text-style-2.27.3
+                         npm-tiptap+extensions-3.32.3
+                         npm-tiptap+pm-2.27.3
+                         npm-tiptap+pm-3.32.3
+                         npm-tiptap+react-3.32.3
+                         npm-tiptap+starter-kit-2.27.3
+                         npm-tiptap+suggestion-2.27.3
+                         npm-tiptap+suggestion-3.32.3
+                         npm-tiptap-markdown-0.8.10
+                         npm-tldts-7.4.19
+                         npm-tldts-core-7.4.20
+                         npm-tmp-0.2.7
+                         npm-tmp-promise-3.0.3
+                         npm-tmpl-1.0.5
+                         npm-to-regex-range-5.0.1
+                         npm-toidentifier-1.0.1
+                         npm-toqr-0.1.1
+                         npm-tough-cookie-6.0.2
+                         npm-tr46-0.0.3
+                         npm-tr46-6.0.0
+                         npm-trim-lines-3.0.1
+                         npm-trough-2.2.0
+                         npm-truncate-utf8-bytes-1.0.2
+                         npm-ts-algebra-2.0.0
+                         npm-ts-dedent-2.3.0
+                         npm-ts-deepmerge-6.2.0
+                         npm-ts-error-1.0.6
+                         npm-ts-interface-checker-0.1.13
+                         npm-ts-node-10.9.2
+                         npm-tsconfck-3.1.6
+                         npm-tsconfig+node10-1.0.13
+                         npm-tsconfig+node12-1.0.11
+                         npm-tsconfig+node14-1.0.3
+                         npm-tsconfig+node16-1.0.4
+                         npm-tslib-2.4.1
+                         npm-tslib-2.6.2
+                         npm-tslib-2.9.1
+                         npm-tsrs+linux-arm64-gnu-0.18.0-ts7.1.0-dev.20260929
+                         npm-tsrs+linux-arm64-musl-0.18.0-ts7.1.0-dev.20260929
+                         npm-tsrs+linux-x64-gnu-0.18.0-ts7.1.0-dev.20260929
+                         npm-tsrs+linux-x64-musl-0.18.0-ts7.1.0-dev.20260929
+                         npm-tsrs-0.18.0-ts7.1.0-dev.20260929
+                         npm-tsscmp-1.0.6
+                         npm-tsx-4.23.15
+                         npm-tunnel-agent-0.6.0
+                         npm-turbo+linux-64-2.11.10
+                         npm-turbo+linux-arm64-2.11.10
+                         npm-turbo-2.11.10
+                         npm-turndown-7.1.2
+                         npm-tw-animate-css-1.4.0
+                         npm-type-fest-0.13.1
+                         npm-type-fest-0.21.3
+                         npm-type-fest-0.7.1
+                         npm-type-fest-4.41.0
+                         npm-type-fest-5.10.0
+                         npm-type-is-1.6.18
+                         npm-type-is-2.1.0
+                         npm-typebox-1.3.7
+                         npm-typebox-1.4.4
+                         npm-types+aria-query-5.0.4
+                         npm-types+babel__core-7.20.5
+                         npm-types+babel__generator-7.27.0
+                         npm-types+babel__template-7.4.4
+                         npm-types+babel__traverse-7.28.0
+                         npm-types+better-sqlite3-7.6.13
+                         npm-types+bunyan-1.8.11
+                         npm-types+cacache-20.0.1
+                         npm-types+cacheable-request-6.0.3
+                         npm-types+chai-5.2.3
+                         npm-types+cli-progress-3.11.6
+                         npm-types+cross-spawn-6.0.6
+                         npm-types+culori-4.0.1
+                         npm-types+d3-7.4.3
+                         npm-types+d3-array-3.2.2
+                         npm-types+d3-axis-3.0.6
+                         npm-types+d3-brush-3.0.6
+                         npm-types+d3-chord-3.0.6
+                         npm-types+d3-color-3.1.3
+                         npm-types+d3-contour-3.0.6
+                         npm-types+d3-delaunay-6.0.4
+                         npm-types+d3-dispatch-3.0.7
+                         npm-types+d3-drag-3.0.7
+                         npm-types+d3-dsv-3.0.7
+                         npm-types+d3-ease-3.0.2
+                         npm-types+d3-fetch-3.0.7
+                         npm-types+d3-force-3.0.10
+                         npm-types+d3-format-3.0.4
+                         npm-types+d3-geo-3.1.1
+                         npm-types+d3-hierarchy-3.1.7
+                         npm-types+d3-interpolate-3.0.4
+                         npm-types+d3-path-3.1.1
+                         npm-types+d3-polygon-3.0.2
+                         npm-types+d3-quadtree-3.0.6
+                         npm-types+d3-random-3.0.4
+                         npm-types+d3-scale-4.0.9
+                         npm-types+d3-scale-chromatic-3.1.0
+                         npm-types+d3-selection-3.0.12
+                         npm-types+d3-shape-3.2.0
+                         npm-types+d3-time-3.0.4
+                         npm-types+d3-time-format-4.0.3
+                         npm-types+d3-timer-3.0.2
+                         npm-types+d3-transition-3.0.9
+                         npm-types+d3-zoom-3.0.9
+                         npm-types+debug-4.1.13
+                         npm-types+deep-eql-4.0.2
+                         npm-types+emscripten-1.41.6
+                         npm-types+estree-1.0.10
+                         npm-types+estree-jsx-1.0.5
+                         npm-types+fs-extra-9.0.13
+                         npm-types+geojson-7946.0.16
+                         npm-types+hast-3.0.5
+                         npm-types+http-cache-semantics-4.2.0
+                         npm-types+istanbul-lib-coverage-2.0.6
+                         npm-types+istanbul-lib-report-3.0.3
+                         npm-types+istanbul-reports-3.0.4
+                         npm-types+json-schema-7.0.15
+                         npm-types+katex-0.16.8
+                         npm-types+keyv-3.1.4
+                         npm-types+linkify-it-3.0.5
+                         npm-types+linkify-it-5.0.0
+                         npm-types+markdown-it-13.0.9
+                         npm-types+markdown-it-14.2.0
+                         npm-types+mdast-4.0.4
+                         npm-types+mdurl-1.0.5
+                         npm-types+mdurl-2.0.0
+                         npm-types+mdx-2.0.14
+                         npm-types+mime-types-3.0.1
+                         npm-types+ms-2.1.0
+                         npm-types+node-22.20.5
+                         npm-types+node-24.19.2
+                         npm-types+pg-8.23.1
+                         npm-types+picomatch-4.0.3
+                         npm-types+prismjs-1.26.6
+                         npm-types+qrcode-1.5.6
+                         npm-types+react-19.3.0
+                         npm-types+react-dom-19.3.0
+                         npm-types+react-test-renderer-19.3.1
+                         npm-types+responselike-1.0.3
+                         npm-types+retry-0.12.0
+                         npm-types+retry-0.12.2
+                         npm-types+semver-7.8.0
+                         npm-types+set-cookie-parser-2.4.10
+                         npm-types+statuses-2.0.6
+                         npm-types+trusted-types-2.0.7
+                         npm-types+unist-2.0.11
+                         npm-types+unist-3.0.3
+                         npm-types+use-sync-external-store-0.0.6
+                         npm-types+ws-8.18.2
+                         npm-types+yargs-17.0.35
+                         npm-types+yargs-parser-21.0.3
+                         npm-typescript+typescript6-6.0.2
+                         npm-typescript-5.9.3
+                         npm-typescript-6.0.3
+                         npm-uc.micro-2.1.0
+                         npm-ufo-1.6.4
+                         npm-uglify-js-3.19.3
+                         npm-undici-6.29.1
+                         npm-undici-7.30.2
+                         npm-undici-8.12.4
+                         npm-undici-types-6.21.0
+                         npm-undici-types-7.24.6
+                         npm-unenv-2.0.0-rc.24
+                         npm-ungap+structured-clone-1.4.0
+                         npm-unicode-canonical-property-names-ecmascript-2.0.1
+                         npm-unicode-match-property-ecmascript-2.0.0
+                         npm-unicode-match-property-value-ecmascript-2.2.1
+                         npm-unicode-property-aliases-ecmascript-2.2.0
+                         npm-unicode-trie-2.0.0
+                         npm-unicorn-magic-0.3.0
+                         npm-unified-11.0.5
+                         npm-unimodules-app-loader-58.0.2
+                         npm-unique-string-2.0.0
+                         npm-unist-util-is-6.0.1
+                         npm-unist-util-position-5.0.0
+                         npm-unist-util-position-from-estree-2.0.0
+                         npm-unist-util-remove-position-5.0.0
+                         npm-unist-util-stringify-position-4.0.0
+                         npm-unist-util-visit-5.2.0
+                         npm-unist-util-visit-parents-6.1.0
+                         npm-universalify-0.1.2
+                         npm-universalify-2.0.1
+                         npm-unpipe-1.0.0
+                         npm-unplugin-3.7.0
+                         npm-until-async-3.0.2
+                         npm-untildify-4.0.0
+                         npm-unzipper-0.12.5
+                         npm-update-browserslist-db-1.3.4
+                         npm-upsetjs+venn.js-2.0.0
+                         npm-urql+core-4.0.11
+                         npm-urql+exchange-retry-1.2.0
+                         npm-use-callback-ref-1.3.3
+                         npm-use-latest-callback-0.2.6
+                         npm-use-sidecar-1.1.3
+                         npm-use-sync-external-store-1.7.0
+                         npm-usehooks-ts-3.1.1
+                         npm-utf8-byte-length-1.0.5
+                         npm-util-deprecate-1.0.2
+                         npm-utils-merge-1.0.1
+                         npm-uuid-11.1.1
+                         npm-uuid-14.0.3
+                         npm-uuid-7.0.3
+                         npm-uuid-8.3.2
+                         npm-v8-compile-cache-lib-3.0.1
+                         npm-validate-npm-package-name-5.0.1
+                         npm-vary-1.1.2
+                         npm-vaul-1.1.2
+                         npm-vfile-6.0.3
+                         npm-vfile-location-5.0.3
+                         npm-vfile-message-4.0.3
+                         npm-victory-vendor-36.9.2
+                         npm-vite-6.4.5
+                         npm-vite-8.3.6
+                         npm-vite-tsconfig-paths-5.1.4
+                         npm-vitefu-1.1.3
+                         npm-vitejs+plugin-react-4.7.0
+                         npm-vitejs+plugin-react-6.2.1
+                         npm-vitejs+plugin-react-swc-3.11.0
+                         npm-vitest+coverage-v8-4.1.12
+                         npm-vitest+expect-4.1.12
+                         npm-vitest+mocker-4.1.12
+                         npm-vitest+pretty-format-4.1.12
+                         npm-vitest+runner-4.1.12
+                         npm-vitest+snapshot-4.1.12
+                         npm-vitest+spy-4.1.12
+                         npm-vitest+utils-4.1.12
+                         npm-vitest-4.1.12
+                         npm-vlq-1.0.1
+                         npm-w3c-keyname-2.2.8
+                         npm-w3c-xmlserializer-5.0.0
+                         npm-walker-1.0.8
+                         npm-warn-once-0.1.1
+                         npm-wcwidth-1.0.1
+                         npm-web-namespaces-2.0.1
+                         npm-web-streams-polyfill-3.3.3
+                         npm-web-vitals-6.2.1
+                         npm-web-vitals-6.2.3
+                         npm-webcrypto-core-1.9.2
+                         npm-webidl-conversions-3.0.1
+                         npm-webidl-conversions-8.0.1
+                         npm-webpack-virtual-modules-0.6.2
+                         npm-whatwg-fetch-3.6.20
+                         npm-whatwg-mimetype-5.0.0
+                         npm-whatwg-url-16.0.1
+                         npm-whatwg-url-5.0.0
+                         npm-whatwg-url-minimum-0.2.0
+                         npm-which-2.0.2
+                         npm-which-4.0.0
+                         npm-which-5.0.0
+                         npm-which-6.0.1
+                         npm-which-command-0.1.0
+                         npm-which-module-2.0.1
+                         npm-which-runtime-1.4.0
+                         npm-why-is-node-running-2.3.0
+                         npm-widest-line-3.1.0
+                         npm-widest-line-5.0.0
+                         npm-wonka-6.3.6
+                         npm-wordwrap-1.0.0
+                         npm-workerd-1.20260730.1
+                         npm-workerd-1.20261101.1
+                         npm-workerd-1.20261104.1
+                         npm-wrangler-4.158.0
+                         npm-wrap-ansi-6.2.0
+                         npm-wrap-ansi-7.0.0
+                         npm-wrap-ansi-8.1.0
+                         npm-wrap-ansi-9.0.2
+                         npm-wrappy-1.0.2
+                         npm-write-file-atomic-2.4.3
+                         npm-ws-7.5.13
+                         npm-ws-8.21.0
+                         npm-ws-8.21.1
+                         npm-ws-8.22.0
+                         npm-ws-8.22.1
+                         npm-wsl-utils-0.1.0
+                         npm-wsl-utils-0.4.0
+                         npm-xcode-3.0.1
+                         npm-xcode-4.0.0
+                         npm-xml-name-validator-5.0.0
+                         npm-xml2js-0.6.0
+                         npm-xmlbuilder-11.0.1
+                         npm-xmlbuilder-15.1.1
+                         npm-xmlbuilder2-4.0.3
+                         npm-xmlchars-2.2.0
+                         npm-xmldom+xmldom-0.8.15
+                         npm-xmldom+xmldom-0.9.12
+                         npm-xtend-4.0.2
+                         npm-xterm+addon-fit-0.12.0-beta.292
+                         npm-xterm+addon-search-0.17.0-beta.292
+                         npm-xterm+addon-unicode11-0.9.0
+                         npm-xterm+addon-web-links-0.13.0-beta.292
+                         npm-xterm+addon-webgl-0.20.0-beta.291
+                         npm-xterm+xterm-6.1.0-beta.292
+                         npm-y18n-4.0.3
+                         npm-y18n-5.0.8
+                         npm-yallist-3.1.1
+                         npm-yallist-4.0.0
+                         npm-yallist-5.0.0
+                         npm-yaml-2.9.0
+                         npm-yaml-2.9.1
+                         npm-yargs-15.4.1
+                         npm-yargs-17.7.3
+                         npm-yargs-parser-18.1.3
+                         npm-yargs-parser-21.1.1
+                         npm-ylru-1.4.0
+                         npm-yn-3.1.1
+                         npm-yocto-queue-0.1.0
+                         npm-yoctocolors-2.2.0
+                         built-npm-yoga-layout-3.2.1
+                         npm-youch-4.1.0-beta.10
+                         npm-youch-core-0.3.3
+                         npm-zod-4.6.7
+                         npm-zod-to-json-schema-3.25.2
+                         npm-zwitch-2.0.4
+                         npm-zxing-wasm-3.1.6))
                     (excalidraw-library-0-16 =>
                                              (list npm-accepts-1.3.7
                                               npm-accepts-1.3.8
