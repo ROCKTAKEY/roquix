@@ -295,7 +295,7 @@ for p in glob.glob('vendor/*/.cargo-checksum.json'):
     (description "Highlights tokenizes source code for syntax-aware rendering.")
     (license license:asl2.0)))
 
-(define wasm-bindgen-cli-0.2.118
+(define-public wasm-bindgen-cli-0.2.118
   (package
     (inherit wasm-bindgen-cli-0.2.129)
     (version "0.2.118")

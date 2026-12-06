@@ -655,3 +655,105 @@ for T3 Code's browser database viewer.")
                              "import * as esm from './dist/lexer.js'; import * as js from './dist/lexer.asm.js'; import cjs from './dist/lexer.cjs'; for(const m of [esm,js,cjs]) { await m.init; const [imports]=m.parse('import x from \"example\"'); if(imports[0].n !== 'example') throw Error(JSON.stringify(imports)); }"))))
                (delete 'install))))
     (native-inputs (list emscripten-4 binaryen typescript-5 python node))))
+
+(define-public office-open-xml-viewer-wasm
+  (hidden-package
+   (package
+     (name "office-open-xml-viewer-wasm")
+     (version "0.89.1")
+     (source (origin
+               (method git-fetch)
+               (uri (git-reference
+                     (url "https://github.com/yukiyokotani/office-open-xml-viewer")
+                     (commit (string-append "v" version))))
+               (file-name (git-file-name name version))
+               (sha256 (base32 "0c13sqnvg06rmw2src598zzspmq5aa7ndgj1imfifzrccwa3lpma"))))
+     (build-system cargo-wasm-bindgen-build-system)
+     (arguments
+      (list #:tests? #f
+            #:wasm-target "web"
+            #:wasm-modules
+            (map (lambda (format)
+                   (wasm-module #:crate (string-append format "-parser")
+                                #:stem (string-append format "_parser")
+                                #:destination "bindings"))
+                 '("docx" "pptx" "xlsx"))))
+     (native-inputs (list wasm-bindgen-cli-0.2.118))
+     (inputs (cargo-inputs 'office-open-xml-viewer-wasm #:module '(roquix packages rust-crates)))
+     (home-page "https://github.com/yukiyokotani/office-open-xml-viewer")
+     (synopsis "WebAssembly parsers for Office Open XML")
+     (description "These parsers decode Word documents, spreadsheets and slide
+decks for document viewers.")
+     (license license:expat))))
+
+(define-public quickjs-wasi
+  (hidden-package
+   (package
+     (name "quickjs-wasi")
+     (version "3.6.2")
+     (source (origin
+               (method url-fetch)
+               (uri "https://codeload.github.com/vercel-labs/quickjs-wasi/tar.gz/5a7a0eeda87c99542f8cf3095b6d61ecfa755977")
+               (file-name (string-append name "-" version ".tar.gz"))
+               (sha256 (base32 "1144zgyqvyayldqmgmskfv5kwhr8bhh2x5llj95i11vizmc2wfnb"))))
+     (build-system wasi-clang-build-system)
+     (arguments
+      (list
+       #:strip-binaries? #f
+       #:phases
+       #~(modify-phases %standard-phases
+           (replace 'configure
+             (lambda _
+               (invoke "tar" "xf" #$(origin
+                                     (method url-fetch)
+                                     (uri "https://codeload.github.com/quickjs-ng/quickjs/tar.gz/6d46d07d04041b40f4f49eaa7fdebe44c314c699")
+                                     (file-name "quickjs-ng.tar.gz")
+                                     (sha256 (base32 "1c4c6mp448rrlmrg7cgy0cfbhmpbx5bpl91d1awq4bvdgpzz2b56")))
+                       "-C" "quickjs-ng" "--strip-components=1")
+               (substitute* "Makefile"
+                 (("wasm32-wasip1") "wasm32-wasi")
+                 (("/include/wasm32-wasi/c\\+\\+/v1") "/include/c++/v1"))
+               ;; wasi-libc already declares a wrapper with a different C type.
+               ;; Retain the WASI import name on the extension's direct import.
+               (substitute* "extensions/crypto/crypto.c"
+                 (("__wasi_random_get") "quickjs_wasi_random_get"))))
+           (replace 'build
+             (lambda* (#:key inputs #:allow-other-keys)
+               (let ((sdk (assoc-ref inputs "wasi-clang")))
+                 ;; Side modules require PIC; the SDK's static libc++ is non-PIC.
+                 (mkdir-p "extensions/url/build")
+                 (invoke (string-append sdk "/bin/clang++") "--target=wasm32-wasi"
+                         "-std=c++20" "-fPIC" "-D_LIBCPP_BUILDING_LIBRARY"
+                         "-D_LIBCPP_HAS_NO_THREADS" "-Oz" "-fno-exceptions" "-c" "-x" "c++"
+                         #$(origin
+                             (method url-fetch)
+                             (uri "https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-19.1.7/libcxx/src/string.cpp")
+                             (sha256 (base32 "00ba8zlk70ibwaf99q5f83mrhq67c954kjxmjzaypi44fy0p9hbz")))
+                         "-o" "extensions/url/build/string.cpp.o")
+                 (apply invoke "make" "-j" (number->string (parallel-job-count))
+                        (string-append "WASI_SDK=" sdk)
+                        (string-append "SYSROOT=" sdk "/wasm32-wasi") "quickjs.wasm"
+                        (map (lambda (ext) (string-append "extensions/" ext "/" ext ".so"))
+                             '("url" "encoding" "headers" "crypto" "structured-clone"))))))
+           (add-after 'build 'build-javascript
+             (lambda _
+               (invoke "tsc" "--noCheck" "--sourceMap" "false" "--declarationMap" "false")))
+           (replace 'check
+             (lambda _
+               (apply invoke "node" "-e"
+                      "for(const f of process.argv.slice(1))new WebAssembly.Module(require('fs').readFileSync(f))"
+                      "quickjs.wasm" (find-files "extensions" "\\.so$"))))
+           (replace 'install
+             (lambda _
+               (for-each (lambda (file) (install-file file #$output))
+                         '("package.json" "README.md" "LICENSE" "quickjs.wasm"))
+               (copy-recursively "dist" (string-append #$output "/dist"))
+               (for-each (lambda (file)
+                           (install-file file (string-append #$output "/" (dirname file))))
+                         (find-files "extensions" "\\.so$")))))))
+     (native-inputs (list node-lts typescript-5))
+     (home-page "https://github.com/vercel-labs/quickjs-wasi")
+     (synopsis "QuickJS WASI runtime and extensions")
+     (description "This library embeds QuickJS with URL, cryptography, encoding,
+headers and structured clone support.")
+     (license license:expat))))

@@ -5,6 +5,9 @@
   #:use-module (gnu packages base)
   #:use-module (gnu packages compression)
   #:use-module (gnu packages sqlite)
+  #:use-module (gnu packages freedesktop)
+  #:use-module (gnu packages glib)
+  #:use-module (gnu packages tls)
   #:use-module (gnu packages libffi)
   #:use-module (gnu packages libevent)
   #:use-module (gnu packages xorg)
@@ -419,6 +422,23 @@
       (description "This package builds a native library for use by Node.js applications.")
       (license license:expat))))
 
+(define-public napi-rs-keyring-native-2.1
+  (hidden-package
+   (package
+     (inherit napi-rs-keyring-native)
+     (version "2.1.2")
+     (source
+      (origin
+        (method url-fetch)
+        (uri (string-append "https://codeload.github.com/Brooooooklyn/keyring-node/tar.gz/v"
+                            version))
+        (file-name (string-append "keyring-node-" version ".tar.gz"))
+        (sha256 (base32 "17dzihfwzkf94fq7df4rj0zinl74jmmihlk3khhp6jijvx8a8qdl"))))
+     (arguments (substitute-keyword-arguments (package-arguments napi-rs-keyring-native)
+                  ((#:rust _) rust-1.96)))
+     (inputs (cargo-inputs 'napi-rs-keyring-native-2.1
+                           #:module '(roquix packages rust-crates))))))
+
 (define-public xa11y-native
   (let ((commit "16c66b73b1e5dc946ff0f6d05051f7f988872f1a")
         (revision "0"))
@@ -607,6 +627,25 @@
                   '("typings" "scripts" "README.md" "LICENSE" "package.json"))
         (install-file (string-append (assoc-ref outputs "out") "/pty.node")
                       (string-append directory "/build/Release")))))
+
+(define-public rollup-native-4.64
+  (package
+    (inherit rollup-bootstrap-native)
+    (name "rollup-native")
+    (version "4.64.3")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (string-append
+             "https://codeload.github.com/rollup/rollup/tar.gz/refs/tags/v"
+             version))
+       (file-name (string-append "rollup-" version ".tar.gz"))
+       (sha256
+        (base32 "0h93vm8z64fxg0fkj4wnj70xvm0bq169dw0v6446lv2i6xwhrz3r"))))
+    (arguments (substitute-keyword-arguments (package-arguments rollup-bootstrap-native)
+                 ((#:rust _) rust-1.96)))
+    (inputs (cargo-inputs 'rollup-native-4.64
+                          #:module '(roquix packages rust-crates)))))
 
 (define-public rollup-native-4.68
   (package
@@ -1104,3 +1143,107 @@
    "a136bd6ba9f1d3cded501ae824341be0a54c5ce3"
    "0cc9yrzjq4207chgas2cn56kmbm6alr191ffmab8vspxmls51h4n"
    '(("parcel_sourcemap_node" "index")) "." license:expat))
+
+(define* (native-library name
+                         version
+                         repository
+                         commit
+                         hash
+                         directory
+                         member
+                         library
+                         filename
+                         #:key (tests? #f)
+                         (rust rust-1.95)
+                         (features '())
+                         (license-value license:expat))
+  (package
+    (name name)
+    (version version)
+    (source
+     (origin
+       (method url-fetch)
+       (uri (string-append "https://codeload.github.com/" repository
+                           "/tar.gz/" commit))
+       (file-name (string-append name "-" version ".tar.gz"))
+       (sha256
+        (base32 hash))))
+    (build-system cargo-build-system)
+    (arguments
+     (list
+      #:rust rust
+      #:install-source? #f
+      #:features `',features
+      ;; Node-API addons need a Node host. Runtime APIs are exercised by
+      ;; the application's check-installed phase; build tools run during its build.
+      #:tests? tests?
+      #:cargo-build-flags `'("--release" "--package"
+                             ,member)
+      #:cargo-test-flags `'("--package" ,member "--lib")
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'unpack 'enter-library
+            (lambda _
+              (chdir #$directory)))
+          (replace 'install
+            (lambda* (#:key outputs #:allow-other-keys)
+              (let ((destination (string-append (assoc-ref outputs "out")
+                                                "/lib")))
+                (mkdir-p destination)
+                (copy-file #$(string-append "target/release/" library)
+                           (string-append destination "/"
+                                          #$filename))))))))
+    (inputs (cargo-inputs (string->symbol name)
+                          #:module '(roquix packages rust-crates)))
+    (home-page (string-append "https://github.com/" repository))
+    (synopsis "Native library built with Cargo")
+    (description
+     "This package builds a native library from Rust source for use by host applications.")
+    (license license-value)))
+
+(define-public cua-driver-sdk
+  (hidden-package
+   (let ((base (native-library
+                "cua-driver-sdk" "0.38.0" "trycua/cua" "cua-driver-rs-v0.38.0"
+                "0mq1vji2adwf3ya5mq9qmmr715f88sddg7qmb5c621gpbba77jn3"
+                "libs/cua-driver/rust" "cua-driver-sdk" "libcua_driver_sdk.so"
+                "libcua_driver_sdk.so" #:features '("portal-input") #:rust rust-1.96)))
+     (package
+       (inherit base)
+       (native-inputs (list pkg-config cmake-minimal))
+       (inputs (modify-inputs (package-inputs base)
+                 (prepend (list zstd "lib") libx11 libxi libxtst libxkbcommon wayland openssl dbus)))))))
+
+(define-public uniffi-runtime-napi
+  (hidden-package
+   (let ((base (native-library "uniffi-runtime-napi" "0.31.0-3" "jhugman/uniffi-bindgen-react-native"
+                   "0.31.0-3" "091l94ca9pa3ylpkqvgx1x625vg9nbpyn6y4lqq95h9mmzn964md"
+                   "." "uniffi-runtime-napi" "libuniffi_runtime_napi.so"
+                   "uniffi-runtime-napi.linux-x64-gnu.node"
+                   #:rust rust-1.96
+                   #:license-value license:mpl2.0)))
+     (package
+       (inherit base)
+       (arguments
+        (substitute-keyword-arguments (package-arguments base)
+          ((#:phases phases)
+           #~(modify-phases #$phases
+               (add-after 'unpack 'use-system-libffi
+                 (lambda _
+                   (substitute* "runtimes/core/Cargo.toml"
+                     (("libffi-sys = \"4.0\"")
+                      "libffi-sys = { version = \"4.0\", features = [\"system\"] }"))))))))
+       (inputs (modify-inputs (package-inputs base) (prepend libffi)))))))
+
+(define-public cua-driver-node-runtime
+  (hidden-package
+   (package
+     (inherit uniffi-runtime-napi)
+     (name "cua-driver-node-runtime")
+     ;; Buffer ownership changes from Cua Driver 0.38.0's
+     ;; libs/cua-driver/scripts/build-node-runtime.mjs.
+     (source
+      (origin
+        (inherit (package-source uniffi-runtime-napi))
+        (patches (list (search-path %load-path
+                                    "roquix/packages/cua/cua-electron-buffers.patch"))))))))

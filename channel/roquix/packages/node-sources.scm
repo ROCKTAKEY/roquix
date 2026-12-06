@@ -17,6 +17,8 @@
   #:use-module (roquix packages source-map-wasm)
   #:use-module (roquix packages node-wasm)
   #:use-module (roquix packages playwright)
+  #:use-module ((roquix packages wasm) #:select (photon-wasm))
+  #:use-module (gnu packages rust-apps)
   #:use-module (roquix packages pdfjs)
   #:use-module (roquix packages xterm)
   #:use-module (guix build-system gnu)
@@ -768,3 +770,71 @@
 (define-public npm-typescript-5.4.5
   (pack-npm-archive #:npm-name "typescript" #:version "5.4.5"
                     #:directory (file-append typescript-5.4 "/lib/node_modules/typescript")))
+
+(define-public npm-rollup+rollup-linux-x64-gnu-4.64.3
+  (pack-npm-archive #:producer rollup-native-4.64
+                    #:npm-name "@rollup/rollup-linux-x64-gnu"
+                    #:native-entry "rollup.linux-x64-gnu.node"
+                    #:source-files '(("npm/linux-x64-gnu/README.md" "README.md") "LICENSE.md")
+                    #:license "MIT"))
+
+(define-public npm-napi-rs+keyring-linux-x64-gnu-2.1.2
+  (pack-npm-archive #:producer napi-rs-keyring-native-2.1
+                    #:npm-name "@napi-rs/keyring-linux-x64-gnu"
+                    #:native-entry "keyring.linux-x64-gnu.node"
+                    #:source-files '("README.md" "LICENSE"
+                                     ("npm/linux-x64-gnu/LICENSE.third-party.md" "LICENSE.third-party.md"))
+                    #:engine ">= 10" #:license "MIT"))
+
+(define-public npm-ubjs+node-linux-x64-gnu-0.31.0-3
+  (pack-npm-archive #:producer uniffi-runtime-napi #:version "0.31.0-3"
+                    #:npm-name "@ubjs/node-linux-x64-gnu"
+                    #:native-entry "uniffi-runtime-napi.linux-x64-gnu.node"
+                    #:license "MPL-2.0"))
+
+(define-public npm-trycua+cua-driver-linux-x64-gnu-0.38.0
+  (pack-npm-archive
+   #:archive-name "cua-driver-linux-x64-gnu-0.38.0.tgz"
+   #:source (package-source cua-driver-sdk)
+   #:source-files '(("libs/cua-driver/scripts/node-runtime-NOTICE.md" "node-runtime-NOTICE.md"))
+   #:files (list (archive-file #:source (plain-file "package.json"
+                                         "{\"name\":\"@trycua/cua-driver-linux-x64-gnu\",\"version\":\"0.38.0\",\"os\":[\"linux\"],\"cpu\":[\"x64\"],\"libc\":[\"glibc\"],\"license\":\"MIT AND MPL-2.0\"}")
+                               #:destination "package.json")
+                 (archive-file #:source (file-append cua-driver-sdk "/lib/libcua_driver_sdk.so")
+                               #:destination "libcua_driver_sdk.so")
+                 (archive-file #:source (file-append cua-driver-node-runtime "/lib/uniffi-runtime-napi.linux-x64-gnu.node")
+                               #:destination "cua_driver_node_runtime.node"))))
+
+(define-public npm-silvia-odwyer+photon-node-0.3.4
+  (pack-npm-archive
+   #:archive-name "photon-node-0.3.4.tgz"
+   #:source (package-source photon-wasm)
+   #:source-files '("README.md" "LICENSE.md")
+   #:files (cons (archive-file #:source (plain-file "package.json"
+                                         "{\"name\":\"@silvia-odwyer/photon-node\",\"version\":\"0.3.4\",\"main\":\"photon_rs.js\",\"types\":\"photon_rs.d.ts\",\"license\":\"Apache-2.0\"}")
+                               #:destination "package.json")
+                 (map (lambda (file)
+                        (archive-file #:source (file-append photon-wasm "/" file)
+                                      #:destination file))
+                      '("photon_rs.js" "photon_rs.d.ts" "photon_rs_bg.wasm" "photon_rs_bg.wasm.d.ts")))))
+
+(define-public npm-vscode+ripgrep-linux-x64-1.18.0
+  (pack-npm-archive
+   #:archive-name "ripgrep-linux-x64-1.18.0.tgz"
+   #:source (package-source ripgrep)
+   #:source-files '("README.md" ("LICENSE-MIT" "LICENSE"))
+   #:files (list (archive-file #:source (plain-file "package.json"
+                                         "{\"name\":\"@vscode/ripgrep-linux-x64\",\"version\":\"1.18.0\",\"os\":[\"linux\"],\"cpu\":[\"x64\"],\"license\":\"MIT\"}")
+                               #:destination "package.json")
+                 (archive-file #:source (file-append ripgrep "/bin/rg") #:destination "bin/rg"))))
+
+(define-public npm-quickjs-wasi-3.6.2
+  (pack-npm-archive
+   #:archive-name "quickjs-wasi-3.6.2.tgz"
+   #:files (map (lambda (file)
+                  (archive-file #:source (file-append quickjs-wasi "/" file)
+                                #:destination file))
+                '("package.json" "README.md" "LICENSE" "dist" "quickjs.wasm"
+                  "extensions/crypto/crypto.so" "extensions/encoding/encoding.so"
+                  "extensions/headers/headers.so" "extensions/url/url.so"
+                  "extensions/structured-clone/structured-clone.so"))))
