@@ -233,6 +233,24 @@
                     #:native-entry "rollup.linux-x64-gnu.node"
                     #:license "MIT"))
 
+(define-public npm-rolldown+binding-linux-x64-gnu-1.0.1
+  (pack-npm-archive #:producer rolldown-native-1.0.1
+                    #:npm-name "@rolldown/binding-linux-x64-gnu"
+                    #:native-entry "rolldown-binding.linux-x64-gnu.node"
+                    #:license "MIT"))
+
+(define-public npm-oxc-parser+binding-linux-x64-gnu-0.127.0
+  (pack-npm-archive #:producer oxc-parser-native-0.127.0
+                    #:npm-name "@oxc-parser/binding-linux-x64-gnu"
+                    #:native-entry "parser.linux-x64-gnu.node"
+                    #:license "MIT"))
+
+(define-public npm-oxc-resolver+binding-linux-x64-gnu-11.19.1
+  (pack-npm-archive #:producer oxc-resolver-native-11.19.1
+                    #:npm-name "@oxc-resolver/binding-linux-x64-gnu"
+                    #:native-entry "resolver.linux-x64-gnu.node"
+                    #:license "MIT"))
+
 (define-public npm-rolldown+binding-linux-x64-gnu-1.1.3
   (pack-npm-archive #:producer rolldown-native-1.1.3
                     #:npm-name "@rolldown/binding-linux-x64-gnu"

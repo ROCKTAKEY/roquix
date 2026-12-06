@@ -9,10 +9,7 @@
   #:use-module (gnu packages bash)
   #:use-module (gnu packages compression)
   #:use-module ((roquix packages pnpm) #:prefix roquix:)
-  #:use-module ((roquix npm-archive) #:select (npm-archive-url))
   #:use-module (roquix build-system node)
-  #:use-module (roquix packages node-sources)
-  #:use-module (roquix packages voicevox native)
   #:use-module (gnu packages node)
   #:use-module (guix download)
   #:use-module (guix gexp)
@@ -51,12 +48,6 @@
     (file-name (string-append "voicevox-" voicevox-version ".tar.gz"))
     (sha256 (base32 "1c4b3a9hg58hwbd0frqd31bpl6gmpbbv4k9mz5ba83ifd0il30jq"))))
 
-(define (binding-override scope producer filename)
-  (let* ((name (string-append scope "/binding-linux-x64-gnu"))
-         (url (npm-archive-url name (package-version producer))))
-    (cons url (pack-npm-archive #:producer producer #:npm-name name
-                                #:native-entry filename #:license "MIT"))))
-
 (define electron-for-voicevox
   (package
     (inherit electron-41)
@@ -78,14 +69,7 @@
     (build-system node-lock-build-system)
     (native-inputs
      (modify-inputs
-         (node-inputs 'voicevox
-                      #:overrides
-                      (list (binding-override "@rolldown" voicevox-rolldown
-                                              "rolldown-binding.linux-x64-gnu.node")
-                            (binding-override "@oxc-parser" voicevox-oxc-parser
-                                              "parser.linux-x64-gnu.node")
-                            (binding-override "@oxc-resolver" voicevox-oxc-resolver
-                                              "resolver.linux-x64-gnu.node")))
+         (node-inputs 'voicevox)
        (prepend roquix:pnpm)))
     (inputs (list electron-for-voicevox voicevox-engine-payload 7zip bash-minimal))
     (arguments

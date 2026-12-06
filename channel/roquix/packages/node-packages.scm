@@ -37601,6 +37601,16 @@
   (with-node-archive npm-one-ini+wasm-0.1.1
                      (@ (roquix packages node-sources) npm-one-ini+wasm-0.1.1)))
 
+(define built-npm-oxc-parser+binding-linux-x64-gnu-0.127.0
+  (with-node-archive npm-oxc-parser+binding-linux-x64-gnu-0.127.0
+                     (@ (roquix packages node-sources)
+                        npm-oxc-parser+binding-linux-x64-gnu-0.127.0)))
+
+(define built-npm-oxc-resolver+binding-linux-x64-gnu-11.19.1
+  (with-node-archive npm-oxc-resolver+binding-linux-x64-gnu-11.19.1
+                     (@ (roquix packages node-sources)
+                        npm-oxc-resolver+binding-linux-x64-gnu-11.19.1)))
+
 (define built-npm-oxc-transform-react+binding-linux-x64-gnu-0.152.0
   (with-node-archive npm-oxc-transform-react+binding-linux-x64-gnu-0.152.0
                      (@ (roquix packages node-sources)
@@ -37655,6 +37665,11 @@
 (define built-npm-quickjs-wasi-3.6.2
   (with-node-archive npm-quickjs-wasi-3.6.2
                      (@ (roquix packages node-sources) npm-quickjs-wasi-3.6.2)))
+
+(define built-npm-rolldown+binding-linux-x64-gnu-1.0.1
+  (with-node-archive npm-rolldown+binding-linux-x64-gnu-1.0.1
+                     (@ (roquix packages node-sources)
+                        npm-rolldown+binding-linux-x64-gnu-1.0.1)))
 
 (define built-npm-rolldown+binding-linux-x64-gnu-1.1.3
   (with-node-archive npm-rolldown+binding-linux-x64-gnu-1.1.3
@@ -65808,7 +65823,7 @@
                                npm-oxc-parser+binding-linux-riscv64-gnu-0.127.0
                                npm-oxc-parser+binding-linux-riscv64-musl-0.127.0
                                npm-oxc-parser+binding-linux-s390x-gnu-0.127.0
-                               npm-oxc-parser+binding-linux-x64-gnu-0.127.0
+                               built-npm-oxc-parser+binding-linux-x64-gnu-0.127.0
                                npm-oxc-parser+binding-linux-x64-musl-0.127.0
                                npm-oxc-parser+binding-openharmony-arm64-0.127.0
                                npm-oxc-parser+binding-wasm32-wasi-0.127.0
@@ -65831,7 +65846,7 @@
                                npm-oxc-resolver+binding-linux-riscv64-gnu-11.19.1
                                npm-oxc-resolver+binding-linux-riscv64-musl-11.19.1
                                npm-oxc-resolver+binding-linux-s390x-gnu-11.19.1
-                               npm-oxc-resolver+binding-linux-x64-gnu-11.19.1
+                               built-npm-oxc-resolver+binding-linux-x64-gnu-11.19.1
                                npm-oxc-resolver+binding-linux-x64-musl-11.19.1
                                npm-oxc-resolver+binding-openharmony-arm64-11.19.1
                                npm-oxc-resolver+binding-wasm32-wasi-11.19.1
@@ -65982,7 +65997,7 @@
                                npm-rolldown+binding-linux-arm64-musl-1.0.1
                                npm-rolldown+binding-linux-ppc64-gnu-1.0.1
                                npm-rolldown+binding-linux-s390x-gnu-1.0.1
-                               npm-rolldown+binding-linux-x64-gnu-1.0.1
+                               built-npm-rolldown+binding-linux-x64-gnu-1.0.1
                                npm-rolldown+binding-linux-x64-musl-1.0.1
                                npm-rolldown+binding-openharmony-arm64-1.0.1
                                npm-rolldown+binding-wasm32-wasi-1.0.1
