@@ -366,3 +366,41 @@ versioned Cargo crates from its pinned upstream Git revision.")
      "https://codeload.github.com/oxc-project/oxc-node/tar.gz/16c0f340aebd927b72d941b693e51dd6f5264f17")
     (file-name "oxc-node.tar.gz")
     (sha256 (base32 "1m8xl33ikamq3jvpag2pz3vzgpg6n9rsg9g149wl58bpamiik3vn"))))
+
+(define (voicevox-workspace name repo version commit hash members license)
+  (hidden-package
+   (package
+     (name name)
+     (version (git-version version "0" commit))
+     (source
+      (origin
+        (method url-fetch)
+        (uri (string-append "https://codeload.github.com/" repo "/tar.gz/" commit))
+        (file-name (string-append name "-" commit ".tar.gz"))
+        (sha256 (base32 hash))))
+     (build-system cargo-build-system)
+     (arguments
+      (list #:rust rust-1.96
+            #:skip-build? #t
+            #:install-source? #t
+            #:cargo-package-crates (list 'quote members)
+            #:cargo-package-flags ''("--no-metadata" "--no-verify" "--exclude-lockfile")))
+     (home-page (string-append "https://github.com/" repo))
+     (synopsis "Pinned Rust workspace sources for VOICEVOX CORE")
+     (description "This source package supplies the workspace members selected
+by the VOICEVOX CORE lock file.")
+     (license license))))
+
+(define-public rust-open-jtalk-workspace-7c87b42
+  (voicevox-workspace
+   "rust-open-jtalk-workspace" "VOICEVOX/open_jtalk-rs" "0.1.25"
+   "7c87b4227bb005b439a3ad473b48ce8975829576"
+   "09d2daskiwk7wpm4mpf4ib7nmvqrcn49gpgzkpp0knq2s8k5ybh2"
+   '("open_jtalk-sys" "open_jtalk") license:bsd-3))
+
+(define-public rust-ort-workspace-9441708
+  (voicevox-workspace
+   "rust-ort-workspace" "pykeio/ort" "2.0.0-rc.12"
+   "94417081c47f47f5a7d6a92ce94bb38fda10019f"
+   "1f2357bcpm4nyk7xwj6fp66llp2vzq87sifkbsdzsln32w4hb16h"
+   '("ort-sys" "ort") (list license:expat license:asl2.0)))
