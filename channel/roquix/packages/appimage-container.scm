@@ -19,7 +19,6 @@
            payload))
   (package
     (inherit payload)
-    (name (string-append (package-name payload) "-container"))
     (source
      #f)
     (build-system container-launcher-build-system)
@@ -27,6 +26,7 @@
      (list
       #:payload payload
       #:executable (package-name payload)
+      #:desktop-portals '(FileChooser)
       #:desktop-network? #t
       #:desktop-audio? #t
       ;; Electron's bundled Fontconfig assumes /etc/fonts instead of Guix's

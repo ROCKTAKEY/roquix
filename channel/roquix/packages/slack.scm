@@ -13,7 +13,7 @@
   #:use-module (nonguix build-system chromium-binary)
   #:use-module ((nonguix licenses) #:prefix license:))
 
-(define-public slack
+(define slack-payload
   (package
     (name "slack")
     (version "4.53.287")
@@ -57,16 +57,17 @@
 and file sharing for teams.")
     (license (license:nonfree "https://slack.com/terms-of-service"))))
 
-(define-public slack-container
+(define-public slack
   (package
-    (inherit slack)
-    (name "slack-container")
+    (inherit slack-payload)
+    (name "slack")
     (source #f)
     (build-system container-launcher-build-system)
     (arguments
-     (list #:payload slack
+     (list #:payload slack-payload
            #:executable "slack"
            #:desktop-application "slack"
+           #:desktop-portals '(FileChooser)
            #:desktop-network? #t
            #:desktop-audio? #t
            #:set-environment
@@ -75,3 +76,6 @@ and file sharing for teams.")
                        (file-append fontconfig "/etc/fonts/fonts.conf")))))
     (inputs (list dbus fontconfig font-dejavu font-ipa nss-certs pulseaudio))
     (synopsis "Desktop client for Slack in a Guix container")))
+
+(define-public slack-container
+  (deprecated-package "slack-container" slack))

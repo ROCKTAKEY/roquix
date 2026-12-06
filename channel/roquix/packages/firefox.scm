@@ -1,5 +1,6 @@
 (define-module
   (roquix packages firefox)
+  #:use-module (roquix build-system container-launcher)
   #:use-module (guix packages)
   #:use-module ((guix licenses) #:prefix license:)
   #:use-module (guix download)
@@ -10,7 +11,7 @@
   #:use-module (nongnu packages mozilla)
   #:use-module (gnu packages gcc))
 
-(define-public pwas-for-firefox
+(define pwas-for-firefox-payload
   (package
     (name "pwas-for-firefox")
     (version "2.6.1")
@@ -29,6 +30,11 @@
        #:install-plan '(("usr/" "/"
                          #:exclude-regexp ("\\.build-id/")))
        #:phases (modify-phases %standard-phases
+                  (add-after 'install 'link-connector
+                    (lambda* (#:key outputs #:allow-other-keys)
+                      (symlink "../libexec/firefoxpwa-connector"
+                               (string-append (assoc-ref outputs "out")
+                                              "/bin/firefoxpwa-connector"))))
                   (replace 'unpack
                     (lambda* (#:key source #:allow-other-keys)
                       (system (format #f "rpm2cpio ~a | cpio -idv" source)) #t)))))
@@ -40,3 +46,17 @@
     (description
      "A tool to install, manage and use Progressive Web Apps (PWAs) in Mozilla Firefox.")
     (license license:mpl2.0)))
+
+(define-public pwas-for-firefox
+  (package
+    (inherit pwas-for-firefox-payload)
+    (source #f)
+    (build-system container-launcher-build-system)
+    (arguments
+     (list #:payload pwas-for-firefox-payload
+           #:executable "firefoxpwa"
+           #:additional-executables '("firefoxpwa-connector")
+           #:native-messaging-connector "firefoxpwa-connector"
+           #:no-cwd? #f))
+    (inputs '())
+    (native-inputs '())))

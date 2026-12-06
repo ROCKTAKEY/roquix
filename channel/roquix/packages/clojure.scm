@@ -1,11 +1,12 @@
 (define-module (roquix packages clojure)
+  #:use-module (roquix build-system container-launcher)
   #:use-module (guix packages)
   #:use-module ((guix licenses) #:prefix license:)
   #:use-module (guix download)
   #:use-module (guix git-download)
   #:use-module (nonguix build-system binary))
 
-(define-public babashka
+(define babashka-payload
   (package
     (name "babashka")
     (version "1.3.181")
@@ -26,3 +27,15 @@
      "Babashka is a native Clojure interpreter for scripting with fast startup.
 Its main goal is to leverage Clojure in places where you would be using bash otherwise.")
     (license license:epl1.0)))
+
+(define-public babashka
+  (package
+    (inherit babashka-payload)
+    (source #f)
+    (build-system container-launcher-build-system)
+    (arguments
+     (list #:payload babashka-payload
+           #:executable "bb"
+           #:no-cwd? #f))
+    (inputs '())
+    (native-inputs '())))
