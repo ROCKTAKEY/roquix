@@ -133,6 +133,12 @@
    #:files (list (archive-file #:source (file-append venmic "/addon.node")
                                #:destination "prebuilds/venmic-addon-linux-x64/node-napi-v7.node"))))
 
+(define-public npm-one-ini+wasm-0.1.1
+  (let ((pkg (file-append one-ini-wasm "/pkg")))
+    (pack-npm-archive #:archive-name "wasm-0.1.1.tgz"
+                      #:directory pkg
+                      #:built-files (list (file-append pkg "/one_ini_bg.wasm")))))
+
 (define-public npm-betteroffice+docx-0.5.1
   (let ((directory (file-append betteroffice-wasm "/npm/docx")))
     (pack-npm-archive

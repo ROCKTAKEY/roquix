@@ -330,6 +330,50 @@ from C sources for use by Marp's proxy auto-configuration resolver.")
       (description "This package compiles the full and minimal ECMAScript module lexers from C source for use by their JavaScript loaders.")
       (license license:expat))))
 
+(define-public one-ini-wasm
+  (package
+    (name "one-ini-wasm")
+    (version "0.1.1")
+    (source
+     (origin
+       (method url-fetch)
+       (uri "https://codeload.github.com/one-ini/core/tar.gz/365f246526226e905d746e707a80941b0be24e3e")
+       (file-name (string-append name "-" version ".tar.gz"))
+       (sha256 (base32 "17lk7pq4dkizbfn59x45fm31gywfni7gwi211lmsyx7fj01n0rhf"))))
+    (build-system cargo-wasm-bindgen-build-system)
+    (arguments
+     (list #:wasm-target "nodejs"
+           #:cargo-test-flags ''("--lib" "--tests")
+           #:wasm-modules (list (wasm-module #:crate "one-ini" #:stem "one_ini"
+                                             #:destination "pkg"))
+           #:phases
+           #~(modify-phases %standard-phases
+               (add-before 'check 'use-host-toolchain-for-tests
+                 (lambda _ (unsetenv "RUSTFLAGS")))
+               (add-after 'install 'finish-node-package
+                 (lambda _
+                   (let ((pkg (string-append #$output "/pkg")))
+                     (install-file "LICENSE" pkg)
+                     (install-file "README.md" pkg)
+                     (with-output-to-file (string-append pkg "/package.json")
+                       (lambda ()
+                         (display "{\"name\":\"@one-ini/wasm\",\"version\":\"")
+                         (display #$version)
+                         (display "\",\"license\":\"MIT\",\"main\":\"one_ini.js\",\"types\":\"one_ini.d.ts\"}"))))
+                   (invoke "node" "-e"
+                           "const a = require('node:assert/strict'), p = require(process.argv[1]);
+a.equal(p.version(), '0.1.1');
+a.deepEqual([...p.parse_to_uint32array(Buffer.from('root=true\\n'))],
+            [p.TokenTypes.Key, 0, 4, p.TokenTypes.Value, 5, 9]);
+a.deepEqual(p.parse_to_json('root=true\\n').body, [{ type: 'Pair', key: 'root', value: 'true' }]);"
+                           (string-append #$output "/pkg")))))))
+    (native-inputs (list wasm-bindgen-cli-0.2.129 node))
+    (inputs (cargo-inputs 'one-ini-wasm #:module '(roquix packages rust-crates)))
+    (home-page "https://github.com/one-ini/core")
+    (synopsis "EditorConfig INI parser for Node.js")
+    (description "One INI parses EditorConfig files into tokens and syntax trees.")
+    (license license:expat)))
+
 (define %betteroffice-docx-modules
   (list (wasm-module #:crate "betteroffice-opc"
                      #:stem "ooxml_opc"
