@@ -14,6 +14,39 @@ Write to =.config/guix/channels.scm=:
 
 Run =guix pull= and use the resulting =guix=.
 
+* VOICEVOX
+On x86_64 Linux with Wayland, =guix shell voicevox -- voicevox= starts the
+editor and its CPU synthesis engine together in a Guix desktop container.
+They communicate over the container's private loopback interface. The host
+has no VOICEVOX API endpoint during normal editor use.
+
+Choose the host destination for WAV exports in the desktop file chooser.
+The editor uses the XDG FileChooser and document portals to access the
+selected destination. A running desktop portal with a FileChooser backend
+is required.
+
+The standalone command =guix shell voicevox-engine -- voicevox-engine= starts
+the HTTP API on its own container's loopback interface.
+
+The standalone engine keeps dictionaries and settings under
+=${XDG_DATA_HOME:-$HOME/.local/share}/voicevox-engine=. The editor keeps its
+own settings and dictionary in its persistent container home.
+
+The editor and engine source code are available under LGPLv3 and VOICEVOX CORE
+under MIT. The editor uses the upstream Electron binary. Official speaker
+models use the =vv_bin= format, whose reader is part of the separately licensed
+VOICEVOX ONNX Runtime binary.
+
+The runtime and model terms permit commercial and noncommercial use and
+redistribution within an application. They require VOICEVOX attribution and
+prohibit reverse engineering. Use of synthesized audio is also subject to the
+selected speaker's terms. The engine installs the upstream texts as
+=ONNX-Runtime-TERMS.txt= and =voice-model-TERMS.txt= under its versioned
+=share/doc/voicevox-engine-*= directory.
+See the [[https://github.com/VOICEVOX/onnxruntime-builder/releases/tag/voicevox_onnxruntime-1.23.2][runtime distribution]],
+[[https://github.com/VOICEVOX/voicevox_vvm/blob/0.17.1/TERMS.txt][model and speaker terms]],
+and [[https://voicevox.hiroshiba.jp/term/][VOICEVOX software terms]].
+
 * Docker Compose
 The =docker-compose= package builds [[https://github.com/docker/compose][Docker Compose]] from source with pinned Go
 dependencies. After adding this channel and running =guix pull=, install it
