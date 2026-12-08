@@ -1,9 +1,21 @@
 (use-modules (roquix build desktop-container)
              (guix build utils)
+             ((guix utils) #:select (with-environment-variables))
              ((guix build syscalls) #:select (mkdtemp!))
              (srfi srfi-64))
 
 (test-begin "desktop-container")
+
+(for-each
+ (lambda (cookie)
+   (with-environment-variables `(("PULSE_COOKIE" ,cookie))
+     (test-equal (if cookie "playback inherits the host cookie path"
+                     "playback leaves an unset cookie unset")
+       (if cookie (list (string-append "PULSE_COOKIE=" cookie)) '())
+       (filter (lambda (entry) (string-prefix? "PULSE_COOKIE=" entry))
+               ((@@ (roquix build desktop-container) playback-daemon-environment)
+                "/run/test-playback")))))
+ (list #f "/test directory/host-cookie"))
 
 (define public-interfaces
   '(Account Background Camera Clipboard Documents Email FileChooser

@@ -600,6 +600,8 @@ files in memory.  For example, add
 tunnel to the host's local PulseAudio-compatible socket.  This option requires
 =#:desktop-application=.  The host socket is selected by a =unix:/...=
 =PULSE_SERVER=, or =XDG_RUNTIME_DIR/pulse/native= when that variable is unset.
+When the host sets =PULSE_COOKIE=, the playback daemon inherits the cookie
+file path for authentication. The container receives only the playback socket.
 If no default socket exists, the application starts without audio.
 =#:desktop-network? #t= enables LAN and Internet connections through
 =slirp4netns= in a separate network namespace.  It requires

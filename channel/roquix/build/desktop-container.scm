@@ -125,6 +125,13 @@
   (call-with-child command #f
     (lambda (pid wait) (wait-for-child wait))))
 
+(define (playback-daemon-environment directory)
+  (let ((cookie (getenv "PULSE_COOKIE")))
+    (append (list (string-append "HOME=" directory)
+                  (string-append "XDG_RUNTIME_DIR=" directory)
+                  (string-append "PULSE_CONFIG_PATH=" directory))
+            (if cookie (list (string-append "PULSE_COOKIE=" cookie)) '()))))
+
 (define (call-with-private-playback runtime endpoint daemon directory procedure)
   (let* ((config (string-append directory "/audio.pa"))
          (socket (string-append directory "/pulse-native"))
@@ -147,9 +154,7 @@
            "--high-priority=no" "--realtime=no" "--disable-shm=yes"
            "--enable-memfd=no" "--log-target=stderr" "-n"
            (string-append "--file=" config))
-     (list (string-append "HOME=" directory)
-           (string-append "XDG_RUNTIME_DIR=" directory)
-           (string-append "PULSE_CONFIG_PATH=" directory))
+     (playback-daemon-environment directory)
      (lambda (pid wait)
        (wait-for-ready wait (lambda () (file-exists? socket)) "playback server")
        (procedure
