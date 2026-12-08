@@ -9,6 +9,7 @@
   #:use-module (gnu packages glib)
   #:use-module (gnu packages gtk)
   #:use-module (gnu packages node)
+  #:use-module (gnu packages nss)
   #:use-module (gnu packages perl)
   #:use-module (gnu packages pkg-config)
   #:use-module (gnu packages ssh)
@@ -30,19 +31,21 @@
     (method git-fetch)
     (uri (git-reference
           (url "https://github.com/rlaope/oh-my-hermes")
-          (commit "4726fe83e279bbca05892bc7551fc93aede5cbfb")))
-    (file-name (git-file-name "omher" "1.1.2"))
-    (sha256 (base32 "0wxg1rrm9zn5y71jg86niqx46193d6d0pkpji8jzsqvvsjpaz0rm"))))
+          (commit "3c157a751c123af3a456d828107a6a05be967969")))
+    (file-name (git-file-name "omher" "1.2.8"))
+    (sha256 (base32 "10f4w7q857ymc4d6x08kia4wvxjp4j1hf84i1463hnl8ycqs80vd"))))
 
 (define-public omher
   (package
     (name "omher")
-    (version "1.1.2")
+    (version "1.2.8")
     (source omher-source)
     (build-system cargo-build-system)
     (supported-systems '("x86_64-linux"))
     (arguments
      (list #:install-source? #f
+           ;; Process fixtures create and execute temporary SSH and PTY helpers.
+           #:parallel-tests? #f
            #:cargo-build-flags ''("--release" "--features" "tauri/custom-protocol" "--bin" "omher")
            #:cargo-test-flags ''("--release" "--features" "tauri/custom-protocol" "--tests")
            #:phases
@@ -57,6 +60,25 @@
                    ;; Local subprocesses and PTY test fixtures need Guix executables.
                    (substitute* (append (find-files "src" "\\.rs$") (find-files "tests" "\\.rs$"))
                      (("/bin/sh") #$(file-append bash-minimal "/bin/sh")))
+                   (substitute* '("src/cli.rs" "src/daemon.rs")
+                     (("/bin/cat") (which "cat")))
+                   (substitute* '("src/program_resume.rs" "src/ports.rs")
+                     (("/bin/sleep") (which "sleep")))
+                   (substitute* "src/ports.rs"
+                     (("/usr/bin/awk") (which "awk"))
+                     (("/usr/bin/python3") #$(file-append hermes-python "/bin/python3")))
+                   (substitute* "src/sessions.rs"
+                     (("/usr/bin/touch") (which "touch")))
+                   (substitute* '("src/program_resume.rs" "src/conv_move.rs")
+                     (("/usr/bin:/bin") (getenv "PATH")))
+                   (substitute* "src/conv_move.rs"
+                     (("/usr/bin/true") (which "true"))
+                     (("/bin/rm") (which "rm")))
+                   ;; Release-mode tests use the source tree and a loopback HTTP feed.
+                   (substitute* "src/bridge.rs"
+                     (("cfg!\\(debug_assertions\\)") "cfg!(any(test, debug_assertions))"))
+                   (substitute* "src/updates_rig.rs"
+                     (("\"endpoints\":") "\"dangerousInsecureTransportProtocol\": true, \"endpoints\":"))
                    (substitute* "src/sessions.rs"
                      (("OsString::from\\(\"/usr/bin:/bin\"\\)")
                       (string-append "OsString::from(\"" #$coreutils "/bin\")"))
@@ -70,6 +92,11 @@
                    (substitute* "src/lib.rs"
                      (("app.path\\(\\).resource_dir\\(\\).ok\\(\\)")
                       (string-append "Some(std::path::PathBuf::from(\"" #$output "/lib/omher\"))")))))
+               (add-before 'check 'set-test-certificates
+                 (lambda _
+                   (setenv "SSL_CERT_FILE"
+                           #$(file-append nss-certs-for-test
+                                          "/etc/ssl/certs/ca-certificates.crt"))))
                (replace 'install
                  (lambda _
                    (let ((bin (string-append #$output "/bin/omher"))

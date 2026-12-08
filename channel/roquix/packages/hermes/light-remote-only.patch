@@ -16,11 +16,12 @@
    const payload = await runnableBundledPayload(rememberLog, progress)
  
    if (payload) {
-@@ -5174,6 +5183,7 @@
+@@ -5174,7 +5183,8 @@
      bootstrapRepairRequested = false
      bootstrapRepairAttempt = 0
  
 +    if (isLightVariant()) throw new Error('Hermes Light cannot install a local agent')
+     const { runBootstrap } = await import('./bootstrap-runner')
      const bootstrapResult = await runBootstrap({
        installStamp: backend.installStamp,
        activeRoot: backend.activeRoot,

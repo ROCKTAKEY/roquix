@@ -75,7 +75,7 @@
   (every (lambda (p)
            (any (lambda (input)
                   (eq? (cadr input) (@ (roquix packages wasm) emscripten-4)))
-                (package-native-inputs p)))
+                (package-development-inputs p)))
          (list (@ (roquix packages node-wasm) yoga-wasm)
                (@ (roquix packages node-wasm) es-module-lexer-wasm))))
 (test-assert "Hermes modules do not import T3 Code modules"

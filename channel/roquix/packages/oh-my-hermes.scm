@@ -9,10 +9,10 @@
   #:use-module (guix packages))
 
 (define-public oh-my-hermes
-  (let ((commit "78e2c3b62e75a15da59e0e7e9cbc60762dc074cf"))
+  (let ((commit "778811c5e6952e049eab8c5fbe1a2a5939e06927"))
     (package
       (name "oh-my-hermes")
-      (version "5.0.0")
+      (version "5.0.4")
       (source
        (origin
          (method git-fetch)
@@ -21,7 +21,7 @@
                (commit commit)))
          (file-name (git-file-name name version))
          (sha256
-          (base32 "0jhzmv39j5sxjsrss5k0376hci1rwwhz60allmwapvgrrci9a8qx"))))
+          (base32 "0hkgkwmz0ppddccplwxnpk4h7269whfcklsajgf83rb6s17jq0g3"))))
       (build-system pyproject-build-system)
       (arguments
        (list

@@ -114,7 +114,7 @@ try {
       !state.text.includes("Install Hermes locally"),
       "Light must not offer a local install",
     );
-    assert(state.text.includes("Gateway URL"));
+    assert(state.text.includes("Machine URL"));
     const refusal = await call(
       "Runtime.evaluate",
       {
@@ -149,7 +149,7 @@ try {
     let ready = false;
     for (let attempt = 0; attempt < 450; attempt++) {
       const page = await readPage();
-      if (page?.text.includes("What should I call you?")) {
+      if (page?.text.includes("Set up your agent")) {
         ready = true;
         break;
       }

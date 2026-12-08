@@ -35,7 +35,7 @@
   #:use-module (roquix packages hermes python))
 
 (define %hermes-version
-  "0.23.6")
+  "1.0.0")
 
 (define %hermes-source
   (origin
@@ -44,7 +44,7 @@
           "https://codeload.github.com/NousResearch/hermes-agent/tar.gz/refs/tags/v"
           %hermes-version))
     (file-name (string-append "hermes-" %hermes-version ".tar.gz"))
-    (sha256 (base32 "0v1hbf0wrd90ryw2zxaxnbdd5nq1fwc0knncs08swh52nzqg385w"))))
+    (sha256 (base32 "1620kqhgy7f31x9xm4l4n4wv93fpq8ahr42wjhdp1yx35ynqdxg3"))))
 
 (define (hermes-file name)
   (local-file (canonicalize-path (search-path %load-path
@@ -151,6 +151,7 @@
                           (patch-shebang (string-append #$output "/bin/" command)
                                          (list #$(file-append bash-minimal "/bin")))
                           (wrap-program (string-append #$output "/bin/" command)
+                            `("HERMES_DISABLE_LAZY_INSTALLS" = ("1"))
                             `("HERMES_PYTHON" =
                               (#$(file-append hermes-python "/bin/python3")))
                             `("HERMES_INSTALL_ROOT" =
