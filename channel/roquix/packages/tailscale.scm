@@ -743,7 +743,7 @@ Instance Metadata Service.")
 (define-public go-tailscale-com
   (package
     (name "go-tailscale-com")
-    (version "1.106.4")
+    (version "1.106.5")
     (source
      (origin
        (method git-fetch)
@@ -752,7 +752,7 @@ Instance Metadata Service.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1wcw2pr24ilhk09909h55qww8fmx6iw0hirxjcdz0lrywcsvs21j"))))
+        (base32 "0wjp85i5ari3pyx8rza031k0blmhbscba3ymw996a261b78qbih3"))))
     (build-system go-build-system)
     (arguments
      (list
