@@ -777,3 +777,24 @@ and a local server using Guix-managed AMD HIP dependencies.  See
 
 * License
   This package is licensed by GPLv3. See [[file:LICENSE][LICENSE]].
+
+* Auditing this channel
+Run =guix audit-channel= to check the Guix packages exported by
+=(roquix packages ...)= modules against Guix's CVE data and the registry
+dependencies below against OSV. Package checks use Guix's CPE matching,
+replacement packages, patch information and CVE exclusions. Use
+=guix audit-channel --list-packages= to see the Guix package scope offline.
+Findings are written to standard output. Exit status 0 means no matches,
+1 means findings, and 2 means the audit did not complete.
+
+** Auditing registry inputs
+Run =guix audit-registry-inputs= to query OSV for the names and
+versions in the channel's shared npm and crates.io catalogs. The npm scan also
+includes registry dependencies in Yarn Classic's build lockfile.
+This scans the whole catalog, including versions unused by a particular build.
+Git inputs and dependencies supplied by other channels are outside its scope.
+
+Use =--ecosystem npm= or =--ecosystem crates.io= to select a catalog.
+Use =--inventory= to inspect the queries offline. Each finding lists the
+ecosystem, package, version, and advisory ID. Exit status 0 means no matches,
+1 means matches were found, and 2 means the audit could not complete.
