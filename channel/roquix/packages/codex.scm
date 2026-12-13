@@ -115,7 +115,7 @@ sandbox-enabled rusty_v8 static library used by Codex code mode.")
     (license (list license:expat license:bsd-3))))
 
 (define %codex-release-version
-  "0.177.3")
+  "0.177.4")
 
 (define-public codex
   (package
@@ -131,7 +131,7 @@ sandbox-enabled rusty_v8 static library used by Codex code mode.")
              (commit (string-append "rust-v" %codex-release-version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1zfwpra8ssdqa2amjaz9mawx1n8dbdix0ngi1h23c3j9msivwppq"))))
+        (base32 "0400nqzgn7wx1095knrcbyzj3w4nqygzii5dmqpay9xc9yz21xi8"))))
     (build-system cargo-build-system)
     (supported-systems '("x86_64-linux" "aarch64-linux"))
     (inputs (cons* ;clang-toolchain
