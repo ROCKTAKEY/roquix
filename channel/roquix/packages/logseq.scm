@@ -1,6 +1,8 @@
 (define-module (roquix packages logseq)
-  #:use-module (gnu packages elf)
-  #:use-module (gnu packages linux)
+  #:use-module (roquix packages logseq cli)
+  #:use-module (roquix packages logseq db-classpath)
+  #:use-module (roquix packages logseq sqlite)
+  #:use-module (roquix packages logseq zvec)
   #:use-module (gnu packages gnome)
   #:use-module (gnu packages pkg-config)
   #:use-module ((roquix packages pnpm) #:select (pnpm-10))
@@ -9,8 +11,10 @@
   #:use-module (guix gexp)
   #:use-module ((guix licenses) #:prefix license:)
   #:use-module (guix packages)
+  #:use-module (srfi srfi-1)
   #:use-module (gnu packages bash)
   #:use-module (gnu packages base)
+  #:use-module (gnu packages elf)
   #:use-module (gnu packages libevent)
   #:use-module (gnu packages gcc)
   #:use-module (gnu packages java)
@@ -36,12 +40,35 @@
            "electron-38.8.6-headers.tar.gz"
            "1z9fvxhm4y15p87q4dldap5sjj1dxjx3sx0znqqxxikdhjd5x2nb"))
 
+(define db-commit "4b57ff485d5beb1157aa8b86e702240057430c5c")
+
+(define db-version "2.0.4")
+(define db-source
+  (archive (string-append "https://codeload.github.com/logseq/logseq/tar.gz/" db-commit)
+           (string-append "logseq-" db-version ".tar.gz")
+           "190jml4pfffph31gbnw3fb3r097app88z4bwaswzy5lgjh23vqd1"))
+
+;; OG pins mldoc 1.5.7, for which upstream did not publish a corresponding
+;; source revision. Use the parser built alongside the DB edition's CLI.
+(define ocaml-js (logseq-ocaml-js db-source db-version))
+
+(define build-pdf-viewer
+  (list
+   #~(copy-file "node_modules/pdfjs-dist/legacy/web/pdf_viewer.mjs"
+                 "resources/js/pdf_viewer3.mjs")
+   #~(substitute* "resources/js/pdf_viewer3.mjs"
+        (("\\.\\./build/pdf.worker.mjs") "./pdfjs/pdf.worker.mjs")
+        (("^//# sourceMappingURL=.*")
+         "pdfjsLib.GlobalWorkerOptions.workerSrc = './pdf.worker.mjs';"))))
+
+(define og-commit "680b371f0f53968adf678759e9bfd5cb7ea5790c")
+
 (define-public logseq-og
   (package
     (name "logseq-og")
     (version "1.0.0")
     (source
-     (archive "https://codeload.github.com/logseq/og/tar.gz/680b371f0f53968adf678759e9bfd5cb7ea5790c"
+     (archive (string-append "https://codeload.github.com/logseq/og/tar.gz/" og-commit)
               (string-append "logseq-og-" version ".tar.gz")
               "10x1gia4m19yxz35d2f7z149srrf4hab2kg8qi1idmd5b6hljk8y"))
     (build-system gnu-build-system)
@@ -76,6 +103,25 @@
                 (invoke "python3" #$(local-file (canonicalize-path
                                       (search-path %load-path "roquix/packages/logseq/release-lock.py"))) "tldraw"))
               (install-dependencies "tldraw" "install-logseq-og-tldraw")
+              (with-directory-excursion "libs"
+                (invoke "python3" #$(local-file (canonicalize-path
+                          (search-path %load-path "roquix/packages/logseq/release-lock.py")))
+                        "libs"))
+              (install-dependencies "libs" "install-logseq-og-libs")
+              (with-directory-excursion "packages/ui"
+                (invoke "python3" #$(local-file (canonicalize-path
+                          (search-path %load-path "roquix/packages/logseq/release-lock.py")))
+                        "ui"))
+              (install-dependencies "packages/ui" "install-logseq-og-ui")
+              (copy-file #$(local-file (canonicalize-path
+                            (search-path %load-path "roquix/packages/logseq/og-ui.cjs")))
+                         "og-ui.cjs")
+              (invoke "node" "og-ui.cjs")
+              (delete-file "resources/js/react.development.js")
+              (delete-file "resources/js/react-dom.development.min.js")
+              (delete-file "node_modules/mldoc/index.js")
+              (copy-file (string-append #$ocaml-js "/lib.bc.js") "node_modules/mldoc/index.js")
+              #$@build-pdf-viewer
               (install-dependencies "packages/amplify" "install-logseq-og-amplify")
               (with-directory-excursion "tldraw/apps/tldraw-logseq"
                 (invoke "node" "../../node_modules/.bin/tsup")
@@ -100,7 +146,7 @@
               (substitute* "shadow-cljs.edn"
                 (("https://asset.logseq.com/static/js") "./js"))
               (substitute* "src/dev-cljs/shadow/hooks.clj"
-                (("\\(exec \"git\" \"describe\" args\\)") "\"680b371\""))
+                (("\\(exec \"git\" \"describe\" args\\)") #$(object->string (substring og-commit 0 7))))
               ;; Use local dictionaries instead of downloading them on startup.
               (substitute* "src/electron/electron/window.cljs"
                 (("\\(defonce \\*quitting\\?")
@@ -159,6 +205,10 @@
      (append
       (node-inputs 'logseq-og #:label "install-logseq-og"
                   #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines"))
+      (node-inputs 'logseq-og-libs #:label "install-logseq-og-libs"
+                  #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines"))
+      (node-inputs 'logseq-og-ui #:label "install-logseq-og-ui"
+                  #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines"))
       (node-inputs 'logseq-og-tldraw #:label "install-logseq-og-tldraw"
                   #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines"))
       (node-inputs 'logseq-og-amplify #:label "install-logseq-og-amplify"
@@ -185,16 +235,15 @@ linked notes and journals in Markdown or Org files.")
                            version "/electron-v" version "-linux-x64.zip"))
        (sha256 (base32 "1q0vxibrcp9axmdgc5yjxl70032k0svm853sh4yciv8jip3rwzp2"))))))
 
-;; File graphs can only be imported into the DB edition. Keep the original
-;; desktop package and its Yarn inputs available for editing them in place.
+(define (db-script file)
+  (local-file (canonicalize-path
+               (search-path %load-path (string-append "roquix/packages/logseq/" file)))))
+
 (define-public logseq
   (package
     (name "logseq")
-    (version "2.0.4")
-    (source
-     (archive "https://codeload.github.com/logseq/logseq/tar.gz/4b57ff485d5beb1157aa8b86e702240057430c5c"
-              (string-append "logseq-" version ".tar.gz")
-              "190jml4pfffph31gbnw3fb3r097app88z4bwaswzy5lgjh23vqd1"))
+    (version db-version)
+    (source db-source)
     (build-system gnu-build-system)
     (arguments
      (list
@@ -209,18 +258,89 @@ linked notes and journals in Markdown or Org files.")
               ;; Respect the isolated HOME for runtime locks as well as graphs.
               (substitute* "deps/graph-lifecycle/ownership.cjs"
                 (("os\\.userInfo\\(\\)\\.homedir") "os.homedir()"))
-              ;; The parent pnpm workspace targets the web renderer.
+              ;; Keep Closure from renaming the Node HTTP server's address
+              ;; method when the server is passed through a Clojure map.
+              (substitute* "src/main/frontend/worker/db_worker_node.cljs"
+                (("\\(\\.address server\\)") "(.address ^js server)"))
+              (setenv "LD_LIBRARY_PATH" (string-append #$gcc:lib "/lib"))
+              (setenv "RAYON_NUM_THREADS" "4")
+              (setenv "LOGSEQ_BUILD_TIME" "2026-12-04T14:28:04Z")
+              (setenv "LOGSEQ_REVISION"
+                      #$(string-append version "-0-g" (substring db-commit 0 7)))
+              (substitute* "src/dev-cljs/shadow/hooks.clj"
+                (("\\(exec \"git\" .*args\\)\\)") "nil"))
+              (substitute* "shadow-cljs.edn"
+                (("https://asset.logseq.com/static/js") "./js"))
+              ;; Guix manages updates.  OG owns the logseq:// handler.
+              (substitute* "src/electron/electron/updater.cljs"
+                (("\\(\\.checkForUpdates autoUpdater\\)") "(js/Promise.resolve nil)"))
+              (substitute* "src/electron/electron/core.cljs"
+                (("\\[fileURLToPath\\]") "[fileURLToPath pathToFileURL]")
+                (("\\(register-default-protocol-client! app\\)")
+                 "(.on app \"session-created\"
+                      (fn [^js session]
+                        (let [dir (.join node-path (.homedir os) \"dictionaries\")]
+                          (.setSpellCheckerDictionaryDownloadURL
+                           session (str (.-href (pathToFileURL dir)) \"/\")))))"))
+              (invoke (string-append (assoc-ref inputs "renderer") "/libexec/install"))
+              ;; The SDK, CLI and desktop each have their own pnpm lockfile.
               (delete-file "pnpm-workspace.yaml")
+              (for-each (lambda (dir)
+                          (with-directory-excursion dir
+                            (invoke (string-append (assoc-ref inputs dir) "/libexec/install"))))
+                        '("libs" "cli"))
+              (for-each
+               (lambda (dir)
+                 (let ((file (string-append dir "/node_modules/mldoc/index.js")))
+                   (delete-file file)
+                   (copy-file (string-append (assoc-ref inputs "cli-js") "/lib.bc.js") file)))
+               '("." "cli"))
+              (invoke "node" "node_modules/typescript/bin/tsc" "-p" "libs" "--noCheck")
+              (copy-file #$(db-script "plugins.cjs") "plugins.cjs")
+              (invoke "node" "plugins.cjs")
+              ;; Apply Logseq's worker URL changes to the viewer built by Guix.
+              #$@build-pdf-viewer
+              (let ((dist "node_modules/@sqlite.org/sqlite-wasm/dist"))
+                (delete-file-recursively dist)
+                (mkdir-p dist)
+                (install-file (string-append #$logseq-sqlite-wasm "/sqlite3.wasm") dist)
+                (copy-file (string-append #$logseq-sqlite-wasm "/sqlite3.mjs")
+                           (string-append dist "/index.mjs")))
+              (for-each
+               (lambda (name)
+                 (let ((dir (string-append ".deps/" name)))
+                   (mkdir-p dir)
+                   (invoke "tar" "xf" (assoc-ref inputs name)
+                           "--strip-components=1" "-C" dir)))
+               '#$(map car db-git-sources))
+              (invoke "python3" #$(db-script "prepare-db.py") #$@db-source-jars)
+              (substitute* "gulpfile.js"
+                (("pnpm css:build")
+                 "node node_modules/postcss-cli/index.js tailwind.all.css -o static/css/style.css --env production"))
+              (invoke "node" "node_modules/gulp/bin/gulp.js" "build")
+              (invoke "java" "-Xmx7g" "-XX:ActiveProcessorCount=6" "-cp"
+                      (string-join (append '#$db-source-paths
+                                           (list ".deps/sources.jar" #$@logseq-classpath-jars)) ":")
+                      "clojure.main" "-m" "shadow.cljs.devtools.cli" "release"
+                      "app" "db-worker" "db-worker-node" "electron" "publishing")
+              (invoke "node" "node_modules/webpack/bin/webpack.js" "build"
+                      "--mode" "production" "--config-name" "app")
+              (copy-file #$(db-script "bundle.cjs") "bundle.cjs")
+              (invoke "node" "bundle.cjs" "worker")
+              (copy-recursively (assoc-ref inputs "cli-js") "cli/_build/default")
+              (invoke "node" "bundle.cjs" "cli")
+              (invoke "node" "scripts/stage-cli-runtime.mjs")
+              (invoke "node" "scripts/prepare-desktop-runtime-js.mjs")
               (with-directory-excursion "resources"
                 (invoke (string-append (assoc-ref inputs "node-install") "/libexec/install"))
-                (with-directory-excursion "node_modules/@zvec/bindings-linux-x64"
-                  (for-each
-                   (lambda (file)
-                     (invoke "patchelf" "--set-rpath"
-                             (string-append "$ORIGIN:" #$gcc:lib "/lib:"
-                                            #$glibc "/lib:" #$libaio "/lib")
-                             file))
-                   '("zvec_node_binding.node" "libzvec_diskann_plugin.so")))
+                (delete-file "node_modules/mldoc/index.js")
+                (copy-file "../node_modules/mldoc/index.js" "node_modules/mldoc/index.js")
+                (delete-file-recursively "node_modules/@zvec/bindings-linux-x64/jieba_dict")
+                (copy-recursively #$zvec-node "node_modules/@zvec/bindings-linux-x64")
+                ;; Drop CMake's temporary build directories from the loader path.
+                (let ((binding "node_modules/@zvec/bindings-linux-x64/zvec_node_binding.node"))
+                  (chmod binding #o755)
+                  (invoke "patchelf" "--shrink-rpath" binding))
                 (with-directory-excursion "node_modules/keytar"
                   (invoke "node"
                           (string-append #$node "/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js")
@@ -232,14 +352,31 @@ linked notes and journals in Markdown or Org files.")
                 (for-each (lambda (file)
                             (when (file-exists? file) (delete-file file)))
                           '("node_modules/.modules.yaml" "node_modules/.pnpm/lock.yaml")))
-              (invoke "python3"
-                      #$(local-file (canonicalize-path
-                                     (search-path %load-path "roquix/packages/logseq/unpack-db.py")))
-                      (assoc-ref inputs "desktop") #$version)))
+              (rename-file "static" "app")
+              (for-each delete-file-recursively '("app/mobile" "app/windows"))
+              (for-each delete-file (find-files "app" "\\.map$"))
+              (delete-file "app/pnpm-lock.yaml")
+              ;; Electron and the keyring use productName for the beta profile.
+              (with-directory-excursion "app"
+                (invoke "node" "-e"
+                        "const pkg = require('./package.json');
+                         if (pkg.version !== process.argv[1]) throw Error('version mismatch');
+                         delete pkg.scripts; delete pkg.devDependencies;
+                         Object.assign(pkg, {name: 'logseq', productName: 'Logseq Beta'});
+                         require('fs').writeFileSync('package.json', JSON.stringify(pkg));
+                         require('fs').writeFileSync('VERSION', pkg.version);" #$version))
+              (rename-file "resources/node_modules" "app/node_modules")))
           (replace 'check
             (lambda* (#:key tests? #:allow-other-keys)
               (when tests?
                 (setenv "LD_LIBRARY_PATH" (string-append #$gcc:lib "/lib"))
+                (with-directory-excursion "cli/_build/default"
+                  ;; The agent bridge test writes a temporary shell script.
+                  (substitute* "test/node/test/test_cases.js"
+                    (("#!/bin/sh") (string-append "#!" (which "sh"))))
+                  (setenv "LOGSEQ_CLI_MELANGE_ENTRYPOINT"
+                          (string-append (getcwd) "/dist/logseq-cli.js"))
+                  (invoke "node" "--test" "test/node/test/test_cases.js"))
                 (invoke "node" "--test" "deps/graph-lifecycle/test/graph_names.test.cjs")
                 (with-directory-excursion "app"
                   (invoke "node" "-e"
@@ -275,25 +412,24 @@ exec ~a/bin/electron ~a \"$@\"~%"
                 (chmod bin #o755)))))))
     (native-inputs
      (append
-      (node-inputs 'logseq-desktop #:lockfile "pnpm-lock.yaml"
-                   #:omit-dev? #t
-                   #:install-flags #~'("--config.node-linker=hoisted")
-                   #:published-archives
-                   '("https://registry.npmjs.org/@zvec/bindings-linux-x64/-/bindings-linux-x64-0.5.0.tgz")
-                   #:manager #~(list #$(file-append pnpm-10 "/bin/pnpm")))
+      db-git-sources
+      (append-map
+       (lambda (group label)
+         (node-inputs group #:label label #:lockfile "pnpm-lock.yaml"
+                      #:omit-dev? (not (eq? group 'logseq))
+                      #:install-flags #~'("--config.node-linker=hoisted")
+                      #:manager #~(list #$(file-append pnpm-10 "/bin/pnpm"))))
+       '(logseq logseq-libs logseq-cli logseq-desktop)
+       '("renderer" "libs" "cli" "node-install"))
       (list (list "node" node) (list "python" python)
             (list "patchelf" patchelf)
+            (list "jdk" openjdk25 "jdk")
             (list "pkg-config" pkg-config) (list "libsecret" libsecret)
-            (list "desktop"
-                  (archive
-                   (string-append "https://github.com/logseq/logseq/releases/download/"
-                                  version "/Logseq-linux-x86_64-" version ".zip")
-                   (string-append "Logseq-linux-x86_64-" version ".zip")
-                   "16pk8p8n6msf3f2xkmrzlqhicml7l7l6n7hg63mi62042m7cq88x")))))
+            (list "cli-js" ocaml-js))))
     (supported-systems '("x86_64-linux"))
     (home-page "https://github.com/logseq/logseq")
     (synopsis "Database edition of Logseq (beta)")
-    (description "This beta uses upstream's compiled Logseq application with
-a separate profile and locked desktop dependencies.  It imports file graphs
+    (description "This beta builds Logseq and its command line tools from
+source and uses a separate profile.  It imports file graphs
 into a database and does not edit the original Markdown or Org graph in place.")
     (license license:agpl3)))

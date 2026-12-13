@@ -13,6 +13,8 @@ if target == "root":
     del manifest["devDependencies"]["shadow-cljs"]
     # Parcel and the ClojureScript browser target use these Node polyfills.
     manifest["devDependencies"]["node-libs-browser"] = "^2.2.1"
+elif target in ("libs", "ui"):
+    del manifest["devDependencies"]
 elif target == "desktop":
     del manifest["devDependencies"]
     manifest["resolutions"].update({"string-width": "8.1.0", "wrap-ansi": "9.0.2", "strip-ansi": "7.1.2"})

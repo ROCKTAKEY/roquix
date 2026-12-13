@@ -730,6 +730,9 @@
 (define-public npm-webpack-5.91.0
   (webpack-archive "5.91.0" "0w2jb57xi9zc4ma9kv6ywk6gbl9lhpr16mhvf30f52v7hw51mhm5"))
 
+(define-public npm-webpack-5.106.2
+  (webpack-archive "5.106.2" "1cns7wv41g3cc5rp1xpb3jlyznszhxfgqi5jb9x0ns4lkmgvry82"))
+
 (define-public npm-webpack-5.102.1
   (webpack-archive "5.102.1" "1iv12fxpy3rfif6qhha3190l93fyr2wa0il0qxhv6wx40c2k75rs"))
 

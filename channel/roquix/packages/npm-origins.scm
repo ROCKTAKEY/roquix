@@ -382,6 +382,10 @@
   (npm-archive "@apideck/better-ajv-errors" "0.3.6"
                "0hx2sja1mlalqwm828wcni53ydw46n9iv9fh0dx0nzny33dhc668"))
 
+(define-public npm-@aparajita/capacitor-secure-storage@8.0.0
+  (npm-archive "@aparajita/capacitor-secure-storage" "8.0.0"
+               "0q9xqp921amb8z8bagzpngih8d01ivrj3axqx9hiw19l8882fvvg"))
+
 (define-public npm-@apideck/better-ajv-errors@0.3.7
   (npm-archive "@apideck/better-ajv-errors" "0.3.7"
                "00mr8xsyp22q7avmld858q5l7ldfkg8n5mwjxl2wnn01w0wph045"))
@@ -654,21 +658,41 @@
   (npm-archive "@aws-amplify/analytics" "6.0.15"
                "1w6nyif5ry9accg6nahp30jzn3wh9x9r5vapidbndpmw33layh3k"))
 
+(define-public npm-@aws-amplify/analytics@7.0.94
+  (npm-archive "@aws-amplify/analytics" "7.0.94"
+               "051n413psd9m1hm5zkacw4mf2qjq2hzqlahglgl1hjm2nsc6gap7"))
+
 (define-public npm-@aws-amplify/api@5.0.15
   (npm-archive "@aws-amplify/api" "5.0.15"
                "0k5n91wkksm0w5nhx8kdy7pq8jp1b6s3kwzm7njcwjlpv9c83180"))
+
+(define-public npm-@aws-amplify/api@6.3.27
+  (npm-archive "@aws-amplify/api" "6.3.27"
+               "0q3l2g87inpc32j1msn7qf736h5awafvwljirimyrp7wzy7zlqm1"))
 
 (define-public npm-@aws-amplify/api-graphql@3.1.3
   (npm-archive "@aws-amplify/api-graphql" "3.1.3"
                "0r9apylmn4mr16ajx6wrdrx60jjpi1rnxhi24ml81g0mkpy4nfc9"))
 
+(define-public npm-@aws-amplify/api-graphql@4.8.8
+  (npm-archive "@aws-amplify/api-graphql" "4.8.8"
+               "10x2bvg35n5jqpwvisbn1v93v1ansn413wghawlfxxi5ajbdsvfy"))
+
 (define-public npm-@aws-amplify/api-rest@3.0.15
   (npm-archive "@aws-amplify/api-rest" "3.0.15"
                "031116bmw831a9knc22qpn1p6bam9l7dnlbhfr0jdg6a5719isjc"))
 
+(define-public npm-@aws-amplify/api-rest@4.6.4
+  (npm-archive "@aws-amplify/api-rest" "4.6.4"
+               "0qpnxx4d7hkxl4w76xij3srgcg3m2n60h1mnig84s25zb7mi4d58"))
+
 (define-public npm-@aws-amplify/auth@5.1.9
   (npm-archive "@aws-amplify/auth" "5.1.9"
                "1x7z9x9n2bj56h5c5jc5qpdz9058nsy3i04r55akzph7y077821v"))
+
+(define-public npm-@aws-amplify/auth@6.20.0
+  (npm-archive "@aws-amplify/auth" "6.20.0"
+               "1xkppdxb7i8r14qb6gm4zl0vnxv66jjw2gxhjwsv29l4dlkah4qm"))
 
 (define-public npm-@aws-amplify/cache@5.0.15
   (npm-archive "@aws-amplify/cache" "5.0.15"
@@ -678,9 +702,25 @@
   (npm-archive "@aws-amplify/core" "5.0.15"
                "0z12mnxs6mr0gxxncg3g0324srr2cc8ijapimq5hhc72w10y03v2"))
 
+(define-public npm-@aws-amplify/core@6.16.4
+  (npm-archive "@aws-amplify/core" "6.16.4"
+               "04wvav678xvhl484fjv827rznkh2yzpams7apn2bsxyf52dkna5l"))
+
+(define-public npm-@aws-amplify/data-schema@1.26.0
+  (npm-archive "@aws-amplify/data-schema" "1.26.0"
+               "10jmjwjpv4af48x5881h6qiqb7kwwsdmkwrczpvv5ilwz82i1irn"))
+
+(define-public npm-@aws-amplify/data-schema-types@1.2.1
+  (npm-archive "@aws-amplify/data-schema-types" "1.2.1"
+               "0bvvdfp6i2j44ks4m684s3k2ygfrbfn6pqgm0msaqskx8zhd0lhg"))
+
 (define-public npm-@aws-amplify/datastore@4.0.15
   (npm-archive "@aws-amplify/datastore" "4.0.15"
                "08p8c2p6y0ylxw6m48vrbjf8n4iikxqp0hysn41krf1fp3l5n7na"))
+
+(define-public npm-@aws-amplify/datastore@5.1.8
+  (npm-archive "@aws-amplify/datastore" "5.1.8"
+               "09kfdrrv0yljhfzx01x691dcz4mmdkd9lk319l99ywn2skwbibs2"))
 
 (define-public npm-@aws-amplify/geo@2.0.15
   (npm-archive "@aws-amplify/geo" "2.0.15"
@@ -694,6 +734,10 @@
   (npm-archive "@aws-amplify/notifications" "1.0.15"
                "1a9n7m5yri7k7cvk475ddc3wq3q6k8nm9b36ya4g4avrhzmsk5d1"))
 
+(define-public npm-@aws-amplify/notifications@2.0.94
+  (npm-archive "@aws-amplify/notifications" "2.0.94"
+               "056rskygqi181vcn13rl1lsqn5d6adknizhv7gr7p5cmb82abvsb"))
+
 (define-public npm-@aws-amplify/predictions@5.0.15
   (npm-archive "@aws-amplify/predictions" "5.0.15"
                "0xibghvaa8vc0c6ivyqfdblv1z68xz9iakhqrdv8rn3rqrvz7m9k"))
@@ -705,6 +749,10 @@
 (define-public npm-@aws-amplify/storage@5.1.5
   (npm-archive "@aws-amplify/storage" "5.1.5"
                "0728dk4zgsnsj0zj7mcfk9iiz30jbbb5rrprj3ydbvrfv22nicri"))
+
+(define-public npm-@aws-amplify/storage@6.16.0
+  (npm-archive "@aws-amplify/storage" "6.16.0"
+               "1rxgz2qx8x03d0wh0vxxqj46nn4s6s2gqawc6y4inijhcak592bn"))
 
 (define-public npm-@aws-amplify/ui@5.5.5
   (npm-archive "@aws-amplify/ui" "5.5.5"
@@ -834,9 +882,17 @@
   (npm-archive "@aws-sdk/client-comprehend" "3.6.1"
                "0qqg0wnw4m3pniybrzczhzf6mpjdfmb67b8x53qxb4x6ypli7db6"))
 
+(define-public npm-@aws-sdk/client-firehose@3.1086.0
+  (npm-archive "@aws-sdk/client-firehose" "3.1086.0"
+               "1z55hikkdz9w4g0jylhyl6my96xwiv2vzc5r6d66whhsc2dmrqnc"))
+
 (define-public npm-@aws-sdk/client-firehose@3.6.1
   (npm-archive "@aws-sdk/client-firehose" "3.6.1"
                "1x5jysapyl0i3wd74hhfb0b0xabwp81vwch7q383ivz310s2ca2k"))
+
+(define-public npm-@aws-sdk/client-kinesis@3.1086.0
+  (npm-archive "@aws-sdk/client-kinesis" "3.1086.0"
+               "1qf0vdyn7q505xlr8mvlwbax25qb8xda01vmdaabssvkl9xh4138"))
 
 (define-public npm-@aws-sdk/client-kinesis@3.6.1
   (npm-archive "@aws-sdk/client-kinesis" "3.6.1"
@@ -853,6 +909,10 @@
 (define-public npm-@aws-sdk/client-location@3.186.0
   (npm-archive "@aws-sdk/client-location" "3.186.0"
                "11x7jmqlgchxm4h3069xv6c91l9ggnnxpgzqyzwcr8nf29ddv94c"))
+
+(define-public npm-@aws-sdk/client-personalize-events@3.1086.0
+  (npm-archive "@aws-sdk/client-personalize-events" "3.1086.0"
+               "10174qgbm360kb86qibya3skmndgkw9p6xbban661y4m35xgxz2q"))
 
 (define-public npm-@aws-sdk/client-personalize-events@3.6.1
   (npm-archive "@aws-sdk/client-personalize-events" "3.6.1"
@@ -902,6 +962,10 @@
   (npm-archive "@aws-sdk/config-resolver" "3.6.1"
                "1x0h650rxkaqahdpf13xrl3bi268hgnwk95cd8di9xarcfy42khi"))
 
+(define-public npm-@aws-sdk/core@3.975.1
+  (npm-archive "@aws-sdk/core" "3.975.1"
+               "05ax5ndrq0zq8zyaf8j64s6lq96fpfpx0m8jg445hl1bagq3scgj"))
+
 (define-public npm-@aws-sdk/core@3.977.8
   (npm-archive "@aws-sdk/core" "3.977.8"
                "16jhrj68vlc73sh5ydrssq0xsmb3s58fy4nwyqna6sanhyy3mbia"))
@@ -934,6 +998,10 @@
   (npm-archive "@aws-sdk/credential-provider-env" "3.6.1"
                "0ay4dp53mggb3k2d0ll27hw3ch68c9j3ikwf68b3q4fycriiq6ls"))
 
+(define-public npm-@aws-sdk/credential-provider-env@3.972.57
+  (npm-archive "@aws-sdk/credential-provider-env" "3.972.57"
+               "084cfq2czrk367biw40r4z2b7j6yrqnbdmjrwp1cbyisx68836kp"))
+
 (define-public npm-@aws-sdk/credential-provider-env@3.972.69
   (npm-archive "@aws-sdk/credential-provider-env" "3.972.69"
                "11zhjs1ary3firhb0jab69vidb7sm467id92him1qx8pkppg7jsv"))
@@ -949,6 +1017,10 @@
 (define-public npm-@aws-sdk/credential-provider-env@3.972.81
   (npm-archive "@aws-sdk/credential-provider-env" "3.972.81"
                "0n74bvyyz1alcrc0kpg9w184v4fmapr1mj8bdgg3m6q1s5jz2m1j"))
+
+(define-public npm-@aws-sdk/credential-provider-http@3.972.59
+  (npm-archive "@aws-sdk/credential-provider-http" "3.972.59"
+               "112y9li4gvczysgl29pfi7jlvvsfvvz3zl1h5nrg005j1vikpplm"))
 
 (define-public npm-@aws-sdk/credential-provider-http@3.972.71
   (npm-archive "@aws-sdk/credential-provider-http" "3.972.71"
@@ -982,6 +1054,10 @@
   (npm-archive "@aws-sdk/credential-provider-ini" "3.6.1"
                "0xsrg1v3jld637bxisizil5sl9irrrzsffb0ma2767g0f78zzlld"))
 
+(define-public npm-@aws-sdk/credential-provider-ini@3.973.1
+  (npm-archive "@aws-sdk/credential-provider-ini" "3.973.1"
+               "1vlx9ifk34irdyf7qj5mjds8csyawy7m47a025xz9giilgm3c985"))
+
 (define-public npm-@aws-sdk/credential-provider-ini@3.973.14
   (npm-archive "@aws-sdk/credential-provider-ini" "3.973.14"
                "02p6mxgdrcmpzmqbsayhfys7b8hvxg257wczlwmabjl7f520k3wv"))
@@ -997,6 +1073,10 @@
 (define-public npm-@aws-sdk/credential-provider-ini@3.973.26
   (npm-archive "@aws-sdk/credential-provider-ini" "3.973.26"
                "1bwgyrw6v2cl19rwdv4ak529i9dk6qfxf2x2rk4kz7mz902lris8"))
+
+(define-public npm-@aws-sdk/credential-provider-login@3.972.63
+  (npm-archive "@aws-sdk/credential-provider-login" "3.972.63"
+               "0f4n74sydczvd3spm86w2z7z8ql2is7h1cmhg0pqrwc9p5fbkrzh"))
 
 (define-public npm-@aws-sdk/credential-provider-login@3.972.76
   (npm-archive "@aws-sdk/credential-provider-login" "3.972.76"
@@ -1022,6 +1102,10 @@
   (npm-archive "@aws-sdk/credential-provider-node" "3.6.1"
                "15vi865pik5kd0g2w96gqx5w5jyk1pmgamq6r0bbglrfv4cp9vbl"))
 
+(define-public npm-@aws-sdk/credential-provider-node@3.972.67
+  (npm-archive "@aws-sdk/credential-provider-node" "3.972.67"
+               "030qiqdgrjqpir7d33hlhmzfsx08j5wjyj1z6ahcjc4y5zcrm90w"))
+
 (define-public npm-@aws-sdk/credential-provider-node@3.972.80
   (npm-archive "@aws-sdk/credential-provider-node" "3.972.80"
                "0yd9cmsnsb3kiqbcyh6zsx7z1miwpjrqsyzcaybw21l2lnlkzgz5"))
@@ -1046,6 +1130,10 @@
   (npm-archive "@aws-sdk/credential-provider-process" "3.6.1"
                "1qysbc2api9digajf1jfckph7vhngpykchafmd141349c6ymn3jf"))
 
+(define-public npm-@aws-sdk/credential-provider-process@3.972.57
+  (npm-archive "@aws-sdk/credential-provider-process" "3.972.57"
+               "1vgm1a61vh3kal9q560hk8asaxkx9cjvg5wadq8h2b2sidd01gff"))
+
 (define-public npm-@aws-sdk/credential-provider-process@3.972.69
   (npm-archive "@aws-sdk/credential-provider-process" "3.972.69"
                "1l79c3bm1ilz8hill66zx123nqsvyfpvk4p55fn2jshdxb2xpr5d"))
@@ -1066,6 +1154,10 @@
   (npm-archive "@aws-sdk/credential-provider-sso" "3.186.0"
                "0di68si0504nmmjfrk1n59hy27r5y6wdd9hmgicjr6jw87rh7hkn"))
 
+(define-public npm-@aws-sdk/credential-provider-sso@3.973.1
+  (npm-archive "@aws-sdk/credential-provider-sso" "3.973.1"
+               "0a7chgsbchpcjjgyqlf7173rz1f8xybwhh0phan9fp6x148m1rcs"))
+
 (define-public npm-@aws-sdk/credential-provider-sso@3.973.13
   (npm-archive "@aws-sdk/credential-provider-sso" "3.973.13"
                "1qx6frdy4jhcjd7nfkrf63m7x9cgclrijm3038imzx60xkyyinfx"))
@@ -1085,6 +1177,10 @@
 (define-public npm-@aws-sdk/credential-provider-web-identity@3.186.0
   (npm-archive "@aws-sdk/credential-provider-web-identity" "3.186.0"
                "05ak4kv6bhn355c71c0xpwfnjwazz06qvaqqa6phsc6zclzwinkv"))
+
+(define-public npm-@aws-sdk/credential-provider-web-identity@3.972.63
+  (npm-archive "@aws-sdk/credential-provider-web-identity" "3.972.63"
+               "0dpkkzszhb5y2lhi8llprh87fvjlnmzmz1gq7d0ndf5d1x029pbb"))
 
 (define-public npm-@aws-sdk/credential-provider-web-identity@3.972.75
   (npm-archive "@aws-sdk/credential-provider-web-identity" "3.972.75"
@@ -1334,6 +1430,10 @@
   (npm-archive "@aws-sdk/middleware-websocket" "3.972.63"
                "1c487n18y7ncsyd0ajlvccsbwmfpj66klpa9abns94vg7zjvbvwf"))
 
+(define-public npm-@aws-sdk/nested-clients@3.997.31
+  (npm-archive "@aws-sdk/nested-clients" "3.997.31"
+               "05xpvjcpq39c92q2v9jzxqja03jz45f3gfhhz7mfbwrg81d0cvqg"))
+
 (define-public npm-@aws-sdk/nested-clients@3.997.43
   (npm-archive "@aws-sdk/nested-clients" "3.997.43"
                "1crwwf6w1wx6mnli7hjn8zhs3hdm6m3i9gb73hrhm5qd85x5ns0f"))
@@ -1426,6 +1526,10 @@
   (npm-archive "@aws-sdk/signature-v4" "3.6.1"
                "01g5r6lwaqzsqw8ixnfwvrvfzlbirkbm6fpx09ffdks796flnjv6"))
 
+(define-public npm-@aws-sdk/signature-v4-multi-region@3.996.39
+  (npm-archive "@aws-sdk/signature-v4-multi-region" "3.996.39"
+               "1c3mlz9g0ahlnqy3a1rcc4hcnay9gnmcs49llrdg1b1crjpa1sbx"))
+
 (define-public npm-@aws-sdk/signature-v4-multi-region@3.996.45
   (npm-archive "@aws-sdk/signature-v4-multi-region" "3.996.45"
                "0xmcadms5c8srf1k8bzqxl3q27270nbzbc4dqvmkqc0w5mjy5b27"))
@@ -1453,6 +1557,10 @@
 (define-public npm-@aws-sdk/token-providers@3.1048.0
   (npm-archive "@aws-sdk/token-providers" "3.1048.0"
                "1bsk3lx3iry076imksh7n2s1cfminlvx1vfqw5qgw0z6fz1rbvlw"))
+
+(define-public npm-@aws-sdk/token-providers@3.1083.0
+  (npm-archive "@aws-sdk/token-providers" "3.1083.0"
+               "0w13xm750baa16yprv7q2pns5cjyidpf2hizv32lzq0bh24bk1w7"))
 
 (define-public npm-@aws-sdk/token-providers@3.1111.0
   (npm-archive "@aws-sdk/token-providers" "3.1111.0"
@@ -1485,6 +1593,10 @@
 (define-public npm-@aws-sdk/types@3.6.1
   (npm-archive "@aws-sdk/types" "3.6.1"
                "1iwrwrg6cjxn1v7b2vma4ryn5xd48kihbhmyg5glq5aq2n2fg3cw"))
+
+(define-public npm-@aws-sdk/types@3.974.0
+  (npm-archive "@aws-sdk/types" "3.974.0"
+               "0cwypyqdm38cihqyslfnbcf6l1bc9wgz5jv2jy55bpg8wp3l9wgp"))
 
 (define-public npm-@aws-sdk/types@3.974.4
   (npm-archive "@aws-sdk/types" "3.974.4"
@@ -1650,6 +1762,10 @@
   (npm-archive "@aws-sdk/xml-builder" "3.6.1"
                "0gfak8v5jd335337mwh4cg2q1a2m0r0ibs5arncq2jlx4fnynkmh"))
 
+(define-public npm-@aws-sdk/xml-builder@3.972.34
+  (npm-archive "@aws-sdk/xml-builder" "3.972.34"
+               "0lg3nh0072c7qx8gi5n4wmqvl5ypr1vrc3vc4bjp3l3w1iy0i754"))
+
 (define-public npm-@aws-sdk/xml-builder@3.972.39
   (npm-archive "@aws-sdk/xml-builder" "3.972.39"
                "05ilgap74d9d67gnxbps1wdxi2b3m9rrc2k28sk55a4rfkpqsww3"))
@@ -1785,6 +1901,10 @@
 (define-public npm-@babel/compat-data@7.29.0
   (npm-archive "@babel/compat-data" "7.29.0"
                "0v1lvn3lkxpgccv75w0qkfwnwd6b3f5n7f99ay8mi8j5vd0phg6a"))
+
+(define-public npm-@babel/compat-data@7.29.3
+  (npm-archive "@babel/compat-data" "7.29.3"
+               "1as4rw7f3wxpcxh4dibcfnbqxq48vakckxymyrv9lcykzz94kw0j"))
 
 (define-public npm-@babel/compat-data@7.29.7
   (npm-archive "@babel/compat-data" "7.29.7"
@@ -4794,6 +4914,14 @@
   (npm-archive "@babel/runtime" "7.21.0"
                "19ji5781dznj4f5hlxn865djrkzkp5s61b84cm46q28hq6jlhvxl"))
 
+(define-public npm-@babel/runtime@7.23.2
+  (npm-archive "@babel/runtime" "7.23.2"
+               "0ihydr1qr5cjbfmfjyq901h9pi64l86djq0cpqy5dfx6zx7hhlba"))
+
+(define-public npm-@babel/runtime@7.23.4
+  (npm-archive "@babel/runtime" "7.23.4"
+               "0bdlw42s88vq1zni2fzl86gzpq73zx9lgvbi7fw2arys1jd8fq2y"))
+
 (define-public npm-@babel/runtime@7.24.4
   (npm-archive "@babel/runtime" "7.24.4"
                "1qbnai1k9q5zncl098baiidbs1h4j88hk2pjvk31qwzbvskx35dk"))
@@ -4821,6 +4949,10 @@
 (define-public npm-@babel/runtime@7.29.7
   (npm-archive "@babel/runtime" "7.29.7"
                "19csnq2xy2ny8kr03vfjcq35z1l46b8kiiswc93lv9m10bainzsd"))
+
+(define-public npm-@babel/runtime@8.0.8
+  (npm-archive "@babel/runtime" "8.0.8"
+               "02z0fnlnig1y4rk9s6bwb2s781pwvdwmbrbbc4135nh8krisyzcs"))
 
 (define-public npm-@babel/template@7.15.4
   (npm-archive "@babel/template" "7.15.4"
@@ -5398,61 +5530,145 @@
   (npm-archive "@cacheable/utils" "2.5.0"
                "00lsd0rp0qby6qvli2l77m107dxacb8vy05yhiwmn84mm3kl2f14"))
 
+(define-public npm-@capacitor-community/safe-area@8.0.1
+  (npm-archive "@capacitor-community/safe-area" "8.0.1"
+               "0amxc3zxsj06lp74819s6z473jfnlfk7vmb6gzyn1wbx8l0iv57c"))
+
 (define-public npm-@capacitor/action-sheet@5.0.7
   (npm-archive "@capacitor/action-sheet" "5.0.7"
                "1rky2hck5wl8mc7wxillwj5521bizv41ksaksdll1vfywi8qzb4z"))
+
+(define-public npm-@capacitor/action-sheet@8.1.1
+  (npm-archive "@capacitor/action-sheet" "8.1.1"
+               "1mdlawizbz6sjvq19n97c1yxk4pcl1vlf16f1pdcypvw8jnp3hlb"))
 
 (define-public npm-@capacitor/android@5.7.8
   (npm-archive "@capacitor/android" "5.7.8"
                "0w279w1bqlbdqalxjwnwk9vdxybf3fz2g6cbivjms1y5m9a3v1ms"))
 
+(define-public npm-@capacitor/android@8.3.1
+  (npm-archive "@capacitor/android" "8.3.1"
+               "1f4m71mp5hcgpp1jgfjng7xxmlx67c8qgn37c73hrbmphiwngp6r"))
+
 (define-public npm-@capacitor/app@5.0.8
   (npm-archive "@capacitor/app" "5.0.8"
                "1zpngyyia7fi73crzm7rgaw5h6s1j5pxb47hvyfgfgc6pa5yv7bn"))
+
+(define-public npm-@capacitor/app@8.1.0
+  (npm-archive "@capacitor/app" "8.1.0"
+               "1d18b7a7nry6j586plcqckv16xkq33zqdgk3v9sycns0s1x20k8z"))
+
+(define-public npm-@capacitor/assets@3.0.5
+  (npm-archive "@capacitor/assets" "3.0.5"
+               "1vn6nm25bm69fsmn2przrz705k1rbybbkh76fyjk4qci9vabyrrn"))
 
 (define-public npm-@capacitor/camera@5.0.10
   (npm-archive "@capacitor/camera" "5.0.10"
                "0xgf4pah1yk23289a4if2g7ih1x19cdcqfwzw923syd2pgci5h7h"))
 
+(define-public npm-@capacitor/camera@8.2.0
+  (npm-archive "@capacitor/camera" "8.2.0"
+               "06564dynna0wrjwa5igdcv9hj3qs0pqpw1pd2jl5i3g65icdrnyx"))
+
 (define-public npm-@capacitor/cli@5.7.8
   (npm-archive "@capacitor/cli" "5.7.8"
                "0hpcc20x7ggh42css7glrkfy3qws533n3kzbvz97q02dccrh6wfr"))
+
+(define-public npm-@capacitor/cli@7.6.2
+  (npm-archive "@capacitor/cli" "7.6.2"
+               "08la249lh9zrzb2wchy62jvn32cn985p3w2hn5cdshd4lv02n01x"))
+
+(define-public npm-@capacitor/cli@8.3.1
+  (npm-archive "@capacitor/cli" "8.3.1"
+               "116di8d2inpsp34vyl4jj95bi708a2pbkdwpsn3vb84vmxvf8xaz"))
 
 (define-public npm-@capacitor/clipboard@5.0.8
   (npm-archive "@capacitor/clipboard" "5.0.8"
                "17n68fbkmdfk1gfw0ifvm8bn4jwhnp561fkmzxykz15q3i3lpkpq"))
 
+(define-public npm-@capacitor/clipboard@8.0.1
+  (npm-archive "@capacitor/clipboard" "8.0.1"
+               "095fyavd5mv6ryw5pxz44njka7ha3g58lazjq54y20mlgiqix1xh"))
+
 (define-public npm-@capacitor/core@5.7.8
   (npm-archive "@capacitor/core" "5.7.8"
                "0vgzc70m3b8l7arsv1hzfhshvp0zjxj2w8m98csz2pbxamb57sai"))
+
+(define-public npm-@capacitor/core@8.3.1
+  (npm-archive "@capacitor/core" "8.3.1"
+               "0i07b1cdbq03gvn77ng2222zawbbazrir48hl0z6zvfrqi1qhds4"))
+
+(define-public npm-@capacitor/device@8.0.2
+  (npm-archive "@capacitor/device" "8.0.2"
+               "1fh827i5x52lqfszgk4g9rdj17v1mbqjr91rnqc2a6k5rkh12s8i"))
+
+(define-public npm-@capacitor/dialog@8.0.1
+  (npm-archive "@capacitor/dialog" "8.0.1"
+               "1q4mni8vsz9bsgm5y8809sr27wbhc6l1aq19syykskyac9h9l0z3"))
 
 (define-public npm-@capacitor/filesystem@5.2.2
   (npm-archive "@capacitor/filesystem" "5.2.2"
                "0igx8axv9c01mg3kl3lv24g76j17p3asbrqiv1spa9jyknfrw4dx"))
 
+(define-public npm-@capacitor/filesystem@8.1.2
+  (npm-archive "@capacitor/filesystem" "8.1.2"
+               "033jn6j2l0l6219rf5vzhcz32vbpr99mpjz2q2f3chm80mx2w65c"))
+
 (define-public npm-@capacitor/haptics@5.0.8
   (npm-archive "@capacitor/haptics" "5.0.8"
                "072p8qxjcal83qfliqmm4qn3n5cb1spl75sq5cxvnddhf4gi5h3n"))
+
+(define-public npm-@capacitor/haptics@8.0.2
+  (npm-archive "@capacitor/haptics" "8.0.2"
+               "0lg5094ssakgbplqqfgdraf4v52vz8nqicfjjnsvqmshzxmnpl1i"))
 
 (define-public npm-@capacitor/ios@5.7.8
   (npm-archive "@capacitor/ios" "5.7.8"
                "0ga2biqxg0gvc53dz2n9gh9v0ikykwdg4qm740yw1f08znw9skj8"))
 
+(define-public npm-@capacitor/ios@8.3.1
+  (npm-archive "@capacitor/ios" "8.3.1"
+               "1h3mb7bwfwak7vgr124j7m75l3nqbc2x0qa4jfrgf2lcbgz9znnj"))
+
 (define-public npm-@capacitor/keyboard@5.0.9
   (npm-archive "@capacitor/keyboard" "5.0.9"
                "0wkrmvhjhlyq0n24xljdxqw3paqn3rff5fa6n3v8ydkgilqfq0nx"))
+
+(define-public npm-@capacitor/keyboard@8.0.3
+  (npm-archive "@capacitor/keyboard" "8.0.3"
+               "012f0l9qfnwzmahcndxwlycw78a9wyinp6zha36v6z7c78rllpwj"))
+
+(define-public npm-@capacitor/network@8.0.1
+  (npm-archive "@capacitor/network" "8.0.1"
+               "06nan9c7n7dxsq6wy4h09d426ajcv3kl2zblja9y3rr09p3lgra7"))
 
 (define-public npm-@capacitor/share@5.0.8
   (npm-archive "@capacitor/share" "5.0.8"
                "1ysld06n3bwxgdh678s87q3h1h7i5kdqixpxmrb1ipf5x0apbpll"))
 
+(define-public npm-@capacitor/share@8.0.1
+  (npm-archive "@capacitor/share" "8.0.1"
+               "02l6jf7a3lb223pdwd6nivw1xy6gr4zc4a20gzq013i7r14dag9r"))
+
 (define-public npm-@capacitor/splash-screen@5.0.8
   (npm-archive "@capacitor/splash-screen" "5.0.8"
                "10fx9jnmz3r0xmjlz8r9rsb0b4hbl9rl2h8pl2l1yahhacxf1kds"))
 
+(define-public npm-@capacitor/splash-screen@8.0.1
+  (npm-archive "@capacitor/splash-screen" "8.0.1"
+               "12xb0k90aw2ricsahg9apcwgkzn7vszzi6blg6fzdh36axbqrfp2"))
+
 (define-public npm-@capacitor/status-bar@5.0.8
   (npm-archive "@capacitor/status-bar" "5.0.8"
                "0px1k5dp9bqp57pajcc8bzbsa07k6y1k30bq3ipi75m1v5di6wwn"))
+
+(define-public npm-@capacitor/status-bar@8.0.2
+  (npm-archive "@capacitor/status-bar" "8.0.2"
+               "05ialxbj54fs3vmqbnw61wh3rcyvr27zvkpwx9wvfl4h6bzisl53"))
+
+(define-public npm-@capacitor/synapse@1.0.4
+  (npm-archive "@capacitor/synapse" "1.0.4"
+               "1ml28k2q1b2p76zvyk24k0k2y45mh75lvwr63mgq2mb7gyqjl0ms"))
 
 (define-public npm-@capawesome/capacitor-background-task@5.0.0
   (npm-archive "@capawesome/capacitor-background-task" "5.0.0"
@@ -5461,6 +5677,10 @@
 (define-public npm-@capgo/capacitor-navigation-bar@6.1.75
   (npm-archive "@capgo/capacitor-navigation-bar" "6.1.75"
                "1pb544rm4f1wqn90j6slqbh7wlqc3nisivn8rlj8kk05nah10227"))
+
+(define-public npm-@capgo/capacitor-navigation-bar@8.1.5
+  (npm-archive "@capgo/capacitor-navigation-bar" "8.1.5"
+               "0w6434fhwsrwcgjqlbajk6mr7q1wl39x8aniw8ga8h36wj1hmwbz"))
 
 (define-public npm-@capsizecss/unpack@4.0.1
   (npm-archive "@capsizecss/unpack" "4.0.1"
@@ -6070,6 +6290,10 @@
   (npm-archive "@coderabbitai/config" "1.2.0"
                "1a3rymyxp00xbszw0v9gdhwa32y9za0v5p9mbyb4v8ihwqiq5m4b"))
 
+(define-public npm-@colordx/core@5.4.3
+  (npm-archive "@colordx/core" "5.4.3"
+               "01z20ixll16ipxdam6aiqyi3y610kk75hai6wc7by505zppqh93b"))
+
 (define-public npm-@colordx/core@5.5.0
   (npm-archive "@colordx/core" "5.5.0"
                "1rfw2zr8z2yg5x7iyd8m6pxyc98bbyd9k34x1xhyijadx9fh1skl"))
@@ -6385,6 +6609,10 @@
 (define-public npm-@discoveryjs/json-ext@0.6.3
   (npm-archive "@discoveryjs/json-ext" "0.6.3"
                "108pkjb39zqgc13l5ln2m0cpk80n9jx32a5kap70clw4bk8c5sqj"))
+
+(define-public npm-@discoveryjs/json-ext@1.0.0
+  (npm-archive "@discoveryjs/json-ext" "1.0.0"
+               "1zwmdz31vbwkvqdvp0msv5x8x5d0dhy6z92z75lvyh0l4rfq5vzv"))
 
 (define-public npm-@discoveryjs/json-ext@1.1.0
   (npm-archive "@discoveryjs/json-ext" "1.1.0"
@@ -7253,6 +7481,10 @@
 (define-public npm-@emnapi/wasi-threads@2.2.0
   (npm-archive "@emnapi/wasi-threads" "2.2.0"
                "0471ajhnj4d9qrlc9yn0z54sbwn81xblxnm12lqpcq4a1as39jgl"))
+
+(define-public npm-@emoji-mart/data@1.2.1
+  (npm-archive "@emoji-mart/data" "1.2.1"
+               "0b3w4crzr2ylyni3amv2pqmyzxv87m5vin33zd18hyh929p9z2ck"))
 
 (define-public npm-@emotion/babel-plugin@11.11.0
   (npm-archive "@emotion/babel-plugin" "11.11.0"
@@ -9590,6 +9822,10 @@
   (npm-archive "@floating-ui/core" "0.7.3"
                "084y3785rba5iblb0r6yycv59m6r07q3b6vzmc68kxd8kcadkhir"))
 
+(define-public npm-@floating-ui/core@1.5.0
+  (npm-archive "@floating-ui/core" "1.5.0"
+               "19lyg0pflsyxq74j5djzra1j8cmimq72mj78c0614bqbdzn8ycin"))
+
 (define-public npm-@floating-ui/core@1.6.0
   (npm-archive "@floating-ui/core" "1.6.0"
                "1jy10xqw2f89pnb9dk0y2a0kh8sihznyyrjpkbwzqjsdcs9683pp"))
@@ -9609,6 +9845,10 @@
 (define-public npm-@floating-ui/dom@1.1.1
   (npm-archive "@floating-ui/dom" "1.1.1"
                "1pzjvfznm5h3rcvk7pj7rz1ivxqkpr2h3z2xbhn4n8ssmprqrk22"))
+
+(define-public npm-@floating-ui/dom@1.5.3
+  (npm-archive "@floating-ui/dom" "1.5.3"
+               "1cy1cgyrv13pp6nz5r1ywnxz4n11iha2zy779kvggg1qgh6z92n2"))
 
 (define-public npm-@floating-ui/dom@1.6.3
   (npm-archive "@floating-ui/dom" "1.6.3"
@@ -9634,6 +9874,10 @@
   (npm-archive "@floating-ui/react-dom" "0.7.2"
                "19lrshzhlaajc9y3ghwr5psa0azn3mpfr9315yf6i5z4f58zs6h9"))
 
+(define-public npm-@floating-ui/react-dom@2.0.4
+  (npm-archive "@floating-ui/react-dom" "2.0.4"
+               "1v100lfhgkz5bdd00m17678mhxxrby9mag35z5dhgc05a5cx5avm"))
+
 (define-public npm-@floating-ui/react-dom@2.1.2
   (npm-archive "@floating-ui/react-dom" "2.1.2"
                "0rgakzbnfgb0abxf4qpp0k0lqwk28z2g83wqq3234kqq8mya175b"))
@@ -9649,6 +9893,10 @@
 (define-public npm-@floating-ui/react-native@0.10.9
   (npm-archive "@floating-ui/react-native" "0.10.9"
                "06qvj2aar0r872lxy4h8gsxpip5k3bj5g5n1wq2wbq7328cmw3dp"))
+
+(define-public npm-@floating-ui/utils@0.1.6
+  (npm-archive "@floating-ui/utils" "0.1.6"
+               "050xl39n5d112gwi3jma05i6hr5cbm2dg9g7phhqyhbiga1a9l3b"))
 
 (define-public npm-@floating-ui/utils@0.2.11
   (npm-archive "@floating-ui/utils" "0.2.11"
@@ -9882,6 +10130,10 @@
   (npm-archive "@generaltranslation/vue-extractor" "1.0.0-samsara.7"
                "08zjnfxygx2y6jga6gvck9d58m41yy8sgciiv2j3z5sp4czvcqza"))
 
+(define-public npm-@glidejs/glide@3.7.1
+  (npm-archive "@glidejs/glide" "3.7.1"
+               "1z3y282pfdka1wd8683bdh768ml0fmgw84mbna9iydqmklkjlhxw"))
+
 (define-public npm-@google/genai@1.52.0
   (npm-archive "@google/genai" "1.52.0"
                "108rbj4inq67nxc61vlrwdsb3z033k16fsvp853qw46ynb1g8285"))
@@ -10002,6 +10254,10 @@
   (npm-archive "@highlightjs/cdn-assets" "10.4.1"
                "1a3wsminqss9nxj5qa2awm6yj2dx73fhviriyk10sk5r98dwcfg9"))
 
+(define-public npm-@highlightjs/cdn-assets@11.11.1
+  (npm-archive "@highlightjs/cdn-assets" "11.11.1"
+               "15b1fbsr467r218yhnfsral0hd9mr3qv9ga2x331h8ncxgv6p818"))
+
 (define-public npm-@hona/strobe@0.42.0
   (npm-archive "@hona/strobe" "0.42.0"
                "1s8rpib29j8qr3rnz85yv06i5k51crv2vqcgf1sd9pa29dg3fcsp"))
@@ -10057,6 +10313,14 @@
 (define-public npm-@hono/node-ws@1.3.1
   (npm-archive "@hono/node-ws" "1.3.1"
                "04qqqy6028kmvw9xsa3ypqlmk8ksa3dmvj3nmhq2g6j4as6sjhpp"))
+
+(define-public npm-@hookform/resolvers@3.3.2
+  (npm-archive "@hookform/resolvers" "3.3.2"
+               "0bykbv26ga2g3jrab0436nhb2pl25h3s71d26p309dxcn62i16h4"))
+
+(define-public npm-@hookform/resolvers@5.4.0
+  (npm-archive "@hookform/resolvers" "5.4.0"
+               "1ckz1gvhw8i7zaidqymz4xj2w41kba9hag8abl4qs705qqhlngmw"))
 
 (define-public npm-@hugeicons/core-free-icons@4.3.5
   (npm-archive "@hugeicons/core-free-icons" "4.3.5"
@@ -10141,6 +10405,10 @@
 (define-public npm-@humanwhocodes/retry@0.4.3
   (npm-archive "@humanwhocodes/retry" "0.4.3"
                "1012l1avlfw5zcrljg6cwmy0gcb1mdqz0l6m09aixa8kh3gasx3p"))
+
+(define-public npm-@hutson/parse-repository-url@3.0.2
+  (npm-archive "@hutson/parse-repository-url" "3.0.2"
+               "0ykggxfh6zmh69hv65l0hkk64v0hdmw88mb7s5xl7y59lkbl0k2w"))
 
 (define-public npm-@iarna/toml@2.2.5
   (npm-archive "@iarna/toml" "2.2.5"
@@ -10758,13 +11026,25 @@
   (npm-archive "@ionic/utils-process" "2.1.11"
                "0fqsxdr5psf91b2f5lf5l4nq4y4qyl3ycnbgsn90yygwawr9al50"))
 
+(define-public npm-@ionic/utils-process@2.1.12
+  (npm-archive "@ionic/utils-process" "2.1.12"
+               "18zyx6a20mh2rkmxk6xn6npiskhnjlgs98xbsfzcd58wai3yg8sp"))
+
 (define-public npm-@ionic/utils-stream@3.1.6
   (npm-archive "@ionic/utils-stream" "3.1.6"
                "0wfdaim9avjckxrg9fsnksbs9zij4j03vpy12b91aw2fif1paps1"))
 
+(define-public npm-@ionic/utils-stream@3.1.7
+  (npm-archive "@ionic/utils-stream" "3.1.7"
+               "0gms6fsx0pyqasbza95vvg830ajz4hwqq90dh1ggr96cqx6zyr2a"))
+
 (define-public npm-@ionic/utils-subprocess@2.1.14
   (npm-archive "@ionic/utils-subprocess" "2.1.14"
                "1jrw2gripl04x5mvzizli67g87lgzgjvl98sm3hy96bn7mgv1jc1"))
+
+(define-public npm-@ionic/utils-subprocess@3.0.1
+  (npm-archive "@ionic/utils-subprocess" "3.0.1"
+               "0iabrfbjl19s5s6r6z7fsgyr4zcpya9qmrldzy4l0wjsm35ycxq3"))
 
 (define-public npm-@ionic/utils-terminal@2.3.4
   (npm-archive "@ionic/utils-terminal" "2.3.4"
@@ -10865,6 +11145,10 @@
 (define-public npm-@jazzer.js/instrumentor@2.1.0
   (npm-archive "@jazzer.js/instrumentor" "2.1.0"
                "0mk577naikms4db586wi0167f91l63b79gbjjwacpb8bxr23n8hh"))
+
+(define-public npm-@jcesarmobile/ssl-skip@0.9.0
+  (npm-archive "@jcesarmobile/ssl-skip" "0.9.0"
+               "0z3yfx3cp9s8jjijb49k0nrrfvklmyg863kamgk9vjxy7ngnalv2"))
 
 (define-public npm-@jest/console@29.7.0
   (npm-archive "@jest/console" "29.7.0"
@@ -11205,6 +11489,14 @@
 (define-public npm-@js-joda/core@3.2.0
   (npm-archive "@js-joda/core" "3.2.0"
                "1gii1wva5zffxldfvnzqmw1hhf4dv3anlvmj71fgqgmqc7hr0fc5"))
+
+(define-public npm-@js-joda/locale_en-us@3.1.1
+  (npm-archive "@js-joda/locale_en-us" "3.1.1"
+               "12fwz1f8ibyffkzbj8ng43pnbdcn7ijn9yynyyx7w3lkwi6wkvba"))
+
+(define-public npm-@js-joda/timezone@2.5.0
+  (npm-archive "@js-joda/timezone" "2.5.0"
+               "1inhmlcvmqh8c203ni3dfm7pri2hyy7vshcbw43vi00ifajb4w2n"))
 
 (define-public npm-@js-sdsl/ordered-map@4.4.2
   (npm-archive "@js-sdsl/ordered-map" "4.4.2"
@@ -11829,6 +12121,10 @@
 (define-public npm-@logseq/rsapi-win32-x64-msvc@0.0.92
   (npm-archive "@logseq/rsapi-win32-x64-msvc" "0.0.92"
                "0z023mq5yj3az06y1plqm76f852xjs72kl1gnh0masqfsg353ckk"))
+
+(define-public npm-@logseq/simple-wave-record@0.0.3
+  (npm-archive "@logseq/simple-wave-record" "0.0.3"
+               "162qxvgada26r4l1skw90xwqkdry410f5mr3127z7kb266y899vb"))
 
 (define-public npm-@lukeed/csprng@1.1.0
   (npm-archive "@lukeed/csprng" "1.1.0"
@@ -16838,6 +17134,10 @@
   (npm-archive "@preact/signals-core" "1.14.4"
                "18s1y1fc8flg9qcixdhsn449bdhgdz48gby0ixkaxa4949zv9ni6"))
 
+(define-public npm-@prettier/plugin-xml@2.2.0
+  (npm-archive "@prettier/plugin-xml" "2.2.0"
+               "029la8dqdhn5k49azazmg3nqagc4kl4rf1ymdzq85q98mh8f5bif"))
+
 (define-public npm-@prisma/instrumentation@7.6.0
   (npm-archive "@prisma/instrumentation" "7.6.0"
                "1mk2k1yiz3vwvcmw4blg3bjps4i3ppy0lgj4s1w3g7pz3s4ra3pp"))
@@ -16946,9 +17246,17 @@
   (npm-archive "@radix-ui/colors" "0.1.9"
                "0sv5jfb0f4pfv6jxiw125h6ykzyxkmiiigfvika9d6mah8k9rxjr"))
 
+(define-public npm-@radix-ui/colors@3.0.0
+  (npm-archive "@radix-ui/colors" "3.0.0"
+               "1lgk44yy91ksc5iqj6dxbn25j5hzmbkd09gwxrga8n6c3zzw3kpn"))
+
 (define-public npm-@radix-ui/number@1.0.0
   (npm-archive "@radix-ui/number" "1.0.0"
                "1v89zkzzwws3yjzrvyplrnlhd6dgmr4prm80zxk8jbbixid66l3p"))
+
+(define-public npm-@radix-ui/number@1.0.1
+  (npm-archive "@radix-ui/number" "1.0.1"
+               "0wrcbyzjvbad5h6160vi6nw7d29v7nc9ysy5vakv5lkrhdj7xd3d"))
 
 (define-public npm-@radix-ui/number@1.1.1
   (npm-archive "@radix-ui/number" "1.1.1"
@@ -16961,6 +17269,10 @@
 (define-public npm-@radix-ui/primitive@1.0.0
   (npm-archive "@radix-ui/primitive" "1.0.0"
                "10ma3i0q5gw88zc53ky4gp3123n7awxw8i49hwpwipvh10lppipm"))
+
+(define-public npm-@radix-ui/primitive@1.0.1
+  (npm-archive "@radix-ui/primitive" "1.0.1"
+               "06pfpmpn3qvjf2znbw74h93m5yfm6m54z0bckahzn9i4y53cnnp6"))
 
 (define-public npm-@radix-ui/primitive@1.1.3
   (npm-archive "@radix-ui/primitive" "1.1.3"
@@ -17010,6 +17322,10 @@
   (npm-archive "@radix-ui/react-accordion" "1.3.1"
                "1zc2f8hg3f8qdqfapqhm5rxg8ydk4kmprdrgv1c8mhd9cxmv5scq"))
 
+(define-public npm-@radix-ui/react-alert-dialog@1.0.5
+  (npm-archive "@radix-ui/react-alert-dialog" "1.0.5"
+               "0fg28102q8zbrbf34i9l7ipmjvlf4yzlp0hvr9qm3wpjs9pyz2r1"))
+
 (define-public npm-@radix-ui/react-alert-dialog@1.1.15
   (npm-archive "@radix-ui/react-alert-dialog" "1.1.15"
                "0bdjkll4czdkgivi50q45a3khsvfyfic82iz8rr3mxkp5vx6p8qs"))
@@ -17037,6 +17353,10 @@
 (define-public npm-@radix-ui/react-arrow@1.0.2
   (npm-archive "@radix-ui/react-arrow" "1.0.2"
                "15rkhfmhkkfiqrx3j2pb065hw1ignmpcbda8smyjz6iw8pldcpr4"))
+
+(define-public npm-@radix-ui/react-arrow@1.0.3
+  (npm-archive "@radix-ui/react-arrow" "1.0.3"
+               "0mzhsv05b52g69bs0xdq1vg7hzdj0z97w4m69p9990hwmvh2zk0l"))
 
 (define-public npm-@radix-ui/react-arrow@1.1.15
   (npm-archive "@radix-ui/react-arrow" "1.1.15"
@@ -17086,6 +17406,10 @@
   (npm-archive "@radix-ui/react-avatar" "1.3.1"
                "0acbm8frbfp9rrn8spxxmj1i2z5nj9fzx04jr12pjr7r3zqgidwl"))
 
+(define-public npm-@radix-ui/react-checkbox@1.0.4
+  (npm-archive "@radix-ui/react-checkbox" "1.0.4"
+               "13jq82j2qwibg1m3i76qzkwlg0aa983z07q0585djv9ka9mi5m6w"))
+
 (define-public npm-@radix-ui/react-checkbox@1.3.11
   (npm-archive "@radix-ui/react-checkbox" "1.3.11"
                "1mf4gcd7khjd2sdishdmm101sp3bf5lmk5gjx3c2whhf84gcmr60"))
@@ -17134,6 +17458,10 @@
   (npm-archive "@radix-ui/react-collection" "1.0.2"
                "0an6dsnx6al2n9ldk40ka1kkrgyiw1fbcmdw20y4hf95nmcaxssw"))
 
+(define-public npm-@radix-ui/react-collection@1.0.3
+  (npm-archive "@radix-ui/react-collection" "1.0.3"
+               "1daihm8y6lk1bgg4vhis92jhxww6g6ydsq7ryphdxz9p870f3dbm"))
+
 (define-public npm-@radix-ui/react-collection@1.1.15
   (npm-archive "@radix-ui/react-collection" "1.1.15"
                "1gw7gnngcd6l9407q12pcriq5fcnncqncsw3f88ds8rkjbfhnl3z"))
@@ -17154,6 +17482,10 @@
   (npm-archive "@radix-ui/react-compose-refs" "1.0.0"
                "0nh9hdnrfp5idqi6gkmglm9lidv1wshb9xgg59bmvlzc8ns33b55"))
 
+(define-public npm-@radix-ui/react-compose-refs@1.0.1
+  (npm-archive "@radix-ui/react-compose-refs" "1.0.1"
+               "163nxw1zq220m9s6bf744j3js4rad80ky1zqm66vdg5hqfhlv01b"))
+
 (define-public npm-@radix-ui/react-compose-refs@1.1.2
   (npm-archive "@radix-ui/react-compose-refs" "1.1.2"
                "17qnfwbr3mqngvscamblgmm6rnl6pqbnpkm86kfd8kd0j1i7qhd3"))
@@ -17169,6 +17501,10 @@
 (define-public npm-@radix-ui/react-context@1.0.0
   (npm-archive "@radix-ui/react-context" "1.0.0"
                "0mn8sinmian5v0gwqj9hnirli7x2c7fr223kdjz8f479kljqca21"))
+
+(define-public npm-@radix-ui/react-context@1.0.1
+  (npm-archive "@radix-ui/react-context" "1.0.1"
+               "1qycy97qwx24g7pdiymdjjknkf5zgj6gjmmw832wvrw5xx9fdnxz"))
 
 (define-public npm-@radix-ui/react-context@1.1.2
   (npm-archive "@radix-ui/react-context" "1.1.2"
@@ -17190,6 +17526,10 @@
   (npm-archive "@radix-ui/react-context-menu" "2.1.0"
                "0ri0g6l9bi9cwz98crxg149x9fbwh04ksi09n9ps0ag7vv2qg54q"))
 
+(define-public npm-@radix-ui/react-context-menu@2.1.5
+  (npm-archive "@radix-ui/react-context-menu" "2.1.5"
+               "08vwcb96a7wc7v6xn0yapzawg3r6kpp17v31n9dgchq10a9m61j2"))
+
 (define-public npm-@radix-ui/react-context-menu@2.2.16
   (npm-archive "@radix-ui/react-context-menu" "2.2.16"
                "1bdb0m06v7111fhf380xnjp1k1k9km2vgday9abdk2rq0pr2kgq0"))
@@ -17205,6 +17545,14 @@
 (define-public npm-@radix-ui/react-context-menu@2.4.1
   (npm-archive "@radix-ui/react-context-menu" "2.4.1"
                "1y8wa8azhbl2iv7fay38i5bc75kpfxkvk0rkamzgki0jw77jrdzm"))
+
+(define-public npm-@radix-ui/react-dialog@1.0.0
+  (npm-archive "@radix-ui/react-dialog" "1.0.0"
+               "1qm5b6adr6wnlx9j41vpkm9p92gbwdh315lm04z0blfsa1xw4nvk"))
+
+(define-public npm-@radix-ui/react-dialog@1.0.5
+  (npm-archive "@radix-ui/react-dialog" "1.0.5"
+               "024swqsvyaahhmsz0bhvwp1ma7kzmw4ckx2snvqy39zny0gh6kjy"))
 
 (define-public npm-@radix-ui/react-dialog@1.1.15
   (npm-archive "@radix-ui/react-dialog" "1.1.15"
@@ -17229,6 +17577,10 @@
 (define-public npm-@radix-ui/react-direction@1.0.0
   (npm-archive "@radix-ui/react-direction" "1.0.0"
                "11xrk3azb4arh3cwbjj31sypmnwfw8p6hk61qczfawr5a9qwp0wv"))
+
+(define-public npm-@radix-ui/react-direction@1.0.1
+  (npm-archive "@radix-ui/react-direction" "1.0.1"
+               "1c8p0w3n1zw7bbhllw8hnfx4w7wxv9b65wg2p2aqs3sq1r619ix2"))
 
 (define-public npm-@radix-ui/react-direction@1.1.1
   (npm-archive "@radix-ui/react-direction" "1.1.1"
@@ -17258,6 +17610,10 @@
   (npm-archive "@radix-ui/react-dismissable-layer" "1.0.3"
                "06jsgxa7dbv0n1c7n5a9cwl2in1nbwbz1fw516f9mkiz4mfzzj8b"))
 
+(define-public npm-@radix-ui/react-dismissable-layer@1.0.5
+  (npm-archive "@radix-ui/react-dismissable-layer" "1.0.5"
+               "186201br63zmyirha42vbynsg9djwpgqs4kqnh259hzlid7f145s"))
+
 (define-public npm-@radix-ui/react-dismissable-layer@1.1.11
   (npm-archive "@radix-ui/react-dismissable-layer" "1.1.11"
                "14z8iqs13yizxqjlgxax9zkgfm4jvgg1wspfw2qvpbqmq3alx42d"))
@@ -17286,6 +17642,10 @@
   (npm-archive "@radix-ui/react-dropdown-menu" "2.0.1"
                "0q61qkk41qyxpbgsrhzkdkp8y3f8jdfgahws480zff44fgrh67ld"))
 
+(define-public npm-@radix-ui/react-dropdown-menu@2.0.6
+  (npm-archive "@radix-ui/react-dropdown-menu" "2.0.6"
+               "08mal8hkfvxsljmh1xc148yqpicyq6x69cwwz9n7fym969m264d1"))
+
 (define-public npm-@radix-ui/react-dropdown-menu@2.1.16
   (npm-archive "@radix-ui/react-dropdown-menu" "2.1.16"
                "0km3r9m35pqa6qs9is6lb4y3qx9a40bz2j1kpkcnzn6nzdmh579k"))
@@ -17305,6 +17665,10 @@
 (define-public npm-@radix-ui/react-focus-guards@1.0.0
   (npm-archive "@radix-ui/react-focus-guards" "1.0.0"
                "053b79glmh2dss582kajyg3h12h07w6j84rw1pxvn0zqx6q7xnbs"))
+
+(define-public npm-@radix-ui/react-focus-guards@1.0.1
+  (npm-archive "@radix-ui/react-focus-guards" "1.0.1"
+               "1mdinx85y767pnv3i7qj6wvglhin2p5cfxikvjyy73wh9bbf26kb"))
 
 (define-public npm-@radix-ui/react-focus-guards@1.1.3
   (npm-archive "@radix-ui/react-focus-guards" "1.1.3"
@@ -17333,6 +17697,10 @@
 (define-public npm-@radix-ui/react-focus-scope@1.0.2
   (npm-archive "@radix-ui/react-focus-scope" "1.0.2"
                "0gm6j34gp68r340y7d542g3s2rx272czr8d07xy5x255chvaq11k"))
+
+(define-public npm-@radix-ui/react-focus-scope@1.0.4
+  (npm-archive "@radix-ui/react-focus-scope" "1.0.4"
+               "0nzlymg25048hcb3bqcsm8y7xyvp0i3bfhdzp15p6h274dn96ric"))
 
 (define-public npm-@radix-ui/react-focus-scope@1.1.12
   (npm-archive "@radix-ui/react-focus-scope" "1.1.12"
@@ -17386,6 +17754,10 @@
   (npm-archive "@radix-ui/react-id" "1.0.0"
                "0pjpjssgwk9baimbvab2axg556mbp8iw8xlim68r6fld6aak75hf"))
 
+(define-public npm-@radix-ui/react-id@1.0.1
+  (npm-archive "@radix-ui/react-id" "1.0.1"
+               "0ky878cw7cq9qpzzgxlr8mf8g7fpjxqw95imiw9kai8qhcynyi3d"))
+
 (define-public npm-@radix-ui/react-id@1.1.1
   (npm-archive "@radix-ui/react-id" "1.1.1"
                "1yyaddcabgh6ipcf9sm6vkm8b8hm9agagh4vdy211g6nraz6f3d1"))
@@ -17397,6 +17769,10 @@
 (define-public npm-@radix-ui/react-id@1.1.4
   (npm-archive "@radix-ui/react-id" "1.1.4"
                "0w35j4h85r8azg7dqqlsg0kn7np018rgdvsjn6cnp40iwii219fl"))
+
+(define-public npm-@radix-ui/react-label@2.0.2
+  (npm-archive "@radix-ui/react-label" "2.0.2"
+               "1hk5vcqv30py8xcs7j8knw7kla0vww9a8psc4ircsgzhhlg7nyll"))
 
 (define-public npm-@radix-ui/react-label@2.1.15
   (npm-archive "@radix-ui/react-label" "2.1.15"
@@ -17421,6 +17797,10 @@
 (define-public npm-@radix-ui/react-menu@2.0.1
   (npm-archive "@radix-ui/react-menu" "2.0.1"
                "0zxb2d0nlsq690yqm3sn17x55j6mf3nj9252n37804nn8m9994nd"))
+
+(define-public npm-@radix-ui/react-menu@2.0.6
+  (npm-archive "@radix-ui/react-menu" "2.0.6"
+               "0ilgpir6cvinbvi5cc0b81nrdnvzj2skxfwjkpb3v02pcca59gqz"))
 
 (define-public npm-@radix-ui/react-menu@2.1.16
   (npm-archive "@radix-ui/react-menu" "2.1.16"
@@ -17502,6 +17882,10 @@
   (npm-archive "@radix-ui/react-popover" "1.0.3"
                "01nndics8p0294py5lvkgbki8k95n3gxq4xhydvkkdyspfirx129"))
 
+(define-public npm-@radix-ui/react-popover@1.0.7
+  (npm-archive "@radix-ui/react-popover" "1.0.7"
+               "174p4pgw81g2mn22id23vvs92p92ylfjlw0jljc649r1j5y1jrzk"))
+
 (define-public npm-@radix-ui/react-popover@1.1.15
   (npm-archive "@radix-ui/react-popover" "1.1.15"
                "1faacv3cd7x2jswl4js8fcqk48g4fmyhv02p6sma4kd7ynknjm13"))
@@ -17534,6 +17918,10 @@
   (npm-archive "@radix-ui/react-popper" "1.1.1"
                "1hiwjbfxmcq2j70rfiz64lfkwdip36v2hbcfz90kh7grl5f7y6l5"))
 
+(define-public npm-@radix-ui/react-popper@1.1.3
+  (npm-archive "@radix-ui/react-popper" "1.1.3"
+               "0b9wk5zphripqr7qxkyy5lbipdg2cywb644ddx14iszywnr90rdd"))
+
 (define-public npm-@radix-ui/react-popper@1.2.8
   (npm-archive "@radix-ui/react-popper" "1.2.8"
                "04h3jn68b76ijmsx3p0hgl86i647njgv1jwkasc9123d5aipmf4j"))
@@ -17562,6 +17950,10 @@
   (npm-archive "@radix-ui/react-portal" "1.0.2"
                "1a7rby4wdirlzp4a21hiyx277jlnvgmp74ms4f3r574s42ij0jml"))
 
+(define-public npm-@radix-ui/react-portal@1.0.4
+  (npm-archive "@radix-ui/react-portal" "1.0.4"
+               "18p29ghnb24qhlcjlx63mfi69g67j8zn6mlc0rn2lg240p36nbpg"))
+
 (define-public npm-@radix-ui/react-portal@1.1.13
   (npm-archive "@radix-ui/react-portal" "1.1.13"
                "1r1pi6hp789bqvl29vyihx1q2ldy685vq0bmzx74z8vkh3nnkqyx"))
@@ -17585,6 +17977,10 @@
 (define-public npm-@radix-ui/react-presence@1.0.0
   (npm-archive "@radix-ui/react-presence" "1.0.0"
                "1a8yfzwphc84rai5cgvn6yr6w89mcws8lmydrq1cp71nyrxcysvd"))
+
+(define-public npm-@radix-ui/react-presence@1.0.1
+  (npm-archive "@radix-ui/react-presence" "1.0.1"
+               "06s10ppws7qycqh3v0mig2an0qqxlcgm1ffn3z9lwam89gm5zq63"))
 
 (define-public npm-@radix-ui/react-presence@1.1.10
   (npm-archive "@radix-ui/react-presence" "1.1.10"
@@ -17613,6 +18009,10 @@
 (define-public npm-@radix-ui/react-primitive@1.0.2
   (npm-archive "@radix-ui/react-primitive" "1.0.2"
                "15i34291174naixalpcgms0n2mw1ipc5clj4nhv6kvm3wra17169"))
+
+(define-public npm-@radix-ui/react-primitive@1.0.3
+  (npm-archive "@radix-ui/react-primitive" "1.0.3"
+               "0nhk983bhjksfp289d4d6hkzmh7rw88ai7w2rsnfpyn5jpawj17r"))
 
 (define-public npm-@radix-ui/react-primitive@2.1.10
   (npm-archive "@radix-ui/react-primitive" "2.1.10"
@@ -17650,6 +18050,10 @@
   (npm-archive "@radix-ui/react-progress" "1.2.1"
                "0hd5la5bkqhnpyn52l973gnjdjr2ka7vnr8csmk95m6ca7jvvxsi"))
 
+(define-public npm-@radix-ui/react-radio-group@1.1.3
+  (npm-archive "@radix-ui/react-radio-group" "1.1.3"
+               "0qn8z9ln7a145cbm2phrxfp9vv9gglyfka96yfil4qvci2rxjkmj"))
+
 (define-public npm-@radix-ui/react-radio-group@1.3.8
   (npm-archive "@radix-ui/react-radio-group" "1.3.8"
                "143maq08zsny47kf4nqg4r509wg0v9rqrg09vlhxsr6dr2nia7bk"))
@@ -17677,6 +18081,10 @@
 (define-public npm-@radix-ui/react-roving-focus@1.0.2
   (npm-archive "@radix-ui/react-roving-focus" "1.0.2"
                "08kx6bwxa36vijasbrlwk3dzk15d7c52r3hi2j7fjanxmvisxqpl"))
+
+(define-public npm-@radix-ui/react-roving-focus@1.0.4
+  (npm-archive "@radix-ui/react-roving-focus" "1.0.4"
+               "0jyaiz6jkkizh8435nijb7gzf5gm22g26gkr2fv8hq8ay9anrg9q"))
 
 (define-public npm-@radix-ui/react-roving-focus@1.1.11
   (npm-archive "@radix-ui/react-roving-focus" "1.1.11"
@@ -17713,6 +18121,10 @@
 (define-public npm-@radix-ui/react-select@1.2.1
   (npm-archive "@radix-ui/react-select" "1.2.1"
                "1gzyl7f9wvrc5h1jwrj59rvkpdiv4yrqzx0a0ck3k5kq68yxhjw7"))
+
+(define-public npm-@radix-ui/react-select@2.0.0
+  (npm-archive "@radix-ui/react-select" "2.0.0"
+               "0kig84v7m9mx415pnqdwzdwllhzgrng6bkdidzap7z0fzfnnw00k"))
 
 (define-public npm-@radix-ui/react-select@2.2.6
   (npm-archive "@radix-ui/react-select" "2.2.6"
@@ -17758,6 +18170,10 @@
   (npm-archive "@radix-ui/react-slider" "1.1.0"
                "0jc2dd2jhz5glkif0203365fc8z08hb9jhmacnqakbhc30fznpzp"))
 
+(define-public npm-@radix-ui/react-slider@1.1.2
+  (npm-archive "@radix-ui/react-slider" "1.1.2"
+               "133f02s2g76b92d49k0a42d3d7hcclh2iss7bhi14y4d9dsc4snz"))
+
 (define-public npm-@radix-ui/react-slider@1.3.6
   (npm-archive "@radix-ui/react-slider" "1.3.6"
                "0qqk9amlzvlh8fw035vfmpgq5bi4v0fsiwb4kw7sb0h83ryzl93h"))
@@ -17781,6 +18197,10 @@
 (define-public npm-@radix-ui/react-slot@1.0.1
   (npm-archive "@radix-ui/react-slot" "1.0.1"
                "1y8fh26mqk1frn4rjylgx8s0dmbhg38baxwq3nv3dx7n74lr8brw"))
+
+(define-public npm-@radix-ui/react-slot@1.0.2
+  (npm-archive "@radix-ui/react-slot" "1.0.2"
+               "0abll72m9f0hbppvsn5ck6zlg0kjji9mxz4wlsq1ls8p4i511kyc"))
 
 (define-public npm-@radix-ui/react-slot@1.2.0
   (npm-archive "@radix-ui/react-slot" "1.2.0"
@@ -17813,6 +18233,10 @@
 (define-public npm-@radix-ui/react-switch@1.0.1
   (npm-archive "@radix-ui/react-switch" "1.0.1"
                "0q1czif9sr9p8s0gdvc6zhgh0kzgk037fz8p3dhxdqkvpl808yll"))
+
+(define-public npm-@radix-ui/react-switch@1.0.3
+  (npm-archive "@radix-ui/react-switch" "1.0.3"
+               "19yb2vqyl49j87ngg5rsgn4cwyfcl01yiny7jxwc21q7s0bx647y"))
 
 (define-public npm-@radix-ui/react-switch@1.2.6
   (npm-archive "@radix-ui/react-switch" "1.2.6"
@@ -17849,6 +18273,10 @@
 (define-public npm-@radix-ui/react-tabs@1.2.1
   (npm-archive "@radix-ui/react-tabs" "1.2.1"
                "0ng7fc21s22ldkkk5w898ind1fqf2ynjjm82x3md04arh1y0hr81"))
+
+(define-public npm-@radix-ui/react-toast@1.1.5
+  (npm-archive "@radix-ui/react-toast" "1.1.5"
+               "0shrxxz6rkpw5i9bhpcxamhdzid0938wh5z0ki74j3f6kvm47lbv"))
 
 (define-public npm-@radix-ui/react-toast@1.2.15
   (npm-archive "@radix-ui/react-toast" "1.2.15"
@@ -17918,6 +18346,10 @@
   (npm-archive "@radix-ui/react-tooltip" "1.0.2"
                "17niqqzcw5pqfnssgxs2anybcr6qb9cqw0cp9cs5y74r0lx8453r"))
 
+(define-public npm-@radix-ui/react-tooltip@1.0.7
+  (npm-archive "@radix-ui/react-tooltip" "1.0.7"
+               "1dpimdqx5q2a0p9z4aqh5z8l09b5v0awr9dw1s081plwbf7x49rv"))
+
 (define-public npm-@radix-ui/react-tooltip@1.2.16
   (npm-archive "@radix-ui/react-tooltip" "1.2.16"
                "1q2mnjfbmqyvvkqr1jvdwy8va19p2qagca2k6c91yqx0xaa42kv9"))
@@ -17938,6 +18370,10 @@
   (npm-archive "@radix-ui/react-use-callback-ref" "1.0.0"
                "0dh1qpbikvk6f6lgjdqj0ip2r2xhf1cqrfwll1xnlklh512mb6a0"))
 
+(define-public npm-@radix-ui/react-use-callback-ref@1.0.1
+  (npm-archive "@radix-ui/react-use-callback-ref" "1.0.1"
+               "15s2pkmrg4n1z9drzkldsicj5y8z0b4ca1avcssqdafzdi8f0sgj"))
+
 (define-public npm-@radix-ui/react-use-callback-ref@1.1.1
   (npm-archive "@radix-ui/react-use-callback-ref" "1.1.1"
                "0jx7r40wsirw40358ksjp5pqca21jh923idf6l124rca5hc5s58w"))
@@ -17957,6 +18393,10 @@
 (define-public npm-@radix-ui/react-use-controllable-state@1.0.0
   (npm-archive "@radix-ui/react-use-controllable-state" "1.0.0"
                "0vc09dmfh9xr4by2m1sxghxg2l7xibyhyc0bz89ch0wjxynwna3i"))
+
+(define-public npm-@radix-ui/react-use-controllable-state@1.0.1
+  (npm-archive "@radix-ui/react-use-controllable-state" "1.0.1"
+               "10wxb3kpip8znkcprqsm3rp1z16yfbgspn0wzhnn85ypc409ryf8"))
 
 (define-public npm-@radix-ui/react-use-controllable-state@1.2.2
   (npm-archive "@radix-ui/react-use-controllable-state" "1.2.2"
@@ -17994,6 +18434,10 @@
   (npm-archive "@radix-ui/react-use-escape-keydown" "1.0.2"
                "0fpaxwp020avamrfbffwyyrzygr954rskq7r0f1apg4hlq59plcy"))
 
+(define-public npm-@radix-ui/react-use-escape-keydown@1.0.3
+  (npm-archive "@radix-ui/react-use-escape-keydown" "1.0.3"
+               "1zkmx930f0sh6wspk3fhrm81lm267aix3br856l50f0ir911jl7l"))
+
 (define-public npm-@radix-ui/react-use-escape-keydown@1.1.1
   (npm-archive "@radix-ui/react-use-escape-keydown" "1.1.1"
                "0cry07fi91qw3nf89b79r0218hfy611a1kxf1n47jckrn6qj24fw"))
@@ -18014,6 +18458,10 @@
   (npm-archive "@radix-ui/react-use-layout-effect" "1.0.0"
                "04pcmdvzphj55cgq5h8lhj0j04ljnz65z56b9inazzifvafpsmkf"))
 
+(define-public npm-@radix-ui/react-use-layout-effect@1.0.1
+  (npm-archive "@radix-ui/react-use-layout-effect" "1.0.1"
+               "06rp7x319idb6kgvprm2bns62i84md8b7wxyli15k123w8880ifs"))
+
 (define-public npm-@radix-ui/react-use-layout-effect@1.1.1
   (npm-archive "@radix-ui/react-use-layout-effect" "1.1.1"
                "19si5ckq2fwpg90409p9c0yw3r4mmx3gl7alvq23d49hwbj2q5gw"))
@@ -18030,6 +18478,10 @@
   (npm-archive "@radix-ui/react-use-previous" "1.0.0"
                "1ql6n5dq8nh23c2nknlv72y9zwlr895qiyd3qzb3yqjnq2kf8vak"))
 
+(define-public npm-@radix-ui/react-use-previous@1.0.1
+  (npm-archive "@radix-ui/react-use-previous" "1.0.1"
+               "11saycc9fkjxjs08fkrryr3lk316v10wfh3xk1ci0c0pw1pzav5a"))
+
 (define-public npm-@radix-ui/react-use-previous@1.1.1
   (npm-archive "@radix-ui/react-use-previous" "1.1.1"
                "1n7imlbc5p36pj44x7vmc4lsr4n1f373vlac4psvlh5ljwsds8k8"))
@@ -18042,6 +18494,10 @@
   (npm-archive "@radix-ui/react-use-rect" "1.0.0"
                "0fk5kibnpws3pvag1a4xzxncf6qa0xn4nfi65sgl80832819lps4"))
 
+(define-public npm-@radix-ui/react-use-rect@1.0.1
+  (npm-archive "@radix-ui/react-use-rect" "1.0.1"
+               "0vn90dlr2wqdzrlv9igkgkrm9cgdrsgdj59xmia3sw7bipl4rmh8"))
+
 (define-public npm-@radix-ui/react-use-rect@1.1.1
   (npm-archive "@radix-ui/react-use-rect" "1.1.1"
                "1imbibkyrs4c1y0ldpf8g2vsg2kkfjl1zhrbxrjxsqprlbcxi74a"))
@@ -18053,6 +18509,10 @@
 (define-public npm-@radix-ui/react-use-size@1.0.0
   (npm-archive "@radix-ui/react-use-size" "1.0.0"
                "12gd60niiyx8vgvc0kcwdp683bxcmd9fxay6ad7v6xazrzc4zw70"))
+
+(define-public npm-@radix-ui/react-use-size@1.0.1
+  (npm-archive "@radix-ui/react-use-size" "1.0.1"
+               "1ijsb3awygl2d51yzym5ll5f66xqxwsx6s99jjx7yc9kkkq3ab6p"))
 
 (define-public npm-@radix-ui/react-use-size@1.1.1
   (npm-archive "@radix-ui/react-use-size" "1.1.1"
@@ -18074,6 +18534,10 @@
   (npm-archive "@radix-ui/react-visually-hidden" "1.0.2"
                "1sm18bhw8039lbawqnv7i4id0ng1qly6sc6bn1vk7i5am0dbbg55"))
 
+(define-public npm-@radix-ui/react-visually-hidden@1.0.3
+  (npm-archive "@radix-ui/react-visually-hidden" "1.0.3"
+               "1gmrjlqmly69mz8fp9skz1y5fbhkbjswixr04yh31afnz9fsl6dp"))
+
 (define-public npm-@radix-ui/react-visually-hidden@1.2.11
   (npm-archive "@radix-ui/react-visually-hidden" "1.2.11"
                "1rb8h4c6275gqinlv5yy4rgz2h3j3j3cpb49bs2xcs0wv5i3jrma"))
@@ -18093,6 +18557,10 @@
 (define-public npm-@radix-ui/rect@1.0.0
   (npm-archive "@radix-ui/rect" "1.0.0"
                "1f04c6jvbdp30aw22zp52d6lfhg6x06a3ji974scx5s6xzlddppf"))
+
+(define-public npm-@radix-ui/rect@1.0.1
+  (npm-archive "@radix-ui/rect" "1.0.1"
+               "0vqqia936mk0vnsrswwgw9l2z7zy304hmqp2yyz8lr85p5zdd6bq"))
 
 (define-public npm-@radix-ui/rect@1.1.1
   (npm-archive "@radix-ui/rect" "1.1.1"
@@ -20046,17 +20514,33 @@
   (npm-archive "@sentry-internal/browser-utils" "10.47.0"
                "1493r98kanvn7py3z326x9xhl4sxrqm4229km7ml05jnic4l0kgj"))
 
+(define-public npm-@sentry-internal/browser-utils@10.51.0
+  (npm-archive "@sentry-internal/browser-utils" "10.51.0"
+               "1xkapz0mzy622zw86a1a9khp7f7fa210qa9c1dism788iqyy8mk6"))
+
 (define-public npm-@sentry-internal/feedback@10.47.0
   (npm-archive "@sentry-internal/feedback" "10.47.0"
                "1rvvr22irdb207ckjp0mjn1ji7j58yzacgslflxmi9wgjf929wl2"))
+
+(define-public npm-@sentry-internal/feedback@10.51.0
+  (npm-archive "@sentry-internal/feedback" "10.51.0"
+               "0474whd1y5620lv4b9i18cc5049vlf2vzndzzsy9a3d5n488l9xf"))
 
 (define-public npm-@sentry-internal/replay@10.47.0
   (npm-archive "@sentry-internal/replay" "10.47.0"
                "0390bbw0zr1dw0kllrkp8ayfvcazb0lbgqqxpximvgmdyxpcx4jn"))
 
+(define-public npm-@sentry-internal/replay@10.51.0
+  (npm-archive "@sentry-internal/replay" "10.51.0"
+               "1mkmj6mny59y4qyfg88vr160zkz442dyw3wcw4r5prhxxb3q7a3y"))
+
 (define-public npm-@sentry-internal/replay-canvas@10.47.0
   (npm-archive "@sentry-internal/replay-canvas" "10.47.0"
                "0m8yya2yi93am12v760lny1cr6jlpxydn4122yn26kjw57s3abyj"))
+
+(define-public npm-@sentry-internal/replay-canvas@10.51.0
+  (npm-archive "@sentry-internal/replay-canvas" "10.51.0"
+               "1hz05zhhznfkdqsv7ryx4y3gn6q60v0llai9568dr10iil9a2m9k"))
 
 (define-public npm-@sentry-internal/tracing@7.77.0
   (npm-archive "@sentry-internal/tracing" "7.77.0"
@@ -20065,6 +20549,10 @@
 (define-public npm-@sentry/browser@10.47.0
   (npm-archive "@sentry/browser" "10.47.0"
                "026hji864kjyc21b9yb97mg15fsasb03ackihmr6dg8mqvl1770x"))
+
+(define-public npm-@sentry/browser@10.51.0
+  (npm-archive "@sentry/browser" "10.51.0"
+               "1f7j2zv3fx53fd47xafv4m363ahkkcsdcy2n1isji1ypz84n5gnq"))
 
 (define-public npm-@sentry/browser@10.71.0
   (npm-archive "@sentry/browser" "10.71.0"
@@ -20141,6 +20629,10 @@
 (define-public npm-@sentry/core@10.47.0
   (npm-archive "@sentry/core" "10.47.0"
                "07jx1zj34d4anca29l0m5jvp183i36izna0x180xnqs2kkxvpp6n"))
+
+(define-public npm-@sentry/core@10.51.0
+  (npm-archive "@sentry/core" "10.51.0"
+               "0wdd4dcz0lyi9za08nlxicx5y6psvddv6nbfcvfl8n2yfyn9gljf"))
 
 (define-public npm-@sentry/core@10.71.0
   (npm-archive "@sentry/core" "10.71.0"
@@ -20261,6 +20753,10 @@
 (define-public npm-@sentry/opentelemetry@10.75.0
   (npm-archive "@sentry/opentelemetry" "10.75.0"
                "0hgqbdyk5pdhjqssl8mnwvlljraxg33a996rsj30vkwvm7grzsk4"))
+
+(define-public npm-@sentry/react@10.51.0
+  (npm-archive "@sentry/react" "10.51.0"
+               "0s46hxcnfhf1phawq166srrqwz4yv0p8bfqyz860wdyb0v7a28n1"))
 
 (define-public npm-@sentry/react@6.19.7
   (npm-archive "@sentry/react" "6.19.7"
@@ -20726,6 +21222,10 @@
   (npm-archive "@size-limit/webpack" "9.0.0"
                "1r4g1bcb2x6i1a80g0x07yamzj5cpj23p0a8145h3arbgizxjv1i"))
 
+(define-public npm-@smithy/core@3.29.3
+  (npm-archive "@smithy/core" "3.29.3"
+               "1ngm6cmpvispasw2kyfi7vg3vra1f4n9sl56w2p0i9p0yrcmn4xh"))
+
 (define-public npm-@smithy/core@3.33.2
   (npm-archive "@smithy/core" "3.33.2"
                "1i9fwm6897z7wrim79s5gmgxbv7xj51fq90zdyjrbwjmcxkjj4jw"))
@@ -20742,6 +21242,10 @@
   (npm-archive "@smithy/core" "3.39.0"
                "0hqfb9c7zbwfgkxpwzhs4574gpb0bbnjnsqpp6sc4ckkbznbavyg"))
 
+(define-public npm-@smithy/credential-provider-imds@4.4.8
+  (npm-archive "@smithy/credential-provider-imds" "4.4.8"
+               "02iq7qdjyn8ljcpsbihl8fcfn1s8d0vsx9j5sif0ypqq0hrnif2v"))
+
 (define-public npm-@smithy/credential-provider-imds@4.5.2
   (npm-archive "@smithy/credential-provider-imds" "4.5.2"
                "04h6678cws5cqc4qig9pnkckrs33zanr0b4kdg8rx68c42c4gkh1"))
@@ -20749,6 +21253,10 @@
 (define-public npm-@smithy/eventstream-codec@4.2.14
   (npm-archive "@smithy/eventstream-codec" "4.2.14"
                "0rknfb8cbfc4c2rsdmvnlsrn2yywa7nkxrply13i3784zs86w1qk"))
+
+(define-public npm-@smithy/fetch-http-handler@5.6.5
+  (npm-archive "@smithy/fetch-http-handler" "5.6.5"
+               "1n0slmc37r7qgnzvbm4xbdndmpddsqz4lvi2bdq1d2vvr97f1wap"))
 
 (define-public npm-@smithy/fetch-http-handler@5.7.2
   (npm-archive "@smithy/fetch-http-handler" "5.7.2"
@@ -20766,6 +21274,14 @@
   (npm-archive "@smithy/is-array-buffer" "2.2.0"
                "1ggpdqnyl7yrvmskk8n624awp9wj9br8kfqw4p0plvbmn03jdx1l"))
 
+(define-public npm-@smithy/is-array-buffer@3.0.0
+  (npm-archive "@smithy/is-array-buffer" "3.0.0"
+               "1lmyzvjx9rs3bj9npfx630n12mbw1lcd3azyc5jklm54n9rf03i6"))
+
+(define-public npm-@smithy/md5-js@2.0.7
+  (npm-archive "@smithy/md5-js" "2.0.7"
+               "1crfnn8nz7s49ylwbvlfik1jk9kd2wqj1hnvb9wb68n5pdr74175"))
+
 (define-public npm-@smithy/node-http-handler@4.11.2
   (npm-archive "@smithy/node-http-handler" "4.11.2"
                "079cxg37z43hw84jl9l1gzggzbajr2krjq6pvwnayffj1lna687q"))
@@ -20781,6 +21297,14 @@
 (define-public npm-@smithy/node-http-handler@4.7.3
   (npm-archive "@smithy/node-http-handler" "4.7.3"
                "0qa4c9v6mkiha90cbryfpraf23s9147px9jl5nfavq3klbksz0rp"))
+
+(define-public npm-@smithy/node-http-handler@4.9.5
+  (npm-archive "@smithy/node-http-handler" "4.9.5"
+               "0wwa1lcbfz9cfh3rknlx0wr3wb6b0a4234qni9zvakcxl0rirfrx"))
+
+(define-public npm-@smithy/signature-v4@5.6.4
+  (npm-archive "@smithy/signature-v4" "5.6.4"
+               "0grxwhfagfxqki0f8c5d154gxy0h5fzj4jqvknmq4rpy48fly5bl"))
 
 (define-public npm-@smithy/signature-v4@5.7.2
   (npm-archive "@smithy/signature-v4" "5.7.2"
@@ -20798,6 +21322,18 @@
   (npm-archive "@smithy/signature-v4" "5.7.5"
                "0al4vi1img7jw82j46z0qqf9kaxkacbv1diq0q1kwaq11rqvcig9"))
 
+(define-public npm-@smithy/types@2.12.0
+  (npm-archive "@smithy/types" "2.12.0"
+               "1as16p4mvqi95211zk05w73mx27qwbss0j277fi4ygjnd2ibw046"))
+
+(define-public npm-@smithy/types@3.7.2
+  (npm-archive "@smithy/types" "3.7.2"
+               "07b2vj30nmj75v73adb9g24h8lq7vbdiiv8wgrqiqzr4d312bb7b"))
+
+(define-public npm-@smithy/types@4.16.1
+  (npm-archive "@smithy/types" "4.16.1"
+               "0vdm8a30f7hwx3iia2qzk65gdvf9l2amlj2lim9qc7s8vi3ikdd1"))
+
 (define-public npm-@smithy/types@4.17.2
   (npm-archive "@smithy/types" "4.17.2"
                "11i3nhd4km5kr4b466n31ifsycydzbanxpp8jhcb4h0bb7sdspjw"))
@@ -20814,21 +21350,41 @@
   (npm-archive "@smithy/types" "4.20.0"
                "07i6qy009i6nh9axfah4lwnq6fwkdm0r78pra1yzn937w4jxd8s3"))
 
+(define-public npm-@smithy/util-base64@3.0.0
+  (npm-archive "@smithy/util-base64" "3.0.0"
+               "0ipz59zr3i4xrjs23pq950k65qcd5b88y9y59l2mgxcrr99a3kr0"))
+
 (define-public npm-@smithy/util-buffer-from@2.2.0
   (npm-archive "@smithy/util-buffer-from" "2.2.0"
                "1y5ifi0nicvi35k0vf8663limqa387vq0qyywi8qq64b6v9in515"))
+
+(define-public npm-@smithy/util-buffer-from@3.0.0
+  (npm-archive "@smithy/util-buffer-from" "3.0.0"
+               "1702pyvchphmsp5kcgzvb76qjnw66czs290f6dqx4jsizyyp6x3c"))
 
 (define-public npm-@smithy/util-buffer-from@4.5.2
   (npm-archive "@smithy/util-buffer-from" "4.5.2"
                "1blmd22nqhz57fszj29ks91x00yq0b147my89mssf4m1vvlyyba1"))
 
+(define-public npm-@smithy/util-hex-encoding@2.0.0
+  (npm-archive "@smithy/util-hex-encoding" "2.0.0"
+               "0fcikh7a2893jikz2n3rwnfzilv3zgjn6qx8jz91kgbq09yz824n"))
+
 (define-public npm-@smithy/util-hex-encoding@4.5.2
   (npm-archive "@smithy/util-hex-encoding" "4.5.2"
                "0xjgx0bwy58fc8c3hxvaxmxxkhwvgbsaq95b4vg40r0gbwdcan31"))
 
+(define-public npm-@smithy/util-utf8@2.0.0
+  (npm-archive "@smithy/util-utf8" "2.0.0"
+               "0clvixln9q1yv7808g5iby52qdhs0nhfcbnw3lbdlqf269jzq6s4"))
+
 (define-public npm-@smithy/util-utf8@2.3.0
   (npm-archive "@smithy/util-utf8" "2.3.0"
                "06h2zai4w7sv0d8cd5830bbza4zl9g0y2ch37n49r91j79ngadxi"))
+
+(define-public npm-@smithy/util-utf8@3.0.0
+  (npm-archive "@smithy/util-utf8" "3.0.0"
+               "0sblq7ikl58cwya93kwp850szxidnbahqbkb39bk2rj2s1c04w79"))
 
 (define-public npm-@smithy/util-utf8@4.2.2
   (npm-archive "@smithy/util-utf8" "4.2.2"
@@ -20918,6 +21474,10 @@
   (npm-archive "@speed-highlight/core" "1.2.24"
                "01vhadja7m54mvap244y5lzdi8sb84h4k0csfq80x778l2qinr1n"))
 
+(define-public npm-@sqlite.org/sqlite-wasm@3.51.2-build9
+  (npm-archive "@sqlite.org/sqlite-wasm" "3.51.2-build9"
+               "0s1dkinbpavrp8sdid87mvxdwklpr9zkhph5aayyygin386hrvmz"))
+
 (define-public npm-@stablelib/base64@1.0.1
   (npm-archive "@stablelib/base64" "1.0.1"
                "0sjrdadiyy1xyh6lp9pdlbxk8qdx6lgxn9bqdi1qfgqd5qfp2c01"))
@@ -20925,6 +21485,10 @@
 (define-public npm-@standard-schema/spec@1.1.0
   (npm-archive "@standard-schema/spec" "1.1.0"
                "1byfgh3b6ngdj4vba2jw48bk9wl6gjqc7y2hshcba2i8prl75jx7"))
+
+(define-public npm-@standard-schema/utils@0.3.0
+  (npm-archive "@standard-schema/utils" "0.3.0"
+               "1p2aps52jhr3sx2f2c31fv5jh9aw1smcccd1xpr2xgnyn985ip5k"))
 
 (define-public npm-@stitches/react@1.2.8
   (npm-archive "@stitches/react" "1.2.8"
@@ -21262,6 +21826,10 @@
   (npm-archive "@szmarczak/http-timer" "4.0.6"
                "0mibapm04v1qka4n0645r5cyrg127cs3j5gdapmpn3c74plgi9zx"))
 
+(define-public npm-@tabby_ai/hijri-converter@1.0.5
+  (npm-archive "@tabby_ai/hijri-converter" "1.0.5"
+               "0l2bcg0pkli5vzc242wp7jgpab2frf3q3w0sp23md7z5gpxvhm0h"))
+
 (define-public npm-@tabler/icons@1.119.0
   (npm-archive "@tabler/icons" "1.119.0"
                "14hq5s7dd2dib1nawqhxsjhdm2cq12rzibr9zlb53xq04whi9raz"))
@@ -21289,6 +21857,10 @@
 (define-public npm-@tailwindcss/aspect-ratio@0.4.2
   (npm-archive "@tailwindcss/aspect-ratio" "0.4.2"
                "0m84y1g1ycyhhjn3s9mlzjp6av0y5lkmvggqwrcjxq9l4bcg73c5"))
+
+(define-public npm-@tailwindcss/forms@0.5.11
+  (npm-archive "@tailwindcss/forms" "0.5.11"
+               "0l4chbcmi9bgmm1i6vgwnvk5wp42ahds37682y6lk2k616mzr031"))
 
 (define-public npm-@tailwindcss/forms@0.5.3
   (npm-archive "@tailwindcss/forms" "0.5.3"
@@ -21354,6 +21926,10 @@
   (npm-archive "@tailwindcss/oxide-android-arm64" "4.2.2"
                "00spj7kmiqy3xy68qbqjp7f9w1q2d0hjdkyjw7rwn3mx23wpfwn8"))
 
+(define-public npm-@tailwindcss/oxide-android-arm64@4.3.0
+  (npm-archive "@tailwindcss/oxide-android-arm64" "4.3.0"
+               "1hz2sl899icgrznwvq58x4j23yphfw08kiy2qnmiig5q39cq8pm4"))
+
 (define-public npm-@tailwindcss/oxide-android-arm64@4.3.3
   (npm-archive "@tailwindcss/oxide-android-arm64" "4.3.3"
                "0yv5bw01nvd25abqsdnmiwi7d9mzz0fjqpswrp1vlq7znfy9z83s"))
@@ -21373,6 +21949,10 @@
 (define-public npm-@tailwindcss/oxide-darwin-arm64@4.2.2
   (npm-archive "@tailwindcss/oxide-darwin-arm64" "4.2.2"
                "1nlr74lrn7ajr1b4vmk0x1v0fwng2lb9kbpdxh17dgfa6xy6nm1a"))
+
+(define-public npm-@tailwindcss/oxide-darwin-arm64@4.3.0
+  (npm-archive "@tailwindcss/oxide-darwin-arm64" "4.3.0"
+               "0lwic93zra9r1bbnlf8sz1p3hf3wbqllqjj041d4hqxfsz85lglf"))
 
 (define-public npm-@tailwindcss/oxide-darwin-arm64@4.3.3
   (npm-archive "@tailwindcss/oxide-darwin-arm64" "4.3.3"
@@ -21394,6 +21974,10 @@
   (npm-archive "@tailwindcss/oxide-darwin-x64" "4.2.2"
                "08cq06synhsq2ax6blfd9x27pz7h7asiasz3gcjirir8qmk4czy3"))
 
+(define-public npm-@tailwindcss/oxide-darwin-x64@4.3.0
+  (npm-archive "@tailwindcss/oxide-darwin-x64" "4.3.0"
+               "0npyr1b9cd2d10dp6c368wacysma0w0csz9a2yn890pmfnxf2jl8"))
+
 (define-public npm-@tailwindcss/oxide-darwin-x64@4.3.3
   (npm-archive "@tailwindcss/oxide-darwin-x64" "4.3.3"
                "038arwir9krqfdzcyn40g5j25zyvn6qzw86f64mpivayic2xk4pw"))
@@ -21414,6 +21998,10 @@
   (npm-archive "@tailwindcss/oxide-freebsd-x64" "4.2.2"
                "1n67jzbzzqwx24a1x9rhslb14clpx4dkpswrmr6x3iv0wa6ln0lh"))
 
+(define-public npm-@tailwindcss/oxide-freebsd-x64@4.3.0
+  (npm-archive "@tailwindcss/oxide-freebsd-x64" "4.3.0"
+               "01h6jrlw0iqk2i1kc9wxj922qhz7mxb3mv3wlpwy97bxxy3ihada"))
+
 (define-public npm-@tailwindcss/oxide-freebsd-x64@4.3.3
   (npm-archive "@tailwindcss/oxide-freebsd-x64" "4.3.3"
                "111dswl8na3pyqq8kra0d04sf81pr7n800p8dvjcji1w7sqrzm6q"))
@@ -21433,6 +22021,10 @@
 (define-public npm-@tailwindcss/oxide-linux-arm-gnueabihf@4.2.2
   (npm-archive "@tailwindcss/oxide-linux-arm-gnueabihf" "4.2.2"
                "11jc7wls16fqf0yfv7adackn6z212vxv20ycihfjjxpmx71xj16w"))
+
+(define-public npm-@tailwindcss/oxide-linux-arm-gnueabihf@4.3.0
+  (npm-archive "@tailwindcss/oxide-linux-arm-gnueabihf" "4.3.0"
+               "0i0mrvk16dvaw56gqvji4icb0l2qcvabj5pvfkc7wy50ivi3vl30"))
 
 (define-public npm-@tailwindcss/oxide-linux-arm-gnueabihf@4.3.3
   (npm-archive "@tailwindcss/oxide-linux-arm-gnueabihf" "4.3.3"
@@ -21550,6 +22142,10 @@
   (npm-archive "@tailwindcss/oxide-wasm32-wasi" "4.2.2"
                "0jczai9p5rpwsz1g1pq7y46bfp5v3lgqy9hi7khz7qi7nzjan0gy"))
 
+(define-public npm-@tailwindcss/oxide-wasm32-wasi@4.3.0
+  (npm-archive "@tailwindcss/oxide-wasm32-wasi" "4.3.0"
+               "1nyrk5k5ixijb53f630byrniznrdlc7g753vw9fwinh6qf967rpa"))
+
 (define-public npm-@tailwindcss/oxide-wasm32-wasi@4.3.3
   (npm-archive "@tailwindcss/oxide-wasm32-wasi" "4.3.3"
                "08w8fcj6zd5mw83y8zh316rq6v5ynl1lp9rja1bgfdyj22z1zdnm"))
@@ -21569,6 +22165,10 @@
 (define-public npm-@tailwindcss/oxide-win32-arm64-msvc@4.2.2
   (npm-archive "@tailwindcss/oxide-win32-arm64-msvc" "4.2.2"
                "0b5q4inflw975yi1g86g19kh3x12cvz4can1pd2jkcid4sdmcgfc"))
+
+(define-public npm-@tailwindcss/oxide-win32-arm64-msvc@4.3.0
+  (npm-archive "@tailwindcss/oxide-win32-arm64-msvc" "4.3.0"
+               "0bbmg4b7mydzl6127djiz15f5xih0jyw0pv600a7ii9nw8wxmpm9"))
 
 (define-public npm-@tailwindcss/oxide-win32-arm64-msvc@4.3.3
   (npm-archive "@tailwindcss/oxide-win32-arm64-msvc" "4.3.3"
@@ -21590,6 +22190,10 @@
   (npm-archive "@tailwindcss/oxide-win32-x64-msvc" "4.2.2"
                "195a6v2gsrr1s86lccymdvh7ah2dzapnp7j568qmsj9q150bx58g"))
 
+(define-public npm-@tailwindcss/oxide-win32-x64-msvc@4.3.0
+  (npm-archive "@tailwindcss/oxide-win32-x64-msvc" "4.3.0"
+               "14ha16p0jvs2qwd8skvmhffgyy4gvc2fb7rs3psf1jc8cpk622gp"))
+
 (define-public npm-@tailwindcss/oxide-win32-x64-msvc@4.3.3
   (npm-archive "@tailwindcss/oxide-win32-x64-msvc" "4.3.3"
                "1r2wmkxcjs24id1qg0512j78hq57pz25ipg5d0rw9j8jsvp7qc4i"))
@@ -21602,9 +22206,17 @@
   (npm-archive "@tailwindcss/postcss" "4.2.2"
                "031qfiqsxvkn6p2b8rwvp2vs6xfh9544ywf43g6szgj0f6i64c5l"))
 
+(define-public npm-@tailwindcss/postcss@4.3.0
+  (npm-archive "@tailwindcss/postcss" "4.3.0"
+               "05xy1m9vlv4cfk4h4dfkqmlp02p8170df5bgacpwv065vm3dja7j"))
+
 (define-public npm-@tailwindcss/postcss@4.3.3
   (npm-archive "@tailwindcss/postcss" "4.3.3"
                "1i2xamr77cpcrmpfzbmk25f1ln8kxjrsdi6a7lgyr3d5mmsa18l2"))
+
+(define-public npm-@tailwindcss/typography@0.5.19
+  (npm-archive "@tailwindcss/typography" "0.5.19"
+               "0r9lmxchns7nnvbc3z7pjrw4nd33qbwma9waajpqkrndfmlh1404"))
 
 (define-public npm-@tailwindcss/typography@0.5.20
   (npm-archive "@tailwindcss/typography" "0.5.20"
@@ -22650,6 +23262,14 @@
   (npm-archive "@transcribe-cpp/win32-x64-cpu-vulkan" "0.6.0"
                "0b2h360rsplnq7k1vfq3bp907l497z25z5j9ihw1x27ajgyvplmw"))
 
+(define-public npm-@trapezedev/gradle-parse@7.1.3
+  (npm-archive "@trapezedev/gradle-parse" "7.1.3"
+               "0jh76wr4bgy48b4s51msns0ah574ay2p9zcdpl2q9ddfyry9nx9z"))
+
+(define-public npm-@trapezedev/project@7.1.3
+  (npm-archive "@trapezedev/project" "7.1.3"
+               "1rvnckafagldfqcc62zy51qwsrydn2b6lxgvx9grbpba6glzly84"))
+
 (define-public npm-@trickfilm400/rollup-plugin-off-main-thread@3.0.0-pre1
   (npm-archive "@trickfilm400/rollup-plugin-off-main-thread" "3.0.0-pre1"
                "0rbj2jy20xc0l17wr0gnsyraidmlf4qkwy8wglqw202jqlv5950x"))
@@ -23061,6 +23681,10 @@
 (define-public npm-@types/aws-lambda@8.10.159
   (npm-archive "@types/aws-lambda" "8.10.159"
                "1mx98r5slxv28qs73pxzrk28i52npb7kdlabajn1laxij5hk1m82"))
+
+(define-public npm-@types/aws-lambda@8.10.162
+  (npm-archive "@types/aws-lambda" "8.10.162"
+               "144n3jn3brb7i01l5zpdv6j4xnn9i7l9m9gni6li6rln5y8lafbq"))
 
 (define-public npm-@types/babel-generator@6.25.8
   (npm-archive "@types/babel-generator" "6.25.8"
@@ -26954,6 +27578,10 @@
   (npm-archive "@webgpu/types" "0.1.54"
                "13807cndff9ddp04d9rs8h0xn7a1m6cn1p29qqbbbxpw1jj26ckj"))
 
+(define-public npm-@webgpu/types@0.1.69
+  (npm-archive "@webgpu/types" "0.1.69"
+               "1vr3i5d8dk1n5vpndklwan442kq0w736i1i410jayj9ycwz3bkbm"))
+
 (define-public npm-@webgpu/types@0.1.70
   (npm-archive "@webgpu/types" "0.1.70"
                "1w96pjcphvkwawq3xxywl358fkvxrwq98301ac3w5x05bhfyr828"))
@@ -26994,6 +27622,10 @@
   (npm-archive "@workflow/serde" "4.1.0"
                "16svrrb0gapi9rcv7sb4ghyri49lsa91bnwvx7l0njnxzk7308wc"))
 
+(define-public npm-@xml-tools/parser@1.0.11
+  (npm-archive "@xml-tools/parser" "1.0.11"
+               "1mdg29p5wiqs089inv8q7v3n5vk5mnvb98nl25ghpjpp4amrd7gz"))
+
 (define-public npm-@xmldom/xmldom@0.7.13
   (npm-archive "@xmldom/xmldom" "0.7.13"
                "0jgvvxjqamdjz7jdn32ir9w02lwb534xkkvgjg8y0aydz8izwskq"))
@@ -27017,6 +27649,10 @@
 (define-public npm-@xmldom/xmldom@0.8.15
   (npm-archive "@xmldom/xmldom" "0.8.15"
                "15dl2d4zi1njrgi5abv557zc7fkla88lqqsq2i3r7kb0x504z6hi"))
+
+(define-public npm-@xmldom/xmldom@0.9.10
+  (npm-archive "@xmldom/xmldom" "0.9.10"
+               "0q6sm0523sz4j9nwbfszz66bnlbkwyy8sxhy6dgv8nwjghq7hxgg"))
 
 (define-public npm-@xmldom/xmldom@0.9.12
   (npm-archive "@xmldom/xmldom" "0.9.12"
@@ -27602,6 +28238,10 @@
   (npm-archive "acorn-walk" "8.3.5"
                "1kgzsfj2lq2clmdyfy71k65fghgz6ihkr6lnnaprbb2qgirzzqjf"))
 
+(define-public npm-add-stream@1.0.0
+  (npm-archive "add-stream" "1.0.0"
+               "0l5py75ybd56p58ml3vl6nny5n26m5fr0c95yrg3paa0698c1ii3"))
+
 (define-public npm-adm-zip@0.6.1
   (npm-archive "adm-zip" "0.6.1"
                "10jfxrsczh8vg1s34p5lff5h5m9240r1xz4kl2jnf8lii4g069c6"))
@@ -28166,6 +28806,10 @@
   (npm-archive "array-flatten" "2.1.2"
                "1v6g7pcnx27748snw3fmvhj7wflf1ipjnyfad736lbm2zvm224bb"))
 
+(define-public npm-array-ify@1.0.0
+  (npm-archive "array-ify" "1.0.0"
+               "044z61xpj0fvvz9m941yd7x9n3qkwk6qzx80w38r54r45b8zgf6h"))
+
 (define-public npm-array-includes@3.1.6
   (npm-archive "array-includes" "3.1.6"
                "0944yd5s7vyvyljyirrpkfijr81i78sk77s3f254i8bbk7vlc96m"))
@@ -28558,6 +29202,10 @@
   (npm-archive "autoprefixer" "10.4.7"
                "0kkqc0fcc3r60s7ih6xqvrlibmp1jnindq41vi04zshpixnm4n69"))
 
+(define-public npm-autoprefixer@10.5.0
+  (npm-archive "autoprefixer" "10.5.0"
+               "0bnw73flxc9gvq7svamqyb3jnzcayd0i9l9xd72qyfpi7jlagc0p"))
+
 (define-public npm-autoprefixer@10.5.4
   (npm-archive "autoprefixer" "10.5.4"
                "0w8g79c47xnhzwss5ayyn5rcgh7x6jczwcmq35brxhsl3z4gkzz9"))
@@ -28593,6 +29241,10 @@
 (define-public npm-aws-amplify@5.0.15
   (npm-archive "aws-amplify" "5.0.15"
                "1bybj11hq9xzc0sqfv2krbxakdgs9hjsigz5lxwnp4wcm5va3n6y"))
+
+(define-public npm-aws-amplify@6.18.0
+  (npm-archive "aws-amplify" "6.18.0"
+               "06q8jzbys44vqmskzg7qx9705d3n6f82xzs43gjvb8ymj3qim3jj"))
 
 (define-public npm-aws-amplify-react@5.1.43
   (npm-archive "aws-amplify-react" "5.1.43"
@@ -29054,6 +29706,10 @@
   (npm-archive "bare-fs" "2.2.3"
                "1aik3j5ql81xl1app5sksc6fgl9xhviqqfi08q16ycczhsa4fhl2"))
 
+(define-public npm-bare-fs@4.7.1
+  (npm-archive "bare-fs" "4.7.1"
+               "1sq7sd1bqvzn0hhp9yfz9lxma0x4zhqw6xicxhsg9zki35rg3adr"))
+
 (define-public npm-bare-fs@4.7.3
   (npm-archive "bare-fs" "4.7.3"
                "1017h28yvk1hn670m38zwmqk6508l81mpisndpvnpg75s82f4hnv"))
@@ -29066,6 +29722,10 @@
   (npm-archive "bare-os" "2.2.1"
                "17znx7z7csnm9v888l7d6avn104gbqxvj5lj865lvngb1r6x8l0h"))
 
+(define-public npm-bare-os@3.9.1
+  (npm-archive "bare-os" "3.9.1"
+               "114iggm1mrfji7k2d77py1aq1pbgix83gqvc72l74zmq733l4mmd"))
+
 (define-public npm-bare-os@3.9.3
   (npm-archive "bare-os" "3.9.3"
                "0mi8w6k393l5imh7lb4glwywyvh2kdw88yrvkyhav5f7l017i1lp"))
@@ -29073,6 +29733,10 @@
 (define-public npm-bare-path@2.1.1
   (npm-archive "bare-path" "2.1.1"
                "14ly7i90azdxsk2vysqn0pycs2dm84gl4cdzxg3hl73scpqsshi3"))
+
+(define-public npm-bare-path@3.0.0
+  (npm-archive "bare-path" "3.0.0"
+               "19b8300fskcbx5c2kqk5dx027hjc0738d92jabsh41zsch2x7qwz"))
 
 (define-public npm-bare-path@3.0.1
   (npm-archive "bare-path" "3.0.1"
@@ -29082,9 +29746,17 @@
   (npm-archive "bare-semver" "1.1.0"
                "1kxvqqwb1s5j94zjlwqdx65x0qsza7iqf5l1fx6mdyx09mxmp1mp"))
 
+(define-public npm-bare-stream@2.13.1
+  (npm-archive "bare-stream" "2.13.1"
+               "0rbsbl43ywhbhvh529yq0bgvdd8xgl86p7irzhlczf5hvjcfliwk"))
+
 (define-public npm-bare-stream@2.13.3
   (npm-archive "bare-stream" "2.13.3"
                "100rs1lnmq0ffj55mmwmaayqxiyrs3lsm1m4kmv19clnbpp8dj78"))
+
+(define-public npm-bare-url@2.4.2
+  (npm-archive "bare-url" "2.4.2"
+               "1h94jx1538hpnmf9fq75nz5zm4ssapb0s8m59c4pisnl68xl8ird"))
 
 (define-public npm-bare-url@2.4.5
   (npm-archive "bare-url" "2.4.5"
@@ -29133,6 +29805,10 @@
 (define-public npm-baseline-browser-mapping@2.10.10
   (npm-archive "baseline-browser-mapping" "2.10.10"
                "15vcq7zxh2zy385pg09lpaip1fyqkxn4kydkjixi7k6qrznmmd8g"))
+
+(define-public npm-baseline-browser-mapping@2.10.25
+  (npm-archive "baseline-browser-mapping" "2.10.25"
+               "14wkll4i4sjhc2j150v7k4dv305f290b80q6r3xvz6r7yj9rkl01"))
 
 (define-public npm-baseline-browser-mapping@2.11.15
   (npm-archive "baseline-browser-mapping" "2.11.15"
@@ -29233,6 +29909,10 @@
 (define-public npm-better-sqlite3@12.4.1
   (npm-archive "better-sqlite3" "12.4.1"
                "03bdafs6a7vrjrp4wkw79f7164swy7agfgbmlbh8y7hdy35qlf8l"))
+
+(define-public npm-better-sqlite3@12.9.0
+  (npm-archive "better-sqlite3" "12.9.0"
+               "0l7jg0r0w4s6hjliix2qnw96y5m8d9cmdlxi6l1rvi2005jjj3md"))
 
 (define-public npm-better-sqlite3@13.0.3
   (npm-archive "better-sqlite3" "13.0.3"
@@ -29478,6 +30158,10 @@
   (npm-archive "brace-expansion" "1.1.13"
                "1wlv79r526k4c5lhlg443ykcpfnfx8ivdyqm2apd5p926is0jb9n"))
 
+(define-public npm-brace-expansion@1.1.14
+  (npm-archive "brace-expansion" "1.1.14"
+               "0zphaycc1bkfkf3c8lh26c6838fypvgqkgps9174kljf4rnikp2w"))
+
 (define-public npm-brace-expansion@1.1.15
   (npm-archive "brace-expansion" "1.1.15"
                "0d6q3q35039d0y9z8scpxpcj9fqkwp6rnqq9f658ksilghl4nd1k"))
@@ -29677,6 +30361,10 @@
 (define-public npm-browserslist@4.28.1
   (npm-archive "browserslist" "4.28.1"
                "1m8x8njj6hq6sdicg4qv4mivlian8yhac7wgk8pcsn2kcsg9ng1f"))
+
+(define-public npm-browserslist@4.28.2
+  (npm-archive "browserslist" "4.28.2"
+               "1a5vyfxsjl9hz14g9y6x6k071hxkn5lb3frwqs8chpmjb46f9b42"))
 
 (define-public npm-browserslist@4.28.8
   (npm-archive "browserslist" "4.28.8"
@@ -30150,6 +30838,10 @@
   (npm-archive "caniuse-lite" "1.0.30001781"
                "1awd73l2m1d8bhdl5hp3rlvk4k9rqsxyk9yv6girzm4sf7y3ib8r"))
 
+(define-public npm-caniuse-lite@1.0.30001791
+  (npm-archive "caniuse-lite" "1.0.30001791"
+               "0bynfhfjlzsx98mlhdqvmi36md8myhj1m06si9id6awfl49yszmr"))
+
 (define-public npm-caniuse-lite@1.0.30001809
   (npm-archive "caniuse-lite" "1.0.30001809"
                "0k9n52apbfkj9aj68xzig12in9fwj8zv7cb7ny8fyzzx7zqr7aii"))
@@ -30422,6 +31114,10 @@
   (npm-archive "chevrotain" "13.2.0"
                "0cr2qkhxs0r7mswzd3njk9492cy6k9qinbjvbxghm68y1dgdz16f"))
 
+(define-public npm-chevrotain@7.1.1
+  (npm-archive "chevrotain" "7.1.1"
+               "1br2ymmpy843kbgjdabpmqh6fwxkrzqdiqykah85mwdfy51skglw"))
+
 (define-public npm-chevrotain-allstar@0.3.1
   (npm-archive "chevrotain-allstar" "0.3.1"
                "0qq7rz2jqrjvac9zdnlpdxhnjiar4z6y45b4pc2697n6am9pq0ji"))
@@ -30514,6 +31210,10 @@
   (npm-archive "chrono-node" "2.2.4"
                "0yrhf5pd4viq4gjwlb7w65sarxbzvb1fq6lkbwkb47sgn94w1ayh"))
 
+(define-public npm-chrono-node@2.9.0
+  (npm-archive "chrono-node" "2.9.0"
+               "1gfzbyyi5gg218rp1qqv25rd343h58bv8zsydv0mwcz3v1bfb9i8"))
+
 (define-public npm-ci-info@2.0.0
   (npm-archive "ci-info" "2.0.0"
                "1fan40rplhi85l0g37gvjxrhc8mj6yardf2d6rp1s85dal5z8n99"))
@@ -30573,6 +31273,10 @@
 (define-public npm-class-utils@0.3.6
   (npm-archive "class-utils" "0.3.6"
                "0567alh9j9bl7rj91frmjdpb4q5zig9rydzkdm9pmij85h7sffjh"))
+
+(define-public npm-class-variance-authority@0.7.0
+  (npm-archive "class-variance-authority" "0.7.0"
+               "1crdfhnkpapqfizll7nfir3rhf6gcabjw5mfy2mcn3cjqm83z007"))
 
 (define-public npm-class-variance-authority@0.7.1
   (npm-archive "class-variance-authority" "0.7.1"
@@ -30758,6 +31462,10 @@
   (npm-archive "clsx" "1.2.1"
                "0yd2z37fqf1gysa0kfsfzcqp7q92vhn6qnqmyc3zbzywkv3y9fa6"))
 
+(define-public npm-clsx@2.0.0
+  (npm-archive "clsx" "2.0.0"
+               "0j72h9x7b7fznxg50rb8896cj4ih1ks5dbs693i8ammvvw6k2x1k"))
+
 (define-public npm-clsx@2.1.1
   (npm-archive "clsx" "2.1.1"
                "00q36aavs4d035khd05s6yrizzv3wsf5i6cg1q94b9hw955i0833"))
@@ -30781,6 +31489,10 @@
 (define-public npm-cmd-shim@8.0.0
   (npm-archive "cmd-shim" "8.0.0"
                "0w3gs54jzh528py0x5zr3fd354pcccq4iq3hy853cp8bdymzbsac"))
+
+(define-public npm-cmdk@0.2.0
+  (npm-archive "cmdk" "0.2.0"
+               "0pnfi209pmrik4hzvd4pg62mj6273l5x0p6k7afx1938yg5smgyr"))
 
 (define-public npm-cmdk@1.1.1
   (npm-archive "cmdk" "1.1.1"
@@ -30994,6 +31706,10 @@
   (npm-archive "command-exists" "1.2.9"
                "0pg7nr7r9rxlxvbw73mddaj1d4a85h6flzwg9znwlwnik6s8y07i"))
 
+(define-public npm-command-score@0.1.2
+  (npm-archive "command-score" "0.1.2"
+               "0ika0pgmkpmz2rqj4xr7na8z50hl9hwakw6lklbvkgg2v8krsfw9"))
+
 (define-public npm-commander@1.0.5
   (npm-archive "commander" "1.0.5"
                "17gscjyack4ldwv01nzgj6nfik3v1d3hdb5ibnaiy0iv346wk1jx"))
@@ -31113,6 +31829,10 @@
 (define-public npm-commonmark-spec@0.31.2
   (npm-archive "commonmark-spec" "0.31.2"
                "1shzy308w61xq3wzvqi1lf5lpb1lxlyr9dxhkp7gf4f2jvgq10jq"))
+
+(define-public npm-compare-func@2.0.0
+  (npm-archive "compare-func" "2.0.0"
+               "1zylfvljdh013sg3y0wdgcx3h2q9nsd874rl2snlf3smcfbvwsw6"))
 
 (define-public npm-compare-version@0.1.2
   (npm-archive "compare-version" "0.1.2"
@@ -31309,6 +32029,66 @@
 (define-public npm-content-type@2.1.0
   (npm-archive "content-type" "2.1.0"
                "0n6pa2s08s6fibxay10y4lk5sb2bw32l5a9s4vfrcypqvpjqx827"))
+
+(define-public npm-conventional-changelog@3.1.25
+  (npm-archive "conventional-changelog" "3.1.25"
+               "0qaibw3xl4bq4l82mq7sxl1p5liyqra2xjrwa8i03yh6lfr3azal"))
+
+(define-public npm-conventional-changelog-angular@5.0.13
+  (npm-archive "conventional-changelog-angular" "5.0.13"
+               "1z809pim7swlcq27lvcykh4dccrfmbdcg8grlrr15ky4iyirjw88"))
+
+(define-public npm-conventional-changelog-atom@2.0.8
+  (npm-archive "conventional-changelog-atom" "2.0.8"
+               "1847v3760ndp5zjs6y0c3xpwf1ibwnnwvgnm7jhl2i127hk8001w"))
+
+(define-public npm-conventional-changelog-codemirror@2.0.8
+  (npm-archive "conventional-changelog-codemirror" "2.0.8"
+               "03vm23vqzk8c1hrl65h7mn6h5dvf8azhzs8qmrsnal2zln88i6rs"))
+
+(define-public npm-conventional-changelog-conventionalcommits@4.6.3
+  (npm-archive "conventional-changelog-conventionalcommits" "4.6.3"
+               "1zbz82mh1c9ln7m7jjvrxiwvqsscr52d7rll3sp81asnafj3q68b"))
+
+(define-public npm-conventional-changelog-core@4.2.4
+  (npm-archive "conventional-changelog-core" "4.2.4"
+               "1562d5is8crb1w1lql5lhca8vhmbkk25gcvw3zgwxk6vfyy5b27h"))
+
+(define-public npm-conventional-changelog-ember@2.0.9
+  (npm-archive "conventional-changelog-ember" "2.0.9"
+               "1ijm7y167pw4lal7xk5yccj9jff7w0m9ck7xwk9nrp5ywpnrs34x"))
+
+(define-public npm-conventional-changelog-eslint@3.0.9
+  (npm-archive "conventional-changelog-eslint" "3.0.9"
+               "08rkjqllpz1lbms5lcwwi3rqipfz0hx2mjmq4950qx032cip51aj"))
+
+(define-public npm-conventional-changelog-express@2.0.6
+  (npm-archive "conventional-changelog-express" "2.0.6"
+               "1ciykccclkzn243kzj2x1isbwamp5ygzlyadm7glb41hp4qmaq9g"))
+
+(define-public npm-conventional-changelog-jquery@3.0.11
+  (npm-archive "conventional-changelog-jquery" "3.0.11"
+               "05m9gcy3s2i6v9ihfv886s01pzimrdl903nclz0ryrjmcpgmi1js"))
+
+(define-public npm-conventional-changelog-jshint@2.0.9
+  (npm-archive "conventional-changelog-jshint" "2.0.9"
+               "1rbaaab5qbd10kbs4vg8a7vjjmm99i938rgp688fb4v38j6cv2if"))
+
+(define-public npm-conventional-changelog-preset-loader@2.3.4
+  (npm-archive "conventional-changelog-preset-loader" "2.3.4"
+               "0gmpll9bnzb52iy1n3r07sa1z98mcnns47wxyx33zyyz3chdx3rf"))
+
+(define-public npm-conventional-changelog-writer@5.0.1
+  (npm-archive "conventional-changelog-writer" "5.0.1"
+               "0bai5c3l4gdl00i13wvbqyidmdlswcgy0vghdb0ajz138ypy19h1"))
+
+(define-public npm-conventional-commits-filter@2.0.7
+  (npm-archive "conventional-commits-filter" "2.0.7"
+               "1wmzccgi3an8njpjlg96cs13d0z032cx4zbspgvg7kpfvcybnx8d"))
+
+(define-public npm-conventional-commits-parser@3.2.4
+  (npm-archive "conventional-commits-parser" "3.2.4"
+               "1079prb53ivm7n7c1n1g10s9i7ma5rqp3xxsw69w5c3nk0j3232q"))
 
 (define-public npm-convert-hrtime@5.0.0
   (npm-archive "convert-hrtime" "5.0.0"
@@ -31810,6 +32590,10 @@
   (npm-archive "cssnano" "5.1.15"
                "1ggnhqi368nk7k2yk0p8cqijq6ysaw1fn64abx7wn09hwr4y6mkk"))
 
+(define-public npm-cssnano@7.1.8
+  (npm-archive "cssnano" "7.1.8"
+               "10gskjjlwdlv2wn031q4iclnyzzjhfhnk5zhw61l02lpm5dmq9ws"))
+
 (define-public npm-cssnano@7.1.9
   (npm-archive "cssnano" "7.1.9"
                "19hjw1akixrrnqk62pfhlvd4c33r4f572cyzdxv0c42bjq16kbqw"))
@@ -31817,6 +32601,10 @@
 (define-public npm-cssnano-preset-default@5.2.14
   (npm-archive "cssnano-preset-default" "5.2.14"
                "18a8gq08pz5alqw50wvicqd2ys2s44jx6ad07ws68pzw201a4vz9"))
+
+(define-public npm-cssnano-preset-default@7.0.16
+  (npm-archive "cssnano-preset-default" "7.0.16"
+               "08sk3nk23lm83x92km47kg3mnzpds9pbm8rzr3szh5ipww4bsn81"))
 
 (define-public npm-cssnano-preset-default@7.0.17
   (npm-archive "cssnano-preset-default" "7.0.17"
@@ -32198,6 +32986,10 @@
   (npm-archive "damerau-levenshtein" "1.0.8"
                "122n0yamv61wnp55ff66pppj0vka4qqxr59m8iqang5czjqgqg52"))
 
+(define-public npm-dargs@7.0.0
+  (npm-archive "dargs" "7.0.0"
+               "0b0wqhkrx3idgyak5q9qkb6yah6ghm6c92qm09xl0dmc24pn0wag"))
+
 (define-public npm-dash-ast@1.0.0
   (npm-archive "dash-ast" "1.0.0"
                "1w69yvyrjrkvm8g689pa0ch449x0g6gw4ydghv2hgrkk1xvyl7jv"))
@@ -32262,9 +33054,17 @@
   (npm-archive "date-fns" "2.29.3"
                "0sp3qiajk0ycl0az5m50swz70byiryj9v6r97kjg45yzsm14sw1j"))
 
+(define-public npm-date-fns@2.30.0
+  (npm-archive "date-fns" "2.30.0"
+               "0kncq86npgla1nnriisz0zihjraa9y5hd0mrp4ivp1q8glq9js0a"))
+
 (define-public npm-date-fns@4.4.0
   (npm-archive "date-fns" "4.4.0"
                "01hsnhkh91m3yl2pakvkhqhxkdxbwh1w28dj8ihks8bnj8g6s47b"))
+
+(define-public npm-date-fns-jalali@4.1.0-0
+  (npm-archive "date-fns-jalali" "4.1.0-0"
+               "08krygbdq0fri3h1mb5na7hmfll7n4bacq71nfvbdapimp84h1qb"))
 
 (define-public npm-date-format@4.0.14
   (npm-archive "date-format" "4.0.14"
@@ -32273,6 +33073,10 @@
 (define-public npm-date-time@4.0.0
   (npm-archive "date-time" "4.0.0"
                "020yk4k9wvc4af38xglrkfz282nqg40p62058fnfb6agcgywdr21"))
+
+(define-public npm-dateformat@3.0.3
+  (npm-archive "dateformat" "3.0.3"
+               "0pmkwx051fxy627xy9p7imq6hq7jw15jsy16wf2qx6pf19f4h3hq"))
 
 (define-public npm-dateformat@4.6.3
   (npm-archive "dateformat" "4.6.3"
@@ -32622,6 +33426,10 @@
   (npm-archive "deprecation" "2.3.1"
                "1gi5slgw5z9643bklb19h9xg6f7nc7krl40gzg6wl89w4q5jchfh"))
 
+(define-public npm-dependency-graph@1.0.0
+  (npm-archive "dependency-graph" "1.0.0"
+               "0samjzyjk143aaw52yc03kz7h97cp7j4ax0z4kkd16h399fw9c5c"))
+
 (define-public npm-deps-sort@2.0.1
   (npm-archive "deps-sort" "2.0.1"
                "1ndq8q3577lxxnq3qprvh4063p0h8l97f1l6zw54kp59kdr0f6y2"))
@@ -32773,6 +33581,10 @@
 (define-public npm-diff@5.1.0
   (npm-archive "diff" "5.1.0"
                "0kvav8mm1yn57cnz0pjli9kgwh42yf0ng992fmw8h7qhsxsgibqj"))
+
+(define-public npm-diff@5.2.2
+  (npm-archive "diff" "5.2.2"
+               "0r0skyj6qim9a8gf52x8y394xph6ld6k91j7pgzkciw1v0p1diyi"))
 
 (define-public npm-diff@7.0.0
   (npm-archive "diff" "7.0.0"
@@ -33022,6 +33834,10 @@
   (npm-archive "domino" "2.1.8"
                "0v6qj0m5idvfir1bpqawx5gykfpbvngii3dm4v09m2sl7hy9nn6f"))
 
+(define-public npm-dompurify@2.3.8
+  (npm-archive "dompurify" "2.3.8"
+               "12ai3zw1zcz235nk13rn6c9rjrizyyqy5rry8lkmmr3ziblzanjn"))
+
 (define-public npm-dompurify@2.4.0
   (npm-archive "dompurify" "2.4.0"
                "0ka5xckh3vmzzqvkmx5yrccv2hg8ksvhf1yl4izfv5cnm2pnr2fr"))
@@ -33045,6 +33861,14 @@
 (define-public npm-dompurify@3.4.17
   (npm-archive "dompurify" "3.4.17"
                "1rzzpg9h1s98198jz2j8pvbrm86zk9vis7f2i25j15v84ypbsv05"))
+
+(define-public npm-dompurify@3.4.18
+  (npm-archive "dompurify" "3.4.18"
+               "0y9krdq6wskqgv2c0cyh5s8nh9j2g4hy6k8xv0yw5zl1cjfgg1lb"))
+
+(define-public npm-dompurify@3.4.2
+  (npm-archive "dompurify" "3.4.2"
+               "009zw95b1whry6y9mniib04y7sirbr55hp2w59321j7df4n62fv7"))
 
 (define-public npm-dompurify@3.5.0
   (npm-archive "dompurify" "3.5.0"
@@ -33073,6 +33897,10 @@
 (define-public npm-dot-case@3.0.4
   (npm-archive "dot-case" "3.0.4"
                "1sysb2mhxxwh1qb53p1q3gk262m1qj1zp2mjx9cmpl09plfrnyc2"))
+
+(define-public npm-dot-prop@5.3.0
+  (npm-archive "dot-prop" "5.3.0"
+               "0p76z3nwlibbcrl5md6ik6211nv0b6hf26phmqsdgv9lrvbj0gmg"))
 
 (define-public npm-dot-prop@6.0.1
   (npm-archive "dot-prop" "6.0.1"
@@ -33582,6 +34410,10 @@
   (npm-archive "electron-to-chromium" "1.5.323"
                "0avygf0n5w9hs5yzgjvvhwjcsy8fqj6wzqv0d7fb7jann9im2isz"))
 
+(define-public npm-electron-to-chromium@1.5.349
+  (npm-archive "electron-to-chromium" "1.5.349"
+               "0pq30f8h11fd82a56by4p5pvhzsxgiaqihamxgbpxpkggbqai5lh"))
+
 (define-public npm-electron-to-chromium@1.5.411
   (npm-archive "electron-to-chromium" "1.5.411"
                "0jd55rgkn4badl3b1vf8zbym0hai2phxswf70a4mzg0bx49vpysi"))
@@ -33725,6 +34557,10 @@
 (define-public npm-emnapi@1.11.3
   (npm-archive "emnapi" "1.11.3"
                "02qjjb0im4psgbl9llh2j44iv0w2vs6fbqxkbq5y4wdis6bzvx77"))
+
+(define-public npm-emoji-mart@5.6.0
+  (npm-archive "emoji-mart" "5.6.0"
+               "165mbfp9l5jmfvgd90iy1czwc5shd4m1z0iskhlzjinv7hp4hcx4"))
 
 (define-public npm-emoji-picker-react@4.22.3
   (npm-archive "emoji-picker-react" "4.22.3"
@@ -36250,6 +37086,10 @@
   (npm-archive "fast-sort" "2.2.0"
                "1kg57z48falvcdaydjzqrji6hyigwf7lv4mshk3bmi9q8spfrw8v"))
 
+(define-public npm-fast-sort@3.4.1
+  (npm-archive "fast-sort" "3.4.1"
+               "17pms65qrisk43hdbq0ws303pg8aymzkyj40wxqynn42wifkd6fx"))
+
 (define-public npm-fast-string-truncated-width@3.0.3
   (npm-archive "fast-string-truncated-width" "3.0.3"
                "1cay7d986m3yy4rkh8ybcn54n4jjj10j1fjxxm9v8w1l88swxnmm"))
@@ -36306,6 +37146,10 @@
   (npm-archive "fast-xml-builder" "1.2.0"
                "11zliaf1pf2ngssk4zk0p5nx71453jcq6j31sk9v42mqf6k4wd5r"))
 
+(define-public npm-fast-xml-builder@1.3.0
+  (npm-archive "fast-xml-builder" "1.3.0"
+               "0fkq2kb6d74hm9801jr6hba0qav1rg8c8zv6ri59g1bn2bpnv1dz"))
+
 (define-public npm-fast-xml-builder@1.3.1
   (npm-archive "fast-xml-builder" "1.3.1"
                "0ak4sxrijkajdx8072ir5m69szdwc62ggcijzn6anrgfjyrq758f"))
@@ -36321,6 +37165,10 @@
 (define-public npm-fast-xml-parser@3.21.1
   (npm-archive "fast-xml-parser" "3.21.1"
                "1hi797a3rv1m9fd1ddwaa0qj1nwqyk76prpsvnxp9x3ryar6rkf7"))
+
+(define-public npm-fast-xml-parser@5.10.0
+  (npm-archive "fast-xml-parser" "5.10.0"
+               "1f6j6y4a1mz653fgjqyyl381yz3vgv9mzz3j99vzdj4rgbgk9gdx"))
 
 (define-public npm-fast-xml-parser@5.11.2
   (npm-archive "fast-xml-parser" "5.11.2"
@@ -37378,6 +38226,10 @@
   (npm-archive "get-package-type" "0.1.0"
                "045jf9zqfnqxggkk6dw418d7ddydy4632dj30l70kfxvryd63hzi"))
 
+(define-public npm-get-pkg-repo@4.2.1
+  (npm-archive "get-pkg-repo" "4.2.1"
+               "1hqzhrvlhd2j6gxyz0vab398as9f9dqj0banv0wsd5jdlg0aciml"))
+
 (define-public npm-get-port@4.2.0
   (npm-archive "get-port" "4.2.0"
                "1slyp5q9dzhcxv3wggjrn7f4pp6qfqwsbz7q60f3x0kknbxciifr"))
@@ -37493,6 +38345,22 @@
 (define-public npm-gifuct-js@2.1.2
   (npm-archive "gifuct-js" "2.1.2"
                "1xz9ck8dj136ngmjld0js4ph40b8pn1qd4jgvvlfvqbcwd31lzbc"))
+
+(define-public npm-git-raw-commits@2.0.11
+  (npm-archive "git-raw-commits" "2.0.11"
+               "17vbxv3k3m3g718nprjd3gkkkcr3ky5mwqbg2ljkry9jfkb96mvc"))
+
+(define-public npm-git-remote-origin-url@2.0.0
+  (npm-archive "git-remote-origin-url" "2.0.0"
+               "05yxmgbqivr90ch3yqrmglcxivwjb27hc3rks3sxcr9p8cb18va1"))
+
+(define-public npm-git-semver-tags@4.1.1
+  (npm-archive "git-semver-tags" "4.1.1"
+               "0aj5kdmyvbn7c9jm07gjy8dfa7sxc026myjgn2cxa727krg9pimf"))
+
+(define-public npm-gitconfiglocal@1.0.0
+  (npm-archive "gitconfiglocal" "1.0.0"
+               "02z3vz8619d8a114244cfi9vwafhv11b4zf4bjafpx9qi2rywv04"))
 
 (define-public npm-github-api@3.4.0
   (npm-archive "github-api" "3.4.0"
@@ -37846,6 +38714,10 @@
   (npm-archive "graphology" "0.20.0"
                "00crjf1j67m5bxhz4yirjbxkrmzqsa30qwqng953kp0k5ngj78g1"))
 
+(define-public npm-graphology-types@0.19.5
+  (npm-archive "graphology-types" "0.19.5"
+               "1p04mh79airqxcwn6p2gmzh2wra7jmpmjik5h7n9bfbpcbsjjwi4"))
+
 (define-public npm-graphql@15.8.0
   (npm-archive "graphql" "15.8.0"
                "132zhwpgw1w7bqdzfxl0jx0rdbjg88qj2ihvgj8gja4a4qkmpw92"))
@@ -38041,6 +38913,10 @@
 (define-public npm-handlebars@4.7.10
   (npm-archive "handlebars" "4.7.10"
                "17xd2cdcrpjsjcvf13m3n7saifrshkfkjavd2m50cnyvrbk5dwql"))
+
+(define-public npm-handlebars@4.7.9
+  (npm-archive "handlebars" "4.7.9"
+               "18cs153fg353yx9ym0x8hrwrr412dspkpq0r7qb8dpfpvspwq33f"))
 
 (define-public npm-happy-dom@20.11.1
   (npm-archive "happy-dom" "20.11.1"
@@ -39210,6 +40086,10 @@
   (npm-archive "inter-ui" "3.19.3"
                "1913w3b7sz96zy6nbplv5wybjci28w4xsdkckmhrknhszrgb1wpx"))
 
+(define-public npm-inter-ui@4.1.1
+  (npm-archive "inter-ui" "4.1.1"
+               "1h79hxfjpzc09rc8c9l686myw1gsd0yq7kgy7prc39qq3zby94p3"))
+
 (define-public npm-interactjs@1.10.27
   (npm-archive "interactjs" "1.10.27"
                "0z1fn0wnbf5j1cpprwcbid409mwpy57hg53f2i685n6893g1k1m1"))
@@ -39934,6 +40814,10 @@
   (npm-archive "is-symbol" "1.1.1"
                "19f8k6cndxz66k676ixkcmc6jnaqgnrj8cxzyscij1mva7qqn00g"))
 
+(define-public npm-is-text-path@1.0.1
+  (npm-archive "is-text-path" "1.0.1"
+               "1pcfglzl0697cxxmhjjbc4hfxgwabvbdrgrna4hbrwsg0n0xqwar"))
+
 (define-public npm-is-typed-array@1.1.10
   (npm-archive "is-typed-array" "1.1.10"
                "194fp6ncscjzs1ws646y03symlxy1mcl7wl284yhxf82wx8js0a2"))
@@ -39965,6 +40849,10 @@
 (define-public npm-is-unicode-supported@2.1.0
   (npm-archive "is-unicode-supported" "2.1.0"
                "0qnkzlhkxra98ahzbpcr0w3sd2h22wrffn26gg5zjbz61r0c09jr"))
+
+(define-public npm-is-unsafe@2.0.0
+  (npm-archive "is-unsafe" "2.0.0"
+               "08zg9c0ijrxacni8xa463wj0p9d2p1mry1l19246sw3qn5n5bwcr"))
 
 (define-public npm-is-unsafe@2.0.2
   (npm-archive "is-unsafe" "2.0.2"
@@ -40897,6 +41785,10 @@
 (define-public npm-json-parse-even-better-errors@3.0.2
   (npm-archive "json-parse-even-better-errors" "3.0.2"
                "0w2pgwql8963b7gcyyzb3245c2dyb4nmwmkphrf5kwz7dpcahr93"))
+
+(define-public npm-json-parse-even-better-errors@4.0.0
+  (npm-archive "json-parse-even-better-errors" "4.0.0"
+               "0kvnjq7bgdrjdi5xg6jjfrwgwrwx7mf7w8i490dqs0a49pv7lxdj"))
 
 (define-public npm-json-parse-even-better-errors@5.0.0
   (npm-archive "json-parse-even-better-errors" "5.0.0"
@@ -41994,6 +42886,10 @@
   (npm-archive "loader-runner" "4.3.1"
                "0agqdm96h7ikl9v3n99wzgg1sb5bsbb12xq3wghkzv7492cbxar5"))
 
+(define-public npm-loader-runner@4.3.2
+  (npm-archive "loader-runner" "4.3.2"
+               "0gw8d65wc7k9s3n5gma6qg75xmwsbd48dvppiavq62yw5g81vgd8"))
+
 (define-public npm-loader-utils@2.0.4
   (npm-archive "loader-utils" "2.0.4"
                "1n6d3g3bj0035sjixpdcrf38p2n8y7qqvi510qrjxmx39awm1fkq"))
@@ -42049,6 +42945,10 @@
 (define-public npm-lodash@4.18.1
   (npm-archive "lodash" "4.18.1"
                "05mfj422yf8xfpaf9gyd3ph2vd83rwng39cwir1dgjc8lk144sb9"))
+
+(define-public npm-lodash-es@4.17.21
+  (npm-archive "lodash-es" "4.17.21"
+               "0yybjal43hlwgkm79irmixwasl11rqdx3337xw1v80izf2n9hxbp"))
 
 (define-public npm-lodash-es@4.17.23
   (npm-archive "lodash-es" "4.17.23"
@@ -42129,6 +43029,10 @@
 (define-public npm-lodash.isinteger@4.0.4
   (npm-archive "lodash.isinteger" "4.0.4"
                "0z9vhzz2yw7yfvpdw0z3syjkrcmadagr59a2pxs04h6lg0x491bq"))
+
+(define-public npm-lodash.ismatch@4.4.0
+  (npm-archive "lodash.ismatch" "4.4.0"
+               "0gwxxslh38r36pfhbi9gpxjwmyv6vvsk08ig7ld6pcc6cn63b9b8"))
 
 (define-public npm-lodash.isnil@4.0.0
   (npm-archive "lodash.isnil" "4.0.0"
@@ -42373,6 +43277,10 @@
 (define-public npm-lru_map@0.4.1
   (npm-archive "lru_map" "0.4.1"
                "0kkcf9br93qq0hhf48vj25hzpxi74f8psphrq6k151z4xip2ngmz"))
+
+(define-public npm-lucide-react@0.292.0
+  (npm-archive "lucide-react" "0.292.0"
+               "0w1didh3f143ivqab96bglxmpm4q3gnsikjvy09a99h6ap7flvrj"))
 
 (define-public npm-lucide-react@0.564.0
   (npm-archive "lucide-react" "0.564.0"
@@ -43026,6 +43934,10 @@
   (npm-archive "meow" "14.1.0"
                "003k1v0xjpazf23maqhsy69b2g44b6379hyxp49ljksnvz3cmgl4"))
 
+(define-public npm-meow@8.1.2
+  (npm-archive "meow" "8.1.2"
+               "1y1zyrkz7ahmk78jni745gads9c6f91akv1g4fd3m8ws6s7nwzz5"))
+
 (define-public npm-meow@9.0.0
   (npm-archive "meow" "9.0.0"
                "1qhcck2ab7lwrbmw0n7b2fsj2c3mwa8g7z1dr3cnsz6xawqkmbxx"))
@@ -43065,6 +43977,10 @@
 (define-public npm-merge2@1.4.1
   (npm-archive "merge2" "1.4.1"
                "10bq7m23r366fk3r6j058i1l4jz6vn5xlxcfnp2mkj5kr68i4f5q"))
+
+(define-public npm-mergexml@1.2.4
+  (npm-archive "mergexml" "1.2.4"
+               "0h1pfmn9i3fkn3hf6dx084rx1s3n3bqpzi6m8id2brsbbzw6ifv0"))
 
 (define-public npm-mermaid@11.13.0
   (npm-archive "mermaid" "11.13.0"
@@ -43894,6 +44810,10 @@
   (npm-archive "minimatch" "3.0.8"
                "1f7m9mniclrld96i3kayasdwm220m895z0skhxs0jmz3syk1l4iw"))
 
+(define-public npm-minimatch@3.0.5
+  (npm-archive "minimatch" "3.0.5"
+               "12bvhl68cagha74y22v3cpz8pswn7pwlyjjk5by4sk3aavjbm9s0"))
+
 (define-public npm-minimatch@3.1.2
   (npm-archive "minimatch" "3.1.2"
                "0kd3h6q90kvmzzw1v7cc3dr911gjkb9s547cdvfncfqanq84p5hk"))
@@ -44173,6 +45093,10 @@
 (define-public npm-modify-filename@1.1.0
   (npm-archive "modify-filename" "1.1.0"
                "08bdrr0iwzk6a74n378d8fz2ds4ch4np35j3yslia9y3hc58xfn2"))
+
+(define-public npm-modify-values@1.0.1
+  (npm-archive "modify-values" "1.0.1"
+               "0kv61w7vclrbc2n56zq7a36z3xn4jb2vy8a3a43rfkxyh57macig"))
 
 (define-public npm-module-deps@6.2.3
   (npm-archive "module-deps" "6.2.3"
@@ -44526,6 +45450,10 @@
   (npm-archive "native-run" "2.0.1"
                "07c7phiyj18q8a78zzszgwdxyrf224vf9bgxdx02lisc7iznajjj"))
 
+(define-public npm-native-run@2.0.3
+  (npm-archive "native-run" "2.0.3"
+               "0pp41mcaki4f6y4qi71rijx67axyzdg6dhv3lwscjk780ridkkr4"))
+
 (define-public npm-nativewind@5.0.0-rc.0
   (npm-archive "nativewind" "5.0.0-rc.0"
                "0mkq2004ly9rzhwf8ngw2cx6b5qfzkgz4xzhraiz02kng1waka9a"))
@@ -44734,6 +45662,10 @@
   (npm-archive "node-abi" "3.88.0"
                "1dfwi5nl6mx0nmikrz1wj7jyi4i46mrkzb59dmc4bqcpcfgqkc5i"))
 
+(define-public npm-node-abi@3.90.0
+  (npm-archive "node-abi" "3.90.0"
+               "1gyq9hg2fyv15hkm9p9j1xazhyxz5d7w1yglkvq7ghmssmq45xp8"))
+
 (define-public npm-node-abi@3.92.0
   (npm-archive "node-abi" "3.92.0"
                "1i3hfbfw0xqxfjzpcf4sckr3znvdl9apdw6fj77zaa038c54klkk"))
@@ -44789,6 +45721,10 @@
 (define-public npm-node-addon-api@4.3.0
   (npm-archive "node-addon-api" "4.3.0"
                "1law3xvzvgqy8lbzgiawipm2hzx95j9jygldmr8bji7gfb8z4q1p"))
+
+(define-public npm-node-addon-api@6.1.0
+  (npm-archive "node-addon-api" "6.1.0"
+               "11l011ymqdcbyjw77i842fga52cy8r6kw3w4kvvp96q0kgpxw7a4"))
 
 (define-public npm-node-addon-api@7.0.0
   (npm-archive "node-addon-api" "7.0.0"
@@ -44938,6 +45874,10 @@
   (npm-archive "node-gyp-build-optional-packages" "5.2.2"
                "07vjz5xzzgsa19f4wbcyqkj6cbrk4vam7fj7sm18fk6c60zgsblv"))
 
+(define-public npm-node-html-parser@5.4.2
+  (npm-archive "node-html-parser" "5.4.2"
+               "1100p9dqnw8ngz3cnfpj31zdv86illk3pzp80i5kv2rnvysz8774"))
+
 (define-public npm-node-html-parser@7.1.0
   (npm-archive "node-html-parser" "7.1.0"
                "14fpqcgsh7ix4a3bipgbrpaqnzylvhnhq2872inph3xbdzxy06pn"))
@@ -45009,6 +45949,10 @@
 (define-public npm-node-releases@2.0.36
   (npm-archive "node-releases" "2.0.36"
                "1c4flh41sygbsx9xixmiik0yf2ckr19kqb6anq5xyl4ck5n4m665"))
+
+(define-public npm-node-releases@2.0.38
+  (npm-archive "node-releases" "2.0.38"
+               "145z108hvr1c8mr55p6ghnzyibmxyqqz4nijdnjbiy2gpnjxcjis"))
 
 (define-public npm-node-releases@2.0.4
   (npm-archive "node-releases" "2.0.4"
@@ -45186,6 +46130,10 @@
   (npm-archive "npm-normalize-package-bin" "3.0.1"
                "1h4p47ppgfilxvsnakd06rgvljiagi9iyvf8347dvlnmznf0zprn"))
 
+(define-public npm-npm-normalize-package-bin@4.0.0
+  (npm-archive "npm-normalize-package-bin" "4.0.0"
+               "1lf0iz0c2rr3p6cirmd3f0vdzs9z7drcrrzp01v382h8pkkg6ak3"))
+
 (define-public npm-npm-normalize-package-bin@5.0.0
   (npm-archive "npm-normalize-package-bin" "5.0.0"
                "0r0fmdxw6n2qgrf8wizrqzbwlf0vhpvzc90gxq5gh0aasp67yjkd"))
@@ -45237,6 +46185,10 @@
 (define-public npm-npm-run-all@4.1.5
   (npm-archive "npm-run-all" "4.1.5"
                "1z5bzgvrfs3gk0hqg541c9ny8k7x2798j78c14nxp43a04pn6wwv"))
+
+(define-public npm-npm-run-all2@8.0.4
+  (npm-archive "npm-run-all2" "8.0.4"
+               "06wm1f7vb53rb1779xkya4jjlnhdlz72hnhg00qyb8mczqsbvn5w"))
 
 (define-public npm-npm-run-all2@9.0.3
   (npm-archive "npm-run-all2" "9.0.3"
@@ -47118,6 +48070,10 @@
   (npm-archive "postcss" "8.4.8"
                "1q2md0jfyn4hs6mfxy83hcqgs5ahfkvrww1d2rd3p0iz96jdbjhg"))
 
+(define-public npm-postcss@8.5.13
+  (npm-archive "postcss" "8.5.13"
+               "0k56zxc5wxg6sa6bxbl9idchm8iklqr70cxm5iw8l451i3yvc7z1"))
+
 (define-public npm-postcss@8.5.14
   (npm-archive "postcss" "8.5.14"
                "1yk4f60i81l6mc6bpklb68i11qapyzkd675lkraf4q3kmrvfsp9i"))
@@ -47181,6 +48137,10 @@
 (define-public npm-postcss-cli@10.0.0
   (npm-archive "postcss-cli" "10.0.0"
                "03zcsqvvb35pn7pacwiahbkrh15m5hg082gqpsrigq0fgb0rxf09"))
+
+(define-public npm-postcss-cli@11.0.1
+  (npm-archive "postcss-cli" "11.0.1"
+               "0l6bfydlcms31migx3rzwqlg5p1m9nsab1md1ahlckrjn7iiq4bx"))
 
 (define-public npm-postcss-colormin@5.3.1
   (npm-archive "postcss-colormin" "5.3.1"
@@ -47266,6 +48226,10 @@
   (npm-archive "postcss-import" "15.1.0"
                "17zcc7y6gw1xxczh94cyxina2mdjkhlpdhrb8mwr63y8z8jmxl7k"))
 
+(define-public npm-postcss-import@16.1.1
+  (npm-archive "postcss-import" "16.1.1"
+               "1k49njvah736xjr60vzjv34g5c26xzf2xsrmdflqazfnj93h02z8"))
+
 (define-public npm-postcss-import-ext-glob@2.0.1
   (npm-archive "postcss-import-ext-glob" "2.0.1"
                "1675m45rpys0zngna3gq14kwbvln5vjv9p34bw6rljcr3b0bsl0s"))
@@ -47273,6 +48237,10 @@
 (define-public npm-postcss-js@4.0.0
   (npm-archive "postcss-js" "4.0.0"
                "0qf31qshk2lp7rlynyvrdzmpfjhmx4y7v7bznzks5sir21bxh19p"))
+
+(define-public npm-postcss-import-ext-glob@2.1.1
+  (npm-archive "postcss-import-ext-glob" "2.1.1"
+               "18wg731n0ypd8bmy7pyz2wh53wbw6220fb0cy5d6jhs8apqjvsb2"))
 
 (define-public npm-postcss-js@4.0.1
   (npm-archive "postcss-js" "4.0.1"
@@ -47350,6 +48318,10 @@
   (npm-archive "postcss-minify-selectors" "5.2.1"
                "1hikzrfvqq8fmlzfqn945hgxb2lzhzjjswpzpcmsgnrnwvmhka3a"))
 
+(define-public npm-postcss-minify-selectors@7.1.1
+  (npm-archive "postcss-minify-selectors" "7.1.1"
+               "122mhrsm0sy1d46lwgy8hbda0k29gphic7wlgib7n4qzph7ivbn8"))
+
 (define-public npm-postcss-minify-selectors@7.1.2
   (npm-archive "postcss-minify-selectors" "7.1.2"
                "0hj1f4qc2jsksbi5w0hrzcb4xdicmpn0gxlmjcncc97ss29llw1y"))
@@ -47409,6 +48381,10 @@
 (define-public npm-postcss-nested@6.2.0
   (npm-archive "postcss-nested" "6.2.0"
                "06d6ch1r7gzsqz51xjjw3ip1ang70b9f4yvy2vcamzjq4fb8aalp"))
+
+(define-public npm-postcss-nested@7.0.2
+  (npm-archive "postcss-nested" "7.0.2"
+               "0vwa0hmd2f9b814v3b4jdm1jxcdmiqplvq6qxlbmq7kxm52988af"))
 
 (define-public npm-postcss-nesting@12.1.1
   (npm-archive "postcss-nesting" "12.1.1"
@@ -47633,6 +48609,10 @@
 (define-public npm-postgres-interval@1.2.0
   (npm-archive "postgres-interval" "1.2.0"
                "1c8k4h57rq5i1fmfl4ba2iv784xv562y6c7rr8i7vaihddi66xg6"))
+
+(define-public npm-posthog-js@1.10.0
+  (npm-archive "posthog-js" "1.10.0"
+               "19d0w9mbl8hmkcnz4bjs5f08xmdllbcyl6nmnf3cnj4alm3s790p"))
 
 (define-public npm-posthog-js@1.10.2
   (npm-archive "posthog-js" "1.10.2"
@@ -48005,6 +48985,10 @@
 (define-public npm-proper-lockfile@4.1.2
   (npm-archive "proper-lockfile" "4.1.2"
                "0s49g8x645nacdxwmyy0w4rgl08ba5lv73wjpgnwpbkwlm5r2y7x"))
+
+(define-public npm-property-expr@2.0.6
+  (npm-archive "property-expr" "2.0.6"
+               "0f46wdzpldhkk921ki7d05i9hymg0g4qfv4s08y9qm9g67bwivbw"))
 
 (define-public npm-property-information@7.1.0
   (npm-archive "property-information" "7.1.0"
@@ -48426,6 +49410,10 @@
   (npm-archive "pwacompat" "2.0.17"
                "1a2qrvbn7476pyi516d0snkr3ssdawamlxwhs13a1ip3hpxm4vfv"))
 
+(define-public npm-q@1.5.1
+  (npm-archive "q" "1.5.1"
+               "1whmrl0ayxsmidwjgxjj1lblxn4ba697hl8a8m63pw82mhaljyvm"))
+
 (define-public npm-qified@0.10.1
   (npm-archive "qified" "0.10.1"
                "0qm6bi5qla9im7ryscjjypab1qzvbr8czjqnry4ghvsp88da9k2s"))
@@ -48738,6 +49726,14 @@
   (npm-archive "react-day-picker" "10.0.2"
                "0gjnrr7ypki90drqk5f2l427mqgf5gpl5w219j7ximhwz9031n68"))
 
+(define-public npm-react-day-picker@8.9.1
+  (npm-archive "react-day-picker" "8.9.1"
+               "0c4rha6gw8i514i1yrsgbkyll13c3716nm6rc8yg0kjjhrmxaxfl"))
+
+(define-public npm-react-day-picker@9.14.0
+  (npm-archive "react-day-picker" "9.14.0"
+               "17xwri88qjgk5b5dwgkbkipsnniyas5f48qr537h6hh16mflhmmb"))
+
 (define-public npm-react-devtools-core@6.1.5
   (npm-archive "react-devtools-core" "6.1.5"
                "16gl2zkvzgzfrn00x6b43pclpv29kliv4dgx0kar30vzviffvqyg"))
@@ -48830,6 +49826,14 @@
   (npm-archive "react-grid-layout" "0.16.6"
                "1jcgi90j1qnkrhq7lb7fim8lf0436isgjyb9da0ad7zfvv2sin4b"))
 
+(define-public npm-react-hook-form@7.48.2
+  (npm-archive "react-hook-form" "7.48.2"
+               "1x8fc0sfv5zll5flxk67ki8q0myklqqhkikhzpgm99sh0sv0xr51"))
+
+(define-public npm-react-hook-form@7.81.0
+  (npm-archive "react-hook-form" "7.81.0"
+               "0pdycffwd7cvnk9i5n2zcn1g5z47107xxmkzvvnfvrh020gi3cg0"))
+
 (define-public npm-react-hook-form@7.91.0
   (npm-archive "react-hook-form" "7.91.0"
                "02p9y4zl2934f9s57l0syam9xbnxhl1zs17vlv4mar4g3dik54i9"))
@@ -48849,6 +49853,10 @@
 (define-public npm-react-inspector@6.0.2
   (npm-archive "react-inspector" "6.0.2"
                "0g5lwjhc4icq3cch508n692ikmmxm50cndbcj6mlmpj0g05ccqrg"))
+
+(define-public npm-react-intersection-observer@10.0.3
+  (npm-archive "react-intersection-observer" "10.0.3"
+               "19fs51k2w8x7nqf44f2lw7q3440xbcxx51xvqh0c4jm871pkbcna"))
 
 (define-public npm-react-intersection-observer@9.16.0
   (npm-archive "react-intersection-observer" "9.16.0"
@@ -49274,6 +50282,10 @@
   (npm-archive "react-virtuoso" "3.1.3"
                "1ik0mkqpl72i3djhpfdffkl07x7gjcalp5myxc9r9lp48mcmc9cz"))
 
+(define-public npm-react-virtuoso@4.18.3
+  (npm-archive "react-virtuoso" "4.18.3"
+               "12x55lny2azqry5xfls55mvwcm37ch25izpsm25v4c8baz2razbq"))
+
 (define-public npm-react-window@1.8.11
   (npm-archive "react-window" "1.8.11"
                "0k94mr3fpk1rlw114p9y1ayzajk4165alh53pzyl54ds0a24s552"))
@@ -49310,6 +50322,10 @@
   (npm-archive "read-package-json" "6.0.4"
                "1xp1fvlk5c5lkcgi9zslmi0b2r724072h0xcknxh4idprjkyx4fb"))
 
+(define-public npm-read-package-json-fast@4.0.0
+  (npm-archive "read-package-json-fast" "4.0.0"
+               "05bwbslbcxinlansxn5phabmw7gpgwals4d4am0xiyvjn9al7ahm"))
+
 (define-public npm-read-package-json-fast@6.0.0
   (npm-archive "read-package-json-fast" "6.0.0"
                "1lbl9s31lqsmgv9qkbyr68pz59qbr8h0cblwvs5bqv3z44drkpa4"))
@@ -49341,6 +50357,10 @@
 (define-public npm-read-pkg-up@2.0.0
   (npm-archive "read-pkg-up" "2.0.0"
                "0ddah88lpaz2gafk6xdhy8yw45riwrrhx3bpgwvjp2czs71y6rrw"))
+
+(define-public npm-read-pkg-up@3.0.0
+  (npm-archive "read-pkg-up" "3.0.0"
+               "0drvlg293fz9cy28k5ng6y49ya6p8cfy8bq9ww416dziawcql56x"))
 
 (define-public npm-read-pkg-up@7.0.1
   (npm-archive "read-pkg-up" "7.0.1"
@@ -49574,6 +50594,10 @@
   (npm-archive "regenerator-runtime" "0.13.9"
                "1f4rs0pn4g14xidzbyf8vmsr8lgm021rzzdc2y45bijx44vm8sqs"))
 
+(define-public npm-regenerator-runtime@0.14.0
+  (npm-archive "regenerator-runtime" "0.14.0"
+               "0q443rwic37fmz6zzh91q763gzr21sm0l6w5cvxl9vzagj94kr88"))
+
 (define-public npm-regenerator-runtime@0.14.1
   (npm-archive "regenerator-runtime" "0.14.1"
                "083w9685pagk4qgw5004ddw19sm39carp7cdnf66dv85na7z73by"))
@@ -49613,6 +50637,10 @@
 (define-public npm-regexp-ast-analysis@0.7.1
   (npm-archive "regexp-ast-analysis" "0.7.1"
                "0z5wvz1l4i202idn7g6pkr8g85grkclhx0b1wzy0lsnbpbjhjg9v"))
+
+(define-public npm-regexp-to-ast@0.5.0
+  (npm-archive "regexp-to-ast" "0.5.0"
+               "020cj4n9n90chsk1wbqh9kw01lp2r973g17mn074byqh2s5zk9qr"))
 
 (define-public npm-regexp-tree@0.1.27
   (npm-archive "regexp-tree" "0.1.27"
@@ -49897,6 +50925,10 @@
 (define-public npm-repeat-string@1.6.1
   (npm-archive "repeat-string" "1.6.1"
                "1zmlk22rp97i5yfxqlb9hix87zlznngd60pm8qwhcg6bssacpq8b"))
+
+(define-public npm-replace@1.2.2
+  (npm-archive "replace" "1.2.2"
+               "1ifi1jbd0xzk9jdrmiqpmy21s6ga7mjfzqaamfhx6yidjkc3z6a4"))
 
 (define-public npm-replace-ext@1.0.1
   (npm-archive "replace-ext" "1.0.1"
@@ -50958,6 +51990,10 @@
   (npm-archive "send-intent" "5.0.0"
                "1c78k0prnjmmxxlp6l94ziklclvpgsxhciqjx69ssnl8z5bkz85g"))
 
+(define-public npm-send-intent@7.0.0
+  (npm-archive "send-intent" "7.0.0"
+               "00wrjpgcqypd1w88wmj2rk6kvbn3c1gqvsfndj518a8hhf57mzva"))
+
 (define-public npm-sentence-case@3.0.4
   (npm-archive "sentence-case" "3.0.4"
                "1yqn486wjvq9hbbmw190g6jcjvgb83lpbwfn809hxh6bif49vf2h"))
@@ -51162,6 +52198,14 @@
   (npm-archive "shadow-cljs-jar" "1.3.2"
                "0r8kz98k6z5b612dr6ndxyik9ypqhfh0wjaglm93k7byil2hnbqm"))
 
+(define-public npm-shadow-cljs@3.4.6
+  (npm-archive "shadow-cljs" "3.4.6"
+               "1s2f8xq9xrg9qvpk0zk28zqpqi5wly9whm5xpbai1fx5bsisb676"))
+
+(define-public npm-shadow-cljs-jar@1.3.4
+  (npm-archive "shadow-cljs-jar" "1.3.4"
+               "0r5wns7w71ajgy8kbpraf8z8k2wyrr7853j0r0r9qhyllzy8zrmc"))
+
 (define-public npm-shallow-clone@3.0.1
   (npm-archive "shallow-clone" "3.0.1"
                "0cxafqsg8mbvs4cc7z3xjpnmdpx8svmldwcg1w9r73fyi8hjvrpq"))
@@ -51169,6 +52213,10 @@
 (define-public npm-shallowequal@1.1.0
   (npm-archive "shallowequal" "1.1.0"
                "0j9zd88x347nhssa2p7409wiv5xj2j1igl923wb40z3z61mf0dka"))
+
+(define-public npm-sharp@0.32.6
+  (npm-archive "sharp" "0.32.6"
+               "1w07l9909l053080xh7rig6qm9fqqkd5r15fcrc8fn3j1wb87kxp"))
 
 (define-public npm-sharp@0.34.5
   (npm-archive "sharp" "0.34.5"
@@ -51742,6 +52790,10 @@
   (npm-archive "source-map-loader" "3.0.1"
                "0gf3vx1s8cx6wpbsrpxyszzn7mbmwnzbdh59jhrad9ajppv367w7"))
 
+(define-public npm-source-map-loader@5.0.0
+  (npm-archive "source-map-loader" "5.0.0"
+               "03lbdyh5i0x2hmq006l526c6hw0vwyw7vq55xq2pmlf3bd0xz0bj"))
+
 (define-public npm-source-map-resolve@0.5.2
   (npm-archive "source-map-resolve" "0.5.2"
                "1356gnlqa9qhh7kglvwjj1909dbvd0m3fw7nkbdljpgvcwrs60va"))
@@ -51914,6 +52966,10 @@
   (npm-archive "split" "0.3.3"
                "11nz0vxs3h7dmv3lnrgihrs40i3nrnsdb089rnk7racni3xhfpl9"))
 
+(define-public npm-split@1.0.1
+  (npm-archive "split" "1.0.1"
+               "1d0akp8bxi7v8wmfhncrp97n0dp1kpr16iq4jzp8sdd5i954krn0"))
+
 (define-public npm-split-on-first@1.1.0
   (npm-archive "split-on-first" "1.1.0"
                "1bi032xcs9wbpx1cnycnbgks2xxfn24q62806sybad3196g1sbsi"))
@@ -51925,6 +52981,10 @@
 (define-public npm-split-string@3.1.0
   (npm-archive "split-string" "3.1.0"
                "1bx5n7bga42bd5d804w7y06wx96qk524gylxl4xi3i8nb8ch86na"))
+
+(define-public npm-split2@3.2.2
+  (npm-archive "split2" "3.2.2"
+               "0lp3zqlg87vjr5c49a8df495q303860636n6szvf404c0sa34gd1"))
 
 (define-public npm-split2@4.2.0
   (npm-archive "split2" "4.2.0"
@@ -52522,6 +53582,10 @@
   (npm-archive "strnum" "2.4.2"
                "17q1gpvmi6a960vllgm9dgwcwdryqvdvqi4wzam4syark79b2c46"))
 
+(define-public npm-strnum@2.4.1
+  (npm-archive "strnum" "2.4.1"
+               "14dk75mn1f3shh1r627fs026k32ch1j3rxr3qmdjfdjpkdaian9p"))
+
 (define-public npm-strnum@2.5.1
   (npm-archive "strnum" "2.5.1"
                "1gch3g5sp407d3ih5fagihvywpz6qph42pxwj8i15n5rskg7vmnf"))
@@ -52818,6 +53882,10 @@
   (npm-archive "svgo" "2.8.4"
                "13gk0kac1i320m320r43vpzi4j54250ycx62dzzhlcjqlfx7igga"))
 
+(define-public npm-svgo@4.0.1
+  (npm-archive "svgo" "4.0.1"
+               "17jmsfz8l73pcfci41w91a8sc9j5w1nvwk1nrq099pli11icciz9"))
+
 (define-public npm-svgo@4.1.0
   (npm-archive "svgo" "4.1.0"
                "19ikld941nbiy68q0z7gfmkp9fc5p1jfw27710pxqf0d6lkswik6"))
@@ -52893,6 +53961,10 @@
 (define-public npm-tailwind-capitalize-first-letter@1.0.4
   (npm-archive "tailwind-capitalize-first-letter" "1.0.4"
                "16v67612qqvqqmz98bi77sa82mj0l3b01n77bvdcdxpm3jg19lxi"))
+
+(define-public npm-tailwind-merge@2.0.0
+  (npm-archive "tailwind-merge" "2.0.0"
+               "167ad5q34p0gysjn2mgg5kclh19714swb644wsmgy4dhh3gykc7d"))
 
 (define-public npm-tailwind-merge@3.5.0
   (npm-archive "tailwind-merge" "3.5.0"
@@ -52986,6 +54058,10 @@
   (npm-archive "tar" "6.2.1"
                "1rq6xlbdinwxr7nw054l65vji57d28hx7y3i7bbrcsar2ahigl6n"))
 
+(define-public npm-tar@7.5.13
+  (npm-archive "tar" "7.5.13"
+               "1xiazi326zdcx57znbnwligpv9mjf7c7cw915wg452lsrbz5sxlm"))
+
 (define-public npm-tar@7.5.15
   (npm-archive "tar" "7.5.15"
                "0748cm6i3yvs6vpv2migqhdq8qgg0qznd1hc3n9nvmackf6b8pl6"))
@@ -53030,6 +54106,10 @@
   (npm-archive "tar-fs" "3.0.5"
                "0hwk3glz4r9ibfgmpb2sjwysgbmknq42g3s9ddibaq8xy6d5xhdm"))
 
+(define-public npm-tar-fs@3.1.2
+  (npm-archive "tar-fs" "3.1.2"
+               "1w7q5shfdwbms8c8nkp5vrvmwhcivjqn9jyd7ra2k0lsv3x208hi"))
+
 (define-public npm-tar-fs@3.1.3
   (npm-archive "tar-fs" "3.1.3"
                "0kwb8i2lzy4prbxxrjnmrp2gc83i5jmcbhfnwpdsy2mjdfxch5ki"))
@@ -53041,6 +54121,10 @@
 (define-public npm-tar-stream@3.1.7
   (npm-archive "tar-stream" "3.1.7"
                "07368fzbcpwr2f0k46lfvfwkhsi6dfsr63m58379lm7vrh61wacw"))
+
+(define-public npm-tar-stream@3.2.0
+  (npm-archive "tar-stream" "3.2.0"
+               "1i97nfyvj133wsdb68b4a4li5ylq3pxshy29ssqak3q53idka2as"))
 
 (define-public npm-tar-stream@3.2.1
   (npm-archive "tar-stream" "3.2.1"
@@ -53065,6 +54149,10 @@
 (define-public npm-tempy@0.6.0
   (npm-archive "tempy" "0.6.0"
                "0jjj24y498swj9fd6d0kd3fvi05n9xd9nxzxz1rs9ha2vvyh96ia"))
+
+(define-public npm-tempy@1.0.1
+  (npm-archive "tempy" "1.0.1"
+               "0gkh0l99c2278q4wngfxgv05fdihyylz5jnf7nkl6dfkma85s94z"))
 
 (define-public npm-term-size@2.2.1
   (npm-archive "term-size" "2.2.1"
@@ -53118,6 +54206,10 @@
   (npm-archive "terser" "5.46.0"
                "1b3zars6hqf5w621kqf5z1w02x2jnmx9mnwfibdp6pqmk5vhfsfw"))
 
+(define-public npm-terser@5.46.2
+  (npm-archive "terser" "5.46.2"
+               "122y44awd11r1l0v7kx159r4k1jvpm7wzql4axzal971xj7h86s6"))
+
 (define-public npm-terser@5.48.0
   (npm-archive "terser" "5.48.0"
                "0vd5nsaw16s97yvs0qzpql740kjg90k9vlahj569phx44h4n52cp"))
@@ -53150,6 +54242,10 @@
   (npm-archive "terser-webpack-plugin" "5.3.9"
                "12rb3ld4v90fjkwlq38p1dc7hhf2fag7zndmhk9xnbwi9h8giarx"))
 
+(define-public npm-terser-webpack-plugin@5.5.0
+  (npm-archive "terser-webpack-plugin" "5.5.0"
+               "0qv0by0y9wkj34i2j0i0fqi9rrjac08sri9591gc4ymvqdgn0p5n"))
+
 (define-public npm-terser-webpack-plugin@5.6.1
   (npm-archive "terser-webpack-plugin" "5.6.1"
                "1qmrvx0a9xna52nvk944x5nyx8cmpg2sphsigzssnig9m8mvvbyz"))
@@ -53174,6 +54270,10 @@
   (npm-archive "text-decoder" "1.2.7"
                "1rhjcsgz1290hql5sa66xn2j0k6mfsg924byj601czv9s4k1qzxr"))
 
+(define-public npm-text-extensions@1.9.0
+  (npm-archive "text-extensions" "1.9.0"
+               "19mqv2mw864fq7ifrqxj69pxz9fwd3apdww1bxsj9q755v4s4nj2"))
+
 (define-public npm-text-hex@1.0.0
   (npm-archive "text-hex" "1.0.0"
                "00zhmsmjknbn075js9wq91887fh690cymgckbjjiymv4bnmsjqaa"))
@@ -53193,6 +54293,10 @@
 (define-public npm-thenby@1.3.4
   (npm-archive "thenby" "1.3.4"
                "0n4gw01z6snr70gcssazh0ll0g21wmplykdfvd5n8vinnnsp616p"))
+
+(define-public npm-thenby@1.4.1
+  (npm-archive "thenby" "1.4.1"
+               "11hd6nfvrb0sdmg3j1x2wqvh37jmci3znprz7sah2s7ccrxqy3mx"))
 
 (define-public npm-thenify@3.3.1
   (npm-archive "thenify" "3.3.1"
@@ -53313,6 +54417,10 @@
 (define-public npm-tiny-async-pool@1.3.0
   (npm-archive "tiny-async-pool" "1.3.0"
                "02vb3nwfl17gg6nfh1qcmarb0irc1qf6pljiqc2mrsqkipcf2amk"))
+
+(define-public npm-tiny-case@1.0.3
+  (npm-archive "tiny-case" "1.0.3"
+               "1mzvqk1bq8qmcc4m0r90ndi85my97j2a0l8dsc6xfvh7hj1vcs4h"))
 
 (define-public npm-tiny-each-async@2.0.3
   (npm-archive "tiny-each-async" "2.0.3"
@@ -53654,6 +54762,10 @@
   (npm-archive "toml-eslint-parser" "1.0.3"
                "1yq1x4rsfs9052f7jm7b9wbi21qiyxlz8n1x1iq1dycxi97y8m1m"))
 
+(define-public npm-toposort@2.0.2
+  (npm-archive "toposort" "2.0.2"
+               "1cvffyllra2vb5yjawv4mxrg1sy5kqrnsfgy1ag22y2vd17pjsl6"))
+
 (define-public npm-toqr@0.1.1
   (npm-archive "toqr" "0.1.1"
                "1v678sq57vi28hvm0xs2g2b656w55vlii39fb1hk31d0305w20w3"))
@@ -53733,6 +54845,10 @@
 (define-public npm-transcribe-cpp@0.6.0
   (npm-archive "transcribe-cpp" "0.6.0"
                "0cs65ji84ln3177nmdmpar4k7hm2c7g4jia6fmdm33l7pdwb164g"))
+
+(define-public npm-transit-js@0.8.874
+  (npm-archive "transit-js" "0.8.874"
+               "1ymags2qafdkk948f7ral9k9vwa22xi2y7s8426xklgi2cqnv24a"))
 
 (define-public npm-traverse@0.3.10
   (npm-archive "traverse" "0.3.10"
@@ -53973,6 +55089,10 @@
 (define-public npm-tslib@1.14.1
   (npm-archive "tslib" "1.14.1"
                "1ywidp09jjarr031l03jg042zsfys2y2idwdcvmqhr7g54p32fvk"))
+
+(define-public npm-tslib@2.3.1
+  (npm-archive "tslib" "2.3.1"
+               "1z4qh4mi0vh3pv8201rhl4g1fz1ls7x8xblj7grpdi34zpxzwx0p"))
 
 (define-public npm-tslib@2.4.0
   (npm-archive "tslib" "2.4.0"
@@ -54530,6 +55650,10 @@
   (npm-archive "ulid" "2.3.0"
                "1yx704xhp1vw6vjp2q0jl18wby6yhlv6khxj9dmncbwq32gd91kv"))
 
+(define-public npm-ulid@2.4.0
+  (npm-archive "ulid" "2.4.0"
+               "1s2b48hwypm852js968jq4xqfk8nq0wv0yzb2vv5ilas85x9z7cn"))
+
 (define-public npm-ultrahtml@1.7.0
   (npm-archive "ultrahtml" "1.7.0"
                "0nx4r3yy8xbk79d9q3wh7hchglkg3d3smk9098y76qnbj64iv170"))
@@ -54817,6 +55941,10 @@
 (define-public npm-uniq@1.0.1
   (npm-archive "uniq" "1.0.1"
                "1z59sibwr7kf5pb63n0i8f22xq25jlkg4h6ijs8alb42a255jw9f"))
+
+(define-public npm-uniqolor@1.1.1
+  (npm-archive "uniqolor" "1.1.1"
+               "0bn6w99hzqkb1ganaiml5hiirbisalxxyxxks71vs5w9zkf6kzqn"))
 
 (define-public npm-unique-filename@2.0.1
   (npm-archive "unique-filename" "2.0.1"
@@ -55558,6 +56686,10 @@
   (npm-archive "vite" "7.3.7"
                "023vrs89k6d80n8lym9rs777a26ip7gx9d9r5c0nllhbbqf9r0b1"))
 
+(define-public npm-vite@8.0.10
+  (npm-archive "vite" "8.0.10"
+               "0mhvng281ddxp4bn9cz6yvwm6dkiy1fdg4z41xs6f6x9dg8lnd85"))
+
 (define-public npm-vite@8.0.13
   (npm-archive "vite" "8.0.13"
                "1mgic93dham8j5v605vygdwa9mzm35z0lp0sbv6s7d76q96nkmjk"))
@@ -56030,6 +57162,10 @@
   (npm-archive "watchpack" "2.4.4"
                "1zljy7w1y4mck17hs5c7mnr5bf5bgi29a8sddbcd8490b4niwhp2"))
 
+(define-public npm-watchpack@2.5.1
+  (npm-archive "watchpack" "2.5.1"
+               "1llixm4r0523alz29mgdivnbc3mbw3gb9zcj2n3xmpylbx8dm8p1"))
+
 (define-public npm-watchpack@2.5.2
   (npm-archive "watchpack" "2.5.2"
                "1p0qrx70637822aiyz5b7h3h5lwyiih1qjd2lm24jdvahxls21qw"))
@@ -56142,6 +57278,10 @@
   (npm-archive "webpack" "5.102.1"
                "1a0kg5crjkabindn36lbd8anw1kw3a65bz0bfdgpq25cy4jxhjil"))
 
+(define-public npm-webpack@5.106.2
+  (npm-archive "webpack" "5.106.2"
+               "1ag56vv36mwdrpsqs2r8gnmi395jqlhhdl42qa3qli2874fv6dw4"))
+
 (define-public npm-webpack@5.111.1
   (npm-archive "webpack" "5.111.1"
                "17530a75kbrafib0bnd94v65c7l1n9ih613z85lnd33nj0w5n7vd"))
@@ -56181,6 +57321,10 @@
 (define-public npm-webpack-cli@4.9.2
   (npm-archive "webpack-cli" "4.9.2"
                "129ify321qgvp0vvl92sqqf5krawckvizwpd89v4nwj9bgxvghnf"))
+
+(define-public npm-webpack-cli@7.0.2
+  (npm-archive "webpack-cli" "7.0.2"
+               "10my3is23bf1hs4kcpcmy0mvsak7q60hdyn266szx1yxavm6rxxg"))
 
 (define-public npm-webpack-cli@7.2.3
   (npm-archive "webpack-cli" "7.2.3"
@@ -56229,6 +57373,10 @@
 (define-public npm-webpack-sources@3.3.3
   (npm-archive "webpack-sources" "3.3.3"
                "1khc0l78jq2wrjdxqhir0bq4cvpmr7vkjnbf3s9xk6fwzpy6bvms"))
+
+(define-public npm-webpack-sources@3.4.1
+  (npm-archive "webpack-sources" "3.4.1"
+               "16cxjrrqngdnhbm1rha6fx9kgmwjdvj881rqf93nm3mmvkg1nmc5"))
 
 (define-public npm-webpack-sources@3.5.1
   (npm-archive "webpack-sources" "3.5.1"
@@ -57026,6 +58174,14 @@
   (npm-archive "xmlhttprequest-ssl" "2.1.2"
                "0kzpq4xs34c0m09nr8qrzpvpa2giza8jq1f2asgnkm985jc08ilf"))
 
+(define-public npm-xpath@0.0.27
+  (npm-archive "xpath" "0.0.27"
+               "1qk65rzy06gsama9vi2x5nrxahkpgpn64a2ig468hk395zdfbnr3"))
+
+(define-public npm-xpath@0.0.32
+  (npm-archive "xpath" "0.0.32"
+               "0pdq8kp26zpkn51ggw6h9sia6ik436dqpvl8n3lzachrj11mp51n"))
+
 (define-public npm-xss@1.0.15
   (npm-archive "xss" "1.0.15"
                "0fd4gbsppm9wm8dhp9lf5abq813im4bxgnz9sa2pbk3va1nlhx15"))
@@ -57317,6 +58473,14 @@
 (define-public npm-yuku-parser@0.19.0
   (npm-archive "yuku-parser" "0.19.0"
                "1rbj670j0pg0x4jw29c117w50h9dwyk46ppzk5m357lfarqxfm9n"))
+
+(define-public npm-yup@1.3.2
+  (npm-archive "yup" "1.3.2"
+               "1yjlwc9ci8xvymf85azzwfx53kb211bjd1jxrskfi62zzhbbk0f2"))
+
+(define-public npm-yup@1.7.1
+  (npm-archive "yup" "1.7.1"
+               "1yjj4bnwzsc27by678zh86asjhka3jzp2c8plkajkb0hbcwrcq99"))
 
 (define-public npm-zen-observable@0.7.1
   (npm-archive "zen-observable" "0.7.1"
