@@ -31,14 +31,14 @@
     (method git-fetch)
     (uri (git-reference
           (url "https://github.com/rlaope/oh-my-hermes")
-          (commit "3c157a751c123af3a456d828107a6a05be967969")))
-    (file-name (git-file-name "omher" "1.2.8"))
-    (sha256 (base32 "10f4w7q857ymc4d6x08kia4wvxjp4j1hf84i1463hnl8ycqs80vd"))))
+          (commit "e466530c83d69b4f6b07f96e2072bb4c4c4cb262")))
+    (file-name (git-file-name "omher" "1.3.2"))
+    (sha256 (base32 "0ydvb1vymx9z29akx5zwxyy5bg82855mbjm08gmqdxs5s860qwy9"))))
 
 (define-public omher
   (package
     (name "omher")
-    (version "1.2.8")
+    (version "1.3.2")
     (source omher-source)
     (build-system cargo-build-system)
     (supported-systems '("x86_64-linux"))
