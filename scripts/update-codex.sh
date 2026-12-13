@@ -66,5 +66,7 @@ fi
 
 rm -f "${tmp_backup}"
 
+guix repl -L "${REPO_ROOT}/channel" -- "${SCRIPT_DIR}/prune-crates.scm"
+
 echo "Updated codex to ${VERSION}."
 echo "Regenerated channel/roquix/packages/rust-crates.scm and updated channel/roquix/packages/codex.scm."

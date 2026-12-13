@@ -70,6 +70,8 @@ for channel verification.
   `rust-crates.scm`. Use `package-rust-for-guix` when native Rust inputs or
   packaging need changes. Preserve source-built addons and the offline
   application build; npm prebuilt native binaries must not bypass them.
+- After manual crate imports, run `guix repl -L channel -- scripts/prune-crates.scm`
+  and review the removed definitions.
 - Match document dependency versions to the source pins in
   `channel/roquix/packages/node-sources.scm` (Office, SQL, PDF.js and its codecs). Shared Emscripten,
   wasm-bindgen, and Rust WASM sysroots live in

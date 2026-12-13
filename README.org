@@ -832,3 +832,8 @@ diff for external consumers and dynamically constructed names.
 ** Updating registry inputs
 After replacing a group, the Node and Bun importers remove unreferenced
 =npm-archive= definitions from the shared catalog.
+
+The Codex and Bun crate update scripts run the same cleanup for crates.io.
+After a manual crate import, run =guix prune-registry-inputs --ecosystem crates.io=.
+If the installed channel predates this command, use
+=guix repl -L channel -- scripts/prune-crates.scm= from the repository root.

@@ -53,3 +53,4 @@ for index in "${!CRATE_NAMES[@]}"; do
   guix import --insert="${CRATES_FILE}" crate "${name}" \
     --lockfile="${lock}"
 done
+guix repl -L "${CHANNEL_DIR}" -- "${SCRIPT_DIR}/prune-crates.scm"

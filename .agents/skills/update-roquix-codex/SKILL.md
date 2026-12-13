@@ -32,11 +32,9 @@ in `channel/roquix/packages/codex.scm`.
      package in `rust-sources.scm` and its member aliases in `rust-crates.scm`.
      Follow `package-rust-for-guix`: raw workspace origins from the importer
      do not expose member crates to Cargo's offline registry directory.
-   - After every import, run Guix's `etc/teams/rust/cleanup-crates.scm` across
-     the entire `rust-crates.scm`, changing its `file` binding to this channel's
-     absolute path. Run it from `channel/` with that directory on Guix's load
-     path so relative source locations resolve. Check removed names for
-     references outside that file; the scan sees only that module.
+   - The updater prunes unused registry crates. After a manual import,
+     run `guix repl -L channel -- scripts/prune-crates.scm` from the
+     repository root. Review the removed definitions for external users.
    - On the final branch, rerun `guix import` with the release's `Cargo.lock`
      and confirm that `rust-crates.scm` stays unchanged. If it changes, keep
      the generated result and repeat the import before building.
