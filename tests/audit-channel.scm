@@ -1,5 +1,5 @@
-;; Exercise the offline CLI against a catalog with a pin also used by Yarn.
-(use-modules (guix build utils) (guix extensions audit-channel)
+;; Exercise the audit with a stub OSV query against a catalog with a pin also used by Yarn.
+(use-modules (guix build utils) (guix extensions audit-registry-inputs)
              (guix utils) (srfi srfi-64))
 
 (test-begin "audit-channel")
@@ -11,12 +11,17 @@
      (call-with-output-file (string-append dir name)
        (lambda (port) (display text port))))
    (define (check status expected)
-     (let ((out (open-output-string)))
-       (test-equal "offline exit status" status
-         (catch 'quit
+     (let ((out (open-output-string)) (queries #f) (users #f))
+       (test-equal "unused findings" status
+         (with-output-to-port out
            (lambda ()
-             (with-output-to-port out (lambda () (guix-audit-channel "--unused"))))
-           (lambda (key code) code)))
+             (audit-registry-inputs
+              #:check-batch (lambda (batch owners)
+                              (set! queries batch)
+                              (set! users (hash-ref owners '("npm" "x" "1")))
+                              #f)))))
+       (test-equal "both versions queried once" 2 (length queries))
+       (test-assert "Yarn remains a user" (member "yarn" users))
        (test-equal "offline report" expected (get-output-string out))))
    (mkdir-p (string-append dir "yarn"))
    (put "yarn/package-lock.json"
@@ -27,9 +32,9 @@
      (dynamic-wind
        (lambda () (set! %load-path (cons root old)))
        (lambda ()
-         (check 1 "unused npm x 1\nunused crates.io y 2\n")
+         (check #t "unused npm x 1\nunused crates.io y 2\n")
          (put "consumer.scm" "(define inputs (list rust-y npm-x@1))")
-         (check 0 ""))
+         (check #f ""))
        (lambda () (set! %load-path old))))))
 (test-end "audit-channel")
 (exit (zero? (test-runner-fail-count runner)))
