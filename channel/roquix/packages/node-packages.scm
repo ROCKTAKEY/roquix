@@ -1252,6 +1252,9 @@
 (define npm-avvio-9.1.0
   (npm-source npm-avvio@9.1.0))
 
+(define npm-avvio-9.2.0
+  (npm-source npm-avvio@9.2.0))
+
 (define npm-await-lock-2.2.2
   (npm-source npm-await-lock@2.2.2))
 
@@ -10777,6 +10780,9 @@
 (define npm-eventsource-parser-3.0.6
   (npm-source npm-eventsource-parser@3.0.6))
 
+(define npm-eventsource-parser-3.0.7
+  (npm-source npm-eventsource-parser@3.0.7))
+
 (define npm-eventsource-parser-3.0.8
   (npm-source npm-eventsource-parser@3.0.8))
 
@@ -11920,6 +11926,9 @@
 (define npm-express-rate-limit-8.3.1
   (npm-source npm-express-rate-limit@8.3.1))
 
+(define npm-express-rate-limit-8.3.2
+  (npm-source npm-express-rate-limit@8.3.2))
+
 (define npm-express-rate-limit-8.5.1
   (npm-source npm-express-rate-limit@8.5.1))
 
@@ -12073,6 +12082,9 @@
 (define npm-fast-json-stringify-6.0.1
   (npm-source npm-fast-json-stringify@6.0.1))
 
+(define npm-fast-json-stringify-6.3.0
+  (npm-source npm-fast-json-stringify@6.3.0))
+
 (define npm-fast-levenshtein-1.1.4
   (npm-source npm-fast-levenshtein@1.1.4))
 
@@ -12181,17 +12193,29 @@
 (define npm-fastify+ajv-compiler-4.0.2
   (npm-source npm-@fastify/ajv-compiler@4.0.2))
 
+(define npm-fastify+ajv-compiler-4.0.5
+  (npm-source npm-@fastify/ajv-compiler@4.0.5))
+
 (define npm-fastify+cors-11.0.1
   (npm-source npm-@fastify/cors@11.0.1))
 
+(define npm-fastify+cors-11.2.0
+  (npm-source npm-@fastify/cors@11.2.0))
+
 (define npm-fastify+error-4.1.0
   (npm-source npm-@fastify/error@4.1.0))
+
+(define npm-fastify+error-4.2.0
+  (npm-source npm-@fastify/error@4.2.0))
 
 (define npm-fastify+fast-json-stringify-compiler-5.0.3
   (npm-source npm-@fastify/fast-json-stringify-compiler@5.0.3))
 
 (define npm-fastify+forwarded-3.0.0
   (npm-source npm-@fastify/forwarded@3.0.0))
+
+(define npm-fastify+forwarded-3.0.1
+  (npm-source npm-@fastify/forwarded@3.0.1))
 
 (define npm-fastify+merge-json-schemas-0.2.1
   (npm-source npm-@fastify/merge-json-schemas@0.2.1))
@@ -12202,11 +12226,20 @@
 (define npm-fastify+proxy-addr-5.0.0
   (npm-source npm-@fastify/proxy-addr@5.0.0))
 
+(define npm-fastify+proxy-addr-5.1.0
+  (npm-source npm-@fastify/proxy-addr@5.1.0))
+
 (define npm-fastify-5.3.2
   (npm-source npm-fastify@5.3.2))
 
+(define npm-fastify-5.8.2
+  (npm-source npm-fastify@5.8.2))
+
 (define npm-fastify-plugin-5.0.1
   (npm-source npm-fastify-plugin@5.0.1))
+
+(define npm-fastify-plugin-5.1.0
+  (npm-source npm-fastify-plugin@5.1.0))
 
 (define npm-fastmcp-3.34.0
   (npm-source npm-fastmcp@3.34.0))
@@ -12420,6 +12453,9 @@
 
 (define npm-find-my-way-9.3.0
   (npm-source npm-find-my-way@9.3.0))
+
+(define npm-find-my-way-9.5.0
+  (npm-source npm-find-my-way@9.5.0))
 
 (define npm-find-proc-0.2.0
   (npm-source npm-find-proc@0.2.0))
@@ -15184,6 +15220,9 @@
 (define npm-ipaddr.js-2.2.0
   (npm-source npm-ipaddr.js@2.2.0))
 
+(define npm-ipaddr.js-2.3.0
+  (npm-source npm-ipaddr.js@2.3.0))
+
 (define npm-ipaddr.js-2.5.0
   (npm-source npm-ipaddr.js@2.5.0))
 
@@ -16462,6 +16501,9 @@
 (define npm-js-cookie-3.0.8
   (npm-source npm-js-cookie@3.0.8))
 
+(define npm-js-joda+core-3.2.0
+  (npm-source npm-@js-joda/core@3.2.0))
+
 (define npm-js-md4-0.3.2
   (npm-source npm-js-md4@0.3.2))
 
@@ -16611,6 +16653,9 @@
 
 (define npm-json-schema-ref-resolver-2.0.1
   (npm-source npm-json-schema-ref-resolver@2.0.1))
+
+(define npm-json-schema-ref-resolver-3.0.0
+  (npm-source npm-json-schema-ref-resolver@3.0.0))
 
 (define npm-json-schema-to-ts-3.1.1
   (npm-source npm-json-schema-to-ts@3.1.1))
@@ -16872,6 +16917,9 @@
 
 (define npm-keypress-0.1.0
   (npm-source npm-keypress@0.1.0))
+
+(define npm-keytar-7.9.0
+  (npm-source npm-keytar@7.9.0))
 
 (define npm-keyv+bigmap-1.3.1
   (npm-source npm-@keyv/bigmap@1.3.1))
@@ -19353,6 +19401,9 @@
 (define npm-mldoc-1.5.7
   (npm-source npm-mldoc@1.5.7))
 
+(define npm-mldoc-1.5.9
+  (npm-source npm-mldoc@1.5.9))
+
 (define npm-mlly-1.8.2
   (npm-source npm-mlly@1.8.2))
 
@@ -20387,6 +20438,9 @@
 
 (define npm-node-abi-4.14.0
   (npm-source npm-node-abi@4.14.0))
+
+(define npm-node-abi-4.28.0
+  (npm-source npm-node-abi@4.28.0))
 
 (define npm-node-abi-4.31.0
   (npm-source npm-node-abi@4.31.0))
@@ -25316,6 +25370,9 @@
 (define npm-pupa-3.1.0
   (npm-source npm-pupa@3.1.0))
 
+(define npm-pupa-3.3.0
+  (npm-source npm-pupa@3.3.0))
+
 (define npm-puppeteer+browsers-2.13.2
   (npm-source npm-@puppeteer/browsers@2.13.2))
 
@@ -25414,6 +25471,9 @@
 
 (define npm-qs-6.15.0
   (npm-source npm-qs@6.15.0))
+
+(define npm-qs-6.15.1
+  (npm-source npm-qs@6.15.1))
 
 (define npm-qs-6.15.2
   (npm-source npm-qs@6.15.2))
@@ -27494,6 +27554,9 @@
 (define npm-remove-accents-0.4.2
   (npm-source npm-remove-accents@0.4.2))
 
+(define npm-remove-accents-0.5.0
+  (npm-source npm-remove-accents@0.5.0))
+
 (define npm-remove-bom-buffer-3.0.0
   (npm-source npm-remove-bom-buffer@3.0.0))
 
@@ -28934,6 +28997,9 @@
 (define npm-safe-regex2-5.0.0
   (npm-source npm-safe-regex2@5.0.0))
 
+(define npm-safe-regex2-5.1.0
+  (npm-source npm-safe-regex2@5.1.0))
+
 (define npm-safe-stable-stringify-2.5.0
   (npm-source npm-safe-stable-stringify@2.5.0))
 
@@ -29512,6 +29578,9 @@
 
 (define npm-set-cookie-parser-2.7.1
   (npm-source npm-set-cookie-parser@2.7.1))
+
+(define npm-set-cookie-parser-2.7.2
+  (npm-source npm-set-cookie-parser@2.7.2))
 
 (define npm-set-cookie-parser-2.7.3
   (npm-source npm-set-cookie-parser@2.7.3))
@@ -30676,6 +30745,9 @@
 
 (define npm-string-width-8.1.0
   (npm-source npm-string-width@8.1.0))
+
+(define npm-string-width-8.2.0
+  (npm-source npm-string-width@8.2.0))
 
 (define npm-string-width-8.2.1
   (npm-source npm-string-width@8.2.1))
@@ -32179,6 +32251,9 @@
 
 (define npm-tiny-lru-11.4.7
   (npm-source npm-tiny-lru@11.4.7))
+
+(define npm-tiny-pinyin-1.3.2
+  (npm-source npm-tiny-pinyin@1.3.2))
 
 (define npm-tiny-typed-emitter-2.1.0
   (npm-source npm-tiny-typed-emitter@2.1.0))
@@ -34171,6 +34246,9 @@
 (define npm-types+node-24.6.0
   (npm-source npm-@types/node@24.6.0))
 
+(define npm-types+node-25.6.0
+  (npm-source npm-@types/node@25.6.0))
+
 (define npm-types+node-25.9.5
   (npm-source npm-@types/node@25.9.5))
 
@@ -35288,6 +35366,9 @@
 
 (define npm-undici-types-7.18.2
   (npm-source npm-undici-types@7.18.2))
+
+(define npm-undici-types-7.19.2
+  (npm-source npm-undici-types@7.19.2))
 
 (define npm-undici-types-7.24.6
   (npm-source npm-undici-types@7.24.6))
@@ -38159,6 +38240,21 @@
 
 (define npm-zustand-5.1.0
   (npm-source npm-zustand@5.1.0))
+
+(define npm-zvec+bindings-darwin-arm64-0.5.0
+  (npm-source npm-@zvec/bindings-darwin-arm64@0.5.0))
+
+(define npm-zvec+bindings-linux-arm64-0.5.0
+  (npm-source npm-@zvec/bindings-linux-arm64@0.5.0))
+
+(define npm-zvec+bindings-linux-x64-0.5.0
+  (npm-source npm-@zvec/bindings-linux-x64@0.5.0))
+
+(define npm-zvec+bindings-win32-x64-0.5.0
+  (npm-source npm-@zvec/bindings-win32-x64@0.5.0))
+
+(define npm-zvec+zvec-0.5.0
+  (npm-source npm-@zvec/zvec@0.5.0))
 
 (define npm-zwitch-1.0.5
   (npm-source npm-zwitch@1.0.5))
@@ -46277,6 +46373,309 @@
                                      npm-zen-observable-0.8.15
                                      npm-zen-observable-ts-0.8.19
                                      npm-zen-push-0.2.1))
+                    (logseq-beta-desktop =>
+                                         (list npm-abort-controller-3.0.0
+                                          npm-abstract-logging-2.0.1
+                                          npm-accepts-2.0.0
+                                          npm-agent-base-7.1.4
+                                          npm-ajv-8.18.0
+                                          npm-ajv-formats-3.0.1
+                                          npm-ansi-regex-2.1.1
+                                          npm-ansi-regex-3.0.1
+                                          npm-ansi-regex-6.2.2
+                                          npm-argparse-2.0.1
+                                          npm-atomic-sleep-1.0.0
+                                          npm-avvio-9.2.0
+                                          npm-base64-js-1.5.1
+                                          npm-bindings-1.5.0
+                                          npm-bl-4.1.0
+                                          npm-body-parser-2.2.2
+                                          npm-buffer-5.7.1
+                                          npm-buffer-crc32-0.2.13
+                                          npm-builder-util-runtime-9.5.1
+                                          npm-bundle-name-4.1.0
+                                          npm-bytes-3.1.2
+                                          npm-call-bind-apply-helpers-1.0.2
+                                          npm-call-bound-1.0.4
+                                          npm-camelcase-5.3.1
+                                          npm-chownr-1.1.4
+                                          npm-cliui-4.1.0
+                                          npm-code-point-at-1.1.0
+                                          npm-command-exists-1.2.9
+                                          npm-content-disposition-1.1.0
+                                          npm-content-type-1.0.5
+                                          npm-cookie-0.7.2
+                                          npm-cookie-1.1.1
+                                          npm-cookie-signature-1.2.2
+                                          npm-cors-2.8.6
+                                          npm-cross-spawn-6.0.6
+                                          npm-cross-spawn-7.0.6
+                                          npm-data-uri-to-buffer-4.0.1
+                                          npm-debug-4.4.3
+                                          npm-decamelize-1.2.0
+                                          npm-decompress-response-6.0.0
+                                          npm-deep-extend-0.6.0
+                                          npm-default-browser-5.5.0
+                                          npm-default-browser-id-5.0.1
+                                          npm-define-lazy-prop-3.0.0
+                                          npm-depd-2.0.0
+                                          npm-dequal-2.0.3
+                                          npm-detect-libc-2.1.2
+                                          npm-diff-match-patch-1.0.5
+                                          npm-dunder-proto-1.0.1
+                                          npm-ee-first-1.1.1
+                                          npm-electron-dl-4.0.0
+                                          npm-electron-log-5.4.3
+                                          npm-electron-updater-6.8.3
+                                          npm-electron-window-state-5.0.3
+                                          npm-encodeurl-2.0.0
+                                          npm-end-of-stream-1.4.5
+                                          npm-es-define-property-1.0.1
+                                          npm-es-errors-1.3.0
+                                          npm-es-object-atoms-1.1.1
+                                          npm-escape-goat-4.0.0
+                                          npm-escape-html-1.0.3
+                                          npm-escape-string-regexp-5.0.0
+                                          npm-etag-1.8.1
+                                          npm-event-target-shim-5.0.1
+                                          npm-eventsource-3.0.7
+                                          npm-eventsource-parser-3.0.7
+                                          npm-execa-1.0.0
+                                          npm-expand-template-2.0.3
+                                          npm-express-5.2.1
+                                          npm-express-rate-limit-8.3.2
+                                          npm-ext-list-2.2.2
+                                          npm-ext-name-5.0.0
+                                          npm-extract-zip-2.0.1
+                                          npm-fast-decode-uri-component-1.0.1
+                                          npm-fast-deep-equal-3.1.3
+                                          npm-fast-json-stringify-6.3.0
+                                          npm-fast-querystring-1.1.2
+                                          npm-fast-uri-3.1.0
+                                          npm-fastify+ajv-compiler-4.0.5
+                                          npm-fastify+cors-11.2.0
+                                          npm-fastify+error-4.2.0
+                                          npm-fastify+fast-json-stringify-compiler-5.0.3
+                                          npm-fastify+forwarded-3.0.1
+                                          npm-fastify+merge-json-schemas-0.2.1
+                                          npm-fastify+proxy-addr-5.1.0
+                                          npm-fastify-5.8.2
+                                          npm-fastify-plugin-5.1.0
+                                          npm-fastq-1.20.1
+                                          npm-fd-slicer-1.1.0
+                                          npm-fetch-blob-3.2.0
+                                          npm-file-uri-to-path-1.0.0
+                                          npm-finalhandler-2.1.1
+                                          npm-find-my-way-9.5.0
+                                          npm-find-up-3.0.0
+                                          npm-formdata-polyfill-4.0.10
+                                          npm-forwarded-0.2.0
+                                          npm-fresh-2.0.0
+                                          npm-fs-constants-1.0.0
+                                          npm-fs-extra-10.1.0
+                                          npm-fs-extra-11.3.4
+                                          npm-function-bind-1.1.2
+                                          npm-get-caller-file-1.0.3
+                                          npm-get-east-asian-width-1.5.0
+                                          npm-get-intrinsic-1.3.0
+                                          npm-get-proto-1.0.1
+                                          npm-get-stream-4.1.0
+                                          npm-get-stream-5.2.0
+                                          npm-github-from-package-0.0.0
+                                          npm-gopd-1.2.0
+                                          npm-graceful-fs-4.2.11
+                                          npm-has-symbols-1.1.0
+                                          npm-hasown-2.0.3
+                                          npm-hono+node-server-1.19.14
+                                          npm-hono-4.13.16
+                                          npm-http-errors-2.0.1
+                                          npm-https-proxy-agent-7.0.6
+                                          npm-iconv-lite-0.7.2
+                                          npm-ieee754-1.2.1
+                                          npm-inherits-2.0.4
+                                          npm-ini-1.3.8
+                                          npm-invert-kv-2.0.0
+                                          npm-ip-address-10.1.0
+                                          npm-ipaddr.js-1.9.1
+                                          npm-ipaddr.js-2.3.0
+                                          npm-is-docker-3.0.0
+                                          npm-is-fullwidth-code-point-1.0.0
+                                          npm-is-fullwidth-code-point-2.0.0
+                                          npm-is-in-ssh-1.0.0
+                                          npm-is-inside-container-1.0.0
+                                          npm-is-plain-obj-1.1.0
+                                          npm-is-promise-4.0.0
+                                          npm-is-stream-1.1.0
+                                          npm-is-wsl-3.1.1
+                                          npm-isexe-2.0.0
+                                          npm-jose-6.2.2
+                                          npm-js-joda+core-3.2.0
+                                          npm-js-yaml-4.1.1
+                                          npm-json-schema-ref-resolver-3.0.0
+                                          npm-json-schema-traverse-1.0.0
+                                          npm-json-schema-typed-8.0.2
+                                          npm-jsonfile-4.0.0
+                                          npm-jsonfile-6.2.0
+                                          npm-keytar-7.9.0
+                                          npm-lazy-val-1.0.5
+                                          npm-lcid-2.0.0
+                                          npm-light-my-request-6.6.0
+                                          npm-locate-path-3.0.0
+                                          npm-lodash.escaperegexp-4.1.2
+                                          npm-lodash.isequal-4.5.0
+                                          npm-map-age-cleaner-0.1.3
+                                          npm-math-intrinsics-1.1.0
+                                          npm-media-typer-1.1.0
+                                          npm-mem-4.3.0
+                                          npm-merge-descriptors-2.0.0
+                                          npm-mime-db-1.54.0
+                                          npm-mime-types-3.0.2
+                                          npm-mimic-fn-2.1.0
+                                          npm-mimic-response-3.1.0
+                                          npm-minimist-1.2.8
+                                          npm-mkdirp-0.5.6
+                                          npm-mkdirp-classic-0.5.3
+                                          npm-mldoc-1.5.9
+                                          npm-modelcontextprotocol+sdk-1.29.0
+                                          npm-ms-2.1.3
+                                          npm-napi-build-utils-2.0.0
+                                          npm-negotiator-1.0.0
+                                          npm-nice-try-1.0.5
+                                          npm-node-abi-4.28.0
+                                          npm-node-addon-api-4.3.0
+                                          npm-node-domexception-1.0.0
+                                          npm-node-fetch-3.3.2
+                                          npm-npm-run-path-2.0.2
+                                          npm-number-is-nan-1.0.1
+                                          npm-object-assign-4.1.1
+                                          npm-object-inspect-1.13.4
+                                          npm-on-exit-leak-free-2.1.2
+                                          npm-on-finished-2.4.1
+                                          npm-once-1.4.0
+                                          npm-open-11.0.0
+                                          npm-os-locale-3.1.0
+                                          npm-p-defer-1.0.0
+                                          npm-p-finally-1.0.0
+                                          npm-p-is-promise-2.1.0
+                                          npm-p-limit-2.3.0
+                                          npm-p-locate-3.0.0
+                                          npm-p-try-2.2.0
+                                          npm-parseurl-1.3.3
+                                          npm-path-exists-3.0.0
+                                          npm-path-exists-5.0.0
+                                          npm-path-key-2.0.1
+                                          npm-path-key-3.1.1
+                                          npm-path-to-regexp-8.4.2
+                                          npm-pend-1.2.0
+                                          npm-picocolors-1.1.1
+                                          npm-pino-10.3.1
+                                          npm-pino-abstract-transport-3.0.0
+                                          npm-pino-std-serializers-7.1.0
+                                          npm-pinojs+redact-0.4.0
+                                          npm-pkce-challenge-5.0.1
+                                          npm-powershell-utils-0.1.0
+                                          npm-prebuild-install-7.1.3
+                                          npm-process-warning-4.0.1
+                                          npm-process-warning-5.0.0
+                                          npm-proxy-addr-2.0.7
+                                          npm-pump-3.0.4
+                                          npm-pupa-3.3.0
+                                          npm-qs-6.15.1
+                                          npm-quick-format-unescaped-4.0.4
+                                          npm-range-parser-1.2.1
+                                          npm-raw-body-3.0.2
+                                          npm-rc-1.2.8
+                                          npm-readable-stream-3.6.2
+                                          npm-real-require-0.2.0
+                                          npm-remove-accents-0.5.0
+                                          npm-require-directory-2.1.1
+                                          npm-require-from-string-2.0.2
+                                          npm-require-main-filename-1.0.1
+                                          npm-ret-0.5.0
+                                          npm-reusify-1.1.0
+                                          npm-rfdc-1.4.1
+                                          npm-router-2.2.0
+                                          npm-run-applescript-7.1.0
+                                          npm-safe-buffer-5.2.1
+                                          npm-safe-regex2-5.1.0
+                                          npm-safe-stable-stringify-2.5.0
+                                          npm-safer-buffer-2.1.2
+                                          npm-sanitize-filename-1.6.4
+                                          npm-sax-1.6.0
+                                          npm-secure-json-parse-4.1.0
+                                          npm-semver-5.7.2
+                                          npm-semver-7.7.4
+                                          npm-send-1.2.1
+                                          npm-serve-static-2.2.1
+                                          npm-set-blocking-2.0.0
+                                          npm-set-cookie-parser-2.7.2
+                                          npm-setprototypeof-1.2.0
+                                          npm-shebang-command-1.2.0
+                                          npm-shebang-command-2.0.0
+                                          npm-shebang-regex-1.0.0
+                                          npm-shebang-regex-3.0.0
+                                          npm-side-channel-1.1.0
+                                          npm-side-channel-list-1.0.1
+                                          npm-side-channel-map-1.0.1
+                                          npm-side-channel-weakmap-1.0.2
+                                          npm-signal-exit-3.0.7
+                                          npm-simple-concat-1.0.1
+                                          npm-simple-get-4.0.1
+                                          npm-smart-buffer-4.2.0
+                                          npm-socks-2.8.7
+                                          npm-socks-proxy-agent-8.0.5
+                                          npm-sonic-boom-4.2.1
+                                          npm-sort-keys-1.1.2
+                                          npm-sort-keys-length-1.0.1
+                                          npm-split2-4.2.0
+                                          npm-statuses-2.0.2
+                                          npm-string-width-1.0.2
+                                          npm-string-width-2.1.1
+                                          npm-string-width-8.2.0
+                                          npm-string_decoder-1.3.0
+                                          npm-strip-ansi-3.0.1
+                                          npm-strip-ansi-4.0.0
+                                          npm-strip-ansi-7.2.0
+                                          npm-strip-eof-1.0.0
+                                          npm-strip-json-comments-2.0.1
+                                          npm-tar-fs-2.1.4
+                                          npm-tar-stream-2.2.0
+                                          npm-thread-stream-4.0.0
+                                          npm-tiny-pinyin-1.3.2
+                                          npm-tiny-typed-emitter-2.1.0
+                                          npm-toad-cache-3.7.0
+                                          npm-toidentifier-1.0.1
+                                          npm-truncate-utf8-bytes-1.0.2
+                                          npm-tunnel-agent-0.6.0
+                                          npm-type-is-2.0.1
+                                          npm-types+node-25.6.0
+                                          npm-types+yauzl-2.10.3
+                                          npm-undici-types-7.19.2
+                                          npm-universalify-2.0.1
+                                          npm-unpipe-1.0.0
+                                          npm-unused-filename-4.0.1
+                                          npm-utf8-byte-length-1.0.5
+                                          npm-util-deprecate-1.0.2
+                                          npm-vary-1.1.2
+                                          npm-web-streams-polyfill-3.3.3
+                                          npm-which-1.3.1
+                                          npm-which-2.0.2
+                                          npm-which-module-2.0.1
+                                          npm-wrap-ansi-2.1.0
+                                          npm-wrappy-1.0.2
+                                          npm-ws-8.20.0
+                                          npm-wsl-utils-0.3.1
+                                          npm-y18n-4.0.3
+                                          npm-yargs-12.0.5
+                                          npm-yargs-parser-11.1.1
+                                          npm-yauzl-2.10.0
+                                          npm-zod-4.3.6
+                                          npm-zod-to-json-schema-3.25.2
+                                          npm-zvec+bindings-darwin-arm64-0.5.0
+                                          npm-zvec+bindings-linux-arm64-0.5.0
+                                          npm-zvec+bindings-linux-x64-0.5.0
+                                          npm-zvec+bindings-win32-x64-0.5.0
+                                          npm-zvec+zvec-0.5.0))
                     (logseq-desktop =>
                                     (list npm-abbrev-4.0.0
                                      npm-abort-controller-3.0.0

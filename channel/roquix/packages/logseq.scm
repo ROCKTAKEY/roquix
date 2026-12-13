@@ -1,4 +1,9 @@
 (define-module (roquix packages logseq)
+  #:use-module (gnu packages elf)
+  #:use-module (gnu packages linux)
+  #:use-module (gnu packages gnome)
+  #:use-module (gnu packages pkg-config)
+  #:use-module ((roquix packages pnpm) #:select (pnpm-10))
   #:use-module (guix build-system gnu)
   #:use-module (guix download)
   #:use-module (guix gexp)
@@ -158,4 +163,127 @@
     (home-page "https://github.com/logseq/logseq")
     (synopsis "Privacy-first knowledge management and collaboration platform")
     (description "Logseq is a privacy-first platform for knowledge management and collaboration.")
+    (license license:agpl3)))
+
+(define logseq-beta-electron
+  (package
+    (inherit electron-41)
+    (version "42.11.16")
+    (source
+     (origin
+       (method url-fetch/zipbomb)
+       (uri (string-append "https://github.com/electron/electron/releases/download/v"
+                           version "/electron-v" version "-linux-x64.zip"))
+       (sha256 (base32 "1q0vxibrcp9axmdgc5yjxl70032k0svm853sh4yciv8jip3rwzp2"))))))
+
+;; File graphs can only be imported into the DB edition. Keep the original
+;; desktop package and its Yarn inputs available for editing them in place.
+(define-public logseq-beta
+  (package
+    (name "logseq-beta")
+    (version "2.0.4")
+    (source
+     (archive "https://codeload.github.com/logseq/logseq/tar.gz/4b57ff485d5beb1157aa8b86e702240057430c5c"
+              (string-append "logseq-" version ".tar.gz")
+              "190jml4pfffph31gbnw3fb3r097app88z4bwaswzy5lgjh23vqd1"))
+    (build-system gnu-build-system)
+    (arguments
+     (list
+      #:phases
+      #~(modify-phases %standard-phases
+          (delete 'configure)
+          (replace 'build
+            (lambda* (#:key inputs #:allow-other-keys)
+              (setenv "HOME" (getcwd))
+              (setenv "CC" "gcc")
+              (setenv "CXX" "g++")
+              ;; Respect the isolated HOME for runtime locks as well as graphs.
+              (substitute* "deps/graph-lifecycle/ownership.cjs"
+                (("os\\.userInfo\\(\\)\\.homedir") "os.homedir()"))
+              ;; The parent pnpm workspace targets the web renderer.
+              (delete-file "pnpm-workspace.yaml")
+              (with-directory-excursion "resources"
+                (invoke (string-append (assoc-ref inputs "node-install") "/libexec/install"))
+                (with-directory-excursion "node_modules/@zvec/bindings-linux-x64"
+                  (for-each
+                   (lambda (file)
+                     (invoke "patchelf" "--set-rpath"
+                             (string-append "$ORIGIN:" #$gcc:lib "/lib:"
+                                            #$glibc "/lib:" #$libaio "/lib")
+                             file))
+                   '("zvec_node_binding.node" "libzvec_diskann_plugin.so")))
+                (with-directory-excursion "node_modules/keytar"
+                  (invoke "node"
+                          (string-append #$node "/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js")
+                          "rebuild" (string-append "--nodedir=" #$node))
+                  (rename-file "build/Release/keytar.node" "keytar.node")
+                  (delete-file-recursively "build")
+                  (mkdir-p "build/Release")
+                  (rename-file "keytar.node" "build/Release/keytar.node"))
+                (for-each (lambda (file)
+                            (when (file-exists? file) (delete-file file)))
+                          '("node_modules/.modules.yaml" "node_modules/.pnpm/lock.yaml")))
+              (invoke "python3"
+                      #$(local-file (canonicalize-path
+                                     (search-path %load-path "roquix/packages/logseq/unpack-beta.py")))
+                      (assoc-ref inputs "desktop") #$version)))
+          (replace 'check
+            (lambda* (#:key tests? #:allow-other-keys)
+              (when tests?
+                (setenv "LD_LIBRARY_PATH" (string-append #$gcc:lib "/lib"))
+                (invoke "node" "--test" "deps/graph-lifecycle/test/graph_names.test.cjs")
+                (with-directory-excursion "app"
+                  (invoke "node" "-e"
+                          "require('keytar'); require('@logseq/graph-lifecycle'); require('mldoc'); require('@zvec/bindings-linux-x64')")))))
+          (replace 'install
+            (lambda _
+              (let ((app (string-append #$output "/lib/logseq-beta"))
+                    (bin (string-append #$output "/bin/logseq-beta")))
+                (copy-recursively "app" app)
+                (install-file "sidecar/embedding_server.py"
+                              (string-append #$output "/lib/sidecar"))
+                (mkdir-p (string-append #$output "/share/applications"))
+                (call-with-output-file
+                    (string-append #$output "/share/applications/logseq-beta.desktop")
+                  (lambda (port)
+                    (format port "[Desktop Entry]~%Type=Application~%Name=Logseq Beta~%Exec=~a~%Icon=~a/icons/logseq.png~%Terminal=false~%Categories=Utility;~%"
+                            bin app)))
+                (mkdir-p (dirname bin))
+                (call-with-output-file bin
+                  (lambda (port)
+                    (format port "#!~a/bin/sh~%set -eu
+umask 077
+export HOME=\"${XDG_DATA_HOME:-$HOME/.local/share}/logseq-beta\"
+export XDG_CONFIG_HOME=\"$HOME/.config\" XDG_CACHE_HOME=\"$HOME/.cache\" XDG_DATA_HOME=\"$HOME/.local/share\" XDG_STATE_HOME=\"$HOME/.local/state\"
+mkdir -p \"$HOME\"
+export NODE_ENV=production
+export XDG_DATA_DIRS=~a/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}
+export LD_LIBRARY_PATH=~a/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+exec ~a/bin/electron ~a \"$@\"~%"
+                            #$bash-minimal #$gsettings-desktop-schemas
+                            #$gcc:lib #$logseq-beta-electron app)))
+                (chmod bin #o755)))))))
+    (native-inputs
+     (append
+      (node-inputs 'logseq-beta-desktop #:lockfile "pnpm-lock.yaml"
+                   #:omit-dev? #t
+                   #:install-flags #~'("--config.node-linker=hoisted")
+                   #:published-archives
+                   '("https://registry.npmjs.org/@zvec/bindings-linux-x64/-/bindings-linux-x64-0.5.0.tgz")
+                   #:manager #~(list #$(file-append pnpm-10 "/bin/pnpm")))
+      (list (list "node" node) (list "python" python)
+            (list "patchelf" patchelf)
+            (list "pkg-config" pkg-config) (list "libsecret" libsecret)
+            (list "desktop"
+                  (archive
+                   (string-append "https://github.com/logseq/logseq/releases/download/"
+                                  version "/Logseq-linux-x86_64-" version ".zip")
+                   (string-append "Logseq-linux-x86_64-" version ".zip")
+                   "16pk8p8n6msf3f2xkmrzlqhicml7l7l6n7hg63mi62042m7cq88x")))))
+    (supported-systems '("x86_64-linux"))
+    (home-page (package-home-page logseq))
+    (synopsis "Database edition of Logseq (beta)")
+    (description "This beta uses upstream's compiled Logseq application with
+a separate profile and locked desktop dependencies.  It imports file graphs
+into a database and does not edit the original Markdown or Org graph in place.")
     (license license:agpl3)))

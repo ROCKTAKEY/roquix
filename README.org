@@ -637,6 +637,20 @@ Install the source-built desktop player with =guix install -L channel feishin=.
 
 * Logseq
 Install the source-built desktop application with =guix install -L channel logseq=.
+Keep using this package to edit Markdown and Org file graphs in place.
+
+The database beta is available separately with
+=guix install -L channel logseq-beta=.  It imports file graphs into a new
+database.  Try the import on a copy of a graph.  Edits in the database do
+not round-trip to the original files.
+
+The =logseq-beta= launcher uses =${XDG_DATA_HOME:-$HOME/.local/share}/logseq-beta=
+as its home and leaves the =logseq://= handler to the file edition.
+It uses the upstream compiled application, a separate Electron runtime and
+desktop dependencies installed from the release's pnpm lock.
+Guix manages updates.  The beta disables PostHog and Sentry and looks for
+Chromium spell-check dictionaries (=.bdic=) in the =dictionaries= directory
+under its own home.
 
 * AppImage build system
 =roquix= includes =appimage-build-system= for repackaging Type 2 AppImages as
