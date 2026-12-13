@@ -2,10 +2,14 @@
   #:use-module (gnu packages calendar)
   #:use-module (gnu packages cpp)
   #:use-module (gnu packages machine-learning)
+  #:use-module (gnu packages node)
   #:use-module (gnu packages python)
+  #:use-module (gnu packages node-xyz)
   #:use-module (guix build-system cmake)
+  #:use-module (guix build-system gnu)
   #:use-module (guix download)
   #:use-module (guix gexp)
+  #:use-module ((guix licenses) #:prefix license:)
   #:use-module (guix packages))
 
 ;; Keep the keys from cmake/deps.txt for dependencies built by FetchContent.
@@ -86,3 +90,37 @@ headers for running Open Neural Network Exchange (ONNX) models on the CPU.")
     (inputs (list date nlohmann-json safeint))
     (native-inputs (list python-wrapper))
     (propagated-inputs '())))
+
+(define-public onnxruntime-node
+  (package
+    (name "onnxruntime-node")
+    (version (package-version onnxruntime-cpu))
+    (source (package-source onnxruntime-cpu))
+    (build-system gnu-build-system)
+    (arguments
+     (list #:phases
+           #~(modify-phases %standard-phases
+               (delete 'configure)
+               (replace 'build
+                 (lambda _
+                   (apply invoke "c++" "-std=c++20" "-shared" "-fPIC" "-O2"
+                          "-DNAPI_VERSION=6" "-DORT_API_MANUAL_INIT"
+                          (string-append "-I" #$node-lts "/include/node")
+                          (string-append "-I" #$(package-source node-addon-api))
+                          "-Iinclude/onnxruntime/core/session"
+                          (append (find-files "js/node/src" "[.]cc$")
+                                  (list "-lonnxruntime" "-o" "onnxruntime_binding.node")))))
+               (replace 'check
+                 (lambda* (#:key tests? #:allow-other-keys)
+                   (when tests?
+                     (invoke "node" "-e" "require('./onnxruntime_binding.node')"))))
+               (replace 'install
+                 (lambda _
+                   (install-file "onnxruntime_binding.node" (string-append #$output "/lib")))))))
+    (native-inputs (list node-lts))
+    (inputs (list onnxruntime-cpu))
+    (home-page (package-home-page onnxruntime-cpu))
+    (synopsis "Node.js CPU binding for ONNX Runtime")
+    (description "This native binding lets Node.js applications run ONNX models
+using the CPU execution provider.")
+    (license license:expat)))

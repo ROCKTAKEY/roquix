@@ -15,6 +15,7 @@
   #:use-module (roquix packages agent-browser)
   #:use-module (guix download)
   #:use-module (roquix packages source-map-wasm)
+  #:use-module (roquix packages onnxruntime-node)
   #:use-module (roquix packages node-wasm)
   #:use-module (roquix packages playwright)
   #:use-module ((roquix packages wasm) #:select (photon-wasm))
@@ -465,6 +466,19 @@
    #:archive-name "koffi-3.1.1.tgz"
    #:directory koffi-3.1.1
    #:built-files (list (file-append koffi-3.1.1 "/build/koffi/linux_x64/koffi.node"))))
+
+(define-public npm-onnxruntime-node-1.31.1
+  (pack-npm-archive
+   #:producer onnxruntime-node
+   #:npm-name "onnxruntime-node"
+   #:source (origin
+              (method url-fetch)
+              (uri "https://registry.npmjs.org/onnxruntime-node/-/onnxruntime-node-1.31.1.tgz")
+              (sha256 (base32 "08idxz7miszdjj3l2dbp6kalskxsq2f91bvlpi5634ms3cmxx8yp")))
+   #:source-files '("package.json" "dist" "lib" "script" "README.md")
+   #:files (list (archive-file
+                  #:source (file-append onnxruntime-node "/lib/onnxruntime_binding.node")
+                  #:destination "bin/napi-v6/linux/x64/onnxruntime_binding.node"))))
 
 (define-public npm-transcribe-cpp+linux-x64-cpu-vulkan-0.4.1
   (let ((libraries '("libtranscribe.so" "libggml.so" "libggml-base.so"
