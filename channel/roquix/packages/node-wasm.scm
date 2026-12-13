@@ -374,26 +374,27 @@ a.deepEqual(p.parse_to_json('root=true\\n').body, [{ type: 'Pair', key: 'root', 
     (description "One INI parses EditorConfig files into tokens and syntax trees.")
     (license license:expat)))
 
+(define %betteroffice-opc
+  (wasm-module #:crate "betteroffice-opc"
+               #:stem "ooxml_opc"
+               #:destination "docx/src/wasm/generated/opc"
+               #:features '("wasm")))
+
+(define %betteroffice-docx-edit
+  (wasm-module #:crate "betteroffice-docx-edit"
+               #:stem "docx_edit"
+               #:destination "docx/src/wasm/generated/edit"
+               #:features '("wasm" "tiff" "metafile" "heap-stats")))
+
 (define %betteroffice-docx-modules
-  (list (wasm-module #:crate "betteroffice-opc"
-                     #:stem "ooxml_opc"
-                     #:destination
-                     "docx/src/wasm/generated/opc"
-                     #:features '("wasm"))
+  (list %betteroffice-opc
         (wasm-module #:crate "betteroffice-docx-layout"
                      #:stem "docx_layout"
-                     #:destination
-                     "docx/src/wasm/generated/layout")
-        (wasm-module #:crate "betteroffice-docx-edit"
-                     #:stem "docx_edit"
-                     #:destination
-                     "docx/src/wasm/generated/edit"
-                     #:features '("wasm" "tiff" "metafile"
-                                  "heap-stats"))
+                     #:destination "docx/src/wasm/generated/layout")
+        %betteroffice-docx-edit
         (wasm-module #:crate "betteroffice-docx-parse"
                      #:stem "docx_parse"
-                     #:destination
-                     "docx/src/wasm/generated/parse"
+                     #:destination "docx/src/wasm/generated/parse"
                      #:features '("wasm" "tiff" "metafile"))))
 
 (define %betteroffice-pptx-xlsx-modules
@@ -406,8 +407,8 @@ a.deepEqual(p.parse_to_json('root=true\\n').body, [{ type: 'Pair', key: 'root', 
                      #:destination
                      "xlsx/src/wasm/generated")))
 
-(define (make-betteroffice-wasm package-name release revision digest
-                                components modules bindgen)
+(define* (make-betteroffice-wasm package-name release revision digest
+                                components modules bindgen #:key yrs-source)
     (package
       (name package-name)
       (version release)
@@ -432,6 +433,15 @@ a.deepEqual(p.parse_to_json('root=true\\n').body, [{ type: 'Pair', key: 'root', 
                                      #:select? (lambda (module)
                                                  (memq (car module) '(guix roquix))))
             #~(modify-phases %standard-phases
+                #$@(if yrs-source
+                       (list
+                        #~(add-after 'unpack 'use-local-yrs
+                            (lambda _
+                              (substitute* '("Cargo.toml" "bindings/Cargo.toml"
+                                             "apps/native-viewer/Cargo.toml" "fuzz/Cargo.toml")
+                                (("yrs = \\{ git = \"https://github.com/openooxml/y-crdt.git\", rev = \"[0-9a-f]+\" \\}")
+                                 (string-append "yrs = { path = \"" #$yrs-source "/yrs\" }"))))))
+                       '())
                 (add-after 'unpack 'adapt-to-wasm-sysroot
                   (lambda _
                     ;; Rust 1.95 lacks isolate_lowest_one; x & -x selects the same bit.
@@ -489,13 +499,43 @@ a.deepEqual(p.parse_to_json('root=true\\n').body, [{ type: 'Pair', key: 'root', 
   by T3 Code's web build.")
       (license license:asl2.0)))
 
+(define %betteroffice-0.6-modules
+  (append
+   (list %betteroffice-opc
+         %betteroffice-docx-edit
+         (wasm-module #:crate "betteroffice-docx-parse" #:stem "docx_parse"
+                      #:destination "docx/src/wasm/generated/parse"
+                      #:features '("wasm-layout" "tiff" "metafile"))
+         (wasm-module #:crate "betteroffice-docx-layout" #:artifact "docx_layout"
+                      #:stem "docx_query" #:destination "docx/src/wasm/generated/query"
+                      #:features '("wasm-query"))
+         (wasm-module #:crate "metafile-svg-wasm" #:stem "metafile_svg_wasm"
+                      #:destination "pptx/src/wasm/generated"))
+   (map (lambda (component)
+          (wasm-module #:crate "betteroffice-ooxml-font-preflight"
+                       #:artifact "ooxml_font_preflight"
+                       #:stem (string-append component "_preflight")
+                       #:destination (string-append component "/src/wasm/generated/preflight")
+                       #:default-features? #f #:features (list "wasm" component)))
+        '("docx" "pptx" "xlsx"))
+   %betteroffice-pptx-xlsx-modules
+   (map (lambda (component)
+          (wasm-module #:crate (string-append component "-wasm")
+                       #:artifact (string-append component "_wasm")
+                       #:stem (string-append component "_wasm_lean")
+                       #:destination (string-append component "/src/wasm/generated")
+                       #:default-features? #f))
+        '("pptx" "xlsx"))))
+
 (define-public betteroffice-wasm
-  (make-betteroffice-wasm "betteroffice-wasm" "0.5.1"
-                          "4e982c3aea0065578604c3fe7727938533888f66"
-                          "0xsxi42fnl25pbrry9klc9wsnq7izprlqf6prci9ac82fcxw8y6v"
+  (make-betteroffice-wasm "betteroffice-wasm" "0.6.1"
+                          "9655353dcf94b46db8abf4072d326a2b236fbbf8"
+                          "1cijx0hc9sq08qdqj05cj612p41byv4mdapq164ikbah0hliwlx8"
                           '("docx" "pptx" "xlsx")
-                          (append %betteroffice-docx-modules %betteroffice-pptx-xlsx-modules)
-                          wasm-bindgen-cli-0.2.129))
+                          %betteroffice-0.6-modules
+                          wasm-bindgen-cli-0.2.129
+                          #:yrs-source (@@ (roquix packages rust-crates)
+                                          rust-yrs-0.27.3.5349f4e)))
 
 (define-public opencode-docx
   (make-betteroffice-wasm "opencode-docx" "0.4.3"

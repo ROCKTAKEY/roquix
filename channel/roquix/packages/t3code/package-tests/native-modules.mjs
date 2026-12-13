@@ -9,7 +9,7 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 
-const [application, name, workspace = name === "fff" ? "server" : "desktop"] = process.argv.slice(2);
+const [application, name, workspace = ["fff", "onnx"].includes(name) ? "server" : "desktop"] = process.argv.slice(2);
 const load = createRequire(path.join(application, "apps", workspace, "package.json"));
 
 // These calls cross the installed JS/native boundary using the packaged runtime.
@@ -33,6 +33,19 @@ switch (name) {
       );
     } finally {
       finder.destroy();
+    }
+    break;
+  }
+  case "onnx": {
+    const ort = load("onnxruntime-node");
+    // One float goes through a single ONNX Identity node (IR 8, opset 13).
+    const model = Buffer.from("CAg6OgoQCgF4EgF5IghJZGVudGl0eRIEdGVzdFoPCgF4EgoKCAgBEgQKAggBYg8KAXkSCgoICAESBAoCCAFCAhAN", "base64");
+    const session = await ort.InferenceSession.create(model, { executionProviders: ["cpu"] });
+    try {
+      const { y } = await session.run({ x: new ort.Tensor("float32", Float32Array.of(3), [1]) });
+      assert.deepEqual(Array.from(y.data), [3]);
+    } finally {
+      await session.release();
     }
     break;
   }

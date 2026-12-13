@@ -343,29 +343,29 @@ versioned Cargo crates from its pinned upstream Git revision.")
 versioned Cargo crates from its pinned upstream Git revision.")
        (license (list license:expat license:asl2.0))))))
 
-(define-public rust-rolldown-workspace-b9c75dd
+(define-public rust-rolldown-workspace-7b6091d
   (origin
     (method url-fetch)
     (uri
-     "https://codeload.github.com/rolldown/rolldown/tar.gz/b9c75ddc8bd50f2c1a4c7be0b548bdab5cba85ab")
+     "https://codeload.github.com/rolldown/rolldown/tar.gz/7b6091df36258c6c908243ec15549872275e4413")
     (file-name "vite-plus-rolldown.tar.gz")
-    (sha256 (base32 "0jdm73y3fpzfy5c6f1mm76c82p4wwd07vmy998ci003dz1ik1c23"))))
+    (sha256 (base32 "0ky1ya9nqnc1rn8s9f1wgcz156gfkjj6nnx7qd9q5a5903v0dmvv"))))
 
-(define-public rust-vite-task-workspace-6a23096
+(define-public rust-vite-task-workspace-69ff9fc
   (origin
     (method url-fetch)
     (uri
-     "https://codeload.github.com/voidzero-dev/vite-task/tar.gz/6a23096aa2f04eb59225c6467b15c2965ee6ae33")
+     "https://codeload.github.com/voidzero-dev/vite-task/tar.gz/69ff9fcbde1bff9ec05b733dddcd86972cbc9eb9")
     (file-name "vite-task.tar.gz")
-    (sha256 (base32 "1s8yjpa5kci6al522934as775401521y82sml78jxybch1adpfdz"))))
+    (sha256 (base32 "0xclmynl1fz6jjpf5jcwlvv2h1gk3gl168czp9prlj3gljmc8grj"))))
 
-(define-public rust-oxc-node-workspace-16c0f34
+(define-public rust-oxc-node-workspace-9030d29
   (origin
     (method url-fetch)
     (uri
-     "https://codeload.github.com/oxc-project/oxc-node/tar.gz/16c0f340aebd927b72d941b693e51dd6f5264f17")
+     "https://codeload.github.com/oxc-project/oxc-node/tar.gz/9030d2929c957690172bb32372163eace02faa78")
     (file-name "oxc-node.tar.gz")
-    (sha256 (base32 "1m8xl33ikamq3jvpag2pz3vzgpg6n9rsg9g149wl58bpamiik3vn"))))
+    (sha256 (base32 "1r478z9znnnagp518awa7clfh1745sp3jdp01mkx7862kz03msil"))))
 
 (define (voicevox-workspace name repo version commit hash members license)
   (hidden-package

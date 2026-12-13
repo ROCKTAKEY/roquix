@@ -46,6 +46,12 @@ test("Office consumers resolve source code with its newly generated WASM binding
           default: "./dist/core.mjs",
         },
       },
+      imports: {
+        "#session-worker": {
+          node: "./dist/sessionWorker.node.mjs",
+          default: "./dist/sessionWorker.missing.mjs",
+        },
+      },
       main: "./dist/core.mjs",
       dependencies: { peer: "1" },
       peerDependencies: { "@betteroffice/fonts": "workspace:^0" },
@@ -58,6 +64,8 @@ test("Office consumers resolve source code with its newly generated WASM binding
       "export { initSync } from './wasm/generated/module.js';",
     );
     write("source/src/wasm/generated/module.js", "new bindings");
+    write("source/src/yrs/sessionWorker.node.ts", "export {};");
+    write("source/src/yrs/sessionWorker.missing.ts", "export {};");
     write("source/src/yrs/residentEngineWorker.ts", "export {};");
     write(
       "source/src/yrs/docxWorker.mjs",
@@ -87,6 +95,10 @@ test("Office consumers resolve source code with its newly generated WASM binding
     );
     assert.equal(installed.exports["."].import, "./src/core.ts");
     assert.equal(installed.exports["."].types, "./src/core.ts");
+    assert.deepEqual(installed.imports["#session-worker"], {
+      node: "./src/yrs/sessionWorker.node.ts",
+      default: "./src/yrs/sessionWorker.missing.ts",
+    });
     assert.deepEqual(installed.dependencies, { peer: "1" });
     assert.equal(installed.peerDependencies["@betteroffice/fonts"], "^0");
     assert.equal(

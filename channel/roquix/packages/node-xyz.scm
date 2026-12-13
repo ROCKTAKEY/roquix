@@ -555,12 +555,12 @@
 (define-public vite-plus-native
   (package
     (name "vite-plus-native")
-    (version "1.8.0")
+    (version "1.9.0")
     (source (origin
               (method url-fetch)
               (uri (string-append "https://codeload.github.com/voidzero-dev/vite-plus/tar.gz/v" version))
               (file-name (string-append "t3code-" name "-" version ".tar.gz"))
-              (sha256 (base32 "1kh4r5r8vx2657i6n5h33zmxy90ysv7jr7yj1fzd4ccbx753mvgl"))))
+              (sha256 (base32 "0qddq4mlzskmlr9nzzh9s7dxb0zhz1qdc3ly41n0ffnidwf1i2i3"))))
     (build-system cargo-build-system)
     (arguments
      (list #:rust rust-1.96
@@ -576,7 +576,7 @@
                    ;; Vite Task's unpublished members omit version requirements,
                    ;; so cargo package cannot normalize them into registry crates.
                    ;; Keep its workspace separate to preserve inherited manifests.
-                   ;; https://github.com/voidzero-dev/vite-task/blob/6a23096aa2f04eb59225c6467b15c2965ee6ae33/crates/fspy/Cargo.toml
+                   ;; https://github.com/voidzero-dev/vite-task/blob/69ff9fcbde1bff9ec05b733dddcd86972cbc9eb9/crates/fspy/Cargo.toml
                    (rename-file "guix-vendor/vite-plus-rolldown.tar.gz" "rolldown")
                    (rename-file "guix-vendor/vite-task.tar.gz" "../vite-task")
                    (rename-file "guix-vendor/oxc-node.tar.gz" "oxc-node")
@@ -606,12 +606,12 @@
                    (setenv "RUSTC_BOOTSTRAP" "1")
                    (setenv "WORKSPACE_DIR"
                            (string-append (getcwd) "/rolldown"))
-                   (setenv "RUSTFLAGS" "--cfg tokio_unstable -Zcrate-attr=feature(isolate_most_least_significant_one)")))
+                   (setenv "RUSTFLAGS" "--cfg tokio_unstable -Zcrate-attr=feature(isolate_most_least_significant_one,result_option_map_or_default)")))
                (add-after 'unpack-rust-crates 'enable-integer-bit-width
                  (lambda _
                    ;; Oxc uses an API still gated in Guix's Rust 1.96.
                    ;; https://github.com/rust-lang/rust/issues/142326
-                   (substitute* "guix-vendor/rust-oxc-ecmascript-0.156.0.tar.gz/src/lib.rs"
+                   (substitute* "guix-vendor/rust-oxc-ecmascript-0.160.0.tar.gz/src/lib.rs"
                      (("^//! Methods defined")
                       "#![feature(uint_bit_width)]\n//! Methods defined"))))
                (add-after 'configure 'enable-artifact-dependencies
@@ -628,9 +628,9 @@
     (native-inputs (list cmake-minimal node pkg-config))
     (inputs (append (list (list zstd "lib")
                           sqlite
-                          rust-rolldown-workspace-b9c75dd
-                          rust-vite-task-workspace-6a23096
-                          rust-oxc-node-workspace-16c0f34)
+                          rust-rolldown-workspace-7b6091d
+                          rust-vite-task-workspace-69ff9fc
+                          rust-oxc-node-workspace-9030d29)
                     (cargo-inputs 'vite-plus-native #:module '(roquix packages rust-crates))))
     (home-page "https://github.com/voidzero-dev/vite-plus")
     (synopsis "Native library for vite-plus-native")

@@ -34,13 +34,13 @@
   #:use-module (gnu packages xdisorg)
   #:use-module (gnu packages xorg)
   #:use-module (gnu packages xml)
-  #:use-module (srfi srfi-9)
   #:use-module (guix utils)
   #:use-module (guix build-system cargo)
   #:use-module (gnu packages node)
   #:use-module (gnu packages pkg-config)
   #:use-module (gnu packages rust)
-  #:use-module (gnu packages zig)
+  #:use-module (roquix packages zig-bootstrap)
+  #:use-module (roquix packages zig-packages)
   #:use-module (nongnu packages electron)
   #:use-module (roquix packages node-xyz)
   #:use-module (roquix packages node-wasm)
@@ -48,7 +48,7 @@
   #:use-module ((roquix packages pnpm) #:prefix package:))
 
 (define %t3code-version
-  "0.1.13")
+  "0.1.16")
 
 (define %t3code-upstream-source
   (origin
@@ -57,11 +57,15 @@
           "https://codeload.github.com/pingdotgg/t3code/tar.gz/refs/tags/v"
           %t3code-version))
     (file-name (string-append "t3code-" %t3code-version ".tar.gz"))
-    (sha256 (base32 "158bb8c5mspn2zqyxjx0pxfnrrrawqa7jvngllj49pgrr5bf0kaa"))))
+    (sha256 (base32 "07fgw24d9nm9k1nkq5xjdix1znipwnq79n2684v4hcm47lndf322"))))
 
 (define %t3code-exclude-proprietary-providers-patch
   (local-file (canonicalize-path (search-path %load-path
                   "roquix/packages/t3code/exclude-proprietary-providers.patch"))))
+
+(define %t3code-undici-lock-patch
+  (local-file (canonicalize-path (search-path %load-path
+                  "roquix/packages/t3code/align-undici-lock-specifier.patch"))))
 
 (define %t3code-disable-agent-feedback-patch
   (local-file (canonicalize-path (search-path %load-path
@@ -71,7 +75,8 @@
   (origin
     (inherit %t3code-upstream-source)
     (patches (list %t3code-exclude-proprietary-providers-patch
-                   %t3code-disable-agent-feedback-patch))
+                   %t3code-disable-agent-feedback-patch
+                   %t3code-undici-lock-patch))
     (patch-flags #~("-p1" "--fuzz=0"))))
 
 (define electron-for-t3code
@@ -88,7 +93,7 @@
         (base32 "0rsimmg9gldafk086ccnbqw4k81md887lmmmwqq1z9qa3fvnis1b"))))))
 
 (define %ghostty-revision
-  "3ff6d08fad56f2d6b81420a27bdc56ee707b453e")
+  "573c4a21e02311ae87844af26b6a7a179f82858e")
 (define %ghostty-source
   (origin
     (method url-fetch)
@@ -96,7 +101,7 @@
           "https://codeload.github.com/ghostty-org/ghostty/tar.gz/"
           %ghostty-revision))
     (file-name (string-append "ghostty-" %ghostty-revision ".tar.gz"))
-    (sha256 (base32 "0r6y8kmkca44h7xln9a4a965bjdg5fvsv6n446h3iihwryz56bam"))))
+    (sha256 (base32 "0hjn3hs03y45gl9293ylgvmssvq35sw6w4qfka2bx2pdakh4ylfg"))))
 
 (define %spdx-licenses
   (origin
@@ -106,138 +111,6 @@
      "https://codeload.github.com/spdx/license-list-data/tar.gz/c4a7237ec8f4654e867546f9f409749300f1bf4c")
     (file-name "spdx-license-list-data-v3.28.0.tar.gz")
     (sha256 (base32 "0cia6f2cadcfx0nmnbr5jb24j0mvd457rfrys1prwhzgik89snpb"))))
-
-(define-record-type <t3code-dependency-reference>
-  (make-t3code-dependency-reference source) t3code-dependency-reference?
-  (source t3code-dependency-reference-source))
-
-(define (ghostty-dependencies-builder source)
-  (with-imported-modules '((guix build utils))
-    #~(begin
-        (use-modules (guix build utils)
-                     (ice-9 ftw)
-                     (ice-9 regex)
-                     (ice-9 textual-ports)
-                     (srfi srfi-1)
-                     (srfi srfi-13))
-        (define (unpack-source source)
-          (mkdir "source")
-          (invoke "tar"
-                  "xf"
-                  source
-                  "--strip-components=1"
-                  "-C"
-                  "source"))
-        (define (copy-cache source destination)
-          ;; Listing every cache file hides the build output.
-          (call-with-output-file "/dev/null"
-            (lambda (port)
-              (copy-recursively source destination
-                                #:log port))))
-
-        (define (dependency-urls file)
-          (let ((text (call-with-input-file file
-                        get-string-all))
-                (pattern (make-regexp "^[ \t]*\\.url = \"([^\"]+)\""
-                                      regexp/newline)))
-            (let loop ((start 0) (result '()))
-              (let ((match (regexp-exec pattern text start)))
-                (if match
-                    (loop (match:end match)
-                          (cons (match:substring match 1) result))
-                    result)))))
-
-        (define (fetch-ghostty-dependencies source output zig curl)
-          (setenv "HOME"
-                  (getcwd))
-          (setenv "ZIG_GLOBAL_CACHE_DIR"
-                  (string-append (getcwd) "/cache"))
-          (unpack-source source)
-          ;; Zig 0.15's downloader ignores SSL_CERT_FILE.  curl uses Guix's CA bundle;
-          ;; zig fetch computes the same package identity from the local archive.
-          ;; https://github.com/ziglang/zig/blob/0.15.2/lib/std/crypto/Certificate/Bundle.zig
-          (let ((git-url (make-regexp
-                          "^git\\+https://github.com/([^/]+/[^#]+)#([0-9a-f]{40})$"))
-                (fetched '()))
-            (mkdir "downloads")
-            (let loop ()
-              (let ((pending
-                     (lset-difference
-                      string=?
-                      (delete-duplicates
-                       (append-map dependency-urls
-                                   (append
-                                    (find-files "source" "build\\.zig\\.zon$")
-                                    (if (file-exists? "cache/p")
-                                        (find-files "cache/p" "build\\.zig\\.zon$")
-                                        '())))
-                       string=?)
-                      fetched)))
-                (unless (null? pending)
-                  (for-each (lambda (url)
-                              (let* ((match (regexp-exec git-url url))
-                                     (download-url (if match
-                                                       (string-append
-                                                        "https://codeload.github.com/"
-                                                        (match:substring match 1)
-                                                        "/tar.gz/"
-                                                        (match:substring match 2))
-                                                       url))
-                                     (archive (string-append (getcwd)
-                                                             "/downloads/"
-                                                             (number->string (length
-                                                                              fetched))
-                                                             "-"
-                                                             (if match
-                                                                 "source.tar.gz"
-                                                                 (basename url)))))
-                                (invoke curl
-                                        "-fL"
-                                        "--retry"
-                                        "3"
-                                        download-url
-                                        "-o"
-                                        archive)
-                                (invoke zig "fetch" archive)
-                                (set! fetched
-                                      (cons url fetched))))
-                            pending)
-                  (loop)))))
-          (copy-cache "cache/p" output))
-
-        (setenv "PATH"
-                (string-append #+tar "/bin:"
-                               #+gzip "/bin"))
-        (setenv "SSL_CERT_FILE"
-                #+(file-append nss-certs-for-test
-                               "/etc/ssl/certs/ca-certificates.crt"))
-        (fetch-ghostty-dependencies #+source
-                                    #$output
-                                    #+(file-append zig-0.15 "/bin/zig")
-                                    #+(file-append curl "/bin/curl")))))
-
-(define* (ghostty-dependencies-fetch ref hash-algo hash
-                                    #:optional name
-                                    #:key (system (%current-system))
-                                    #:allow-other-keys)
-  (let ((source (t3code-dependency-reference-source ref)))
-    (gexp->derivation (or name "t3code-ghostty-dependencies")
-                      (ghostty-dependencies-builder source)
-                      #:system system
-                      #:hash-algo hash-algo
-                      #:hash hash
-                      #:recursive? #t
-                      #:local-build? #t
-                      #:leaked-env-vars '("http_proxy" "https_proxy"
-                                          "HTTP_PROXY" "HTTPS_PROXY"
-                                          "no_proxy" "NO_PROXY"))))
-
-(define %ghostty-dependencies
-  (origin
-    (method ghostty-dependencies-fetch)
-    (uri (make-t3code-dependency-reference %ghostty-source))
-    (file-name "t3code-ghostty-dependencies")
-    (sha256 (base32 "1dijcqj9cw582pya9lrksaa7afw6q7gq3jfb5cq28br5ja2kwwry"))))
 
 (define* (t3code-native-helper name directory #:key (native-inputs '()))
   (package
@@ -404,11 +277,16 @@
                   "--strip-components=1"
                   "-C"
                   "ghostty")
-          (setenv "ZIG_GLOBAL_CACHE_DIR"
-                  (string-append (getcwd) "/zig-cache"))
-          (copy-recursively (assoc-ref inputs "ghostty-dependencies")
-                            "zig-cache/p")
-          (invoke "chmod" "-R" "u+w" "zig-cache"))
+          (mkdir "ghostty-deps")
+          (with-directory-excursion "ghostty-deps"
+            (copy-file "../ghostty/build.zig.zon" "build.zig.zon")
+            (call-with-output-file "build.zig" (lambda (port) #t))
+            (for-each
+             (lambda (archive)
+               (symlink archive "input.tar.gz")
+               (invoke "zig" "fetch" "--save=guix_input" "./input.tar.gz")
+               (delete-file "input.tar.gz"))
+             (list #$@(lookup-zig-inputs 't3code)))))
 
         (define (build-application inputs version ghostty-revision)
           (setenv "APP_VERSION" version)
@@ -421,11 +299,13 @@
           (with-directory-excursion "ghostty"
             (invoke "zig"
                     "build"
+                    "--system" "../ghostty-deps/zig-pkg"
+                    "-Dvt-features=-snapshot,-search,-color"
                     "-Demit-lib-vt"
                     "-Dtarget=wasm32-freestanding"
                     "-Doptimize=ReleaseSmall"
                     "-Dstrip=true"
-                    (string-append "-Dlib-version-string=0.1.0-dev+"
+                    (string-append "-Dlib-version-string=1.0.2+"
                                    ghostty-revision)))
           (copy-file "ghostty/zig-out/bin/ghostty-vt.wasm"
                      "apps/web/src/terminal/ghostty/vendor/ghostty-vt.wasm")
@@ -460,7 +340,13 @@
                     "build/Release/pty.node"
                     "-lutil"))
           (with-directory-excursion "apps/web"
-            (invoke "vp" "build"))
+            (setenv "RAYON_NUM_THREADS" (number->string (parallel-job-count)))
+            (setenv "T3CODE_WEB_SOURCEMAP" "0")
+            (setenv "TOKIO_WORKER_THREADS" (number->string (parallel-job-count)))
+            (setenv "MALLOC_ARENA_MAX" "2")
+            (setenv "NODE_OPTIONS" "--max-old-space-size=2048")
+            (invoke "vp" "build")
+            (unsetenv "NODE_OPTIONS"))
           (with-directory-excursion "apps/server"
             (invoke "vp" "pack"))
           (copy-recursively "apps/web/dist" "apps/server/dist/client")
@@ -835,13 +721,12 @@
                      ("imagemagick" ,imagemagick)
                      ("pkg-config" ,pkg-config)
                      ("patchelf" ,patchelf)
-                     ("zig" ,zig-0.15)
+                     ("zig" ,zig-0.17)
                      ,@(node-inputs 't3code
                                     #:workspaces '("@t3tools/desktop..." "t3..."
                                                    "@t3tools/scripts..." "@t3tools/monorepo"))
                      ("pnpm" ,package:pnpm)
                      ("ghostty-source" ,%ghostty-source)
-                     ("ghostty-dependencies" ,%ghostty-dependencies)
                      ("spdx-licenses" ,%spdx-licenses)))
     ;; Playwright ships a Node CLI whose installed shebang must remain usable.
     (inputs (list node
@@ -927,7 +812,7 @@ Web interface, terminal WASM, and native addons from source and runs on Node.js.
 
 ;; Pin feat/opencode-session-sharing so branch updates cannot change the build.
 (define %t3code-rocktakey-commit
-  "96dbb83e43f634fc2998b5eb071f4d761dfc0265")
+  "b990e4d55490663151a1e576d45a4ee3c9c81d25")
 
 (define %t3code-rocktakey-version
   (git-version %t3code-version "0" %t3code-rocktakey-commit))
@@ -939,9 +824,10 @@ Web interface, terminal WASM, and native addons from source and runs on Node.js.
           %t3code-rocktakey-commit))
     (file-name (string-append "t3code-rocktakey-" %t3code-rocktakey-version
                               ".tar.gz"))
-    (sha256 (base32 "1v7bnzcma6lw7nagr9vhwpg9n8c4hbkmfx1a8cyqjwfc7696mkny"))
+    (sha256 (base32 "17ml943winfaw6ka5j73bbdqqa3ll2dfc6pm2miq22svqqb9z100"))
     (patches (list %t3code-exclude-proprietary-providers-patch
-                   %t3code-disable-agent-feedback-patch))
+                   %t3code-disable-agent-feedback-patch
+                   %t3code-undici-lock-patch))
     (patch-flags #~("-p1" "--fuzz=0"))))
 
 (define* (t3code-rocktakey-package base

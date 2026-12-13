@@ -1,301 +1,89 @@
+diff --git a/apps/server/package.json b/apps/server/package.json
+index 5712894f2d..faf9d6be1d 100644
 --- a/apps/server/package.json
 +++ b/apps/server/package.json
-@@ -35,8 +35,6 @@
+@@ -34,9 +34,7 @@
      "generate:expo-schema": "node scripts/fetch-expo-schema.ts"
    },
    "dependencies": {
 -    "@anthropic-ai/claude-agent-sdk": "^0.3.321",
--    "@cursor/sdk": "1.5.0",
+     "@breezystack/lamejs": "1.2.7",
+-    "@cursor/sdk": "1.5.5",
      "@effect/platform-node": "catalog:",
      "@effect/platform-node-shared": "catalog:",
      "@ff-labs/fff-node": "0.11.0",
---- a/packages/provider-cursor/package.json
-+++ b/packages/provider-cursor/package.json
-@@ -53,7 +53,6 @@
-     "test": "vp test run --config ../../vite.config.ts --dir ."
-   },
-   "dependencies": {
--    "@cursor/sdk": "1.5.0",
-     "@t3tools/contracts": "workspace:*",
-     "@t3tools/provider-core": "workspace:*",
-     "@t3tools/shared": "workspace:*",
---- a/pnpm-workspace.yaml
-+++ b/pnpm-workspace.yaml
-@@ -112,7 +112,6 @@ overrides:
-   expo-audio: 58.0.12
-   expo-network: 58.0.5
-   "@clerk/expo-native-components": 0.4.8
--  "@cursor/sdk": 1.5.0
-   expo-sharing: 58.0.23
-   expo-widgets: 58.0.29
-   "@ff-labs/fff-node": 0.11.0
-@@ -145,15 +144,6 @@ overrides:
-   # The dbus-next patch drops usocket from the package, but pnpm resolves from the
-   # registry manifest, so the edge has to be cut here as well.
-   "dbus-next>usocket": "-"
--  # The SDK always receives the user's Claude executable, so its bundled binaries are unused.
--  "@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-darwin-arm64": "-"
--  "@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-darwin-x64": "-"
--  "@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-linux-arm64": "-"
--  "@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-linux-arm64-musl": "-"
--  "@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-linux-x64": "-"
--  "@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-linux-x64-musl": "-"
--  "@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-win32-arm64": "-"
--  "@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-win32-x64": "-"
-   "@clerk/backend": "catalog:"
-   "@clerk/clerk-js": "catalog:"
-   "@clerk/clerk-js>@base-org/account": "-"
-@@ -275,9 +265,6 @@ patchedDependencies:
-   # Electron net requests never emit "socket", so upstream's idle timeout never fires and a
-   # stalled update download hangs forever.
-   electron-updater@6.8.9: patches/electron-updater@6.8.9.patch
--  # Local agents expose agent.resume() (the protocol's ResumeAction), report startup progress,
--  # offer background shells to the host, and refresh a cached model list on a miss.
--  "@cursor/sdk@1.5.0": patches/@cursor__sdk@1.5.0.patch
-   # A failed Artifacts.cached effect hangs every later caller: https://github.com/alchemy-run/alchemy/issues/2981
-   alchemy@2.0.0-beta.85: patches/alchemy@2.0.0-beta.85.patch
-   # Android: a marker orient other than "auto" or a number (auto-start-reverse) no longer throws.
-@@ -317,12 +304,6 @@ permissions:
-   expo-sqlite:
-     skills: false
+diff --git a/apps/server/src/binCli.ts b/apps/server/src/binCli.ts
+index 6d32c7ce74..e10e67de26 100644
+--- a/apps/server/src/binCli.ts
++++ b/apps/server/src/binCli.ts
+@@ -38,7 +38,6 @@ import {
+ import { uninstallCommand } from "./cli/uninstall.ts";
+ import { runServiceLauncherCli } from "./cli/serviceLauncher.ts";
+ import { speechWorkerCommand } from "./cli/speechWorker.ts";
+-import { claudeHistoryCommand } from "./cli/claudeHistory.ts";
+ import { sshHelperCommand } from "./cli/sshHelper.ts";
+ import { serviceCommand } from "./cli/service.ts";
+ import { servicePreflightCommand } from "./cli/servicePreflight.ts";
+@@ -116,7 +115,6 @@ export const makeCli = ({ cloudEnabled = hasCloudPublicConfig } = {}) =>
+         // The launcher owns shutdown until its child exits; `runMain` would interrupt that shutdown.
+         Command.withHandler(() => Effect.sync(() => void runServiceLauncherCli())),
+       ),
+-      claudeHistoryCommand,
+       speechWorkerCommand,
+       sshHelperCommand,
 
--# @cursor/sdk finds its platform package (sandbox helper, rg, tree-sitter) by
--# walking up from the entry script for node_modules/@cursor/sdk-<platform>-<arch>.
--# pnpm keeps optional deps inside the virtual store, so hoist it to the root.
--publicHoistPattern:
--  - "@cursor/sdk-*"
--
- minimumReleaseAgeExclude:
-   - "@legendapp/list@3.9.0"
-   - "@effect/tsgo-darwin-arm64@0.67.1"
-@@ -333,7 +314,6 @@ minimumReleaseAgeExclude:
-   - "@effect/tsgo-win32-arm64@0.67.1"
-   - "@effect/tsgo-win32-x64@0.67.1"
-   - "@effect/tsgo@0.67.1"
--  - "@anthropic-ai/claude-agent-sdk@0.3.321"
-   - "@pierre/diffs@1.7.0-beta.4"
-   - "@pierre/highlights@0.5.0"
-   - "@cursor/sdk-darwin-arm64@1.5.0"
---- a/pnpm-lock.yaml
-+++ b/pnpm-lock.yaml
-@@ -283,7 +283,6 @@ overrides:
-   expo-audio: 58.0.12
-   expo-network: 58.0.5
-   '@clerk/expo-native-components': 0.4.8
--  '@cursor/sdk': 1.5.0
-   expo-sharing: 58.0.23
-   expo-widgets: 58.0.29
-   '@ff-labs/fff-node': 0.11.0
-@@ -307,14 +306,6 @@ overrides:
-   '@react-navigation/core': 7.24.0
-   unenv: 2.0.0-rc.24
-   dbus-next>usocket: '-'
--  '@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-darwin-arm64': '-'
--  '@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-darwin-x64': '-'
--  '@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-linux-arm64': '-'
--  '@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-linux-arm64-musl': '-'
--  '@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-linux-x64': '-'
--  '@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-linux-x64-musl': '-'
--  '@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-win32-arm64': '-'
--  '@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-win32-x64': '-'
-   '@clerk/backend': 3.33.0
-   '@clerk/clerk-js': 6.47.0
-   '@clerk/clerk-js>@base-org/account': '-'
-@@ -367,7 +358,6 @@ pnpmfileChecksum: sha256-G0L7+qfid3Wo9BlLIlMyF/+fqBnAnqHKSe0HlWAtlg8=
- patchedDependencies:
-   '@alchemy.run/test@2.0.0-beta.85': 29c0539ea71d9cc372f0b16558640599beb9bc609605feb2a493da268d72713e
-   '@clerk/expo-native-components@0.4.8': 7a808b92da8460750b85818552e13be3fb73d111691c7db76965970351e124e4
--  '@cursor/sdk@1.5.0': 7fe8889d7916196c56006cf15a39abba4099feb2c567b4030b82a09364cee500
-   '@effect/platform-node-shared@4.1.5': 06952843c6f431ca83c78762fd18d23cda76883801049ee311feced2438ecf14
-   '@effect/vitest@4.1.5': dd0bf2b1ae0f63aff0d620ebc67b82d19759b3fa69a608ef85e2a5b40b4d46c5
-   '@exodus/bytes@1.15.1': ceab67463db8cb74dcb2ced48eff4cc8ae9de925ae4cd2173a59a0dfba667bd8
-@@ -859,12 +849,6 @@ importers:
+diff --git a/apps/server/src/binMain.ts b/apps/server/src/binMain.ts
+index ba5ea1b9e5..e87e9696d3 100644
+--- a/apps/server/src/binMain.ts
++++ b/apps/server/src/binMain.ts
+@@ -53,12 +53,6 @@ export async function runCliCommand() {
+     if (mode !== "discover" && mode !== "model") throw new Error("Unknown speech worker mode.");
+     const { runNativeSpeechWorker } = await import("./speech/native.ts");
+     await runNativeSpeechWorker(mode, process.argv[4]);
+-  } else if (command === "__cursor-sdk-worker") {
+-    const [NodeServices, { runCursorSdkWorker }] = await Promise.all([
+-      import("@effect/platform-node/NodeServices"),
+-      import("@t3tools/provider-cursor/server/worker"),
+-    ]);
+-    await runCursorSdkWorker(NodeServices.layer);
+   } else {
+     enableCliCompileCache();
+     // Windows desktop launches without stdin; attach before reading, except on fast paths using pipes.
+diff --git a/apps/server/src/orchestration-v2/ProviderTurnStartService.ts b/apps/server/src/orchestration-v2/ProviderTurnStartService.ts
+index abb4aa55d6..afd3a3d891 100644
+--- a/apps/server/src/orchestration-v2/ProviderTurnStartService.ts
++++ b/apps/server/src/orchestration-v2/ProviderTurnStartService.ts
+@@ -41,10 +41,6 @@ import * as Semaphore from "effect/Semaphore";
+ import * as EffectAcpErrors from "effect-acp/errors";
 
-   apps/server:
-     dependencies:
--      '@anthropic-ai/claude-agent-sdk':
--        specifier: ^0.3.321
--        version: 0.3.321(@anthropic-ai/sdk@0.93.0(zod@4.6.7))(@modelcontextprotocol/sdk@1.32.2(supports-color@8.1.1)(zod@4.6.7))(zod@4.6.7)
--      '@cursor/sdk':
--        specifier: 1.5.0
--        version: 1.5.0(patch_hash=7fe8889d7916196c56006cf15a39abba4099feb2c567b4030b82a09364cee500)(zod@4.6.7)
-       '@effect/platform-node':
-         specifier: 4.1.5
-         version: 4.1.5(bufferutil@4.1.0)(effect@4.1.5(patch_hash=14a7acd734809d8dddbf2c19c4ec01fdd2ffae60a612de42b5ed29860216052a))(redis@6.2.1)(utf-8-validate@6.0.6)
-@@ -1770,9 +1754,6 @@ importers:
+ import * as ServerConfig from "../config.ts";
+-import {
+-  CLAUDE_PROVIDER,
+-  CLAUDE_QUERY_ENDED_BEFORE_TURN_DETAIL,
+-} from "./Adapters/ClaudeAdapterV2.ts";
+ import { withTurnStartReservation, withWorkspaceLease } from "../workspace/workspaceLease.ts";
+ import * as GitWorkflowService from "../git/GitWorkflowService.ts";
+ import * as ProjectService from "../project/ProjectService.ts";
+@@ -281,7 +277,6 @@ function unsettledStoppedProviderTurn(
+ }
 
-   packages/provider-cursor:
-     dependencies:
--      '@cursor/sdk':
--        specifier: 1.5.0
--        version: 1.5.0(patch_hash=7fe8889d7916196c56006cf15a39abba4099feb2c567b4030b82a09364cee500)(zod@4.6.7)
-       '@t3tools/contracts':
-         specifier: workspace:*
-         version: link:../contracts
-@@ -2845,14 +2826,6 @@ packages:
-       vitest:
-         optional: true
+ export const isProviderTurnStartError = Schema.is(ProviderTurnStartError);
+-const isProviderAdapterProtocolError = Schema.is(ProviderAdapter.ProviderAdapterProtocolError);
+ const isProviderAdapterTurnStartError = Schema.is(ProviderAdapter.ProviderAdapterTurnStartError);
+ const isProviderAdapterOpenSessionError = Schema.is(
+   ProviderAdapter.ProviderAdapterOpenSessionError,
+@@ -304,9 +299,6 @@ const PROMPT_REFUSAL_TAGS = [
+ const refusedBeforePrompt = (error: unknown): boolean =>
+   PROMPT_REFUSAL_TAGS.some((tag) => Predicate.isTagged(error, tag)) ||
+   (isProviderAdapterTurnStartError(error) && error.refusedBeforePrompt === true) ||
+-  (isProviderAdapterProtocolError(error) &&
+-    error.driver === CLAUDE_PROVIDER &&
+-    error.detail === CLAUDE_QUERY_ENDED_BEFORE_TURN_DETAIL) ||
+   (Predicate.hasProperty(error, "cause") && refusedBeforePrompt(error.cause));
 
--  '@anthropic-ai/claude-agent-sdk@0.3.321':
--    resolution: {integrity: sha512-Smer/h/jQLTtT+l4sxaAUwZq7wif/9RzzuqltS5Gy+kAFo/iP89H7JHa8avhVT0xGkPBvBD/1Bbdg3pcArhQcw==}
--    engines: {node: '>=18.14.0'}
--    peerDependencies:
--      '@anthropic-ai/sdk': '>=0.93.0'
--      '@modelcontextprotocol/sdk': ^1.29.0
--      zod: ^4.0.0
--
-   '@anthropic-ai/sdk@0.93.0':
-     resolution: {integrity: sha512-q9vaSZQVFx6B/gPxetGYfLXSJD5v0sOmh0OpZDq7yCrTSA+Rscvrtyol7JJTW40wEpQB4U1B4JXzxQitbQ3CAA==}
-     hasBin: true
-@@ -3761,42 +3734,6 @@ packages:
-     resolution: {integrity: sha512-bPlN9S9O1A0euCpEWE4qnvB5YDuyYVsUTrxSgmAM1Is0j4tICHoVyOVAXfWMP/kS9ZrjvyIXWV2PmomiAXXqOw==}
-     engines: {node: '>=20.19.0'}
-
--  '@cursor/sdk-darwin-arm64@1.5.0':
--    resolution: {integrity: sha512-BbNXAZNDnfSr2CVCxXO2MuKQx05tY8YqtMgy7wgfNEN4bl3K9q0ug3FvfWeeml8oj5namyNu+oHenYuzviT7sg==}
--    cpu: [arm64]
--    os: [darwin]
--    hasBin: true
--
--  '@cursor/sdk-darwin-x64@1.5.0':
--    resolution: {integrity: sha512-20ZOpKYaCFUxggUEmZsXmnsPDc3Qc7dSiBCKd94xvZ/dVhy1zpX8D7TyB2pQG5kLcQhOI72eKttoOzXiVpNr8Q==}
--    cpu: [x64]
--    os: [darwin]
--    hasBin: true
--
--  '@cursor/sdk-linux-arm64@1.5.0':
--    resolution: {integrity: sha512-96BZjj6S4zn4UeV9BCSz8ZvcH6jIGx+oon5+avhQeaTin8s1GI8vzk+/+XcQXCIUiO5CMaOvMB27/kCmN8Xcyg==}
--    cpu: [arm64]
--    os: [linux]
--    hasBin: true
--
--  '@cursor/sdk-linux-x64@1.5.0':
--    resolution: {integrity: sha512-nerO1mIGRqmF9N+u+YAwtjtFL5+5B/KS4bDLr2Npj8kOzMaB1G4t9EeZpZmM40Rs7kwb2IHmdpPZ/z9DyWJK6Q==}
--    cpu: [x64]
--    os: [linux]
--    hasBin: true
--
--  '@cursor/sdk-win32-x64@1.5.0':
--    resolution: {integrity: sha512-veeYScNOnpC7oEFkZCT96Dk3rLt/mGDeFQL/iqvvPPwYlEz3Kl0EbBd3Rjf2Q9THoUIWV5GlXsn9ZBwXwCcKww==}
--    cpu: [x64]
--    os: [win32]
--    hasBin: true
--
--  '@cursor/sdk@1.5.0':
--    resolution: {integrity: sha512-BebvKzDhzxblSDH4pslOjJQIgqBO/Z2bhaVMWAfbkfWEDy8Oz32BZhAEppFnGMcT/5PZRayReqAGteYB4XQSkw==}
--    engines: {node: '>=22.13'}
--    peerDependencies:
--      zod: ^3.25.0 || ^4.0.0
--
-   '@date-fns/tz@1.5.0':
-     resolution: {integrity: sha512-lwYN/vDPeNRULcepoE/LO2Pgx+7/RV+S9ARfbc9lr2DtGkOD7pAiruHvbR1RX3Qyf6ja47EWJDMsNK5vK08DJg==}
-
-@@ -13417,12 +13354,6 @@ snapshots:
-       - bufferutil
-       - utf-8-validate
-
--  '@anthropic-ai/claude-agent-sdk@0.3.321(@anthropic-ai/sdk@0.93.0(zod@4.6.7))(@modelcontextprotocol/sdk@1.32.2(supports-color@8.1.1)(zod@4.6.7))(zod@4.6.7)':
--    dependencies:
--      '@anthropic-ai/sdk': 0.93.0(zod@4.6.7)
--      '@modelcontextprotocol/sdk': 1.32.2(supports-color@8.1.1)(zod@4.6.7)
--      zod: 4.6.7
--
-   '@anthropic-ai/sdk@0.93.0(zod@4.6.7)':
-     dependencies:
-       json-schema-to-ts: 3.1.1
-@@ -14352,35 +14283,6 @@ snapshots:
-
-   '@csstools/css-tokenizer@4.0.1': {}
-
--  '@cursor/sdk-darwin-arm64@1.5.0':
--    optional: true
--
--  '@cursor/sdk-darwin-x64@1.5.0':
--    optional: true
--
--  '@cursor/sdk-linux-arm64@1.5.0':
--    optional: true
--
--  '@cursor/sdk-linux-x64@1.5.0':
--    optional: true
--
--  '@cursor/sdk-win32-x64@1.5.0':
--    optional: true
--
--  '@cursor/sdk@1.5.0(patch_hash=7fe8889d7916196c56006cf15a39abba4099feb2c567b4030b82a09364cee500)(zod@4.6.7)':
--    dependencies:
--      '@bufbuild/protobuf': 1.10.0
--      '@connectrpc/connect': 1.7.0(@bufbuild/protobuf@1.10.0)
--      '@connectrpc/connect-web': 1.7.0(@bufbuild/protobuf@1.10.0)(@connectrpc/connect@1.7.0(@bufbuild/protobuf@1.10.0))
--      '@statsig/js-client': 3.31.0
--      zod: 4.6.7
--    optionalDependencies:
--      '@cursor/sdk-darwin-arm64': 1.5.0
--      '@cursor/sdk-darwin-x64': 1.5.0
--      '@cursor/sdk-linux-arm64': 1.5.0
--      '@cursor/sdk-linux-x64': 1.5.0
--      '@cursor/sdk-win32-x64': 1.5.0
--
-   '@date-fns/tz@1.5.0': {}
-
-   '@daypicker/react@10.0.1(@types/react@19.3.0)(react@19.3.0)':
---- a/apps/server/src/provider/builtInDrivers.ts
-+++ b/apps/server/src/provider/builtInDrivers.ts
-@@ -3,9 +3,7 @@ import {
-   type AcpRegistryDriverEnv,
- } from "@t3tools/provider-acp-registry/server";
- import { AntigravityDriver, type AntigravityDriverEnv } from "./Drivers/AntigravityDriver.ts";
--import { ClaudeDriver, type ClaudeDriverEnv } from "./Drivers/ClaudeDriver.ts";
- import { CodexDriver, type CodexDriverEnv } from "./Drivers/CodexDriver.ts";
--import { CursorDriver, type CursorDriverEnv } from "@t3tools/provider-cursor/server";
- import { FxDriver, type FxDriverEnv } from "@t3tools/provider-fx/server";
- import { GrokDriver, type GrokDriverEnv } from "@t3tools/provider-grok/server";
- import { OpenCodeDriver, type OpenCodeDriverEnv } from "@t3tools/provider-opencode/server";
-@@ -20,9 +18,7 @@ import { KiroDriver, type KiroDriverEnv } from "@t3tools/provider-kiro/server";
- export type BuiltInDriversEnv =
-   | AcpRegistryDriverEnv
-   | AntigravityDriverEnv
--  | ClaudeDriverEnv
-   | CodexDriverEnv
--  | CursorDriverEnv
-   | FxDriverEnv
-   | GrokDriverEnv
-   | KiroDriverEnv
-@@ -32,8 +28,6 @@ export type BuiltInDriversEnv =
-
- export const BUILT_IN_DRIVERS: ReadonlyArray<AnyProviderDriver<BuiltInDriversEnv>> = [
-   CodexDriver,
--  ClaudeDriver,
--  CursorDriver,
-   GrokDriver,
-   FxDriver,
-   OpenCodeDriver,
-@@ -45,12 +39,10 @@ export const BUILT_IN_DRIVERS: ReadonlyArray<AnyProviderDriver<BuiltInDriversEnv
- ];
-
- export type BuiltInUsageReadersEnv =
--  | ProviderUsageReaderEnv<typeof ClaudeDriver>
-   | ProviderUsageReaderEnv<typeof CodexDriver>
-   | ProviderUsageReaderEnv<typeof GrokDriver>
-   | ProviderUsageReaderEnv<typeof OpenCodeDriver>
-   | ProviderUsageReaderEnv<typeof AntigravityDriver>
--  | ProviderUsageReaderEnv<typeof CursorDriver>
-   | ProviderUsageReaderEnv<typeof PiDriver>
-   | ProviderUsageReaderEnv<typeof MuseDriver>;
-
-@@ -58,12 +50,10 @@ export type BuiltInUsageReadersEnv =
- export const BUILT_IN_USAGE_DRIVERS: ReadonlyArray<
-   AnyProviderDriver<BuiltInDriversEnv, BuiltInUsageReadersEnv>
- > = [
--  ClaudeDriver,
-   CodexDriver,
-   GrokDriver,
-   PiDriver,
-   OpenCodeDriver,
-   MuseDriver,
-   AntigravityDriver,
--  CursorDriver,
- ];
+ // The provider may have acted on a request it never answered, so a retry could duplicate it.
+diff --git a/apps/server/src/provider/ProviderOrchestrationAdapterInfrastructure.ts b/apps/server/src/provider/ProviderOrchestrationAdapterInfrastructure.ts
+index ffb25e7daa..c820e02eb3 100644
 --- a/apps/server/src/provider/ProviderOrchestrationAdapterInfrastructure.ts
 +++ b/apps/server/src/provider/ProviderOrchestrationAdapterInfrastructure.ts
 @@ -1,23 +1,13 @@
@@ -362,9 +150,68 @@
    layerIdAllocator,
    ProviderContinuationRequests.layer,
  );
+diff --git a/apps/server/src/provider/builtInDrivers.ts b/apps/server/src/provider/builtInDrivers.ts
+index 448c563bb7..ed7319661f 100644
+--- a/apps/server/src/provider/builtInDrivers.ts
++++ b/apps/server/src/provider/builtInDrivers.ts
+@@ -3,9 +3,7 @@ import {
+   type AcpRegistryDriverEnv,
+ } from "@t3tools/provider-acp-registry/server";
+ import { AntigravityDriver, type AntigravityDriverEnv } from "./Drivers/AntigravityDriver.ts";
+-import { ClaudeDriver, type ClaudeDriverEnv } from "./Drivers/ClaudeDriver.ts";
+ import { CodexDriver, type CodexDriverEnv } from "./Drivers/CodexDriver.ts";
+-import { CursorDriver, type CursorDriverEnv } from "@t3tools/provider-cursor/server";
+ import { FxDriver, type FxDriverEnv } from "@t3tools/provider-fx/server";
+ import { OpenCodeDriver, type OpenCodeDriverEnv } from "@t3tools/provider-opencode/server";
+ import { MuseDriver, type MuseDriverEnv } from "@t3tools/provider-muse/server";
+@@ -19,9 +17,7 @@ import { KiroDriver, type KiroDriverEnv } from "@t3tools/provider-kiro/server";
+ export type BuiltInDriversEnv =
+   | AcpRegistryDriverEnv
+   | AntigravityDriverEnv
+-  | ClaudeDriverEnv
+   | CodexDriverEnv
+-  | CursorDriverEnv
+   | FxDriverEnv
+   | KiroDriverEnv
+   | OpenCodeDriverEnv
+@@ -30,8 +26,6 @@ export type BuiltInDriversEnv =
+
+ export const BUILT_IN_DRIVERS: ReadonlyArray<AnyProviderDriver<BuiltInDriversEnv>> = [
+   CodexDriver,
+-  ClaudeDriver,
+-  CursorDriver,
+   FxDriver,
+   OpenCodeDriver,
+   AntigravityDriver,
+@@ -42,11 +36,9 @@ export const BUILT_IN_DRIVERS: ReadonlyArray<AnyProviderDriver<BuiltInDriversEnv
+ ];
+
+ export type BuiltInUsageReadersEnv =
+-  | ProviderUsageReaderEnv<typeof ClaudeDriver>
+   | ProviderUsageReaderEnv<typeof CodexDriver>
+   | ProviderUsageReaderEnv<typeof OpenCodeDriver>
+   | ProviderUsageReaderEnv<typeof AntigravityDriver>
+-  | ProviderUsageReaderEnv<typeof CursorDriver>
+   | ProviderUsageReaderEnv<typeof PiDriver>
+   | ProviderUsageReaderEnv<typeof MuseDriver>;
+
+@@ -54,11 +46,9 @@ export type BuiltInUsageReadersEnv =
+ export const BUILT_IN_USAGE_DRIVERS: ReadonlyArray<
+   AnyProviderDriver<BuiltInDriversEnv, BuiltInUsageReadersEnv>
+ > = [
+-  ClaudeDriver,
+   CodexDriver,
+   PiDriver,
+   OpenCodeDriver,
+   MuseDriver,
+   AntigravityDriver,
+-  CursorDriver,
+ ];
+diff --git a/apps/server/src/server.ts b/apps/server/src/server.ts
+index cffb7dfe3b..55af49f031 100644
 --- a/apps/server/src/server.ts
 +++ b/apps/server/src/server.ts
-@@ -227,8 +227,6 @@ import * as ProcessGroupMetrics from "./resourceTelemetry/ProcessGroupMetrics.ts
+@@ -248,8 +248,6 @@ import * as ProcessGroupMetrics from "./resourceTelemetry/ProcessGroupMetrics.ts
  import * as ResourceTelemetry from "./resourceTelemetry/ResourceTelemetry.ts";
  import * as AntigravityUsage from "./provider/Drivers/AntigravityUsage.ts";
  import { MuseUsageHome } from "@t3tools/provider-muse/server";
@@ -373,7 +220,7 @@
  import * as UsageService from "./usage/UsageService.ts";
  import * as CodexUsageHistory from "./usage/CodexUsageHistory.ts";
  import * as RuntimeLayer from "./orchestration-v2/runtimeLayer.ts";
-@@ -333,7 +331,6 @@ const layerUsage = UsageService.layer.pipe(
+@@ -356,7 +354,6 @@ const layerUsage = UsageService.layer.pipe(
        AntigravityUsage.layer,
        MuseUsageHome.layer,
        CodexUsageHistory.layer,
@@ -381,27 +228,11 @@
      ).pipe(Layer.provide(ProviderHostLive.layer.pipe(Layer.provide(ServerSecretStore.layer)))),
    ),
    Layer.provide(layerServerSettings),
---- a/apps/server/src/binCli.ts
-+++ b/apps/server/src/binCli.ts
-@@ -34,7 +34,6 @@ import {
- import { uninstallCommand } from "./cli/uninstall.ts";
- import { runServiceLauncherCli } from "./cli/serviceLauncher.ts";
- import { speechWorkerCommand } from "./cli/speechWorker.ts";
--import { claudeHistoryCommand } from "./cli/claudeHistory.ts";
- import { sshHelperCommand } from "./cli/sshHelper.ts";
- import { serviceCommand } from "./cli/service.ts";
- import { servicePreflightCommand } from "./cli/servicePreflight.ts";
-@@ -107,7 +106,6 @@ export const makeCli = ({ cloudEnabled = hasCloudPublicConfig } = {}) =>
-         // The launcher owns shutdown until its child exits; `runMain` would interrupt that shutdown.
-         Command.withHandler(() => Effect.sync(() => void runServiceLauncherCli())),
-       ),
--      claudeHistoryCommand,
-       speechWorkerCommand,
-       sshHelperCommand,
-
+diff --git a/apps/server/vite.config.ts b/apps/server/vite.config.ts
+index 27abc52616..9782a673ca 100644
 --- a/apps/server/vite.config.ts
 +++ b/apps/server/vite.config.ts
-@@ -110,12 +110,11 @@ export default mergeConfig(
+@@ -102,12 +102,11 @@ export default mergeConfig(
            },
          },
        ],
@@ -410,54 +241,244 @@
          ? ["src/bin.ts"]
          : packExecutable
            ? ["src/binMain.ts"]
--          : ["src/bin.ts", "src/claude-history-worker.ts", "src/process-launcher.ts"],
-+          : ["src/bin.ts", "src/process-launcher.ts"],
+-          : ["src/bin.ts", "src/claude-history-worker.ts"],
++          : ["src/bin.ts"],
        outDir: packBootstrap ? "dist-exe" : packExecutable ? cliAssetDir : "dist",
        sourcemap: !packExecutable,
-       clean: true,
---- a/apps/server/src/orchestration-v2/ProviderTurnStartService.ts
-+++ b/apps/server/src/orchestration-v2/ProviderTurnStartService.ts
-@@ -35,10 +35,6 @@ import * as Schema from "effect/Schema";
- import * as Semaphore from "effect/Semaphore";
+       // V8 keeps every loaded module's source resident.
+diff --git a/packages/provider-cursor/package.json b/packages/provider-cursor/package.json
+index f9df431197..7c8dc8b6f8 100644
+--- a/packages/provider-cursor/package.json
++++ b/packages/provider-cursor/package.json
+@@ -52,7 +52,6 @@
+     "test": "vp test run --config ../../vite.config.ts --dir ."
+   },
+   "dependencies": {
+-    "@cursor/sdk": "1.5.5",
+     "@t3tools/contracts": "workspace:*",
+     "@t3tools/provider-core": "workspace:*",
+     "@t3tools/shared": "workspace:*",
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index 300b6986f0..01cbbfaa0d 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -352,7 +352,6 @@ overrides:
+   expo-audio: 58.0.12
+   expo-network: 58.0.5
+   '@clerk/expo-native-components': 1.0.0
+-  '@cursor/sdk': 1.5.5
+   expo-sharing: 58.0.23
+   expo-widgets: 58.0.29
+   '@ff-labs/fff-node': 0.11.0
+@@ -378,14 +377,6 @@ overrides:
+   '@react-navigation/core': 7.24.0
+   unenv: 2.0.0-rc.24
+   dbus-next>usocket: '-'
+-  '@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-darwin-arm64': '-'
+-  '@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-darwin-x64': '-'
+-  '@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-linux-arm64': '-'
+-  '@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-linux-arm64-musl': '-'
+-  '@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-linux-x64': '-'
+-  '@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-linux-x64-musl': '-'
+-  '@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-win32-arm64': '-'
+-  '@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-win32-x64': '-'
+   '@clerk/backend': 3.36.0
+   '@clerk/clerk-js': 6.50.1
+   '@clerk/clerk-js>@base-org/account': '-'
+@@ -438,7 +429,6 @@ pnpmfileChecksum: sha256-G0L7+qfid3Wo9BlLIlMyF/+fqBnAnqHKSe0HlWAtlg8=
+ patchedDependencies:
+   '@alchemy.run/test@2.0.0-beta.85': 29c0539ea71d9cc372f0b16558640599beb9bc609605feb2a493da268d72713e
+   '@clerk/expo-native-components@1.0.0': 7a808b92da8460750b85818552e13be3fb73d111691c7db76965970351e124e4
+-  '@cursor/sdk@1.5.5': 555fbe36fdc91b00f3d97ea9b4815b4b72a60a627e5d338c001ebdf6d2b872f9
+   '@effect/platform-node-shared@4.2.0': 393050df0c8016bd28dd54bd330bd658ad48bc1a7b0fc25c007d772fc430f987
+   '@effect/vitest@4.2.0': ad2db0b4df808cf52800fb8320afbf7b7a008b16c9c5e3d19c97c489581b20c0
+   '@exodus/bytes@1.15.1': ceab67463db8cb74dcb2ced48eff4cc8ae9de925ae4cd2173a59a0dfba667bd8
+@@ -1113,15 +1103,9 @@ importers:
 
- import * as ServerConfig from "../config.ts";
--import {
--  CLAUDE_PROVIDER,
--  CLAUDE_QUERY_ENDED_BEFORE_TURN_DETAIL,
--} from "./Adapters/ClaudeAdapterV2.ts";
- import { withTurnStartReservation, withWorkspaceLease } from "../workspace/workspaceLease.ts";
- import * as GitWorkflowService from "../git/GitWorkflowService.ts";
- import * as ProjectService from "../project/ProjectService.ts";
-@@ -152,7 +148,6 @@ export function abandonedProviderTurns(
- }
+   apps/server:
+     dependencies:
+-      '@anthropic-ai/claude-agent-sdk':
+-        specifier: ^0.3.321
+-        version: 0.3.321(@anthropic-ai/sdk@0.93.0(zod@4.6.7))(@modelcontextprotocol/sdk@1.32.2(supports-color@8.1.1)(zod@4.6.7))(zod@4.6.7)
+       '@breezystack/lamejs':
+         specifier: 1.2.7
+         version: 1.2.7
+-      '@cursor/sdk':
+-        specifier: 1.5.5
+-        version: 1.5.5(patch_hash=555fbe36fdc91b00f3d97ea9b4815b4b72a60a627e5d338c001ebdf6d2b872f9)(zod@4.6.7)
+       '@effect/platform-node':
+         specifier: 4.2.0
+         version: 4.2.0(effect@4.2.0(patch_hash=15c9b2ba13f36064f7632ed935b162b6be2d9ac11b85ad81bcd5cef3b667e8ca))(redis@6.2.1)
+@@ -2112,9 +2096,6 @@ importers:
 
- export const isProviderTurnStartError = Schema.is(ProviderTurnStartError);
--const isProviderAdapterProtocolError = Schema.is(ProviderAdapter.ProviderAdapterProtocolError);
- const isProviderAdapterTurnStartError = Schema.is(ProviderAdapter.ProviderAdapterTurnStartError);
- const isProviderAdapterOpenSessionError = Schema.is(
-   ProviderAdapter.ProviderAdapterOpenSessionError,
-@@ -175,9 +170,6 @@ const PROMPT_REFUSAL_TAGS = [
- const refusedBeforePrompt = (error: unknown): boolean =>
-   PROMPT_REFUSAL_TAGS.some((tag) => Predicate.isTagged(error, tag)) ||
-   (isProviderAdapterTurnStartError(error) && error.refusedBeforePrompt === true) ||
--  (isProviderAdapterProtocolError(error) &&
--    error.driver === CLAUDE_PROVIDER &&
--    error.detail === CLAUDE_QUERY_ENDED_BEFORE_TURN_DETAIL) ||
-   (Predicate.hasProperty(error, "cause") && refusedBeforePrompt(error.cause));
+   packages/provider-cursor:
+     dependencies:
+-      '@cursor/sdk':
+-        specifier: 1.5.5
+-        version: 1.5.5(patch_hash=555fbe36fdc91b00f3d97ea9b4815b4b72a60a627e5d338c001ebdf6d2b872f9)(zod@4.6.7)
+       '@t3tools/contracts':
+         specifier: workspace:*
+         version: link:../contracts
+@@ -3163,14 +3144,6 @@ packages:
+   '@antfu/install-pkg@2.1.0':
+     resolution: {integrity: sha512-sdg9NxU3zR4Mnawfbc/x6GB5Wf17WYud5qOuEuxXjaKpYpMkISSJEjItGebXJ2bQ4DIcly4NYH23mtkGJjvKUw==}
 
- // The provider may have acted on a request it never answered, so a retry could duplicate it.
---- a/apps/server/src/binMain.ts
-+++ b/apps/server/src/binMain.ts
-@@ -30,12 +30,6 @@
-     if (mode !== "discover" && mode !== "model") throw new Error("Unknown speech worker mode.");
-     const { runNativeSpeechWorker } = await import("./speech/native.ts");
-     await runNativeSpeechWorker(mode, process.argv[4]);
--  } else if (command === "__cursor-sdk-worker") {
--    const [NodeServices, { runCursorSdkWorker }] = await Promise.all([
--      import("@effect/platform-node/NodeServices"),
--      import("@t3tools/provider-cursor/server/worker"),
--    ]);
--    await runCursorSdkWorker(NodeServices.layer);
-   } else {
-     enableCliCompileCache();
-     // Windows desktop launches without stdin; attach before reading, except on fast paths using pipes.
+-  '@anthropic-ai/claude-agent-sdk@0.3.321':
+-    resolution: {integrity: sha512-Smer/h/jQLTtT+l4sxaAUwZq7wif/9RzzuqltS5Gy+kAFo/iP89H7JHa8avhVT0xGkPBvBD/1Bbdg3pcArhQcw==}
+-    engines: {node: '>=18.14.0'}
+-    peerDependencies:
+-      '@anthropic-ai/sdk': '>=0.93.0'
+-      '@modelcontextprotocol/sdk': ^1.29.0
+-      zod: ^4.0.0
+-
+   '@anthropic-ai/sdk@0.93.0':
+     resolution: {integrity: sha512-q9vaSZQVFx6B/gPxetGYfLXSJD5v0sOmh0OpZDq7yCrTSA+Rscvrtyol7JJTW40wEpQB4U1B4JXzxQitbQ3CAA==}
+     hasBin: true
+@@ -4135,42 +4108,6 @@ packages:
+     resolution: {integrity: sha512-bPlN9S9O1A0euCpEWE4qnvB5YDuyYVsUTrxSgmAM1Is0j4tICHoVyOVAXfWMP/kS9ZrjvyIXWV2PmomiAXXqOw==}
+     engines: {node: '>=20.19.0'}
+
+-  '@cursor/sdk-darwin-arm64@1.5.5':
+-    resolution: {integrity: sha512-orJJ1j6mvCMylOijWil0TeRarGacPHriBzlmw7wXqtYiCA6T/oAfnF2m1OLuwDVP8oDRgDcZj+NwlgstFmVXdw==}
+-    cpu: [arm64]
+-    os: [darwin]
+-    hasBin: true
+-
+-  '@cursor/sdk-darwin-x64@1.5.5':
+-    resolution: {integrity: sha512-M6kOazyQmZI/mjbFC35GejyW/smtd1vmTBhViFUjjigYU4MdUd0wfdm41ELSLO9JoRh4WsWZ+TYUIwMFokgImg==}
+-    cpu: [x64]
+-    os: [darwin]
+-    hasBin: true
+-
+-  '@cursor/sdk-linux-arm64@1.5.5':
+-    resolution: {integrity: sha512-3AK6jO1p2fYWr11zKs/gwHF/BlQ4tRt5lFFFCXJCUl5TtqjpE7PuDMx1WPYnvUYZKHZ74ELhMJr/yv+qWbUetw==}
+-    cpu: [arm64]
+-    os: [linux]
+-    hasBin: true
+-
+-  '@cursor/sdk-linux-x64@1.5.5':
+-    resolution: {integrity: sha512-F4Lf/AjZUiM01RR3OieIgRVGdprXNYzO5ZpNImQYETaR38FeUFS+CLmntvpJDgGTCR3/a7YOIWeVcP1Ag1HECw==}
+-    cpu: [x64]
+-    os: [linux]
+-    hasBin: true
+-
+-  '@cursor/sdk-win32-x64@1.5.5':
+-    resolution: {integrity: sha512-XyyDjB48Pq5Y78Albq7uNSL43uUI+7AYY141wsnYsVT67p1YZvJmJvErQq9MCEGQDtSMPCbIDVf1uqTzYo2TeQ==}
+-    cpu: [x64]
+-    os: [win32]
+-    hasBin: true
+-
+-  '@cursor/sdk@1.5.5':
+-    resolution: {integrity: sha512-V2lMLr9RJYcOoes94o7w00b52fO8EZJVJDs4vb22nNjizQVt1Dgj93qMdYLUy2ING4Ls5UAtTUWkxREhssjvJA==}
+-    engines: {node: '>=22.13'}
+-    peerDependencies:
+-      zod: ^3.25.0 || ^4.0.0
+-
+   '@date-fns/tz@1.5.0':
+     resolution: {integrity: sha512-lwYN/vDPeNRULcepoE/LO2Pgx+7/RV+S9ARfbc9lr2DtGkOD7pAiruHvbR1RX3Qyf6ja47EWJDMsNK5vK08DJg==}
+
+@@ -15221,12 +15158,6 @@ snapshots:
+       package-manager-detector: 1.8.0
+       tinyexec: 1.3.1
+
+-  '@anthropic-ai/claude-agent-sdk@0.3.321(@anthropic-ai/sdk@0.93.0(zod@4.6.7))(@modelcontextprotocol/sdk@1.32.2(supports-color@8.1.1)(zod@4.6.7))(zod@4.6.7)':
+-    dependencies:
+-      '@anthropic-ai/sdk': 0.93.0(zod@4.6.7)
+-      '@modelcontextprotocol/sdk': 1.32.2(supports-color@8.1.1)(zod@4.6.7)
+-      zod: 4.6.7
+-
+   '@anthropic-ai/sdk@0.93.0(zod@4.6.7)':
+     dependencies:
+       json-schema-to-ts: 3.1.1
+@@ -16276,32 +16207,6 @@ snapshots:
+
+   '@csstools/css-tokenizer@4.0.1': {}
+
+-  '@cursor/sdk-darwin-arm64@1.5.5':
+-    optional: true
+-
+-  '@cursor/sdk-darwin-x64@1.5.5':
+-    optional: true
+-
+-  '@cursor/sdk-linux-arm64@1.5.5':
+-    optional: true
+-
+-  '@cursor/sdk-linux-x64@1.5.5':
+-    optional: true
+-
+-  '@cursor/sdk-win32-x64@1.5.5':
+-    optional: true
+-
+-  '@cursor/sdk@1.5.5(patch_hash=555fbe36fdc91b00f3d97ea9b4815b4b72a60a627e5d338c001ebdf6d2b872f9)(zod@4.6.7)':
+-    dependencies:
+-      '@statsig/js-client': 3.31.0
+-      zod: 4.6.7
+-    optionalDependencies:
+-      '@cursor/sdk-darwin-arm64': 1.5.5
+-      '@cursor/sdk-darwin-x64': 1.5.5
+-      '@cursor/sdk-linux-arm64': 1.5.5
+-      '@cursor/sdk-linux-x64': 1.5.5
+-      '@cursor/sdk-win32-x64': 1.5.5
+-
+   '@date-fns/tz@1.5.0': {}
+
+   '@daypicker/react@10.0.1(@types/react@19.3.0)(react@19.3.0)':
+diff --git a/pnpm-workspace.yaml b/pnpm-workspace.yaml
+index d503b1a7e3..cab196bf86 100644
+--- a/pnpm-workspace.yaml
++++ b/pnpm-workspace.yaml
+@@ -126,7 +126,6 @@ overrides:
+   expo-audio: 58.0.12
+   expo-network: 58.0.5
+   "@clerk/expo-native-components": 1.0.0
+-  "@cursor/sdk": 1.5.5
+   expo-sharing: 58.0.23
+   expo-widgets: 58.0.29
+   "@ff-labs/fff-node": 0.11.0
+@@ -161,15 +160,6 @@ overrides:
+   # The dbus-next patch drops usocket from the package, but pnpm resolves from the
+   # registry manifest, so the edge has to be cut here as well.
+   "dbus-next>usocket": "-"
+-  # The SDK always receives the user's Claude executable, so its bundled binaries are unused.
+-  "@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-darwin-arm64": "-"
+-  "@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-darwin-x64": "-"
+-  "@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-linux-arm64": "-"
+-  "@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-linux-arm64-musl": "-"
+-  "@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-linux-x64": "-"
+-  "@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-linux-x64-musl": "-"
+-  "@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-win32-arm64": "-"
+-  "@anthropic-ai/claude-agent-sdk>@anthropic-ai/claude-agent-sdk-win32-x64": "-"
+   "@clerk/backend": "catalog:"
+   "@clerk/clerk-js": "catalog:"
+   "@clerk/clerk-js>@base-org/account": "-"
+@@ -295,9 +285,6 @@ patchedDependencies:
+   # Electron net requests never emit "socket", so upstream's idle timeout never fires and a
+   # stalled update download hangs forever.
+   electron-updater@6.8.9: patches/electron-updater@6.8.9.patch
+-  # Preserve resume for runs saved before 1.5.4. Report startup phases and keep background
+-  # shells alive for the host. Refresh model lists on a miss and clone marketplace caches sparsely.
+-  "@cursor/sdk@1.5.5": patches/@cursor__sdk@1.5.5.patch
+   # A failed Artifacts.cached effect hangs every later caller: https://github.com/alchemy-run/alchemy/issues/2981
+   alchemy@2.0.0-beta.85: patches/alchemy@2.0.0-beta.85.patch
+   # Android: a marker orient other than "auto" or a number (auto-start-reverse) no longer throws.
+@@ -357,12 +344,6 @@ permissions:
+   nitro-ui-cli:
+     skills: false
+
+-# @cursor/sdk finds its platform package (sandbox helper, rg, tree-sitter) by
+-# walking up from the entry script for node_modules/@cursor/sdk-<platform>-<arch>.
+-# pnpm keeps optional deps inside the virtual store, so hoist it to the root.
+-publicHoistPattern:
+-  - "@cursor/sdk-*"
+-
+ minimumReleaseAgeExclude:
+   - "@legendapp/list@3.9.0"
+   - "@effect/tsgo-darwin-arm64@0.76.2"
+@@ -373,7 +354,6 @@ minimumReleaseAgeExclude:
+   - "@effect/tsgo-win32-arm64@0.76.2"
+   - "@effect/tsgo-win32-x64@0.76.2"
+   - "@effect/tsgo@0.76.2"
+-  - "@anthropic-ai/claude-agent-sdk@0.3.321"
+   - "@pierre/diffs@1.7.0-beta.4"
+   - "@pierre/highlights@0.5.0"
+   - "@cursor/sdk-darwin-arm64@1.5.5"

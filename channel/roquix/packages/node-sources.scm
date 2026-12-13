@@ -140,29 +140,56 @@
                       #:directory pkg
                       #:built-files (list (file-append pkg "/one_ini_bg.wasm")))))
 
-(define-public npm-betteroffice+docx-0.5.1
+(define-public npm-betteroffice+docx-0.6.1
   (let ((directory (file-append betteroffice-wasm "/npm/docx")))
     (pack-npm-archive
-     #:archive-name "docx-0.5.1.tgz"
+     #:archive-name "docx-0.6.1.tgz"
      #:directory directory
      #:built-files (list (file-append directory "/src/wasm/generated/edit/docx_edit_bg.wasm")
-                        (file-append directory "/src/wasm/generated/layout/docx_layout_bg.wasm")
+                        (file-append directory "/src/wasm/generated/query/docx_query_bg.wasm")
+                        (file-append directory "/src/wasm/generated/preflight/docx_preflight_bg.wasm")
                         (file-append directory "/src/wasm/generated/opc/ooxml_opc_bg.wasm")
                         (file-append directory "/src/wasm/generated/parse/docx_parse_bg.wasm")))))
 
-(define-public npm-betteroffice+pptx-0.5.1
-  (let ((directory (file-append betteroffice-wasm "/npm/pptx")))
-    (pack-npm-archive
-     #:archive-name "pptx-0.5.1.tgz"
-     #:directory directory
-     #:built-files (list (file-append directory "/src/wasm/generated/pptx_wasm_bg.wasm")))))
+(define (betteroffice-editor-directory component)
+  (let ((stem (string-append component "_wasm")))
+    (computed-file (string-append component "-editor")
+      (with-imported-modules (source-module-closure '((guix build utils)))
+        #~(begin
+            (use-modules (guix build utils))
+            (copy-recursively #$(file-append betteroffice-wasm "/npm/" component) #$output)
+            (with-directory-excursion (string-append #$output "/src/wasm/generated")
+              ;; The UI loads both editor variants through the same JS binding.
+              ;; wasm-bindgen names each binary's imports after its output stem.
+              (substitute* (string-append #$stem ".js")
+                (("(\"[./a-z_]+_bg[.]js\"): import0," entry)
+                 (string-append entry "\n        \"./" #$stem "_lean_bg.js\": import0,")))
+              (for-each
+               (lambda (suffix)
+                 (invoke #$(file-append node "/bin/node") "--input-type=module" "-e"
+                         (string-append "import {readFileSync} from 'node:fs'; import {initSync} from './"
+                                        #$stem ".js'; initSync({module:readFileSync('"
+                                        #$stem suffix "')});")))
+               '("_bg.wasm" "_lean_bg.wasm"))))))))
 
-(define-public npm-betteroffice+xlsx-0.5.1
-  (let ((directory (file-append betteroffice-wasm "/npm/xlsx")))
+(define-public npm-betteroffice+pptx-0.6.1
+  (let ((directory (betteroffice-editor-directory "pptx")))
     (pack-npm-archive
-     #:archive-name "xlsx-0.5.1.tgz"
+     #:archive-name "pptx-0.6.1.tgz"
      #:directory directory
-     #:built-files (list (file-append directory "/src/wasm/generated/xlsx_wasm_bg.wasm")))))
+     #:built-files (list (file-append directory "/src/wasm/generated/pptx_wasm_bg.wasm")
+                        (file-append directory "/src/wasm/generated/preflight/pptx_preflight_bg.wasm")
+                        (file-append directory "/src/wasm/generated/pptx_wasm_lean_bg.wasm")
+                        (file-append directory "/src/wasm/generated/metafile_svg_wasm_bg.wasm")))))
+
+(define-public npm-betteroffice+xlsx-0.6.1
+  (let ((directory (betteroffice-editor-directory "xlsx")))
+    (pack-npm-archive
+     #:archive-name "xlsx-0.6.1.tgz"
+     #:directory directory
+     #:built-files (list (file-append directory "/src/wasm/generated/xlsx_wasm_bg.wasm")
+                        (file-append directory "/src/wasm/generated/preflight/xlsx_preflight_bg.wasm")
+                        (file-append directory "/src/wasm/generated/xlsx_wasm_lean_bg.wasm")))))
 
 (define-public npm-playwright-core-1.64.1
   (cons (file-append playwright-core-dist "/playwright-core-1.64.1.tgz")
@@ -421,7 +448,7 @@
                     #:engine ">= 12"
                     #:license "MIT"))
 
-(define-public npm-voidzero-dev+vite-plus-linux-x64-gnu-1.8.0
+(define-public npm-voidzero-dev+vite-plus-linux-x64-gnu-1.9.0
   (pack-npm-archive #:producer vite-plus-native
                     #:npm-name "@voidzero-dev/vite-plus-linux-x64-gnu"
                     #:native-entry "vite-plus.linux-x64-gnu.node"

@@ -60,7 +60,10 @@
                (or (find (lambda (entry)
                            (file-exists? (string-append source "/" entry)))
                          (list (string-append stem ".ts")
-                               (string-append stem ".tsx") stem))
+                               (string-append stem ".tsx") stem
+                               ;; BetterOffice flattens its session-worker entries in dist.
+                               (string-append "./src/yrs/" (basename stem) ".ts")
+                               (string-append "./src/session/" (basename stem) ".ts")))
                    (error "No Office source entry"
                           (assoc-ref metadata "name") value))) value))
         ((vector? value)
@@ -73,7 +76,7 @@
         (else (error "Invalid Office export entry" value))))
     (let ((updated (map (lambda (entry)
                           (if (member (car entry)
-                                      '("exports" "main" "module" "types"))
+                                      '("exports" "imports" "main" "module" "types"))
                               (cons (car entry)
                                     (source-entry (cdr entry))) entry))
                         metadata)))

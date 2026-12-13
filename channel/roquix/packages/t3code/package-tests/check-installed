@@ -342,6 +342,7 @@
                                                                  arguments) #f))))))
             '(("fff" . "the installed native file finder indexes and finds a file")
               ("ffi" . "the installed FFI addon calls a C function")
+              ("onnx" . "the installed ONNX runtime executes a CPU model")
               ("keyring" . "the installed keyring addon exposes credential-reading APIs")
               ("xa11y" . "the installed accessibility addon queries its native mock provider"))))
 

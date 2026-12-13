@@ -68,6 +68,12 @@
     (uri "https://deps.files.ghostty.org/wuffs-122037b39d577ec2db3fd7b2130e7b69ef6cc1807d68607a7c232c958315d381b5cd.tar.gz")
     (sha256 (base16-string->bytevector "9e4cd20abe96e6c4c6ede9c3057108860126e7be2e2c3e35515476c250be1c13"))))
 
+(define uucode-9e574f5b72c0-source
+  (origin
+    (method url-fetch)
+    (uri "https://deps.files.ghostty.org/uucode-1fb73433bba5d93366c57f23ff2e9d7939746500.tar.gz")
+    (sha256 (base16-string->bytevector "9e574f5b72c07f426eb31e2604860f22ba0fc5f9ccb44ef44e3212a5e9001828"))))
+
 (define-zig-inputs lookup-zig-inputs
   (opencode-pty-ghostty-vt => (list translate-c-4fd2a2b21dbc-source
                   uucode-7e76fc7fab1e-source
@@ -77,6 +83,12 @@
                   wuffs-9e4cd20abe96-source))
   (opencode-rune-ghostty-vt => (list translate-c-e344433bcce1-source
                   uucode-f37c4071a217-source
+                  aro-423d54bb68d0-source
+                  pixels-55e83b16d091-source
+                  highway-87d4f8893ef4-source
+                  wuffs-17877d346f79-source))
+  (t3code => (list translate-c-e344433bcce1-source
+                  uucode-9e574f5b72c0-source
                   aro-423d54bb68d0-source
                   pixels-55e83b16d091-source
                   highway-87d4f8893ef4-source

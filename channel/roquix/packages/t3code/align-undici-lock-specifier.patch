@@ -1,0 +1,13 @@
+diff --git a/apps/server/package.json b/apps/server/package.json
+index faf9d6be1d..8779671733 100644
+--- a/apps/server/package.json
++++ b/apps/server/package.json
+@@ -79,7 +79,7 @@
+     "stream-json": "3.7.0",
+     "tldts": "catalog:",
+     "transcribe-cpp": "0.6.0",
+-    "undici": "catalog:",
++    "undici": "8.12.4",
+     "yaml": "catalog:",
+     "yauzl": "^3.4.0",
+     "zod": "^4.6.5"
