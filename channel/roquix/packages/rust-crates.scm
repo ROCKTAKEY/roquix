@@ -42,6 +42,273 @@
 (define qqqq-separator
   'begin-of-crates)
 
+(define rust-macro-rules-attr-0.2.0
+  (crate-source "macro_rules_attr" "0.2.0"
+                "12kyvywlf2pfxa55xqni18dg30jxgzzkb8nai8wlkba25kfm2syz"))
+
+(define rust-oxc-css-parser-0.0.18
+  (crate-source "oxc-css-parser" "0.0.18"
+                "05ham824y71410z84qh6z796x2h1fxcg3v7wnmcnpzsxrq0kc8bj"))
+
+(define rust-oxc-markdown-parser-0.0.3
+  (crate-source "oxc-markdown-parser" "0.0.3"
+                "10xdb5nqppjymvfcfk8ia90q0r2q0ph1mc8k7z06y36cdfabnv77"))
+
+(define rust-oxc-toml-0.15.1
+  (crate-source "oxc-toml" "0.15.1"
+                "1n48ag7gh27z6y8jbdywg2qy94zn399d227g1bzac2g1rqnc48gk"))
+
+(define rust-oxc-yaml-parser-0.0.7
+  (crate-source "oxc-yaml-parser" "0.0.7"
+                "0v1mjgn4vlp9pkkbilvnrzm00ccj8czmizni7psr2d5qz3ymrjj1"))
+
+(define rust-saphyr-0.2.2
+  (crate-source "saphyr" "0.2.2"
+                "0gp3r2cg03ng0g0yqq25vqzcyhg3083n86q4h2d7fpjycncb0qh6"))
+
+(define rust-saphyr-parser-0.2.2
+  (crate-source "saphyr-parser" "0.2.2"
+                "11yk4l5ggfplbkiyfrlns9i1icyxhspqgv6xpxaarb1xdic20qkc"))
+
+(define rust-fancy-regex-0.20.2
+  (crate-source "fancy-regex" "0.20.2"
+                "0lwbxxnhhba37rjh0xf2i1h7h1h9r8q2rqp5w3qh5dl4lnwicbha"))
+
+(define rust-jsonschema-0.63.2
+  (crate-source "jsonschema" "0.63.2"
+                "1bm16rwjzfsbv01j2vfww2dj805i48v0ivkaww9fz929qzmjm05h"))
+
+(define rust-jsonschema-regex-0.63.2
+  (crate-source "jsonschema-regex" "0.63.2"
+                "11s9zyhvkdgcz88zcwb66wqh1qz83095jp0vyq6l1cgwkll2f5ds"))
+
+(define rust-jsonschema-value-0.63.2
+  (crate-source "jsonschema-value" "0.63.2"
+                "03crxzqbnpayg6q5x8y1z90664b2hv14a4rgrw0hyqwx2amqalm9"))
+
+(define rust-libmimalloc-sys2-0.1.67
+  (crate-source "libmimalloc-sys2" "0.1.67"
+                "0l47bwd13p1rjrdc4gwb5yd90lll73miqnialpg4qamkahn7gy55"))
+
+(define rust-mimalloc-safe-0.1.71
+  (crate-source "mimalloc-safe" "0.1.71"
+                "08sakrsfvz6xddc0nhymcsck6mp562j1azg9nxcrklp8x8qpfnli"))
+
+(define rust-oxc-0.160.0
+  (crate-source "oxc" "0.160.0"
+                "16765spkb76n2g0ichrbsc802dx5q8yg4yplxklya8nwg7ljy7ja"))
+
+(define rust-oxc-allocator-0.160.0
+  (crate-source "oxc_allocator" "0.160.0"
+                "02krf09jxd3ygi12slw9cjldmbxqy6iig4y7givkpb6cc6ddgy7z"))
+
+(define rust-oxc-ast-0.160.0
+  (crate-source "oxc_ast" "0.160.0"
+                "1g17bvawn2as76b7wpnk30pbajw4qsz3xdqwnx65nb9k9nranhx3"))
+
+(define rust-oxc-ast-macros-0.160.0
+  (crate-source "oxc_ast_macros" "0.160.0"
+                "1gkz0g7pj2p2lx10b3c8gfl7nbjknvn6prp1cgwp20mjvxwnnrqr"))
+
+(define rust-oxc-ast-visit-0.160.0
+  (crate-source "oxc_ast_visit" "0.160.0"
+                "1l190zd5rjvn4bjccsiba8i0vkw1qnz53gz9nhg34prwh8klrj98"))
+
+(define rust-oxc-cfg-0.160.0
+  (crate-source "oxc_cfg" "0.160.0"
+                "1cd94cnv31acpqrx57h9n6fn9jblw1lwqjc3hiyx2jfldw4saq06"))
+
+(define rust-oxc-codegen-0.160.0
+  (crate-source "oxc_codegen" "0.160.0"
+                "0xk5c10cqwwljr29pdhwn4mx52mwqsds10r7s2yp93vffvx3plmz"))
+
+(define rust-oxc-compat-0.160.0
+  (crate-source "oxc_compat" "0.160.0"
+                "1k7n0ad6xi1zalsrf25kdsrq1phq7bc2h9g8jl6w3an008xy7zl7"))
+
+(define rust-oxc-data-structures-0.160.0
+  (crate-source "oxc_data_structures" "0.160.0"
+                "03rqwa48ad8fw1kx0b3v64jc2h98whmdkl3byq0hlak1zzwh34c2"))
+
+(define rust-oxc-diagnostics-0.160.0
+  (crate-source "oxc_diagnostics" "0.160.0"
+                "1d75y4ag78vnxnvmshpdjwvqm52pacrjv4l3nndiwxbpji03jwc6"))
+
+(define rust-oxc-ecmascript-0.160.0
+  (crate-source "oxc_ecmascript" "0.160.0"
+                "1d7a2bmz7vwp6lpgfaxhmm2f11n7bw3figaqrlfi5i17kz4dzk6v"))
+
+(define rust-oxc-estree-0.160.0
+  (crate-source "oxc_estree" "0.160.0"
+                "03h7zxbgdjgcm0l3qh4wgrwqc509abzbbimnjbnhd13xg888x82h"))
+
+(define rust-oxc-isolated-declarations-0.160.0
+  (crate-source "oxc_isolated_declarations" "0.160.0"
+                "0pwsbkhnkf46d48msy8sxhn187vppjy2wgn1g24cph79hqz14cb9"))
+
+(define rust-oxc-mangler-0.160.0
+  (crate-source "oxc_mangler" "0.160.0"
+                "09ipqm5r1j0jm50iga6qmf3yzdbcpg4g35dqxmsrd9wmbkhj2npx"))
+
+(define rust-oxc-minifier-0.160.0
+  (crate-source "oxc_minifier" "0.160.0"
+                "0yssbz5l7qypi4cxmkn3zh4ykn4lvrnzp2n67gvnz2n3x47294y3"))
+
+(define rust-oxc-minify-napi-0.160.0
+  (crate-source "oxc_minify_napi" "0.160.0"
+                "1jjmxxm76q9y9zpd56qbn97b26np0aqf02ixfsw7pv45cj7r7q4h"))
+
+(define rust-oxc-napi-0.160.0
+  (crate-source "oxc_napi" "0.160.0"
+                "1dv8r2jgrc09sg9sryh4mm5icabmaly8s750qc9sxz3mc3p7irxv"))
+
+(define rust-oxc-parser-0.160.0
+  (crate-source "oxc_parser" "0.160.0"
+                "1nj132lcj513f1lgxp61wkwmgzzzhrfxfb2fvm00b40vxaph9fib"))
+
+(define rust-oxc-parser-napi-0.160.0
+  (crate-source "oxc_parser_napi" "0.160.0"
+                "1k9zpixydlb35brxwd5a9nrq4hnx9vrn6yird2fdhqyiy2j9bccc"))
+
+(define rust-oxc-regular-expression-0.160.0
+  (crate-source "oxc_regular_expression" "0.160.0"
+                "0jax17zhwd8xdnanh5jxw4pfcssvii4smrscdmlv00h86mdwj634"))
+
+(define rust-oxc-semantic-0.160.0
+  (crate-source "oxc_semantic" "0.160.0"
+                "12j7iflml60bd14h9xgywd8fbdzfzq6dhybs9bq8i3ycq0gdzakz"))
+
+(define rust-oxc-sourcemap-10.0.0
+  (crate-source "oxc_sourcemap" "10.0.0"
+                "148y63p4q0ycgmyw9ih8q3gzbafchglpr0n5k58b1awfrf69ka8w"))
+
+(define rust-oxc-span-0.160.0
+  (crate-source "oxc_span" "0.160.0"
+                "14lghz72w8b5zzjyr765mrw9n4xbqjibrz2w7zwxb3ar6hywg70h"))
+
+(define rust-oxc-str-0.160.0
+  (crate-source "oxc_str" "0.160.0"
+                "1hkyhjw5vssq91zm53biapss804ddcayhd4s4pbzv2xxkr4r5wnl"))
+
+(define rust-oxc-syntax-0.160.0
+  (crate-source "oxc_syntax" "0.160.0"
+                "1ls7qlbm6skwlyvk2n6bb9g40dk441gnp1zb1x3c15d44n37gx4s"))
+
+(define rust-oxc-transform-napi-0.160.0
+  (crate-source "oxc_transform_napi" "0.160.0"
+                "0cai3j0i7rrp32qm7h6byrwsmbs11kpdx753gy96zwwf9xq6hyfm"))
+
+(define rust-oxc-transformer-0.160.0
+  (crate-source "oxc_transformer" "0.160.0"
+                "18g715fj209576lvsjh5vzsfdqnbwj1v65y9bfm4sfmy0c06zj2i"))
+
+(define rust-oxc-transformer-plugins-0.160.0
+  (crate-source "oxc_transformer_plugins" "0.160.0"
+                "13xiv607fp6dav52nb978qrr6f18ca75w6fmgrik1qplrgsnlpvx"))
+
+(define rust-oxc-traverse-0.160.0
+  (crate-source "oxc_traverse" "0.160.0"
+                "1zh09idaabixgql06hh7rqwpp590p0w2nr2j293jnppqaqcl6zv7"))
+
+(define rust-referencing-0.63.2
+  (crate-source "referencing" "0.63.2"
+                "0vmzvpb8dxnv1b4pg3sb77j5x4b1i1p5qkd0jl31479w78pbk3l5"))
+
+(define rust-rolldown-file-id-0.2.12
+  (crate-source "rolldown-file-id" "0.2.12"
+                "1h8krqh8hvks770mygfk4sbj3hy5pdndki70qvakfdhgia4cwz0y"))
+
+(define rust-rolldown-notify-11.0.1
+  (crate-source "rolldown-notify" "11.0.1"
+                "062863cdly517sgfnpyyqqzx5fj29j2xikyxmmb5harb5v7c3d9n"))
+
+(define rust-rolldown-notify-debouncer-full-0.8.1
+  (crate-source "rolldown-notify-debouncer-full" "0.8.1"
+                "0kwz4hpy8jfcqs146dh0xaark8dh6nww9rmml1l6lcf54xid3y1b"))
+
+(define rust-rolldown-notify-napi-0.0.3
+  (crate-source "rolldown-notify-napi" "0.0.3"
+                "0lwdl11y1vidi4cfwlwzvk0p07lbjbzp0drl67biq8if526808yr"))
+
+(define rust-rolldown-notify-types-2.0.4
+  (crate-source "rolldown-notify-types" "2.0.4"
+                "1fgdnvm2026pczrgirv8fjb65f4mcprvq625iil4xl1mapns7v54"))
+
+(define rust-simd-utf16-len-0.4.0
+  (crate-source "simd-utf16-len" "0.4.0"
+                "18ln4f8maaa03lg9vh6ll7vxz7pbck7sda60y89bpf06x2v4bww1"))
+
+(define rust-zmij-ecma-1.0.23
+  (crate-source "zmij_ecma" "1.0.23"
+                "1fadlj15qmvcgq3hy5kcglrwwc6sd4yvdgdncs84j53zjxx3x2s5"))
+
+(define rust-brotli-decompressor-6.3.1
+  (crate-source "brotli-decompressor" "6.3.1"
+                "0zvlfiw5bn2rnwf33j4plkbk9hwlpj4gpdcnw5ihc55ra6f4rivm"))
+
+(define rust-lol-alloc-0.4.1
+  (crate-source "lol_alloc" "0.4.1"
+                "1p65qh6i41myl8nghlk64zrnmbk0fpsm9pya5margg6aaiji1rc3"))
+
+(define rust-proptest-1.12.0
+  (crate-source "proptest" "1.12.0"
+                "186g52z5077c7q1xqm6v0kw43wqpwgxhj074qx8swpmirh200lxq"))
+
+(define rust-rand-xorshift-0.5.0
+  (crate-source "rand_xorshift" "0.5.0"
+                "1krcvzh8zb8ps8hy86lkj1wcr9zqcmp2xq0j60r72a731gw6mak0"))
+
+(define rust-read-fonts-0.42.1
+  (crate-source "read-fonts" "0.42.1"
+                "0nam53nw9h51i3xnwfy2ksl86dr1l039v3i538326iklbwgk8s9c"))
+
+(define rust-skrifa-0.45.0
+  (crate-source "skrifa" "0.45.0"
+                "1ccjnd9dgi24pnhpw96ccs161ri76w1awlllbr1gy72ghaggij2r"))
+
+(define rust-svgtypes-0.16.2
+  (crate-source "svgtypes" "0.16.2"
+                "03hjj5rmv2n50xgnfsvhdxm2yc35rsqsq7wcc5q8qqz3jllv24lz"))
+
+(define rust-ureq-3.5.2
+  (crate-source "ureq" "3.5.2"
+                "17d5smds1k1hih531x35mxjp97vwd04xp0k4m5k1za4wc77wxi9s"))
+
+(define rust-ureq-proto-0.7.1
+  (crate-source "ureq-proto" "0.7.1"
+                "1csy33qzrn2sq40imrda0r22pw8q99sfjqrzv1k584ajq8rwwbb2"))
+
+(define rust-wuff-0.2.10
+  (crate-source "wuff" "0.2.10"
+                "1p8jfwc5jm1dh7fkd241956i14s7whjr5zg3n9rfj7ixgfsr5agn"))
+
+(define rust-yrs-0.27.3.5349f4e
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/openooxml/y-crdt.git")
+          (commit "5349f4e11ec46a5ad842f08415b315cb6d5c53af")))
+    (file-name (git-file-name "rust-yrs" "0.27.3.5349f4e"))
+    (sha256 (base32 "02qc9ky8iihy13vm1bc3m9r8sgvrlnq71dqsnslnf4wcsnih2x5r"))))
+
+(define rust-zip-9.1.2
+  (crate-source "zip" "9.1.2"
+                "1mhqv94min2slgfw3x9shcs8ldskki74kn9im0c1y297vrhk2bpc"))
+
+(define rust-zstd-0.14.4
+  (crate-source "zstd" "0.14.4"
+                "1cxhbv4d1zflprpnhygl11ia28phdgnpm86h981c1gr7iymj0l5d"))
+
+(define rust-zstd-safe-8.3.0
+  (crate-source "zstd-safe" "8.3.0"
+                "038llicyixsf3s1hdhpvyijfbvg38r7w1kp90k0zrhkn4p6ak7js"))
+
+(define rust-zstd-sys-2.1.3+zstd.1.5.7
+  ;; TODO REVIEW: Check bundled sources.
+  (crate-source "zstd-sys" "2.1.3+zstd.1.5.7"
+                "0b85q1bjkibbnf2v05mh58kd0ys0w6vqvb4pv7cqyhjp09ns0agp"))
+
 (define rust-crossterm-0.29.0.dba8a0c
   ;; TODO REVIEW: Define standalone package if this is a workspace.
   (origin
