@@ -673,6 +673,28 @@
       (description "This package builds a native library for use by Node.js applications.")
       (license license:expat))))
 
+(define-public oxc-transform-react-native-0.156
+  (package
+    (inherit oxc-transform-react-native)
+    (version "0.156.0")
+    (source (origin
+              (method url-fetch)
+              (uri "https://codeload.github.com/oxc-project/oxc/tar.gz/75efdca4747c4ad9b252542743098d4894f8005b")
+              (file-name (string-append "oxc-" version ".tar.gz"))
+              (sha256 (base32 "1fm1q5xl2gwqjvkff5hsdpw4p95r6wj108cwi7y83m1i803ill5a"))))
+    (arguments
+     (substitute-keyword-arguments (package-arguments oxc-transform-react-native)
+       ((#:cargo-build-flags flags)
+        `(cons "--ignore-rust-version" ,flags))
+       ((#:phases phases)
+        #~(modify-phases #$phases
+            (add-before 'build 'enable-rust-1.96-features
+              (lambda _
+                (setenv "RUSTC_BOOTSTRAP" "1")
+                (setenv "RUSTFLAGS" "-Zcrate-attr=feature(uint_bit_width,isolate_most_least_significant_one)")))))))
+    (inputs (cargo-inputs 'oxc-transform-react-native-0.156
+                          #:module '(roquix packages rust-crates)))))
+
 (define-public esbuild-0.28.2
   (package
     (inherit esbuild)

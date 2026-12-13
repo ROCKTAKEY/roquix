@@ -407,6 +407,13 @@
                     #:engine "^20.19.0 || >=22.12.0"
                     #:license "MIT"))
 
+(define-public npm-oxc-transform-react+binding-linux-x64-gnu-0.156.0
+  (pack-npm-archive #:producer oxc-transform-react-native-0.156
+                    #:npm-name "@oxc-transform-react/binding-linux-x64-gnu"
+                    #:native-entry "transform-react.linux-x64-gnu.node"
+                    #:engine "^20.19.0 || >=22.12.0"
+                    #:license "MIT"))
+
 (define-public npm-yuuang+ffi-rs-linux-x64-gnu-1.3.2
   (pack-npm-archive #:producer node-ffi-rs-native
                     #:npm-name "@yuuang/ffi-rs-linux-x64-gnu"
