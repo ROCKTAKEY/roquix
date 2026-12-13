@@ -406,6 +406,13 @@ backends used by the EDOPro client.")
                             (search-input-file inputs "/bin/bash")
                             (which "mkdir") (which "cp") #$font-edopro-noto-sans-jp
                             (which "cp") #$edopro-game-data #$edopro-cardscripts lib)))
+                (make-desktop-entry-file
+                 (string-append #$output "/share/applications/edopro.desktop")
+                 #:name "EDOPro"
+                 #:exec (string-append bin "/edopro")
+                 #:icon #$(file-append edopro-game-data "/share/edopro/textures/AppIcon.png")
+                 #:terminal #f
+                 #:categories '("Game" "CardGame"))
                 (chmod (string-append bin "/edopro") #o555)))))))
     (home-page "https://github.com/edo9300/edopro")
     (synopsis "Automatic Yu-Gi-Oh! duel simulator")
