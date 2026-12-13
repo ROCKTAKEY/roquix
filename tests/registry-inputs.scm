@@ -1,0 +1,35 @@
+(use-modules (guix utils) (ice-9 textual-ports) (srfi srfi-64)
+             (roquix registry-inputs))
+
+(test-begin "registry-inputs")
+(define runner (test-runner-current))
+(call-with-temporary-directory
+ (lambda (dir)
+   (define (file name) (string-append dir "/" name))
+   (define (put name text)
+     (call-with-output-file (file name) (lambda (port) (display text port))))
+   (define (rust) (call-with-input-file (file "rust-crates.scm") get-string-all))
+   (define header ";; Keep this comment.\n(define-module (example))\n")
+   (define live "(define rust-x (crate-source \"x\" \"1\" \"hash\"))\n(define-cargo-inputs lookup (cli => (list rust-x)))\n")
+   (put "rust-crates.scm"
+        (string-append header "(define rust-old\n  (crate-source \"old\" \"1\" \"hash\"))\n\n" live))
+   (put "npm-origins.scm"
+        "(define-public npm-x@1 (npm-archive \"x\" \"1\" \"hash\"))
+(define-public npm-x@2 (npm-archive \"x\" \"2\" \"hash\"))
+(define-public npm-x@3 (npm-archive \"x\" \"3\" \"hash\"))")
+   (put "node-packages.scm"
+        "(define x (npm-source npm-x@1))
+(define built (with-node-archive x a))
+(define-node-inputs lookup (app => (list built)))
+(define %snap (list npm-x@1))
+(define-bun-lock-inputs lookup-bun (%snap => %snap) (bun => %snap))")
+   (put "other.scm" "(define foo (@ (roquix packages npm-origins) npm-x@2))")
+   (let ((index (registry-references dir)))
+     (test-equal "follow wrappers and aliases"
+       '("%snap" "app" "bun") (hashq-ref index 'npm-x@1))
+     (test-equal "direct references" '("other.scm") (hashq-ref index 'npm-x@2))
+     (test-equal "cargo group" '("cli") (hashq-ref index 'rust-x))
+     (test-assert "unused npm" (not (hashq-ref index 'npm-x@3)))
+     (test-assert "unused crate" (not (hashq-ref index 'rust-old))))))
+(test-end "registry-inputs")
+(exit (zero? (test-runner-fail-count runner)))
