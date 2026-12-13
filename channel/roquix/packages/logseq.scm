@@ -39,11 +39,11 @@
 (define-public logseq
   (package
     (name "logseq")
-    (version "0.10.15")
+    (version "1.0.0")
     (source
-     (archive "https://codeload.github.com/logseq/logseq/tar.gz/03bcefbdf87458f87499abb988ac3b9fac2c07d8"
+     (archive "https://codeload.github.com/logseq/og/tar.gz/680b371f0f53968adf678759e9bfd5cb7ea5790c"
               (string-append "logseq-" version ".tar.gz")
-              "1i7rjp4zf1phi1qcyx29igaxbksmwjrspf97b3d1v6h0nqaalig0"))
+              "10x1gia4m19yxz35d2f7z149srrf4hab2kg8qi1idmd5b6hljk8y"))
     (build-system gnu-build-system)
     (arguments
      (list
@@ -100,7 +100,15 @@
               (substitute* "shadow-cljs.edn"
                 (("https://asset.logseq.com/static/js") "./js"))
               (substitute* "src/dev-cljs/shadow/hooks.clj"
-                (("\\(exec \"git\" \"describe\" args\\)") "\"03bcefb\""))
+                (("\\(exec \"git\" \"describe\" args\\)") "\"680b371\""))
+              ;; Use local dictionaries instead of downloading them on startup.
+              (substitute* "src/electron/electron/window.cljs"
+                (("\\(defonce \\*quitting\\?")
+                 (string-append
+                  "(.on app \"session-created\" (fn [^js s] "
+                  "(.setSpellCheckerDictionaryDownloadURL s "
+                  "(.-href (.pathToFileURL URL (node-path/join (.getPath app \"userData\") \"dictionaries/\"))))))\n"
+                  "(defonce *quitting?")))
               (invoke "java" "-Xmx6g" "-XX:ActiveProcessorCount=4" "-cp"
                       (string-join
                        (append '("src/dev-cljs" "src/test" "src/electron" "src/main"
@@ -145,7 +153,7 @@
                 (mkdir-p desktop)
                 (call-with-output-file (string-append desktop "/logseq.desktop")
                   (lambda (port)
-                    (format port "[Desktop Entry]~%Type=Application~%Name=Logseq~%Exec=~a/logseq %u~%Icon=~a/icons/logseq.png~%Terminal=false~%StartupWMClass=Logseq~%MimeType=x-scheme-handler/logseq;~%Categories=Utility;~%"
+                    (format port "[Desktop Entry]~%Type=Application~%Name=Logseq OG~%Exec=~a/logseq %u~%Icon=~a/icons/logseq.png~%Terminal=false~%StartupWMClass=Logseq OG~%MimeType=x-scheme-handler/logseq;~%Categories=Utility;~%"
                             bin app)))))))))
     (native-inputs
      (append
@@ -160,9 +168,10 @@
       (list (list "node" node-lts) (list "jdk" openjdk11)
             (list "python" python) (list "libuv" libuv))))
     (supported-systems '("x86_64-linux"))
-    (home-page "https://github.com/logseq/logseq")
-    (synopsis "Privacy-first knowledge management and collaboration platform")
-    (description "Logseq is a privacy-first platform for knowledge management and collaboration.")
+    (home-page "https://github.com/logseq/og")
+    (synopsis "File-based knowledge management with Logseq OG")
+    (description "Logseq OG is the file-based edition of Logseq.  It stores
+linked notes and journals in Markdown or Org files.")
     (license license:agpl3)))
 
 (define logseq-beta-electron
@@ -281,7 +290,7 @@ exec ~a/bin/electron ~a \"$@\"~%"
                    (string-append "Logseq-linux-x86_64-" version ".zip")
                    "16pk8p8n6msf3f2xkmrzlqhicml7l7l6n7hg63mi62042m7cq88x")))))
     (supported-systems '("x86_64-linux"))
-    (home-page (package-home-page logseq))
+    (home-page "https://github.com/logseq/logseq")
     (synopsis "Database edition of Logseq (beta)")
     (description "This beta uses upstream's compiled Logseq application with
 a separate profile and locked desktop dependencies.  It imports file graphs

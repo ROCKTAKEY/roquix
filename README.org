@@ -636,8 +636,13 @@ environment must include the installed Guix profile's =share= directory in
 Install the source-built desktop player with =guix install -L channel feishin=.
 
 * Logseq
-Install the source-built desktop application with =guix install -L channel logseq=.
-Keep using this package to edit Markdown and Org file graphs in place.
+Install [[https://github.com/logseq/og][Logseq OG]] with =guix install -L channel logseq=.  This source-built
+edition keeps the =logseq= command and edits Markdown and Org graphs in place.
+OG uses its own Electron profile, so you may need to reopen your existing
+graph directory and reapply desktop settings after upgrading from 0.10.15.
+It continues to use =~/.logseq= for graph caches and plugins.
+Chromium spell-check dictionaries (=.bdic=) are loaded locally from
+=${XDG_CONFIG_HOME:-$HOME/.config}/Logseq OG/dictionaries/=.
 
 The database beta is available separately with
 =guix install -L channel logseq-beta=.  It imports file graphs into a new
