@@ -35,6 +35,12 @@
        (test-equal "stable Bun regeneration" old-bun (contents bun))
        (test-error "conflicting pin is rejected" #t (import-node (make-bytevector 32 1)))
        (test-equal "conflict preserves Node inputs" old-node (contents node))
-       (test-equal "conflict preserves shared pin" before (contents catalog))))))
+       (test-equal "conflict preserves shared pin" before (contents catalog)))
+     (insert-node-inputs! node "app" '())
+     (test-assert "Bun still needs the pin"
+       (string-contains (contents catalog) "npm-fixture@1"))
+     (update-bun-lock-inputs! bun '(define %app (list)))
+     (test-assert "last user removed"
+       (not (string-contains (contents catalog) "npm-fixture@1"))))))
 (test-end "shared-npm-archives")
 (exit (zero? (test-runner-fail-count runner)))

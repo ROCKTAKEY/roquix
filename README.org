@@ -828,3 +828,7 @@ success, including when there are no candidates.
 The scan follows static Scheme references under =channel/roquix/packages=.
 A versioned group declared in a lookup table counts as a user. Review the
 diff for external consumers and dynamically constructed names.
+
+** Updating registry inputs
+After replacing a group, the Node and Bun importers remove unreferenced
+=npm-archive= definitions from the shared catalog.

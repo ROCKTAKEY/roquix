@@ -36,6 +36,8 @@
             (mkdir-p (string-append lib "/roquix/import"))
             (copy-file #$(channel-file "roquix/import/npm-archive.scm")
                        (string-append lib "/roquix/import/npm-archive.scm"))
+            (copy-file #$(channel-file "roquix/registry-inputs.scm")
+                       (string-append lib "/roquix/registry-inputs.scm"))
             (mkdir-p (string-append lib "/roquix/packages"))
             (copy-file #$(channel-file "roquix/packages/npm-registry.scm")
                        (string-append lib "/roquix/packages/npm-registry.scm"))
