@@ -20946,10 +20946,6 @@
   (npm-archive "@tanstack/vue-virtual" "3.13.25"
                "0mhdjz2r1p6sxcrqzfsz55jhi1qm885qbzl318s5w7yl64yymz3l"))
 
-(define-public npm-@tauri-apps/api@2.11.1
-  (npm-archive "@tauri-apps/api" "2.11.1"
-               "02lyjd57kaaij334m2xsrv38bn6bp9xp2nkiqarqiqzvpzyxx9kh"))
-
 (define-public npm-@tauri-apps/api@2.12.2
   (npm-archive "@tauri-apps/api" "2.12.2"
                "1w5n3i4927pz0wa8yf4f28697i34h5w1b8gxvp948kk992hp8sd9"))
@@ -20957,6 +20953,10 @@
 (define-public npm-@tauri-apps/api@2.12.4
   (npm-archive "@tauri-apps/api" "2.12.4"
                "0yimx7skmak9a58h8xl2rx288703y1mmy6hijlrlgk1xvw4l8dga"))
+
+(define-public npm-@tauri-apps/api@2.12.5
+  (npm-archive "@tauri-apps/api" "2.12.5"
+               "0k7j1q71qm38cynvj12pmmf582cbdgyrwhhbdcikhkhzw3ym5vjg"))
 
 (define-public npm-@tauri-apps/cli@2.12.1
   (npm-archive "@tauri-apps/cli" "2.12.1"

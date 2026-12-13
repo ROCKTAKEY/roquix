@@ -31895,14 +31895,14 @@
 (define npm-tar-stream-3.2.1
   (npm-source npm-tar-stream@3.2.1))
 
-(define npm-tauri-apps+api-2.11.1
-  (npm-source npm-@tauri-apps/api@2.11.1))
-
 (define npm-tauri-apps+api-2.12.2
   (npm-source npm-@tauri-apps/api@2.12.2))
 
 (define npm-tauri-apps+api-2.12.4
   (npm-source npm-@tauri-apps/api@2.12.4))
+
+(define npm-tauri-apps+api-2.12.5
+  (npm-source npm-@tauri-apps/api@2.12.5))
 
 (define npm-tauri-apps+cli-2.12.1
   (npm-source npm-@tauri-apps/cli@2.12.1))
@@ -47182,7 +47182,7 @@
                                     npm-yocto-queue-0.1.0
                                     npm-zx-7.2.2))
                     (lumo =>
-                          (list npm-tauri-apps+api-2.11.1
+                          (list npm-tauri-apps+api-2.12.5
                                 npm-tauri-apps+plugin-autostart-2.5.1
                                 npm-tauri-apps+plugin-log-2.9.1))
                     (marp =>

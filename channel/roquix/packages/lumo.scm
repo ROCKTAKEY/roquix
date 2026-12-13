@@ -26,9 +26,9 @@
 (define tauri-cli
   (package
     (name "tauri-cli")
-    (version "2.11.4")
+    (version "2.12.5")
     (source (crate-source "tauri-cli" version
-                          "0xds4kcqrjvk6pbwpgp44mkh47bihkflsyp18rn6z4li09ycbnpy"))
+                          "0mbwx5p67lc3vn2rnhqs4ivy7vsmcf2553gspnx4h0f00da1j056"))
     (build-system cargo-build-system)
     (arguments (list #:install-source? #f))
     (native-inputs (list pkg-config perl))
@@ -43,15 +43,15 @@ executables, resources, icons and launchers for distribution.")
 (define-public lumo-desktop
   (package
     (name "lumo-desktop")
-    (version "0.5.9")
+    (version "0.5.12")
     (source (origin
               (method git-fetch)
               (uri (git-reference
                     (url "https://github.com/ProtonLumo/lumo-desktop")
-                    (commit "bd5e2c608bac61f215d4a2094e26ef88cb7bc1e0")))
+                    (commit "54d374ad3db80d844e22fe67ba352b788728ac31")))
               (file-name (git-file-name name version))
               (sha256
-               (base32 "1vzh2akb563nxfn31ib3cdnp6riw40a132jn8a0rh3dhjnqg1sxh"))))
+               (base32 "18m0mdldwmjlfb7w783p5x6p1328z314i28v2wd0676sg3pacs26"))))
     (build-system cargo-build-system)
     (arguments
      (list
