@@ -786,6 +786,9 @@ Run =guix audit-channel= to check the Guix packages exported by
 dependencies below against OSV. Package checks use Guix's CPE matching,
 replacement packages, patch information and CVE exclusions. Use
 =guix audit-channel --list-packages= to see the Guix package scope offline.
+Use =guix audit-channel --unused= to list unreferenced registry definitions
+offline. The full audit reports these as =unused ECOSYSTEM NAME VERSION=
+and still checks the entire inventory against OSV.
 Findings are written to standard output. Exit status 0 means no matches,
 1 means findings, and 2 means the audit did not complete.
 
@@ -797,6 +800,11 @@ This scans the whole catalog, including versions unused by a particular build.
 Git inputs and dependencies supplied by other channels are outside its scope.
 
 Use =--ecosystem npm= or =--ecosystem crates.io= to select a catalog.
-Use =--inventory= to inspect the queries offline. Each finding lists the
-ecosystem, package, version, and advisory ID. Exit status 0 means no matches,
+Use =--inventory= to inspect the queries offline, or =--unused= to list
+unreferenced definitions. Each OSV finding lists the ecosystem, package,
+version, advisory ID and comma-separated lockfile groups. Direct references
+are labelled with the Scheme file name. Yarn Classic's separate lockfile is
+labelled =yarn=. These labels describe declared build inputs. They do not
+establish whether an affected code path runs in a deployed application.
+Exit status 0 means no matches,
 1 means matches were found, and 2 means the audit could not complete.

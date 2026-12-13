@@ -45,8 +45,9 @@
   (synopsis "audit roquix packages and registry inputs for known vulnerabilities")
   (match args
     (((or "-h" "--help"))
-     (display "Usage: guix audit-channel [--list-packages]\nCheck roquix package definitions against Guix CVE data and registry inputs against OSV.\n  --list-packages   list the exported Guix packages offline\n"))
+     (display "Usage: guix audit-channel [--list-packages | --unused]\nCheck roquix package definitions against Guix CVE data and registry inputs against OSV.\n  --unused          list unused registry definitions offline\n  --list-packages   list the exported Guix packages offline\n"))
     (((or "-V" "--version")) (show-version-and-exit "guix audit-channel"))
+    (("--unused") (guix-audit-registry-inputs "--unused"))
     ((or () ("--list-packages"))
      (catch #t
        (lambda ()

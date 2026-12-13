@@ -1,4 +1,5 @@
 (define-module (guix extensions audit-registry-inputs)
+  #:use-module (roquix registry-inputs)
   #:use-module (guix scripts)
   #:use-module (guix ui)
   #:use-module (ice-9 match)
@@ -17,13 +18,15 @@
   (or (search-path %load-path (string-append "roquix/packages/" name))
       (error "missing registry catalog file" name)))
 
-(define (catalog-entries file constructor)
+(define (catalog-entries file constructor record!)
   (call-with-input-file (catalog-file file)
     (lambda (port)
       (let loop ((form (read port)) (entries '()))
         (match form
-          (((or 'define 'define-public) _ ((? (lambda (x) (eq? x constructor)))
-                                            (? string? name) (? string? version) _ ...))
+          (((or 'define 'define-public) binding
+            ((? (lambda (x) (eq? x constructor)))
+             (? string? name) (? string? version) _ ...))
+           (record! binding name version)
            (loop (read port) (cons (cons name version) entries)))
           (((or 'define 'define-public) name (operator _ ...))
            (when (eq? operator constructor)
@@ -45,11 +48,18 @@
                    (assoc-ref pkg "version")))))
      (assoc-ref lock "packages"))))
 
-(define (queries ecosystem)
-  (let ((entries (match ecosystem
-                   ("npm" (append (catalog-entries "npm-origins.scm" 'npm-archive)
-                                  (yarn-entries)))
-                   ("crates.io" (catalog-entries "rust-crates.scm" 'crate-source)))))
+(define* (queries ecosystem #:optional (record! (const #t)))
+  (let ((entries
+         (match ecosystem
+           ("npm"
+            (append (catalog-entries "npm-origins.scm" 'npm-archive record!)
+                    (map (match-lambda
+                           ((name . version)
+                            (record! #f name version)
+                            (cons name version)))
+                         (yarn-entries))))
+           ("crates.io"
+            (catalog-entries "rust-crates.scm" 'crate-source record!)))))
     (map (match-lambda
            ((name . version)
             `((package . ((ecosystem . ,ecosystem) (name . ,name)))
@@ -60,7 +70,7 @@
                            (if (string=? a b) (string<? x y) (string<? a b)))))
           equal?))))
 
-(define (audit-batch batch)
+(define (audit-batch batch owners)
   (let-values (((response body)
                 (http-post "https://api.osv.dev/v1/querybatch"
                            #:headers '((content-type . (application/json)))
@@ -78,26 +88,51 @@
            (error "incomplete paginated OSV result"))
          (vector-for-each
           (lambda (advisory)
-            (let ((pkg (assoc-ref query 'package)))
-              (format #t "~a ~a ~a ~a~%" (assoc-ref pkg 'ecosystem)
-                      (assoc-ref pkg 'name) (assoc-ref query 'version)
-                      (assoc-ref advisory "id")))
+            (let* ((pkg (assoc-ref query 'package))
+                   (eco (assoc-ref pkg 'ecosystem))
+                   (name (assoc-ref pkg 'name))
+                   (version (assoc-ref query 'version))
+                   (users (hash-ref owners (list eco name version))))
+              (format #t "~a ~a ~a ~a ~a~%" eco name version
+                      (assoc-ref advisory "id")
+                      (if (null? users) "unused" (string-join users ","))))
             (set! found? #t))
           (or (assoc-ref result "vulns") #())))
        batch results)
       found?)))
 
-(define* (audit-registry-inputs #:optional (all (append-map queries '("npm" "crates.io"))))
-  (let loop ((rest all) (found? #f))
-    (if (null? rest)
-        (begin
-          (format (current-error-port) "Checked ~a registry inputs.~%" (length all))
-          found?)
-        (let-values (((batch tail) (split-at rest (min 500 (length rest)))))
-          (loop tail (or (audit-batch batch) found?))))))
+(define* (audit-registry-inputs #:key (ecosystems '("npm" "crates.io")) unused?)
+  (let ((refs (registry-references (dirname (catalog-file "npm-origins.scm"))))
+        (owners (make-hash-table))
+        (unused '()))
+    (define (collect ecosystem)
+      (queries ecosystem
+               (lambda (binding name version)
+                 (let ((key (list ecosystem name version))
+                       (users (if binding (hashq-ref refs binding '()) '("yarn"))))
+                   ;; Yarn's independent lock may include an unused catalog pin.
+                   (when (null? users) (set! unused (cons key unused)))
+                   (hash-set! owners key
+                              (lset-union equal? users (hash-ref owners key '())))))))
+    (let ((all (append-map collect ecosystems)))
+      (for-each (match-lambda
+                  ((eco name version)
+                   (format #t "unused ~a ~a ~a~%" eco name version)))
+                (reverse unused))
+      (if unused?
+          (pair? unused)
+          (let loop ((rest all) (found? (pair? unused)))
+            (if (null? rest)
+                (begin
+                  (format (current-error-port) "Checked ~a registry inputs.~%" (length all))
+                  found?)
+                (let-values (((batch tail) (split-at rest (min 500 (length rest)))))
+                  (loop tail (or (audit-batch batch owners) found?)))))))))
 
 (define %options
-  (list (option '("inventory") #f #f
+  (list (option '("unused") #f #f
+                (lambda (_ name arg opts) (acons 'unused #t opts)))
+        (option '("inventory") #f #f
                 (lambda (_ name arg opts) (acons 'inventory #t opts)))
         (option '("ecosystem") #t #f
                 (lambda (_ name arg opts)
@@ -106,7 +141,7 @@
                   (acons 'ecosystem arg opts)))
         (option '(#\h "help") #f #f
                 (lambda _
-                  (display "Usage: guix audit-registry-inputs [--ecosystem npm|crates.io] [--inventory]\nCheck registry versions against OSV, or print the offline inventory as JSON.\n")
+                  (display "Usage: guix audit-registry-inputs [--ecosystem npm|crates.io] [--inventory | --unused]\nCheck registry versions against OSV, print the offline inventory as JSON, or list unused pins offline.\n")
                   (exit 0)))
         (option '(#\V "version") #f #f
                 (lambda _ (show-version-and-exit "guix audit-registry-inputs")))))
@@ -119,10 +154,15 @@
       (let* ((opts (parse-command-line args %options '(()) #:build-options? #f))
              (eco (assoc-ref opts 'ecosystem)))
         (when (assoc-ref opts 'argument) (error "unexpected positional argument"))
-        (let ((all (append-map queries (if eco (list eco) '("npm" "crates.io")))))
+        (let ((ecosystems (if eco (list eco) '("npm" "crates.io")))
+              (unused? (assoc-ref opts 'unused)))
           (if (assoc-ref opts 'inventory)
-              (begin (scm->json (list->vector all)) (newline))
-              (exit (if (audit-registry-inputs all) 1 0))))))
+              (begin
+                (when unused? (error "--inventory and --unused are mutually exclusive"))
+                (scm->json (list->vector (append-map queries ecosystems)))
+                (newline))
+              (exit (if (audit-registry-inputs #:ecosystems ecosystems #:unused? unused?)
+                        1 0))))))
     (lambda (key . args)
       (when (eq? key 'quit) (apply throw key args))
       (print-exception (current-error-port) #f key args)
