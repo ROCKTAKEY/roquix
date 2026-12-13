@@ -15,7 +15,7 @@
   #:use-module (gnu packages python)
   #:use-module (nongnu packages electron))
 
-(define paseo-version "0.18.2")
+(define paseo-version "0.21.2")
 
 (define paseo-source
   (origin
@@ -27,7 +27,20 @@
      (list (local-file
             (canonicalize-path
              (search-path %load-path "roquix/packages/paseo/external-claude-sdk.patch")))))
-    (sha256 (base32 "0gcl6r365mz4v64mah01lsp5mvxxdsh6yv1bb3zn12msnp5h39qd"))))
+    (sha256 (base32 "08yl190xmhqv2iwq4hgr9s5bnwd0m3z198866ldyybd4l4qr63ps"))))
+
+(define electron-for-paseo
+  (package
+    (inherit electron-41)
+    (version "44.12.2")
+    (source
+     (origin
+       (method url-fetch/zipbomb)
+       (uri (string-append
+             "https://github.com/electron/electron/releases/download/v"
+             version "/electron-v" version "-linux-x64.zip"))
+       (sha256
+        (base32 "0dlrviky4r39b2f10zavxnz5ckw04f0650866bhdv58wgapg7l2c"))))))
 
 (define-public paseo
   (package
@@ -38,7 +51,7 @@
     (supported-systems '("x86_64-linux"))
     (native-inputs (modify-inputs (node-inputs 'paseo)
                      (prepend cmake-minimal python libuv)))
-    (inputs (list node electron-41 bash-minimal))
+    (inputs (list node electron-for-paseo bash-minimal))
     (arguments
      (list
       #:phases
@@ -88,10 +101,13 @@
               (for-each (lambda (workspace)
                           (invoke "npm" "run" "build"
                                   (string-append "--workspace=@getpaseo/" workspace)))
-                        '("client" "highlight" "plugin" "server" "cli"))
-              ;; Run Metro transforms in-process for both exports.
+                        '("client" "highlight" "plugin" "server" "cli"
+                          "expo-two-way-audio"))
+              ;; The workspaces above cover build:app-deps.  Re-running it
+              ;; through concurrently would require /bin/sh in the build container.
               (substitute* "packages/app/package.json"
-                (("expo export --platform web") "expo export --platform web --max-workers 1"))
+                (("npm --prefix ../.. run build:app-deps && expo export --platform web")
+                 "expo export --platform web --max-workers 1"))
               (invoke "npm" "run" "build:daemon-web-ui")
               (with-directory-excursion "packages/app"
                 (setenv "PASEO_WEB_PLATFORM" "electron")
@@ -109,7 +125,7 @@
               (when tests?
                 (invoke "node" "packages/cli/dist/index.js" "--version")
                 (with-directory-excursion "packages/server"
-                  (invoke "node" "-e" "require('node-pty')")))))
+                  (invoke "node" "-e" "require('node-pty'); require('sherpa-onnx-node')")))))
           (replace 'install
             (lambda _
               (let ((root (string-append #$output "/lib/paseo"))
@@ -146,7 +162,7 @@
                                          " " root "/packages/cli/dist/index.js"))
                 (launcher "paseo-desktop"
                           (string-append "export EXPO_DEV_URL=paseo://app/\nexec "
-                                         #$(file-append electron-41 "/bin/electron")
+                                         #$(file-append electron-for-paseo "/bin/electron")
                                          " " root "/packages/desktop"))
                 (let ((apps (string-append #$output "/share/applications")))
                   (mkdir-p apps)
