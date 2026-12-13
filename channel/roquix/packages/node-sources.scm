@@ -480,7 +480,7 @@
                   #:source (file-append onnxruntime-node "/lib/onnxruntime_binding.node")
                   #:destination "bin/napi-v6/linux/x64/onnxruntime_binding.node"))))
 
-(define-public npm-transcribe-cpp+linux-x64-cpu-vulkan-0.4.1
+(define (transcribe-cpp-linux-archive transcribe-cpp)
   (let ((libraries '("libtranscribe.so" "libggml.so" "libggml-base.so"
                      "libggml-cpu.so" "libggml-vulkan.so")))
     (pack-npm-archive
@@ -501,6 +501,12 @@
                     #:destination "package.json"))
      #:built-files (map (lambda (name) (file-append transcribe-cpp "/_native/" name))
                         libraries))))
+
+(define-public npm-transcribe-cpp+linux-x64-cpu-vulkan-0.4.1
+  (transcribe-cpp-linux-archive transcribe-cpp))
+
+(define-public npm-transcribe-cpp+linux-x64-cpu-vulkan-0.6.0
+  (transcribe-cpp-linux-archive transcribe-cpp-0.6))
 
 (define-public npm-source-map-0.8.0-beta.0
   (pack-npm-archive

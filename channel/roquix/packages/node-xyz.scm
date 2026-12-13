@@ -1141,6 +1141,20 @@
     (description "This library runs speech recognition models locally using ggml.")
     (license license:expat)))
 
+(define-public transcribe-cpp-0.6
+  (package
+    (inherit transcribe-cpp)
+    (version "0.6.0")
+    (source
+     (origin
+       (inherit (package-source transcribe-cpp))
+       (uri (git-reference
+             (url "https://github.com/handy-computer/transcribe.cpp")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name "transcribe-cpp" version))
+       (sha256 (base32 "0xnyy0b1xifgpzxfvphsra18k5d8sgychqhawynq8hhi8l0q250k"))))))
+
+
 (define-public logseq-rsapi-native
   (package
     (name "logseq-rsapi-native")
