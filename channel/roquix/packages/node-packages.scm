@@ -44537,7 +44537,7 @@
                                          npm-streamroller-3.1.5
                                          npm-to-fast-properties-2.0.0
                                          npm-universalify-0.1.2))
-                    (logseq =>
+                    (logseq-og =>
                             (list npm-abbrev-1.1.1
                              npm-agent-base-6.0.2
                              npm-aggregate-error-3.1.0
@@ -45749,7 +45749,7 @@
                              npm-yargs-parser-5.0.1
                              npm-yauzl-2.10.0
                              npm-zwitch-1.0.5))
-                    (logseq-amplify =>
+                    (logseq-og-amplify =>
                                     (list npm-abortcontroller-polyfill-1.7.5
                                      npm-acorn-8.8.2
                                      npm-amazon-cognito-identity-js-6.1.2
@@ -46373,7 +46373,7 @@
                                      npm-zen-observable-0.8.15
                                      npm-zen-observable-ts-0.8.19
                                      npm-zen-push-0.2.1))
-                    (logseq-beta-desktop =>
+                    (logseq-desktop =>
                                          (list npm-abort-controller-3.0.0
                                           npm-abstract-logging-2.0.1
                                           npm-accepts-2.0.0
@@ -46676,7 +46676,7 @@
                                           npm-zvec+bindings-linux-x64-0.5.0
                                           npm-zvec+bindings-win32-x64-0.5.0
                                           npm-zvec+zvec-0.5.0))
-                    (logseq-desktop =>
+                    (logseq-og-desktop =>
                                     (list npm-abbrev-4.0.0
                                      npm-abort-controller-3.0.0
                                      npm-abstract-logging-2.0.1
@@ -47002,7 +47002,7 @@
                                      npm-yallist-4.0.0
                                      npm-yallist-5.0.0
                                      npm-yauzl-2.10.0))
-                    (logseq-tldraw =>
+                    (logseq-og-tldraw =>
                                    (list npm-acorn-8.8.0
                                     npm-acorn-jsx-5.3.2
                                     npm-aggregate-error-3.1.0

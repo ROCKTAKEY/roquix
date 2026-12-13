@@ -18,13 +18,13 @@ guix build -L channel vesktop
 #+end_src
 
 For npm, pass the workspace's =package-lock.json=. For Yarn Classic, pass its
-v1 =yarn.lock=. Logseq OG uses the groups =logseq=, =logseq-tldraw=,
-=logseq-amplify=, and =logseq-desktop= for the root, =tldraw=,
+v1 =yarn.lock=. Logseq OG uses the groups =logseq-og=, =logseq-og-tldraw=,
+=logseq-og-amplify=, and =logseq-og-desktop= for the root, =tldraw=,
 =packages/amplify=, and =static= directories, respectively. Import each full
 Yarn lock because v1 lockfiles contain no dev-only markers.
 
-For =logseq-beta=, import =resources/pnpm-lock.yaml= with =--omit-dev= into
-=logseq-beta-desktop=.  The root lock belongs to the renderer build.
+For =logseq=, import =resources/pnpm-lock.yaml= with =--omit-dev= into
+=logseq-desktop=.  The root lock belongs to the renderer build.
 The beta uses the compiled renderer and workers from the matching Linux zip.
 Check the Electron version in =resources/package.json= and review the
 instrumentation and updater substitutions when changing that zip.

@@ -44,8 +44,9 @@ if (app / "VERSION").read_text().strip() != version or any(
         pkg["version"] != version for pkg in (manifest, source)):
     raise ValueError("Logseq source and desktop versions differ")
 
-# Electron uses the product name for its profile and the E2EE keyring service.
-manifest.update(name="logseq-beta", productName="Logseq Beta")
+# Preserve the existing Electron profile and E2EE keyring service across
+# the launcher rename. Both are derived from productName.
+manifest.update(name="logseq", productName="Logseq Beta")
 (app / "package.json").write_text(json.dumps(manifest))
 Path("resources/node_modules").rename(app / "node_modules")
 
@@ -53,7 +54,7 @@ Path("resources/node_modules").rename(app / "node_modules")
 main = app / "js/main.js"
 replace(main, rb'"phc_[a-zA-Z0-9_-]+"', b'""', 2)
 replace(main, rb'"https://[a-f0-9]+@o[0-9]+\.ingest\.sentry\.io/[0-9]+"', b'""', 2)
-# Guix manages updates. Leave the stable logseq:// handler alone.
+# Guix manages updates. Leave the OG logseq:// handler alone.
 electron = app / "electron.js"
 replace(electron, rb'\w+\$\.autoUpdater\.checkForUpdates\(\)', b'Promise.resolve(null)', 2)
 replace(electron, rb'\w\.setAsDefaultProtocolClient\("logseq"[^)]*\)', b'false', 2)

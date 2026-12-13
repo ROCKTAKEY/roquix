@@ -636,21 +636,26 @@ environment must include the installed Guix profile's =share= directory in
 Install the source-built desktop player with =guix install -L channel feishin=.
 
 * Logseq
-Install [[https://github.com/logseq/og][Logseq OG]] with =guix install -L channel logseq=.  This source-built
-edition keeps the =logseq= command and edits Markdown and Org graphs in place.
+The package and command =logseq= now select the database edition (2.0.4 beta).
+If you used =logseq= for file graphs, change your manifest and launchers to
+=logseq-og= before upgrading.  If you used =logseq-beta=, switch to =logseq=.
+Both editions can be installed together.
+
+Install [[https://github.com/logseq/og][Logseq OG]] with =guix install -L channel logseq-og=.  Run =logseq-og=
+to edit Markdown and Org graphs in place.  This edition is built from source.
 OG uses its own Electron profile, so you may need to reopen your existing
 graph directory and reapply desktop settings after upgrading from 0.10.15.
 It continues to use =~/.logseq= for graph caches and plugins.
 Chromium spell-check dictionaries (=.bdic=) are loaded locally from
 =${XDG_CONFIG_HOME:-$HOME/.config}/Logseq OG/dictionaries/=.
 
-The database beta is available separately with
-=guix install -L channel logseq-beta=.  It imports file graphs into a new
+Install [[https://github.com/logseq/logseq][Logseq]] with =guix install -L channel logseq=.  It imports file graphs into a new
 database.  Try the import on a copy of a graph.  Edits in the database do
 not round-trip to the original files.
 
-The =logseq-beta= launcher uses =${XDG_DATA_HOME:-$HOME/.local/share}/logseq-beta=
-as its home and leaves the =logseq://= handler to the file edition.
+The =logseq= launcher keeps the existing DB home at
+=${XDG_DATA_HOME:-$HOME/.local/share}/logseq-beta= and the =Logseq Beta=
+profile and keyring service.  Logseq OG handles =logseq://= links.
 It uses the upstream compiled application, a separate Electron runtime and
 desktop dependencies installed from the release's pnpm lock.
 Guix manages updates.  The beta disables PostHog and Sentry and looks for

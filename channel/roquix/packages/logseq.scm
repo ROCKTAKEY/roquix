@@ -36,13 +36,13 @@
            "electron-38.8.6-headers.tar.gz"
            "1z9fvxhm4y15p87q4dldap5sjj1dxjx3sx0znqqxxikdhjd5x2nb"))
 
-(define-public logseq
+(define-public logseq-og
   (package
-    (name "logseq")
+    (name "logseq-og")
     (version "1.0.0")
     (source
      (archive "https://codeload.github.com/logseq/og/tar.gz/680b371f0f53968adf678759e9bfd5cb7ea5790c"
-              (string-append "logseq-" version ".tar.gz")
+              (string-append "logseq-og-" version ".tar.gz")
               "10x1gia4m19yxz35d2f7z149srrf4hab2kg8qi1idmd5b6hljk8y"))
     (build-system gnu-build-system)
     (arguments
@@ -71,12 +71,12 @@
               (setenv "PARCEL_WORKERS" "4")
               (invoke "python3" #$(local-file (canonicalize-path
                                     (search-path %load-path "roquix/packages/logseq/release-lock.py"))) "root")
-              (install-dependencies "." "install-logseq")
+              (install-dependencies "." "install-logseq-og")
               (with-directory-excursion "tldraw"
                 (invoke "python3" #$(local-file (canonicalize-path
                                       (search-path %load-path "roquix/packages/logseq/release-lock.py"))) "tldraw"))
-              (install-dependencies "tldraw" "install-logseq-tldraw")
-              (install-dependencies "packages/amplify" "install-logseq-amplify")
+              (install-dependencies "tldraw" "install-logseq-og-tldraw")
+              (install-dependencies "packages/amplify" "install-logseq-og-amplify")
               (with-directory-excursion "tldraw/apps/tldraw-logseq"
                 (invoke "node" "../../node_modules/.bin/tsup")
                 (copy-file "dist/index.js" "../../../src/main/frontend/tldraw-logseq.js"))
@@ -125,7 +125,7 @@
                 (invoke "python3"
                         #$(local-file (canonicalize-path
                                        (search-path %load-path "roquix/packages/logseq/release-lock.py"))) "desktop")
-                (install-dependencies "." "install-logseq-desktop")
+                (install-dependencies "." "install-logseq-og-desktop")
                 (with-directory-excursion "node_modules/better-sqlite3"
                   (invoke "node"
                           (string-append #$node-lts "/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js")
@@ -140,30 +140,30 @@
                   (lambda (port) (display #$version port))))))
           (replace 'install
             (lambda _
-              (let ((app (string-append #$output "/lib/logseq"))
+              (let ((app (string-append #$output "/lib/logseq-og"))
                     (bin (string-append #$output "/bin"))
                     (desktop (string-append #$output "/share/applications")))
                 (copy-recursively "static" app)
                 (mkdir-p bin)
-                (call-with-output-file (string-append bin "/logseq")
+                (call-with-output-file (string-append bin "/logseq-og")
                   (lambda (port)
                     (format port "#!~a/bin/sh~%export NODE_ENV=production~%export LOCAL_GIT_DIRECTORY=~a~%export LD_LIBRARY_PATH=~a/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}~%exec ~a/bin/electron ~a \"$@\"~%"
                             #$bash-minimal #$git-minimal #$gcc:lib #$electron-38 app)))
-                (chmod (string-append bin "/logseq") #o755)
+                (chmod (string-append bin "/logseq-og") #o755)
                 (mkdir-p desktop)
-                (call-with-output-file (string-append desktop "/logseq.desktop")
+                (call-with-output-file (string-append desktop "/logseq-og.desktop")
                   (lambda (port)
-                    (format port "[Desktop Entry]~%Type=Application~%Name=Logseq OG~%Exec=~a/logseq %u~%Icon=~a/icons/logseq.png~%Terminal=false~%StartupWMClass=Logseq OG~%MimeType=x-scheme-handler/logseq;~%Categories=Utility;~%"
+                    (format port "[Desktop Entry]~%Type=Application~%Name=Logseq OG~%Exec=~a/logseq-og %u~%Icon=~a/icons/logseq.png~%Terminal=false~%StartupWMClass=Logseq OG~%MimeType=x-scheme-handler/logseq;~%Categories=Utility;~%"
                             bin app)))))))))
     (native-inputs
      (append
-      (node-inputs 'logseq #:label "install-logseq"
+      (node-inputs 'logseq-og #:label "install-logseq-og"
                   #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines"))
-      (node-inputs 'logseq-tldraw #:label "install-logseq-tldraw"
+      (node-inputs 'logseq-og-tldraw #:label "install-logseq-og-tldraw"
                   #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines"))
-      (node-inputs 'logseq-amplify #:label "install-logseq-amplify"
+      (node-inputs 'logseq-og-amplify #:label "install-logseq-og-amplify"
                   #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines"))
-      (node-inputs 'logseq-desktop #:label "install-logseq-desktop"
+      (node-inputs 'logseq-og-desktop #:label "install-logseq-og-desktop"
                   #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines"))
       (list (list "node" node-lts) (list "jdk" openjdk11)
             (list "python" python) (list "libuv" libuv))))
@@ -174,7 +174,7 @@
 linked notes and journals in Markdown or Org files.")
     (license license:agpl3)))
 
-(define logseq-beta-electron
+(define logseq-electron
   (package
     (inherit electron-41)
     (version "42.11.16")
@@ -187,9 +187,9 @@ linked notes and journals in Markdown or Org files.")
 
 ;; File graphs can only be imported into the DB edition. Keep the original
 ;; desktop package and its Yarn inputs available for editing them in place.
-(define-public logseq-beta
+(define-public logseq
   (package
-    (name "logseq-beta")
+    (name "logseq")
     (version "2.0.4")
     (source
      (archive "https://codeload.github.com/logseq/logseq/tar.gz/4b57ff485d5beb1157aa8b86e702240057430c5c"
@@ -234,7 +234,7 @@ linked notes and journals in Markdown or Org files.")
                           '("node_modules/.modules.yaml" "node_modules/.pnpm/lock.yaml")))
               (invoke "python3"
                       #$(local-file (canonicalize-path
-                                     (search-path %load-path "roquix/packages/logseq/unpack-beta.py")))
+                                     (search-path %load-path "roquix/packages/logseq/unpack-db.py")))
                       (assoc-ref inputs "desktop") #$version)))
           (replace 'check
             (lambda* (#:key tests? #:allow-other-keys)
@@ -246,18 +246,19 @@ linked notes and journals in Markdown or Org files.")
                           "require('keytar'); require('@logseq/graph-lifecycle'); require('mldoc'); require('@zvec/bindings-linux-x64')")))))
           (replace 'install
             (lambda _
-              (let ((app (string-append #$output "/lib/logseq-beta"))
-                    (bin (string-append #$output "/bin/logseq-beta")))
+              (let ((app (string-append #$output "/lib/logseq"))
+                    (bin (string-append #$output "/bin/logseq")))
                 (copy-recursively "app" app)
                 (install-file "sidecar/embedding_server.py"
                               (string-append #$output "/lib/sidecar"))
                 (mkdir-p (string-append #$output "/share/applications"))
                 (call-with-output-file
-                    (string-append #$output "/share/applications/logseq-beta.desktop")
+                    (string-append #$output "/share/applications/logseq.desktop")
                   (lambda (port)
-                    (format port "[Desktop Entry]~%Type=Application~%Name=Logseq Beta~%Exec=~a~%Icon=~a/icons/logseq.png~%Terminal=false~%Categories=Utility;~%"
+                    (format port "[Desktop Entry]~%Type=Application~%Name=Logseq~%Exec=~a~%Icon=~a/icons/logseq.png~%Terminal=false~%Categories=Utility;~%"
                             bin app)))
                 (mkdir-p (dirname bin))
+                ;; Keep the DB edition's existing home across the package rename.
                 (call-with-output-file bin
                   (lambda (port)
                     (format port "#!~a/bin/sh~%set -eu
@@ -270,11 +271,11 @@ export XDG_DATA_DIRS=~a/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}
 export LD_LIBRARY_PATH=~a/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
 exec ~a/bin/electron ~a \"$@\"~%"
                             #$bash-minimal #$gsettings-desktop-schemas
-                            #$gcc:lib #$logseq-beta-electron app)))
+                            #$gcc:lib #$logseq-electron app)))
                 (chmod bin #o755)))))))
     (native-inputs
      (append
-      (node-inputs 'logseq-beta-desktop #:lockfile "pnpm-lock.yaml"
+      (node-inputs 'logseq-desktop #:lockfile "pnpm-lock.yaml"
                    #:omit-dev? #t
                    #:install-flags #~'("--config.node-linker=hoisted")
                    #:published-archives
