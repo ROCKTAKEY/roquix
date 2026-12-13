@@ -15,7 +15,7 @@
 
 (define (install-stamp version payload)
   `(("schemaVersion" . 2)
-    ("commit" . "a6d60eda2aa6d0bf59189a79647ca8e35600a141")
+    ("commit" . "0d1146454c1f98757ec420f14ab480c29dc8367e")
     ("baseVersion" . ,version) ("displayVersion" . ,version)
     ("distance" . 0) ("builtAt" . null) ("dirty" . #f)
     ("source" . "guix") ("distribution" . "guix")
@@ -56,7 +56,10 @@
   (for-each delete-file-recursively
             (find-files site "^__pycache__$" #:directories? #t)))
 
-(define (install-source-wasm root wasm)
+(define (install-source-wasm root wasm highlights)
+  (let ((bytes (base64-encode (call-with-input-file highlights get-bytevector-all))))
+    (substitute* (string-append root "/node_modules/@pierre/highlights/dist/highlights.wasm.mjs")
+      (("HERMES_SOURCE_HIGHLIGHTS") bytes)))
   (let ((full (base64-encode
                (call-with-input-file (string-append wasm "/lexer.wasm") get-bytevector-all)))
         (minimal (base64-encode

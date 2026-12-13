@@ -12690,9 +12690,9 @@
   (npm-archive "@nous-research/ui" "0.18.2"
                "0d0lxvkk558pm8x0jbr8siacy8dgv2imqrmh77fbc6r8h9mswvks"))
 
-(define-public npm-@nous-research/ui@0.19.1
-  (npm-archive "@nous-research/ui" "0.19.1"
-               "0vq0zrcvdfh5s7acx7p29inwfkk7jc5gqqw9mr7j1wdp6r42ac4v"))
+(define-public npm-@nous-research/ui@0.19.2
+  (npm-archive "@nous-research/ui" "0.19.2"
+               "1xahp166l0mdmdybasqphabnjkgq3vkfl4vk6qxspprfhz95bzp3"))
 
 (define-public npm-@novnc/novnc@1.7.0
   (npm-archive "@novnc/novnc" "1.7.0"
@@ -19398,10 +19398,6 @@
   (npm-archive "@shikijs/core" "4.4.3"
                "00qi4mxcxafddcy920f7ii96acaw9vbg6k3lc9aaish94qp6k288"))
 
-(define-public npm-@shikijs/core@4.5.0
-  (npm-archive "@shikijs/core" "4.5.0"
-               "11vf1cgwhrywxy25cc6r49h7nndgyncxv58faf2wf6sxz9ykc2jw"))
-
 (define-public npm-@shikijs/core@4.6.0
   (npm-archive "@shikijs/core" "4.6.0"
                "00pkwdhg4784vhqjk7bddbnwlqmz8dql4vkvirh7qx6cvcdpqz84"))
@@ -19429,10 +19425,6 @@
 (define-public npm-@shikijs/engine-javascript@4.4.3
   (npm-archive "@shikijs/engine-javascript" "4.4.3"
                "0k2l8nzfqrcgdckhma2nnncj98sy8sm17i1y2zj81aqbmlcflgaf"))
-
-(define-public npm-@shikijs/engine-javascript@4.5.0
-  (npm-archive "@shikijs/engine-javascript" "4.5.0"
-               "0fqy8fnixaxqhr0npzz8ki41q772i05pzrmj46bskf1qjxrcx8rg"))
 
 (define-public npm-@shikijs/engine-javascript@4.6.0
   (npm-archive "@shikijs/engine-javascript" "4.6.0"
@@ -19462,10 +19454,6 @@
   (npm-archive "@shikijs/engine-oniguruma" "4.4.3"
                "1qa35af9x87chndw6hjhhxgwqch33kn8z8gcf3cvs24mak2imw2m"))
 
-(define-public npm-@shikijs/engine-oniguruma@4.5.0
-  (npm-archive "@shikijs/engine-oniguruma" "4.5.0"
-               "0r0scd85bfcyisdrpg3zvqsckf6frwjj058j7jrlhlcd8cxawnxp"))
-
 (define-public npm-@shikijs/engine-oniguruma@4.6.0
   (npm-archive "@shikijs/engine-oniguruma" "4.6.0"
                "0fg5h5hlk5jnfqccxb661j33gsin97vwxipdinhglj3c4864341k"))
@@ -19494,10 +19482,6 @@
   (npm-archive "@shikijs/langs" "4.4.3"
                "0wp6ybabdhs77j9cq6p3168rbbv6d16krjc6cm22nppmlngzn393"))
 
-(define-public npm-@shikijs/langs@4.5.0
-  (npm-archive "@shikijs/langs" "4.5.0"
-               "0v8ixdkhkkw4cfh7dwz2sy245g978axbgixaryb1qly85j36na1r"))
-
 (define-public npm-@shikijs/langs@4.6.0
   (npm-archive "@shikijs/langs" "4.6.0"
                "1mrgqrv8069fv6dnksqhmylkgfmwm5lklaxf0bk5zvh4024vsyi0"))
@@ -19517,10 +19501,6 @@
 (define-public npm-@shikijs/primitive@4.4.3
   (npm-archive "@shikijs/primitive" "4.4.3"
                "08darlr575y40ba8nb22mny625s886gnx6s6awm5psm6595ll8vq"))
-
-(define-public npm-@shikijs/primitive@4.5.0
-  (npm-archive "@shikijs/primitive" "4.5.0"
-               "08nf4vjx0vi5lc429mpk5srz6n653yd18z530b6zh2mkgkvcfkry"))
 
 (define-public npm-@shikijs/primitive@4.6.0
   (npm-archive "@shikijs/primitive" "4.6.0"
@@ -19549,10 +19529,6 @@
 (define-public npm-@shikijs/themes@4.4.3
   (npm-archive "@shikijs/themes" "4.4.3"
                "0m8y3hcxpnk526phvr07j39lbi92w2s75mmlwg2h6ncr2q6z3rx0"))
-
-(define-public npm-@shikijs/themes@4.5.0
-  (npm-archive "@shikijs/themes" "4.5.0"
-               "1ddgdd62bg4327dnf7q23b5j35jzczgrgivfnfj95gxska75d98g"))
 
 (define-public npm-@shikijs/themes@4.6.0
   (npm-archive "@shikijs/themes" "4.6.0"
@@ -19593,10 +19569,6 @@
 (define-public npm-@shikijs/types@4.4.3
   (npm-archive "@shikijs/types" "4.4.3"
                "0bbskwca9jsnsaklyzh5m6751hhhapl04wh2rdkf93pva76ixaw6"))
-
-(define-public npm-@shikijs/types@4.5.0
-  (npm-archive "@shikijs/types" "4.5.0"
-               "1534szmva6niqq5m05hcck81fz81624w229rxplph39x9amb5g3n"))
 
 (define-public npm-@shikijs/types@4.6.0
   (npm-archive "@shikijs/types" "4.6.0"
@@ -47602,10 +47574,6 @@
   (npm-archive "react-select" "5.8.0"
                "157q4lx8g2bz10lsmq092c0hszafipnmsis5r75n95zdvcykvwzb"))
 
-(define-public npm-react-shiki@0.11.2
-  (npm-archive "react-shiki" "0.11.2"
-               "0s03yzjz2dcsspirsi1lw3giy6yp4vbgv2ajd7j5i4mz18g1prwc"))
-
 (define-public npm-react-shiki@0.9.3
   (npm-archive "react-shiki" "0.9.3"
                "0khf0hvibhn1j5w50ma7wga63dp6sn6jxqf7kf3gqhj8ia5gc7kn"))
@@ -49649,10 +49617,6 @@
 (define-public npm-shiki@4.4.3
   (npm-archive "shiki" "4.4.3"
                "1plqzzhrp0d3j3kh3hhfi4caxh5p8hggdaqyalp7hhfbr4pnllyq"))
-
-(define-public npm-shiki@4.5.0
-  (npm-archive "shiki" "4.5.0"
-               "18pkyrm7lk9x1qc73sln9jqnx7k4kcndlw1076s4c8a9g217n2an"))
 
 (define-public npm-shiki@4.6.0
   (npm-archive "shiki" "4.6.0"

@@ -48,8 +48,8 @@ can reuse them without importing one another's package definitions.  Yoga and es
 from C/C++ with =emscripten-4= from =(roquix packages wasm)=.
 Yoga uses =emcmake= for configuration and =emmake cmake --build= for
 compilation so both steps inherit the toolchain wrappers' isolated include paths.  Vite hashing uses equivalent
-JavaScript implementations.  Shiki uses its JavaScript regex engine throughout
-the desktop and web UI.  Application compilation runs in ordinary
+JavaScript implementations.  Desktop uses Pierre Highlights with its WASM built from source.
+Shiki uses its JavaScript regex engine in the web UI.  Application compilation runs in ordinary
 offline Guix builders.  Node PTY bindings use the headers of the packaged Electron
 version.  CLI checks start the installed gateway in a disposable home and
 verify its health endpoint without contacting a model provider.

@@ -67,12 +67,19 @@
                       (write-text (string-append "wrappers/es-module-lexer/dist/" name)
                                   "HERMES_SOURCE_LEXER_FULL HERMES_SOURCE_LEXER_MINIMAL"))
                     '("lexer.js" "lexer.cjs" "lexer.minimal.js" "lexer.minimal.cjs"))
-          (install-source-wasm "wrappers" "wasm")
+          (write-text "wasm/highlights.wasm" "test")
+          (write-text "wrappers/node_modules/@pierre/highlights/dist/highlights.wasm.mjs"
+                      "HERMES_SOURCE_HIGHLIGHTS")
+          (install-source-wasm "wrappers" "wasm" "wasm/highlights.wasm")
+          (test-equal "Pierre wrapper contains the supplied WASM bytes"
+            "dGVzdA=="
+            (call-with-input-file "wrappers/node_modules/@pierre/highlights/dist/highlights.wasm.mjs"
+              get-string-all))
           (test-equal "lexer wrappers contain only the supplied WASM bytes"
             "ZnVsbA== bWlu"
             (call-with-input-file "wrappers/es-module-lexer/dist/lexer.js" get-string-all))
           (test-error "a changed upstream wrapper layout is rejected" #t
-            (install-source-wasm "wrappers" "wasm"))))
+            (install-source-wasm "wrappers" "wasm" "wasm/highlights.wasm"))))
       (lambda ()
         (delete-file-recursively directory)
         (when (file-exists? (string-append directory "-out"))

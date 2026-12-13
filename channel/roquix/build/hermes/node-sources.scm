@@ -60,7 +60,8 @@
            (lambda (match)
              (let* ((digest (substring (bytevector->base16-string
                                         (sha256 (base64-decode (match:substring match)))) 0 12))
-                    (marker (assoc-ref '(("6f046f5b5d98" . "HERMES_SOURCE_LEXER_FULL")
+                    (marker (assoc-ref '(("cf5fc4d83e7c" . "HERMES_SOURCE_HIGHLIGHTS")
+                                         ("6f046f5b5d98" . "HERMES_SOURCE_LEXER_FULL")
                                          ("756bc5d6f0a8" . "HERMES_SOURCE_LEXER_MINIMAL")
                                          ("04270c743e88" . "HERMES_SOURCE_LEXER_FULL")
                                          ("44c8677a6404" . "HERMES_SOURCE_LEXER_MINIMAL")) digest)))

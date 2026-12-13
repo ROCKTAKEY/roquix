@@ -20511,8 +20511,8 @@
 (define npm-nostics-1.2.0
   (npm-source npm-nostics@1.2.0))
 
-(define npm-nous-research+ui-0.19.1
-  (npm-source npm-@nous-research/ui@0.19.1))
+(define npm-nous-research+ui-0.19.2
+  (npm-source npm-@nous-research/ui@0.19.2))
 
 (define npm-novnc+novnc-1.7.0
   (npm-source npm-@novnc/novnc@1.7.0))
@@ -23390,6 +23390,9 @@
 
 (define npm-pierre+diffs-1.7.0-beta.4
   (npm-source npm-@pierre/diffs@1.7.0-beta.4))
+
+(define npm-pierre+highlights-0.2.0
+  (npm-source npm-@pierre/highlights@0.2.0))
 
 (define npm-pierre+highlights-0.5.0
   (npm-source npm-@pierre/highlights@0.5.0))
@@ -26516,9 +26519,6 @@
 (define npm-react-select-5.8.0
   (npm-source npm-react-select@5.8.0))
 
-(define npm-react-shiki-0.11.2
-  (npm-source npm-react-shiki@0.11.2))
-
 (define npm-react-smooth-4.0.4
   (npm-source npm-react-smooth@4.0.4))
 
@@ -29078,9 +29078,6 @@
 (define npm-shiki-4.4.3
   (npm-source npm-shiki@4.4.3))
 
-(define npm-shiki-4.5.0
-  (npm-source npm-shiki@4.5.0))
-
 (define npm-shiki-4.6.0
   (npm-source npm-shiki@4.6.0))
 
@@ -29098,9 +29095,6 @@
 
 (define npm-shikijs+core-4.4.3
   (npm-source npm-@shikijs/core@4.4.3))
-
-(define npm-shikijs+core-4.5.0
-  (npm-source npm-@shikijs/core@4.5.0))
 
 (define npm-shikijs+core-4.6.0
   (npm-source npm-@shikijs/core@4.6.0))
@@ -29120,9 +29114,6 @@
 (define npm-shikijs+engine-javascript-4.4.3
   (npm-source npm-@shikijs/engine-javascript@4.4.3))
 
-(define npm-shikijs+engine-javascript-4.5.0
-  (npm-source npm-@shikijs/engine-javascript@4.5.0))
-
 (define npm-shikijs+engine-javascript-4.6.0
   (npm-source npm-@shikijs/engine-javascript@4.6.0))
 
@@ -29140,9 +29131,6 @@
 
 (define npm-shikijs+engine-oniguruma-4.4.3
   (npm-source npm-@shikijs/engine-oniguruma@4.4.3))
-
-(define npm-shikijs+engine-oniguruma-4.5.0
-  (npm-source npm-@shikijs/engine-oniguruma@4.5.0))
 
 (define npm-shikijs+engine-oniguruma-4.6.0
   (npm-source npm-@shikijs/engine-oniguruma@4.6.0))
@@ -29162,9 +29150,6 @@
 (define npm-shikijs+langs-4.4.3
   (npm-source npm-@shikijs/langs@4.4.3))
 
-(define npm-shikijs+langs-4.5.0
-  (npm-source npm-@shikijs/langs@4.5.0))
-
 (define npm-shikijs+langs-4.6.0
   (npm-source npm-@shikijs/langs@4.6.0))
 
@@ -29176,9 +29161,6 @@
 
 (define npm-shikijs+primitive-4.4.3
   (npm-source npm-@shikijs/primitive@4.4.3))
-
-(define npm-shikijs+primitive-4.5.0
-  (npm-source npm-@shikijs/primitive@4.5.0))
 
 (define npm-shikijs+primitive-4.6.0
   (npm-source npm-@shikijs/primitive@4.6.0))
@@ -29197,9 +29179,6 @@
 
 (define npm-shikijs+themes-4.4.3
   (npm-source npm-@shikijs/themes@4.4.3))
-
-(define npm-shikijs+themes-4.5.0
-  (npm-source npm-@shikijs/themes@4.5.0))
 
 (define npm-shikijs+themes-4.6.0
   (npm-source npm-@shikijs/themes@4.6.0))
@@ -29227,9 +29206,6 @@
 
 (define npm-shikijs+types-4.4.3
   (npm-source npm-@shikijs/types@4.4.3))
-
-(define npm-shikijs+types-4.5.0
-  (npm-source npm-@shikijs/types@4.5.0))
 
 (define npm-shikijs+types-4.6.0
   (npm-source npm-@shikijs/types@4.6.0))
@@ -43198,7 +43174,7 @@
                              npm-nopt-5.0.0
                              npm-nopt-7.2.1
                              npm-nopt-9.0.0
-                             npm-nous-research+ui-0.19.1
+                             npm-nous-research+ui-0.19.2
                              npm-novnc+novnc-1.7.0
                              npm-npmcli+agent-2.2.2
                              npm-npmcli+fs-3.1.1
@@ -43286,6 +43262,7 @@
                              npm-pele-1.13.0
                              npm-picocolors-1.1.1
                              npm-picomatch-4.0.7
+                             npm-pierre+highlights-0.2.0
                              npm-pixelarticons-2.4.2
                              npm-pkgjs+parseargs-0.11.0
                              npm-pkijs-3.4.0
@@ -43392,7 +43369,6 @@
                              npm-react-remove-scroll-2.7.2
                              npm-react-remove-scroll-bar-2.3.8
                              npm-react-router-8.5.2
-                             npm-react-shiki-0.11.2
                              npm-react-style-singleton-2.2.3
                              npm-react-textarea-autosize-8.5.9
                              npm-react-three+fiber-9.8.1
@@ -43466,20 +43442,12 @@
                              npm-shebang-regex-3.0.0
                              npm-shell-quote-1.12.0
                              npm-shiki-3.23.0
-                             npm-shiki-4.5.0
                              npm-shikijs+core-3.23.0
-                             npm-shikijs+core-4.5.0
                              npm-shikijs+engine-javascript-3.23.0
-                             npm-shikijs+engine-javascript-4.5.0
                              npm-shikijs+engine-oniguruma-3.23.0
-                             npm-shikijs+engine-oniguruma-4.5.0
                              npm-shikijs+langs-3.23.0
-                             npm-shikijs+langs-4.5.0
-                             npm-shikijs+primitive-4.5.0
                              npm-shikijs+themes-3.23.0
-                             npm-shikijs+themes-4.5.0
                              npm-shikijs+types-3.23.0
-                             npm-shikijs+types-4.5.0
                              npm-shikijs+vscode-textmate-10.0.2
                              npm-siginfo-2.0.0
                              npm-signal-exit-3.0.7

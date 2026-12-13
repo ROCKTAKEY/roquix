@@ -31,11 +31,12 @@
   #:use-module (roquix packages npm)
   #:use-module (roquix packages node-xyz)
   #:use-module (roquix packages node-wasm)
+  #:use-module ((roquix packages wasm) #:select (pierre-highlights-wasm))
   #:use-module (roquix packages node-sources)
   #:use-module (roquix packages hermes python))
 
 (define %hermes-version
-  "1.0.0")
+  "1.0.3")
 
 (define %hermes-source
   (origin
@@ -44,7 +45,7 @@
           "https://codeload.github.com/NousResearch/hermes-agent/tar.gz/refs/tags/v"
           %hermes-version))
     (file-name (string-append "hermes-" %hermes-version ".tar.gz"))
-    (sha256 (base32 "1620kqhgy7f31x9xm4l4n4wv93fpq8ahr42wjhdp1yx35ynqdxg3"))))
+    (sha256 (base32 "0swqc80mmycsz689qjv35p5ijvc1fynl3wia9cc6zrmxppmc7iln"))))
 
 (define (hermes-file name)
   (local-file (canonicalize-path (search-path %load-path
@@ -95,22 +96,14 @@
           (call-with-output-file file
             (lambda (port) (display "export * from '@shikijs/core';\n" port))))
         (find-files "node_modules" "^core-unwasm\\.mjs$"))
-      (substitute* (append
-                     (find-files "node_modules/react-shiki/dist" "\\.m?js$")
-                     '("apps/desktop/src/components/chat/shiki-block.tsx"))
-        (("createOnigurumaEngine") "createHermesRegexEngine")
-        (("import [{] createHermesRegexEngine [}]")
-         "import { createJavaScriptRegexEngine as createHermesRegexEngine }")
-        (("m\\.createHermesRegexEngine") "m.createJavaScriptRegexEngine")
-        (("shiki/engine/oniguruma") "shiki/engine/javascript")
-        (("import\\(['\"]shiki/wasm['\"]\\)") "{ forgiving: true }"))
       (mkdir-p "node_modules/hermes-source-hashes")
       (copy-file #$(hermes-file "js-hashes.cjs") "node_modules/hermes-source-hashes/index.cjs")
       (call-with-output-file "node_modules/hermes-source-hashes/package.json"
         (lambda (port) (display "{\"name\":\"hermes-source-hashes\",\"main\":\"index.cjs\",\"dependencies\":{\"xxhashjs\":\"0.2.2\",\"js-md4\":\"0.3.2\"}}" port)))
       (invoke #$(file-append hermes-hash-installer "/libexec/install"))
       (invoke "node" "node_modules/hermes-source-hashes/index.cjs")
-      (install-source-wasm "." #$es-module-lexer-wasm)
+      (install-source-wasm "." #$es-module-lexer-wasm
+                           #$(file-append pierre-highlights-wasm "/share/highlights/highlights.wasm"))
       ;; The selected Node supplies WebSocket; no older-runtime fallback is needed.
       (substitute* "ui-tui/src/gatewayClient.ts"
         (("import [{] WebSocket as UndiciWebSocket [}] from 'undici'")
