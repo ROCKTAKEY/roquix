@@ -42,6 +42,26 @@
 (define qqqq-separator
   'begin-of-crates)
 
+(define rust-bitmaps-3.2.1
+  (crate-source "bitmaps" "3.2.1"
+                "1mivd3wyyham6c8y21nq3ka29am6v8hqn7lzmwf91aks2fq89l51"))
+
+(define rust-cranelift-jit-0.116.1
+  (crate-source "cranelift-jit" "0.116.1"
+                "0y0rzy8va16l5805q7yfb9fw6v7pm86p035hcabb06d7alkw8ray"))
+
+(define rust-cranelift-module-0.116.1
+  (crate-source "cranelift-module" "0.116.1"
+                "16vivf3ss1w8rvn5iq0ymaw64mnlnsyzb9n80rrzy5ngxcmn2mad"))
+
+(define rust-imbl-3.0.0
+  (crate-source "imbl" "3.0.0"
+                "1sw1vw8qysyr9cxyxfi3fal9ykf46zw337w4n533mwrnrpcfhfxw"))
+
+(define rust-imbl-sized-chunks-0.1.3
+  (crate-source "imbl-sized-chunks" "0.1.3"
+                "0bf2abqdcpzw7ma2hirh6w0nxf8ga41bvzmjay6jz9hqaq042hlg"))
+
 (define rust-macro-rules-attr-0.2.0
   (crate-source "macro_rules_attr" "0.2.0"
                 "12kyvywlf2pfxa55xqni18dg30jxgzzkb8nai8wlkba25kfm2syz"))
@@ -61,6 +81,14 @@
 (define rust-oxc-yaml-parser-0.0.7
   (crate-source "oxc-yaml-parser" "0.0.7"
                 "0v1mjgn4vlp9pkkbilvnrzm00ccj8czmizni7psr2d5qz3ymrjj1"))
+
+(define rust-rand-xoshiro-0.6.0
+  (crate-source "rand_xoshiro" "0.6.0"
+                "1ajsic84rzwz5qr0mzlay8vi17swqi684bqvwqyiim3flfrcv5vg"))
+
+(define rust-region-3.0.2
+  (crate-source "region" "3.0.2"
+                "19wrf7fg741jfnyz2314dv9m9hwssh816v27rpwsw2f07g8ypdp6"))
 
 (define rust-saphyr-0.2.2
   (crate-source "saphyr" "0.2.2"
@@ -37310,6 +37338,7 @@
              rust-beef-0.5.2
              rust-bitflags-1.3.2
              rust-bitflags-2.11.0
+             rust-bitmaps-3.2.1
              rust-blake3-1.8.3
              rust-block-buffer-0.10.4
              rust-bumpalo-3.19.1
@@ -37346,6 +37375,8 @@
              rust-cranelift-entity-0.116.1
              rust-cranelift-frontend-0.116.1
              rust-cranelift-isle-0.116.1
+             rust-cranelift-jit-0.116.1
+             rust-cranelift-module-0.116.1
              rust-cranelift-native-0.116.1
              rust-crc32fast-1.5.0
              rust-crossbeam-deque-0.8.6
@@ -37416,6 +37447,8 @@
              rust-id-arena-2.3.0
              rust-idna-1.1.0
              rust-idna-adapter-1.2.1
+             rust-imbl-3.0.0
+             rust-imbl-sized-chunks-0.1.3
              rust-indexmap-2.13.0
              rust-insta-1.46.3
              rust-io-extras-0.18.4
@@ -37478,6 +37511,7 @@
              rust-rand-0.8.5
              rust-rand-chacha-0.3.1
              rust-rand-core-0.6.4
+             rust-rand-xoshiro-0.6.0
              rust-rayon-1.11.0
              rust-rayon-core-1.13.0
              rust-redox-syscall-0.5.18
@@ -37486,6 +37520,7 @@
              rust-redox-users-0.5.2
              rust-regalloc2-0.11.2
              rust-regex-syntax-0.8.9
+             rust-region-3.0.2
              rust-ring-0.17.14
              rust-ropey-1.6.1
              rust-rustc-demangle-0.1.27
