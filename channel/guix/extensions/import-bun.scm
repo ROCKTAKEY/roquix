@@ -36,7 +36,7 @@ Import a Bun lockfile as authenticated bun-lock-package origins.\n"))
                          prefix install paths with DIRECTORY"))
   (display (G_ "
       --bootstrap-layout include installation paths for building Bun itself
-      --group=NAME        register a stable lookup key with --insert
+      --group=NAME        replace the input list under NAME with --insert
   -i, --insert=FILE       update definitions in an existing module"))
   (display (G_ "
   -h, --help             display this help and exit"))
@@ -91,6 +91,7 @@ Import a Bun lockfile as authenticated bun-lock-package origins.\n"))
               (bun-lock->expression
                lock
                #:bootstrap? (assoc-ref options 'bootstrap?)
+               #:versioned? (or (not file-to-insert) (assoc-ref options 'bootstrap?))
                #:source (assoc-ref options 'source)
                #:project (or (assoc-ref options 'project)
                              "."))))

@@ -795,7 +795,7 @@ src/build-id."
               package-name
               versions)))))
 
-(define (package-identity-from-manifest directory)
+(define (package-identity-from-manifest directory versioned?)
   (let* ((manifest-file
           (string-append directory "/package.json"))
          (manifest
@@ -806,27 +806,23 @@ src/build-id."
     (unless (string? name)
       (error "package.json must contain a package name"
              manifest-file))
-    (let ((version
-           (or (and (string=? name "bun")
-                    (bun-source-version directory))
-               (and (string? manifest-version)
-                    manifest-version)
-               (workspace-package-version
-                directory manifest name))))
-      (unless version
-        (error "package version is absent from root and matching workspaces"
-               manifest-file))
-      (values (npm-name->guix-fragment name)
-              version))))
+    (values (npm-name->guix-fragment name)
+            (and versioned?
+                 (or (and (string=? name "bun")
+                          (bun-source-version directory))
+                     (and (string? manifest-version) manifest-version)
+                     (workspace-package-version directory manifest name)
+                     (error "package version is absent from root and matching workspaces"
+                            manifest-file))))))
 
 (define* (bun-lock-definition-name lock
                                    #:key
                                    (project ".")
-                                   source)
+                                   source (versioned? #t))
   "Derive the generated definition name from package metadata.
 
-The root package name and version form the base.  For a monorepo lock,
-PROJECT's basename is appended to distinguish independent lockfiles."
+Use the project name for a stable key unless VERSIONED? is true.
+Append PROJECT's basename to distinguish independent monorepo locks."
   (let* ((project (project-directory project))
          (root
           (source-root-directory lock project source))
@@ -838,11 +834,12 @@ PROJECT's basename is appended to distinguish independent lockfiles."
                (npm-name->guix-fragment (basename project))))))
     (call-with-values
         (lambda ()
-          (package-identity-from-manifest root))
+          (package-identity-from-manifest root versioned?))
       (lambda (name version)
         (string->symbol
-         (string-append "%" name "-" version suffix
-                        "-npm-inputs"))))))
+         (if versioned?
+             (string-append "%" name "-" version suffix "-npm-inputs")
+             (string-append name suffix)))))))
 
 (define (workspace-pattern->regexp pattern)
   (let* ((pattern
@@ -1013,7 +1010,7 @@ PROJECT's basename is appended to distinguish independent lockfiles."
 (define* (bun-lock-file->expression lock
                                     #:key
                                     (project ".")
-                                    bootstrap? source
+                                    bootstrap? source (versioned? #t)
                                     (bun-command built-bun-command))
   "Parse LOCK and return its generated Scheme definition.
 
@@ -1029,6 +1026,7 @@ executed only when LOCK is the legacy binary bun.lockb format."
               (read-jsonc-file lock)))
          (name
           (bun-lock-definition-name lock
+                                    #:versioned? versioned?
                                     #:project project
                                     #:source source)))
     (render-bun-lock-definition

@@ -28,7 +28,8 @@
                               "912ca63e26c51429d3e6799aa2a6ab079b188fd8"))
     (sha256 (base32 "14h1flax8jnssni1zrsslqwkj90ma3cn10ggra833dk53jnl5s0n"))))
 
-(define %bun-1.0.30-bun-error-npm-inputs
+(define-bun-lock-inputs lookup-bun-lock-inputs
+ (%bun-1.0.30-bun-error-npm-inputs =>
   (list (bun-lock-package (name "@esbuild/android-arm")
                           (version "0.17.8")
                           (cache-directory
@@ -219,8 +220,7 @@
                           (cache-directory "scheduler@0.20.2@@@1")
                           (install-paths '("packages/bun-error/node_modules/scheduler"))
                           (source npm-scheduler@0.20.2))))
-
-(define %bun-1.0.30-node-fallbacks-npm-inputs
+ (%bun-1.0.30-node-fallbacks-npm-inputs =>
   (list (bun-lock-package (name "@esbuild/linux-loong64")
                           (version "0.14.54")
                           (cache-directory
@@ -792,8 +792,7 @@
                           (cache-directory "xtend@4.0.2@@@1")
                           (install-paths '("src/node-fallbacks/node_modules/xtend"))
                           (source npm-xtend@4.0.2))))
-
-(define %bun-1.0.30-npm-inputs
+ (%bun-1.0.30-npm-inputs =>
   (list (bun-lock-package (name "@aashutoshrathi/word-wrap")
                           (version "1.2.6")
                           (cache-directory
@@ -1057,7 +1056,8 @@
                           (cache-directory
                            "@typescript-eslint/typescript-estree@5.62.0@@registry.npmjs.org@@@1")
                           (install-paths '("node_modules/@typescript-eslint/typescript-estree"))
-                          (source npm-@typescript-eslint/typescript-estree@5.62.0))
+                          (source
+                           npm-@typescript-eslint/typescript-estree@5.62.0))
         (bun-lock-package (name "@typescript-eslint/utils")
                           (version "5.62.0")
                           (cache-directory
@@ -1448,7 +1448,8 @@
                           (cache-directory
                            "json-stable-stringify-without-jsonify@1.0.1@@@1")
                           (install-paths '("node_modules/json-stable-stringify-without-jsonify"))
-                          (source npm-json-stable-stringify-without-jsonify@1.0.1))
+                          (source
+                           npm-json-stable-stringify-without-jsonify@1.0.1))
         (bun-lock-package (name "keyv")
                           (version "4.5.4")
                           (cache-directory "keyv@4.5.4@@@1")
@@ -1630,7 +1631,8 @@
                           (cache-directory
                            "react-dom@18.3.0-canary-09fbee89d-20231013@@@1")
                           (install-paths '("node_modules/react-dom"))
-                          (source npm-react-dom@18.3.0-canary-09fbee89d-20231013))
+                          (source
+                           npm-react-dom@18.3.0-canary-09fbee89d-20231013))
         (bun-lock-package (name "resolve-from")
                           (version "4.0.0")
                           (cache-directory "resolve-from@4.0.0@@@1")
@@ -1656,7 +1658,8 @@
                           (cache-directory
                            "scheduler@0.24.0-canary-09fbee89d-20231013@@@1")
                           (install-paths '("node_modules/scheduler"))
-                          (source npm-scheduler@0.24.0-canary-09fbee89d-20231013))
+                          (source
+                           npm-scheduler@0.24.0-canary-09fbee89d-20231013))
         (bun-lock-package (name "semver")
                           (version "7.5.4")
                           (cache-directory "semver@7.5.4@@@1")
@@ -1796,8 +1799,7 @@
                           (cache-directory "yocto-queue@0.1.0@@@1")
                           (install-paths '("node_modules/yocto-queue"))
                           (source npm-yocto-queue@0.1.0))))
-
-(define %bun-1.0.7-bun-error-npm-inputs
+ (%bun-1.0.7-bun-error-npm-inputs =>
   (list (bun-lock-package (name "@esbuild/android-arm")
                           (version "0.17.8")
                           (cache-directory
@@ -1988,8 +1990,7 @@
                           (cache-directory "scheduler@0.20.2@@@1")
                           (install-paths '("packages/bun-error/node_modules/scheduler"))
                           (source npm-scheduler@0.20.2))))
-
-(define %bun-1.0.7-node-fallbacks-npm-inputs
+ (%bun-1.0.7-node-fallbacks-npm-inputs =>
   (list (bun-lock-package (name "@esbuild/linux-loong64")
                           (version "0.14.54")
                           (cache-directory
@@ -2561,8 +2562,7 @@
                           (cache-directory "xtend@4.0.2@@@1")
                           (install-paths '("src/node-fallbacks/node_modules/xtend"))
                           (source npm-xtend@4.0.2))))
-
-(define %bun-1.0.7-npm-inputs
+ (%bun-1.0.7-npm-inputs =>
   (list (bun-lock-package (name "@aashutoshrathi/word-wrap")
                           (version "1.2.6")
                           (cache-directory
@@ -2826,7 +2826,8 @@
                           (cache-directory
                            "@typescript-eslint/typescript-estree@5.62.0@@registry.npmjs.org@@@1")
                           (install-paths '("node_modules/@typescript-eslint/typescript-estree"))
-                          (source npm-@typescript-eslint/typescript-estree@5.62.0))
+                          (source
+                           npm-@typescript-eslint/typescript-estree@5.62.0))
         (bun-lock-package (name "@typescript-eslint/utils")
                           (version "5.62.0")
                           (cache-directory
@@ -2907,35 +2908,40 @@
                           (cache-directory
                            "bun-webkit@0.0.1-1a49a1f94bf42ab4f8c6b11d7bbbb21e491d2d62@@@1")
                           (install-paths '("node_modules/bun-webkit"))
-                          (source npm-bun-webkit@0.0.1-1a49a1f94bf42ab4f8c6b11d7bbbb21e491d2d62))
+                          (source
+                           npm-bun-webkit@0.0.1-1a49a1f94bf42ab4f8c6b11d7bbbb21e491d2d62))
         (bun-lock-package (name "bun-webkit-linux-amd64")
                           (version
                            "0.0.1-1a49a1f94bf42ab4f8c6b11d7bbbb21e491d2d62")
                           (cache-directory
                            "bun-webkit-linux-amd64@0.0.1-1a49a1f94bf42ab4f8c6b11d7bbbb21e491d2d62@@@1")
                           (install-paths '("node_modules/bun-webkit-linux-amd64"))
-                          (source npm-bun-webkit-linux-amd64@0.0.1-1a49a1f94bf42ab4f8c6b11d7bbbb21e491d2d62))
+                          (source
+                           npm-bun-webkit-linux-amd64@0.0.1-1a49a1f94bf42ab4f8c6b11d7bbbb21e491d2d62))
         (bun-lock-package (name "bun-webkit-linux-arm64")
                           (version
                            "0.0.1-1a49a1f94bf42ab4f8c6b11d7bbbb21e491d2d62")
                           (cache-directory
                            "bun-webkit-linux-arm64@0.0.1-1a49a1f94bf42ab4f8c6b11d7bbbb21e491d2d62@@@1")
                           (install-paths '("node_modules/bun-webkit-linux-arm64"))
-                          (source npm-bun-webkit-linux-arm64@0.0.1-1a49a1f94bf42ab4f8c6b11d7bbbb21e491d2d62))
+                          (source
+                           npm-bun-webkit-linux-arm64@0.0.1-1a49a1f94bf42ab4f8c6b11d7bbbb21e491d2d62))
         (bun-lock-package (name "bun-webkit-macos-amd64")
                           (version
                            "0.0.1-1a49a1f94bf42ab4f8c6b11d7bbbb21e491d2d62")
                           (cache-directory
                            "bun-webkit-macos-amd64@0.0.1-1a49a1f94bf42ab4f8c6b11d7bbbb21e491d2d62@@@1")
                           (install-paths '("node_modules/bun-webkit-macos-amd64"))
-                          (source npm-bun-webkit-macos-amd64@0.0.1-1a49a1f94bf42ab4f8c6b11d7bbbb21e491d2d62))
+                          (source
+                           npm-bun-webkit-macos-amd64@0.0.1-1a49a1f94bf42ab4f8c6b11d7bbbb21e491d2d62))
         (bun-lock-package (name "bun-webkit-macos-arm64")
                           (version
                            "0.0.1-1a49a1f94bf42ab4f8c6b11d7bbbb21e491d2d62")
                           (cache-directory
                            "bun-webkit-macos-arm64@0.0.1-1a49a1f94bf42ab4f8c6b11d7bbbb21e491d2d62@@@1")
                           (install-paths '("node_modules/bun-webkit-macos-arm64"))
-                          (source npm-bun-webkit-macos-arm64@0.0.1-1a49a1f94bf42ab4f8c6b11d7bbbb21e491d2d62))
+                          (source
+                           npm-bun-webkit-macos-arm64@0.0.1-1a49a1f94bf42ab4f8c6b11d7bbbb21e491d2d62))
         (bun-lock-package (name "callsites")
                           (version "3.1.0")
                           (cache-directory "callsites@3.1.0@@@1")
@@ -3252,7 +3258,8 @@
                           (cache-directory
                            "json-stable-stringify-without-jsonify@1.0.1@@@1")
                           (install-paths '("node_modules/json-stable-stringify-without-jsonify"))
-                          (source npm-json-stable-stringify-without-jsonify@1.0.1))
+                          (source
+                           npm-json-stable-stringify-without-jsonify@1.0.1))
         (bun-lock-package (name "keyv")
                           (version "4.5.4")
                           (cache-directory "keyv@4.5.4@@@1")
@@ -3434,7 +3441,8 @@
                           (cache-directory
                            "react-dom@18.3.0-canary-09fbee89d-20231013@@@1")
                           (install-paths '("node_modules/react-dom"))
-                          (source npm-react-dom@18.3.0-canary-09fbee89d-20231013))
+                          (source
+                           npm-react-dom@18.3.0-canary-09fbee89d-20231013))
         (bun-lock-package (name "resolve-from")
                           (version "4.0.0")
                           (cache-directory "resolve-from@4.0.0@@@1")
@@ -3460,7 +3468,8 @@
                           (cache-directory
                            "scheduler@0.24.0-canary-09fbee89d-20231013@@@1")
                           (install-paths '("node_modules/scheduler"))
-                          (source npm-scheduler@0.24.0-canary-09fbee89d-20231013))
+                          (source
+                           npm-scheduler@0.24.0-canary-09fbee89d-20231013))
         (bun-lock-package (name "semver")
                           (version "7.5.4")
                           (cache-directory "semver@7.5.4@@@1")
@@ -3600,8 +3609,7 @@
                           (cache-directory "yocto-queue@0.1.0@@@1")
                           (install-paths '("node_modules/yocto-queue"))
                           (source npm-yocto-queue@0.1.0))))
-
-(define %bun-1.1.26-bun-error-npm-inputs
+ (%bun-1.1.26-bun-error-npm-inputs =>
   (list (bun-lock-package (name "@esbuild/android-arm")
                           (version "0.17.8")
                           (cache-directory
@@ -3792,8 +3800,7 @@
                           (cache-directory "scheduler@0.20.2@@@1")
                           (install-paths '("packages/bun-error/node_modules/scheduler"))
                           (source npm-scheduler@0.20.2))))
-
-(define %bun-1.1.26-node-fallbacks-npm-inputs
+ (%bun-1.1.26-node-fallbacks-npm-inputs =>
   (list (bun-lock-package (name "@esbuild/linux-loong64")
                           (version "0.14.54")
                           (cache-directory
@@ -4365,8 +4372,7 @@
                           (cache-directory "xtend@4.0.2@@@1")
                           (install-paths '("src/node-fallbacks/node_modules/xtend"))
                           (source npm-xtend@4.0.2))))
-
-(define %bun-1.1.26-npm-inputs
+ (%bun-1.1.26-npm-inputs =>
   (list (bun-lock-package (name "@esbuild/aix-ppc64")
                           (version "0.21.5")
                           (cache-directory
@@ -4624,7 +4630,8 @@
                           (cache-directory
                            "@typescript-eslint/typescript-estree@7.16.1@@registry.npmjs.org@@@1")
                           (install-paths '("node_modules/@typescript-eslint/typescript-estree"))
-                          (source npm-@typescript-eslint/typescript-estree@7.16.1))
+                          (source
+                           npm-@typescript-eslint/typescript-estree@7.16.1))
         (bun-lock-package (name "@typescript-eslint/utils")
                           (version "7.16.1")
                           (cache-directory
@@ -4991,7 +4998,8 @@
                           (cache-directory
                            "json-stable-stringify-without-jsonify@1.0.1@@@1")
                           (install-paths '("node_modules/json-stable-stringify-without-jsonify"))
-                          (source npm-json-stable-stringify-without-jsonify@1.0.1))
+                          (source
+                           npm-json-stable-stringify-without-jsonify@1.0.1))
         (bun-lock-package (name "keyv")
                           (version "4.5.4")
                           (cache-directory "keyv@4.5.4@@@1")
@@ -5282,8 +5290,7 @@
                           (cache-directory "yocto-queue@0.1.0@@@1")
                           (install-paths '("node_modules/yocto-queue"))
                           (source npm-yocto-queue@0.1.0))))
-
-(define %bun-1.1.30-node-fallbacks-npm-inputs
+ (%bun-1.1.30-node-fallbacks-npm-inputs =>
   (list (bun-lock-package (name "@esbuild/linux-loong64")
                           (version "0.14.54")
                           (cache-directory
@@ -5855,8 +5862,7 @@
                           (cache-directory "xtend@4.0.2@@@1")
                           (install-paths '("src/node-fallbacks/node_modules/xtend"))
                           (source npm-xtend@4.0.2))))
-
-(define %bun-1.1.30-npm-inputs
+ (%bun-1.1.30-npm-inputs =>
   (list (bun-lock-package (name "@esbuild/aix-ppc64")
                           (version "0.21.5")
                           (cache-directory
@@ -6120,7 +6126,8 @@
                           (cache-directory
                            "@typescript-eslint/typescript-estree@7.16.1@@registry.npmjs.org@@@1")
                           (install-paths '("node_modules/@typescript-eslint/typescript-estree"))
-                          (source npm-@typescript-eslint/typescript-estree@7.16.1))
+                          (source
+                           npm-@typescript-eslint/typescript-estree@7.16.1))
         (bun-lock-package (name "@typescript-eslint/utils")
                           (version "7.16.1")
                           (cache-directory
@@ -6517,7 +6524,8 @@
                           (cache-directory
                            "json-stable-stringify-without-jsonify@1.0.1@@@1")
                           (install-paths '("node_modules/json-stable-stringify-without-jsonify"))
-                          (source npm-json-stable-stringify-without-jsonify@1.0.1))
+                          (source
+                           npm-json-stable-stringify-without-jsonify@1.0.1))
         (bun-lock-package (name "keyv")
                           (version "4.5.4")
                           (cache-directory "keyv@4.5.4@@@1")
@@ -6849,8 +6857,7 @@
                           (cache-directory "yocto-queue@0.1.0@@@1")
                           (install-paths '("node_modules/yocto-queue"))
                           (source npm-yocto-queue@0.1.0))))
-
-(define %bun-1.1.38-node-fallbacks-npm-inputs
+ (%bun-1.1.38-node-fallbacks-npm-inputs =>
   (list (bun-lock-package (name "@esbuild/linux-loong64")
                           (version "0.14.54")
                           (cache-directory
@@ -7422,8 +7429,7 @@
                           (cache-directory "xtend@4.0.2@@@1")
                           (install-paths '("src/node-fallbacks/node_modules/xtend"))
                           (source npm-xtend@4.0.2))))
-
-(define %bun-1.1.38-npm-inputs
+ (%bun-1.1.38-npm-inputs =>
   (list (bun-lock-package (name "@esbuild/aix-ppc64")
                           (version "0.21.5")
                           (cache-directory
@@ -7687,7 +7693,8 @@
                           (cache-directory
                            "@typescript-eslint/typescript-estree@7.16.1@@registry.npmjs.org@@@1")
                           (install-paths '("node_modules/@typescript-eslint/typescript-estree"))
-                          (source npm-@typescript-eslint/typescript-estree@7.16.1))
+                          (source
+                           npm-@typescript-eslint/typescript-estree@7.16.1))
         (bun-lock-package (name "@typescript-eslint/utils")
                           (version "7.16.1")
                           (cache-directory
@@ -8084,7 +8091,8 @@
                           (cache-directory
                            "json-stable-stringify-without-jsonify@1.0.1@@@1")
                           (install-paths '("node_modules/json-stable-stringify-without-jsonify"))
-                          (source npm-json-stable-stringify-without-jsonify@1.0.1))
+                          (source
+                           npm-json-stable-stringify-without-jsonify@1.0.1))
         (bun-lock-package (name "keyv")
                           (version "4.5.4")
                           (cache-directory "keyv@4.5.4@@@1")
@@ -8416,8 +8424,7 @@
                           (cache-directory "yocto-queue@0.1.0@@@1")
                           (install-paths '("node_modules/yocto-queue"))
                           (source npm-yocto-queue@0.1.0))))
-
-(define %bun-1.1.4-bun-error-npm-inputs
+ (%bun-1.1.4-bun-error-npm-inputs =>
   (list (bun-lock-package (name "@esbuild/android-arm")
                           (version "0.17.8")
                           (cache-directory
@@ -8608,8 +8615,7 @@
                           (cache-directory "scheduler@0.20.2@@@1")
                           (install-paths '("packages/bun-error/node_modules/scheduler"))
                           (source npm-scheduler@0.20.2))))
-
-(define %bun-1.1.4-node-fallbacks-npm-inputs
+ (%bun-1.1.4-node-fallbacks-npm-inputs =>
   (list (bun-lock-package (name "@esbuild/linux-loong64")
                           (version "0.14.54")
                           (cache-directory
@@ -9181,8 +9187,7 @@
                           (cache-directory "xtend@4.0.2@@@1")
                           (install-paths '("src/node-fallbacks/node_modules/xtend"))
                           (source npm-xtend@4.0.2))))
-
-(define %bun-1.1.4-npm-inputs
+ (%bun-1.1.4-npm-inputs =>
   (list (bun-lock-package (name "@aashutoshrathi/word-wrap")
                           (version "1.2.6")
                           (cache-directory
@@ -9446,7 +9451,8 @@
                           (cache-directory
                            "@typescript-eslint/typescript-estree@5.62.0@@registry.npmjs.org@@@1")
                           (install-paths '("node_modules/@typescript-eslint/typescript-estree"))
-                          (source npm-@typescript-eslint/typescript-estree@5.62.0))
+                          (source
+                           npm-@typescript-eslint/typescript-estree@5.62.0))
         (bun-lock-package (name "@typescript-eslint/utils")
                           (version "5.62.0")
                           (cache-directory
@@ -9837,7 +9843,8 @@
                           (cache-directory
                            "json-stable-stringify-without-jsonify@1.0.1@@@1")
                           (install-paths '("node_modules/json-stable-stringify-without-jsonify"))
-                          (source npm-json-stable-stringify-without-jsonify@1.0.1))
+                          (source
+                           npm-json-stable-stringify-without-jsonify@1.0.1))
         (bun-lock-package (name "keyv")
                           (version "4.5.4")
                           (cache-directory "keyv@4.5.4@@@1")
@@ -10019,7 +10026,8 @@
                           (cache-directory
                            "react-dom@18.3.0-canary-09fbee89d-20231013@@@1")
                           (install-paths '("node_modules/react-dom"))
-                          (source npm-react-dom@18.3.0-canary-09fbee89d-20231013))
+                          (source
+                           npm-react-dom@18.3.0-canary-09fbee89d-20231013))
         (bun-lock-package (name "resolve-from")
                           (version "4.0.0")
                           (cache-directory "resolve-from@4.0.0@@@1")
@@ -10045,7 +10053,8 @@
                           (cache-directory
                            "scheduler@0.24.0-canary-09fbee89d-20231013@@@1")
                           (install-paths '("node_modules/scheduler"))
-                          (source npm-scheduler@0.24.0-canary-09fbee89d-20231013))
+                          (source
+                           npm-scheduler@0.24.0-canary-09fbee89d-20231013))
         (bun-lock-package (name "semver")
                           (version "7.5.4")
                           (cache-directory "semver@7.5.4@@@1")
@@ -10185,8 +10194,7 @@
                           (cache-directory "yocto-queue@0.1.0@@@1")
                           (install-paths '("node_modules/yocto-queue"))
                           (source npm-yocto-queue@0.1.0))))
-
-(define %bun-1.2.0-node-fallbacks-npm-inputs
+ (%bun-1.2.0-node-fallbacks-npm-inputs =>
   (list (bun-lock-package (name "@esbuild/linux-loong64")
                           (version "0.14.54")
                           (cache-directory
@@ -10758,8 +10766,7 @@
                           (cache-directory "xtend@4.0.2@@@1")
                           (install-paths '("src/node-fallbacks/node_modules/xtend"))
                           (source npm-xtend@4.0.2))))
-
-(define %bun-1.2.0-npm-inputs
+ (%bun-1.2.0-npm-inputs =>
   (list (bun-lock-package (name "@biomejs/biome")
                           (version "1.8.3")
                           (cache-directory
@@ -10843,7 +10850,8 @@
                           (cache-directory
                            "@definitelytyped/typescript-versions@0.0.182@@registry.npmjs.org@@@1")
                           (install-paths '("node_modules/@definitelytyped/typescript-versions"))
-                          (source npm-@definitelytyped/typescript-versions@0.0.182))
+                          (source
+                           npm-@definitelytyped/typescript-versions@0.0.182))
         (bun-lock-package (name "@definitelytyped/utils")
                           (version "0.0.188")
                           (cache-directory
@@ -11226,13 +11234,15 @@
                            "@typescript-eslint/typescript-estree@6.21.0@@registry.npmjs.org@@@1")
                           (install-paths '("node_modules/@definitelytyped/dtslint/node_modules/@typescript-eslint/typescript-estree"
                                            "node_modules/@definitelytyped/eslint-plugin/node_modules/@typescript-eslint/utils/node_modules/@typescript-eslint/typescript-estree"))
-                          (source npm-@typescript-eslint/typescript-estree@6.21.0))
+                          (source
+                           npm-@typescript-eslint/typescript-estree@6.21.0))
         (bun-lock-package (name "@typescript-eslint/typescript-estree")
                           (version "7.16.1")
                           (cache-directory
                            "@typescript-eslint/typescript-estree@7.16.1@@registry.npmjs.org@@@1")
                           (install-paths '("node_modules/@typescript-eslint/typescript-estree"))
-                          (source npm-@typescript-eslint/typescript-estree@7.16.1))
+                          (source
+                           npm-@typescript-eslint/typescript-estree@7.16.1))
         (bun-lock-package (name "@typescript-eslint/utils")
                           (version "6.21.0")
                           (cache-directory
@@ -12378,7 +12388,8 @@
                           (cache-directory
                            "json-stable-stringify-without-jsonify@1.0.1@@@1")
                           (install-paths '("node_modules/json-stable-stringify-without-jsonify"))
-                          (source npm-json-stable-stringify-without-jsonify@1.0.1))
+                          (source
+                           npm-json-stable-stringify-without-jsonify@1.0.1))
         (bun-lock-package (name "json-stringify-safe")
                           (version "5.0.1")
                           (cache-directory "json-stringify-safe@5.0.1@@@1")
@@ -13282,8 +13293,7 @@
                           (cache-directory "yocto-queue@0.1.0@@@1")
                           (install-paths '("node_modules/yocto-queue"))
                           (source npm-yocto-queue@0.1.0))))
-
-(define %bun-1.2.17-node-fallbacks-npm-inputs
+ (%bun-1.2.17-node-fallbacks-npm-inputs =>
   (list (bun-lock-package (name "@esbuild/aix-ppc64")
                           (version "0.25.4")
                           (cache-directory
@@ -13977,8 +13987,7 @@
                           (cache-directory "xtend@4.0.2@@@1")
                           (install-paths '("src/node-fallbacks/node_modules/xtend"))
                           (source npm-xtend@4.0.2))))
-
-(define %bun-1.2.17-npm-inputs
+ (%bun-1.2.17-npm-inputs =>
   (list (bun-lock-package (name "@esbuild/aix-ppc64")
                           (version "0.21.5")
                           (cache-directory
@@ -14286,15 +14295,13 @@
                           (cache-directory "upper-case-first@2.0.2@@@1")
                           (install-paths '("node_modules/upper-case-first"))
                           (source npm-upper-case-first@2.0.2))))
-
-(define %bun-1.3.1-bun-error-npm-inputs
+ (%bun-1.3.1-bun-error-npm-inputs =>
   (list (bun-lock-package (name "preact")
                           (version "10.27.2")
                           (cache-directory "preact@10.27.2@@@1")
                           (install-paths '("packages/bun-error/node_modules/preact"))
                           (source npm-preact@10.27.2))))
-
-(define %bun-1.3.1-node-fallbacks-npm-inputs
+ (%bun-1.3.1-node-fallbacks-npm-inputs =>
   (list (bun-lock-package (name "@esbuild/aix-ppc64")
                           (version "0.25.4")
                           (cache-directory
@@ -14988,8 +14995,7 @@
                           (cache-directory "xtend@4.0.2@@@1")
                           (install-paths '("src/node-fallbacks/node_modules/xtend"))
                           (source npm-xtend@4.0.2))))
-
-(define %bun-1.3.1-npm-inputs
+ (%bun-1.3.1-npm-inputs =>
   (list (bun-lock-package (name "@esbuild/aix-ppc64")
                           (version "0.21.5")
                           (cache-directory
@@ -15255,7 +15261,8 @@
                           (cache-directory
                            "@octokit/plugin-paginate-rest@11.4.4-cjs.2@@registry.npmjs.org@@@1")
                           (install-paths '("node_modules/@octokit/plugin-paginate-rest"))
-                          (source npm-@octokit/plugin-paginate-rest@11.4.4-cjs.2))
+                          (source
+                           npm-@octokit/plugin-paginate-rest@11.4.4-cjs.2))
         (bun-lock-package (name "@octokit/plugin-paginate-rest")
                           (version "9.2.2")
                           (cache-directory
@@ -15267,7 +15274,8 @@
                           (cache-directory
                            "@octokit/plugin-rest-endpoint-methods@13.3.2-cjs.1@@registry.npmjs.org@@@1")
                           (install-paths '("node_modules/@octokit/plugin-rest-endpoint-methods"))
-                          (source npm-@octokit/plugin-rest-endpoint-methods@13.3.2-cjs.1))
+                          (source
+                           npm-@octokit/plugin-rest-endpoint-methods@13.3.2-cjs.1))
         (bun-lock-package (name "@octokit/plugin-retry")
                           (version "6.1.0")
                           (cache-directory
@@ -15810,15 +15818,13 @@
                           (cache-directory "wrappy@1.0.2@@@1")
                           (install-paths '("node_modules/wrappy"))
                           (source npm-wrappy@1.0.2))))
-
-(define %bun-1.3.13-bun-error-npm-inputs
+ (%bun-1.3.13-bun-error-npm-inputs =>
   (list (bun-lock-package (name "preact")
                           (version "10.27.2")
                           (cache-directory "preact@10.27.2@@@1")
                           (install-paths '("packages/bun-error/node_modules/preact"))
                           (source npm-preact@10.27.2))))
-
-(define %bun-1.3.13-node-fallbacks-npm-inputs
+ (%bun-1.3.13-node-fallbacks-npm-inputs =>
   (list (bun-lock-package (name "@esbuild/aix-ppc64")
                           (version "0.25.12")
                           (cache-directory
@@ -16586,8 +16592,7 @@
                           (cache-directory "xtend@4.0.2@@@1")
                           (install-paths '("src/node-fallbacks/node_modules/xtend"))
                           (source npm-xtend@4.0.2))))
-
-(define %bun-1.3.13-npm-inputs
+ (%bun-1.3.13-npm-inputs =>
   (list (bun-lock-package (name "@esbuild/aix-ppc64")
                           (version "0.21.5")
                           (cache-directory
@@ -16853,7 +16858,8 @@
                           (cache-directory
                            "@octokit/plugin-paginate-rest@11.4.4-cjs.2@@registry.npmjs.org@@@1")
                           (install-paths '("node_modules/@octokit/plugin-paginate-rest"))
-                          (source npm-@octokit/plugin-paginate-rest@11.4.4-cjs.2))
+                          (source
+                           npm-@octokit/plugin-paginate-rest@11.4.4-cjs.2))
         (bun-lock-package (name "@octokit/plugin-paginate-rest")
                           (version "9.2.2")
                           (cache-directory
@@ -16865,7 +16871,8 @@
                           (cache-directory
                            "@octokit/plugin-rest-endpoint-methods@13.3.2-cjs.1@@registry.npmjs.org@@@1")
                           (install-paths '("node_modules/@octokit/plugin-rest-endpoint-methods"))
-                          (source npm-@octokit/plugin-rest-endpoint-methods@13.3.2-cjs.1))
+                          (source
+                           npm-@octokit/plugin-rest-endpoint-methods@13.3.2-cjs.1))
         (bun-lock-package (name "@octokit/plugin-retry")
                           (version "6.1.0")
                           (cache-directory
@@ -17408,15 +17415,13 @@
                           (cache-directory "wrappy@1.0.2@@@1")
                           (install-paths '("node_modules/wrappy"))
                           (source npm-wrappy@1.0.2))))
-
-(define %bun-1.3.14-bun-error-npm-inputs
+ (%bun-1.3.14-bun-error-npm-inputs =>
   (list (bun-lock-package (name "preact")
                           (version "10.27.2")
                           (cache-directory "preact@10.27.2@@@1")
                           (install-paths '("packages/bun-error/node_modules/preact"))
                           (source npm-preact@10.27.2))))
-
-(define %bun-1.3.14-node-fallbacks-npm-inputs
+ (%bun-1.3.14-node-fallbacks-npm-inputs =>
   (list (bun-lock-package (name "@esbuild/aix-ppc64")
                           (version "0.25.12")
                           (cache-directory
@@ -18184,8 +18189,7 @@
                           (cache-directory "xtend@4.0.2@@@1")
                           (install-paths '("src/node-fallbacks/node_modules/xtend"))
                           (source npm-xtend@4.0.2))))
-
-(define %bun-1.3.14-npm-inputs
+ (%bun-1.3.14-npm-inputs =>
   (list (bun-lock-package (name "@esbuild/aix-ppc64")
                           (version "0.21.5")
                           (cache-directory
@@ -18451,7 +18455,8 @@
                           (cache-directory
                            "@octokit/plugin-paginate-rest@11.4.4-cjs.2@@registry.npmjs.org@@@1")
                           (install-paths '("node_modules/@octokit/plugin-paginate-rest"))
-                          (source npm-@octokit/plugin-paginate-rest@11.4.4-cjs.2))
+                          (source
+                           npm-@octokit/plugin-paginate-rest@11.4.4-cjs.2))
         (bun-lock-package (name "@octokit/plugin-paginate-rest")
                           (version "9.2.2")
                           (cache-directory
@@ -18463,7 +18468,8 @@
                           (cache-directory
                            "@octokit/plugin-rest-endpoint-methods@13.3.2-cjs.1@@registry.npmjs.org@@@1")
                           (install-paths '("node_modules/@octokit/plugin-rest-endpoint-methods"))
-                          (source npm-@octokit/plugin-rest-endpoint-methods@13.3.2-cjs.1))
+                          (source
+                           npm-@octokit/plugin-rest-endpoint-methods@13.3.2-cjs.1))
         (bun-lock-package (name "@octokit/plugin-retry")
                           (version "6.1.0")
                           (cache-directory
@@ -19005,53 +19011,4 @@
                           (version "1.0.2")
                           (cache-directory "wrappy@1.0.2@@@1")
                           (install-paths '("node_modules/wrappy"))
-                          (source npm-wrappy@1.0.2))))
-
-(define-bun-lock-inputs lookup-bun-lock-inputs
-                        (%bun-1.0.30-bun-error-npm-inputs =>
-                         %bun-1.0.30-bun-error-npm-inputs)
-                        (%bun-1.0.30-node-fallbacks-npm-inputs =>
-                         %bun-1.0.30-node-fallbacks-npm-inputs)
-                        (%bun-1.0.30-npm-inputs => %bun-1.0.30-npm-inputs)
-                        (%bun-1.0.7-bun-error-npm-inputs =>
-                         %bun-1.0.7-bun-error-npm-inputs)
-                        (%bun-1.0.7-node-fallbacks-npm-inputs =>
-                         %bun-1.0.7-node-fallbacks-npm-inputs)
-                        (%bun-1.0.7-npm-inputs => %bun-1.0.7-npm-inputs)
-                        (%bun-1.1.26-bun-error-npm-inputs =>
-                         %bun-1.1.26-bun-error-npm-inputs)
-                        (%bun-1.1.26-node-fallbacks-npm-inputs =>
-                         %bun-1.1.26-node-fallbacks-npm-inputs)
-                        (%bun-1.1.26-npm-inputs => %bun-1.1.26-npm-inputs)
-                        (%bun-1.1.30-node-fallbacks-npm-inputs =>
-                         %bun-1.1.30-node-fallbacks-npm-inputs)
-                        (%bun-1.1.30-npm-inputs => %bun-1.1.30-npm-inputs)
-                        (%bun-1.1.38-node-fallbacks-npm-inputs =>
-                         %bun-1.1.38-node-fallbacks-npm-inputs)
-                        (%bun-1.1.38-npm-inputs => %bun-1.1.38-npm-inputs)
-                        (%bun-1.1.4-bun-error-npm-inputs =>
-                         %bun-1.1.4-bun-error-npm-inputs)
-                        (%bun-1.1.4-node-fallbacks-npm-inputs =>
-                         %bun-1.1.4-node-fallbacks-npm-inputs)
-                        (%bun-1.1.4-npm-inputs => %bun-1.1.4-npm-inputs)
-                        (%bun-1.2.0-node-fallbacks-npm-inputs =>
-                         %bun-1.2.0-node-fallbacks-npm-inputs)
-                        (%bun-1.2.0-npm-inputs => %bun-1.2.0-npm-inputs)
-                        (%bun-1.2.17-node-fallbacks-npm-inputs =>
-                         %bun-1.2.17-node-fallbacks-npm-inputs)
-                        (%bun-1.2.17-npm-inputs => %bun-1.2.17-npm-inputs)
-                        (%bun-1.3.1-bun-error-npm-inputs =>
-                         %bun-1.3.1-bun-error-npm-inputs)
-                        (%bun-1.3.1-node-fallbacks-npm-inputs =>
-                         %bun-1.3.1-node-fallbacks-npm-inputs)
-                        (%bun-1.3.1-npm-inputs => %bun-1.3.1-npm-inputs)
-                        (%bun-1.3.13-bun-error-npm-inputs =>
-                         %bun-1.3.13-bun-error-npm-inputs)
-                        (%bun-1.3.13-node-fallbacks-npm-inputs =>
-                         %bun-1.3.13-node-fallbacks-npm-inputs)
-                        (%bun-1.3.13-npm-inputs => %bun-1.3.13-npm-inputs)
-                        (%bun-1.3.14-bun-error-npm-inputs =>
-                         %bun-1.3.14-bun-error-npm-inputs)
-                        (%bun-1.3.14-node-fallbacks-npm-inputs =>
-                         %bun-1.3.14-node-fallbacks-npm-inputs)
-                        (%bun-1.3.14-npm-inputs => %bun-1.3.14-npm-inputs))
+                          (source npm-wrappy@1.0.2)))))

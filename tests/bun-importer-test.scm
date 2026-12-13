@@ -1,7 +1,6 @@
 (use-modules (gcrypt hash)
              (guix base32) (guix base64)
              (guix import bun)
-             (ice-9 match)
              (ice-9 textual-ports)
              (rnrs bytevectors)
              ((rnrs io ports)
@@ -12,34 +11,16 @@
 (define (temporary-file)
   (let* ((template (string-copy "/tmp/bun-importer-test.XXXXXX"))
          (port (mkstemp! template)))
-    (display "(define %alpha (list 'old))\n\n" port)
-    (display "(define %beta (list 'beta))\n\n" port)
     (display "(define-bun-lock-inputs lookup-bun-lock-inputs\n" port)
-    (display "  (%alpha => %alpha)\n" port)
-    (display "  (%beta => %beta))\n" port)
+    (display "  (%alpha => (list 'old))\n" port)
+    (display "  (%beta => (list 'beta)))\n" port)
     (close-port port)
     template))
-
-(define (read-expressions file)
-  (call-with-input-file file
-    (lambda (port)
-      (let loop ((result '()))
-        (let ((expression (read port)))
-          (if (eof-object? expression)
-              (reverse result)
-              (loop (cons expression result))))))))
-
-(define (definition file name)
-  (find (match-lambda
-          (('define current _)
-           (eq? current name))
-          (_ #f))
-        (read-expressions file)))
 
 (test-begin "bun-importer")
 
 (test-equal "definition becomes a lookup entry"
-            '(%fixture => %fixture)
+            '(%fixture => (list 'value))
             (bun-lock-expression->entry
              '(define %fixture (list 'value))))
 
@@ -87,22 +68,16 @@
     (lambda ()
       (update-bun-lock-inputs!
        file '(define %alpha (list 'replacement)))
-      (test-equal "existing definition is replaced"
-                  '(define %alpha (list 'replacement))
-                  (definition file '%alpha))
-      (test-equal "existing lookup entry is unique"
-                  '((%alpha => %alpha) (%beta => %beta))
+      (test-equal "replace only the selected group"
+                  '((%alpha => (list 'replacement)) (%beta => (list 'beta)))
                   (extract-bun-lock-inputs file))
 
       (update-bun-lock-inputs!
        file '(define %aardvark (list 'new)))
-      (test-equal "new definition is inserted"
-                  '(define %aardvark (list 'new))
-                  (definition file '%aardvark))
       (test-equal "lookup entries are sorted"
-                  '((%aardvark => %aardvark)
-                    (%alpha => %alpha)
-                    (%beta => %beta))
+                  '((%aardvark => (list 'new))
+                    (%alpha => (list 'replacement))
+                    (%beta => (list 'beta)))
                   (extract-bun-lock-inputs file))
 
       (let ((before (call-with-input-file file get-string-all)))
@@ -123,11 +98,8 @@
     (lambda ()
       (update-bun-lock-inputs!
        template '(define %first (list 'package)))
-      (test-equal "first import creates its definition"
-                  '(define %first (list 'package))
-                  (definition template '%first))
-      (test-equal "first import creates the lookup table"
-                  '((%first => %first))
+      (test-equal "first import creates a direct lookup entry"
+                  '((%first => (list 'package)))
                   (extract-bun-lock-inputs template)))
     (lambda ()
       (delete-file template))))
@@ -136,13 +108,15 @@
   (dynamic-wind
     (const #t)
     (lambda ()
-      (update-bun-lock-inputs! file '(define %app-1 (list)) #:group 'app)
-      (update-bun-lock-inputs! file '(define %app-2 (list)) #:group 'app)
+      (update-bun-lock-inputs! file '(define %app-1 (list old)) #:group 'app)
+      (update-bun-lock-inputs! file '(define %app-2 (list new)) #:group 'app)
       (update-bun-lock-inputs! file '(define %other (list)))
-      (test-equal "reimport moves the stable key and preserves it on unrelated imports"
-        '((app => %app-2))
-        (filter (lambda (entry) (eq? 'app (car entry)))
-                (extract-bun-lock-inputs file))))
+      (test-equal "reimport replaces the list under one stable key"
+        '((%alpha => (list 'old)) (%beta => (list 'beta))
+          (%other => (list)) (app => (list new)))
+        (extract-bun-lock-inputs file))
+      (test-assert "versioned bindings are absent"
+        (not (string-contains (call-with-input-file file get-string-all) "%app-"))))
     (lambda () (delete-file file))))
 
 (let ((runner (test-runner-current)))

@@ -29,7 +29,7 @@
  (lambda (lock)
    (test-equal (string-append "application dependency input for " lock)
      '("node-install")
-     (map car (node-inputs '%opencode-2.3.2-npm-inputs #:lockfile lock))))
+     (map car (node-inputs 'opencode #:lockfile lock))))
  '("bun.lock" "bun.lockb"))
 
 (test-equal "Bun 1.3 default cache uses the Wyhash11 of the prerelease"

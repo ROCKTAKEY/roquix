@@ -67721,7 +67721,8 @@
                               "e91e38a9ceb13c566ddfa15185a9393849f712a9"))
     (sha256 (base32 "1msm2qiis5k0mws2qjk88w6hpig3g6k6fvysqq0b9h4amksiwzgq"))))
 
-(define %opencode-2.3.2-npm-inputs
+(define-bun-lock-inputs lookup-bun-lock-inputs
+ (opencode =>
   (list npm-@agentclientprotocol/sdk@1.6.0
         npm-@ai-sdk/openai-compatible@2.0.41
         npm-@ai-sdk/provider@3.0.19
@@ -68951,7 +68952,8 @@
         npm-get-stream@5.2.0
         npm-get-symbol-description@1.1.0
         npm-get-tsconfig@4.14.3
-        (list "@GH@anomalyco-ghostty-web-e91e38a@@@1" ghostty-web-10hln680rlqmjf3i)
+        (list "@GH@anomalyco-ghostty-web-e91e38a@@@1"
+              ghostty-web-10hln680rlqmjf3i)
         npm-github-slugger@2.0.0
         npm-gitlab-ai-provider@6.24.0
         npm-glob@10.5.0
@@ -69726,9 +69728,4 @@
         npm-zod@4.4.3
         npm-zod@4.6.7
         npm-zod-to-json-schema@3.25.2
-        npm-zwitch@2.0.4))
-
-(define-bun-lock-inputs lookup-bun-lock-inputs
-                        (%opencode-2.3.2-npm-inputs =>
-                         %opencode-2.3.2-npm-inputs)
-                        (opencode => %opencode-2.3.2-npm-inputs))
+        npm-zwitch@2.0.4)))

@@ -16,16 +16,16 @@
 
 (test-begin "bun-generated-inputs")
 
-(let ((entries (extract-bun-lock-inputs generated-file)))
-  (test-equal "application table contains only its snapshot"
-              1
-              (count (lambda (entry) (eq? (car entry) (caddr entry))) entries))
-  (test-assert "Bun package lock snapshot is registered"
-               (assoc '%bun-1.0.30-bun-error-npm-inputs (extract-bun-lock-inputs bootstrap-file)))
-  (test-equal "stable OpenCode key selects its snapshot"
-              '(opencode => %opencode-2.3.2-npm-inputs) (assoc 'opencode entries))
-  (test-assert "OpenCode lock snapshot is registered"
-               (assoc '%opencode-2.3.2-npm-inputs entries)))
+(let ((entries (extract-bun-lock-inputs generated-file))
+      (bootstrap (extract-bun-lock-inputs bootstrap-file)))
+  (test-equal "OpenCode has one stable key" '(opencode) (map car entries))
+  (test-assert "bootstrap versions coexist"
+    (every (lambda (key) (assq key bootstrap))
+           '(%bun-1.0.7-npm-inputs %bun-1.3.14-npm-inputs)))
+  (test-assert "every group contains its package list"
+    (every (lambda (entry)
+             (and (pair? (caddr entry)) (eq? 'list (car (caddr entry)))))
+           (append entries bootstrap))))
 
 (let ((source (call-with-input-file bootstrap-file get-string-all)))
   (test-assert "registry archives use the shared catalog"
@@ -54,7 +54,7 @@
      (test-assert (string-append relative " does not include fragments")
                   (not (string-contains source "include-from-path")))))
  '("channel/roquix/packages/bun-bootstrap/npm-inputs.scm"
-   "channel/roquix/packages/opencode-npm-inputs.scm"))
+   "channel/roquix/packages/node-packages.scm"))
 
 (let ((runner (test-runner-current)))
   (test-end "bun-generated-inputs")

@@ -30,10 +30,19 @@ EOF
 grep -q '%cli-fixture-1.0.0-npm-inputs' "$test_root/expression"
 printf '%s\n' '(define-module (cli-fixture) #:use-module (roquix build-system bun))' > "$test_root/inputs.scm"
 "$guix" import-bun --insert="$test_root/inputs.scm" "$test_root/source/bun.lock"
-grep -q '%cli-fixture-1.0.0-npm-inputs' "$test_root/inputs.scm"
+grep -q '(cli-fixture =>' "$test_root/inputs.scm"
+if grep -q '1.0.0' "$test_root/inputs.scm"; then exit 1; fi
+sed -i 's/1.0.0/2.0.0/' "$test_root/source/package.json"
 cp "$test_root/inputs.scm" "$test_root/first.scm"
 "$guix" import-bun --insert="$test_root/inputs.scm" "$test_root/source/bun.lock"
 cmp "$test_root/first.scm" "$test_root/inputs.scm"
+
+"$guix" import-bun --bootstrap-layout --insert="$test_root/inputs.scm" "$test_root/source/bun.lock"
+grep -q '(%cli-fixture-2.0.0-npm-inputs =>' "$test_root/inputs.scm"
+echo '{"name":"cli-fixture"}' > "$test_root/source/package.json"
+"$guix" import-bun --group=other --insert="$test_root/inputs.scm" "$test_root/source/bun.lock"
+grep -q '(other =>' "$test_root/inputs.scm"
+grep -q '(cli-fixture =>' "$test_root/inputs.scm"
 
 if "$guix" import-bun > "$test_root/error" 2>&1; then
     echo 'import-bun accepted a missing lockfile' >&2

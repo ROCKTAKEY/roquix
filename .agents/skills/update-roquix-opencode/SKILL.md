@@ -13,8 +13,7 @@ can point to 1.x even when newer 2.x tags are published. Confirm the npm
 dist-tag and corresponding `anomalyco/opencode` source tag rather than relying
 only on `/releases/latest`.
 
-Update `channel/roquix/packages/opencode.scm` and its versioned dependency
-export in `opencode-npm-inputs.scm`. For a clean checkout, calculate the
+Update `channel/roquix/packages/opencode.scm`. For a clean checkout, calculate the
 git-fetch hash with `guix hash -x -S nar DIRECTORY`.
 
 ## Lock inputs
@@ -34,12 +33,11 @@ guix repl -L "$PWD/channel" -- scripts/import-bun.scm /path/to/bun.lock \
 ```
 
 Register the saved expression with `update-bun-lock-inputs!` from
-`(guix import bun)`, using `channel` as the working directory. The normal
-`scripts/update-bun-lock-inputs.sh opencode` wrapper sets that directory too.
-Remove an obsolete OpenCode snapshot only after checking its
-references; preserve all Bun bootstrap snapshots and their lookup entries.
-Update the release expectations in `tests/opencode-package-test.scm` and
-`tests/bun-generated-inputs-test.scm`.
+`(guix import bun)` and pass `#:group 'opencode` to replace the dependency
+list in `roquix/packages/node-packages.scm`. Run from `channel`. The
+`scripts/update-bun-lock-inputs.sh opencode` wrapper sets the group and
+working directory. Update the release expectations in
+`tests/opencode-package-test.scm` and run `tests/bun-generated-inputs-test.scm`.
 
 ## Build boundaries
 

@@ -126,8 +126,10 @@ The definition name is derived from the project name and version as
 =%NAME-VERSION-npm-inputs=. If the root manifest has no version and exactly
 one workspace has the same package name, that workspace supplies the version.
 
-Use =--insert= to add or update definitions in an existing module. The target
-file must already exist. Definitions with the same name are replaced:
+Use =--insert= to store the dependency list directly under the project name
+in an existing module. Reimporting a new version replaces that group's list.
+Use =--group= to choose a different key. For =--bootstrap-layout=, the
+default key includes the version so several Bun builds can coexist.
 
 #+BEGIN_SRC sh
 guix import-bun --insert=channel/roquix/packages/node-packages.scm \

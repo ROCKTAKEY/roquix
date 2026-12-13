@@ -81,6 +81,7 @@ memoized within one import so repeated lock entries do not download twice."
 
 (define* (bun-lock->expression lock
                                #:key source bootstrap? (project ".")
+                               (versioned? #t)
                                (fetch-url http-fetch)
                                (fetch-git download-git-commit)
                                bun-command)
@@ -93,21 +94,21 @@ its lockfile integrity and record the SHA-256 of the verified bytes."
    (if bun-command
        (bun-lock-file->expression
         lock
-        #:bootstrap? bootstrap? #:source source
+        #:bootstrap? bootstrap? #:source source #:versioned? versioned?
         #:project project
         #:bun-command bun-command)
        (bun-lock-file->expression
         lock
-        #:bootstrap? bootstrap? #:source source
+        #:bootstrap? bootstrap? #:source source #:versioned? versioned?
         #:project project))
    #:fetch-url fetch-url
    #:fetch-git fetch-git))
 
-(define (bun-lock-expression->entry expression)
+(define* (bun-lock-expression->entry expression #:optional group)
   "Convert (define NAME PACKAGES) into a define-bun-lock-inputs entry."
   (match expression
-    (('define (? symbol? name) _)
-     `(,name => ,name))
+    (('define (? symbol? name) ('list packages ...))
+     `(,(or group name) => (list ,@packages)))
     (_
      (leave (G_ "Bun importer produced an invalid definition~%")))))
 
@@ -142,13 +143,12 @@ its lockfile integrity and record the SHA-256 of the verified bytes."
   "Rewrite the generated catalog with one origin per distinct source."
   (let ((sources (make-hash-table))
         (old-sources (make-hash-table))
-        (definitions '())
-        (aliases '())
+        (groups '())
         (header '())
         (module #f)
         (node-forms '())
         (reading-node? #f)
-        (entry-name (car (bun-lock-expression->entry expression))))
+        (entry (bun-lock-expression->entry expression group)))
     (define (local-reference origin)
       (let* ((digest (bytevector->nix-base32-string
                       (sha256 (string->utf8 (object->string origin)))))
@@ -201,24 +201,18 @@ its lockfile integrity and record the SHA-256 of the verified bytes."
                 (when (eq? (car form) 'define-node-inputs) (set! reading-node? #f)))
                (('define name ('origin fields ...))
                 (hash-set! old-sources name (cons 'origin fields)))
-               (('define name _)
-                (unless (eq? name entry-name)
-                  (set! definitions (cons form definitions))))
-               (('define-bun-lock-inputs _ entries ...)
-                (set! aliases
-                      (filter (match-lambda
-                                ((key '=> target)
-                                 (and (not (eq? key target)) (not (eq? key group)))))
-                              entries)))
+               (('define-bun-lock-inputs 'lookup-bun-lock-inputs entries ...)
+                (set! groups (alist-delete (car entry) entries)))
                (_ (error "unexpected Bun catalog form" form)))
              (loop (read port)))))))
-    (set! definitions
-          (map rewrite (sort (cons expression definitions)
-                             (lambda (a b) (symbol-name<? (cadr a) (cadr b))))))
-    (when (and group (not (eq? group entry-name)))
-      (set! aliases (cons `(,group => ,entry-name) aliases)))
-    (when (any (lambda (alias) (assq (car alias) (map cdr definitions))) aliases)
-      (error "Bun group name conflicts with a snapshot"))
+    ;; Resolve sources only for the replacement and surviving groups.
+    (set! groups
+          (map (match-lambda
+                 ((key '=> ('list packages ...))
+                  `(,key => (list ,@(map rewrite packages))))
+                 (other (error "invalid Bun input group" other)))
+               (sort (cons entry groups)
+                     (lambda (a b) (symbol-name<? (car a) (car b))))))
     (save)
     (with-atomic-file-output file
       (lambda (port)
@@ -237,9 +231,17 @@ its lockfile integrity and record the SHA-256 of the verified bytes."
                     (emit `(define ,name ,(hash-ref sources name))))
                   (sort (hash-map->list (lambda (key value) key) sources)
                         symbol-name<?))
-        (for-each emit definitions)
-        (pretty-print-with-comments
-         port `(define-bun-lock-inputs lookup-bun-lock-inputs
-                 ,@(append (map bun-lock-expression->entry definitions)
-                           (sort aliases (lambda (a b) (symbol-name<? (car a) (car b)))))))
-        (newline port)))))
+        ;; Keep the indentation of large package lists independent of key length.
+        (display "(define-bun-lock-inputs lookup-bun-lock-inputs" port)
+        (for-each
+         (match-lambda
+           ((key '=> ('list packages ...))
+            (format port "~% (~s =>~%  (list" key)
+            (let loop ((rest packages) (separator " "))
+              (unless (null? rest)
+                (display separator port)
+                (pretty-print-with-comments port (car rest) #:indent 8)
+                (loop (cdr rest) "\n        ")))
+            (display "))" port)))
+         groups)
+        (display ")\n" port)))))
