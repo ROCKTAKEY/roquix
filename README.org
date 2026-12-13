@@ -808,3 +808,23 @@ labelled =yarn=. These labels describe declared build inputs. They do not
 establish whether an affected code path runs in a deployed application.
 Exit status 0 means no matches,
 1 means matches were found, and 2 means the audit could not complete.
+
+** Pruning registry inputs
+Run =guix prune-registry-inputs= from the root of a complete roquix checkout.
+The command works offline and edits the checkout in the current directory.
+Preview the changes first.
+
+#+begin_src sh
+guix prune-registry-inputs --dry-run
+guix prune-registry-inputs --ecosystem npm
+guix prune-registry-inputs --ecosystem crates.io
+#+end_src
+
+Omit =--ecosystem= to process both catalogs. The preview prints
+=unused ECOSYSTEM NAME VERSION= and leaves both files intact. A successful
+write prints =removed ECOSYSTEM NAME VERSION=. Both modes return zero on
+success, including when there are no candidates.
+
+The scan follows static Scheme references under =channel/roquix/packages=.
+A versioned group declared in a lookup table counts as a user. Review the
+diff for external consumers and dynamically constructed names.

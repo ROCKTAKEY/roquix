@@ -2,9 +2,11 @@
 (define-module (roquix registry-inputs)
   #:use-module (guix build utils)
   #:use-module (guix gexp)              ;read #~ and #$ in package files
+  #:use-module (guix utils)
+  #:use-module (ice-9 rdelim)
   #:use-module (ice-9 match)
   #:use-module (srfi srfi-1)
-  #:export (registry-references))
+  #:export (registry-references prune-registry!))
 
 (define (for-each-form file proc)
   (call-with-input-file file
@@ -85,3 +87,64 @@
    '("npm-origins.scm" "rust-crates.scm"))
   (for-each scan (scheme-files directory))
   result)
+
+(define (prune-plan directory constructor index)
+  "Return unused pins and a thunk to remove their definitions."
+  (let* ((file (string-append directory "/"
+                              (case constructor
+                                ((npm-archive) "npm-origins.scm")
+                                ((crate-source) "rust-crates.scm"))))
+         (unused '())
+         (ranges (make-hash-table))
+         (cargo-table? #f)
+         (kept '()))
+    (for-each-form file
+      (lambda (form port)
+        (when (and (pair? form) (eq? (car form) 'define-cargo-inputs))
+          (set! cargo-table? #t))
+        (match form
+          (((or 'define 'define-public) name (op package version _ ...))
+           (if (and (eq? constructor op) (not (hashq-ref index name)))
+               (begin
+                 (set! unused (cons (list package version) unused))
+                 (hash-set! ranges (source-property form 'line) (port-line port)))
+               (set! kept (cons form kept))))
+          (_ (set! kept (cons form kept))))))
+    (when (and (eq? constructor 'crate-source) (not cargo-table?))
+      (error "missing Cargo input table" file))
+    (cons (reverse unused)
+          (lambda ()
+            (when (pair? unused)
+              (rewrite-catalog file ranges kept))))))
+
+(define (rewrite-catalog file ranges kept)
+  (with-atomic-file-output file
+    (lambda (output)
+      (chmod output (stat:perms (stat file)))
+      (call-with-input-file file
+        (lambda (input)
+          (let loop ((end -2))
+            (let* ((line (port-line input))
+                   (last (hash-ref ranges line end))
+                   (text (read-line input 'concat)))
+              (unless (eof-object? text)
+                (unless (or (<= line last)
+                            (and (= line (1+ last)) (string=? text "\n")))
+                  (display text output))
+                (loop last))))))
+      ;; Refuse to drop neighbouring forms on non-standard line layouts.
+      (force-output output)
+      (let ((actual '()))
+        (for-each-form (port-filename output)
+          (lambda (form port) (set! actual (cons form actual))))
+        (unless (equal? kept actual)
+          (error "unexpected registry edits" file))))))
+
+(define* (prune-registry! directory constructors #:key dry-run?)
+  "Check all selected catalogs before writing. Return their unused pins."
+  (let* ((index (registry-references directory))
+         (plans (map (lambda (op) (prune-plan directory op index))
+                     constructors)))
+    (unless dry-run?
+      (for-each (lambda (plan) ((cdr plan))) plans))
+    (map car plans)))
