@@ -9852,10 +9852,6 @@
   (crate-source "jsonschema" "0.58.5"
                 "1mpmq0qchr9vfwwz49ys4ry6lca1a4q6k49ldgfip6s6w7avh67a"))
 
-(define rust-jsonschema-0.60.2
-  (crate-source "jsonschema" "0.60.2"
-                "020w8k3bqqbzbmwy0i64v8qwnxkp0z4briz9fv6a5rljfjs12am4"))
-
 (define rust-jsonschema-0.60.1
   (crate-source "jsonschema" "0.60.1"
                 "0wfd6609r833k4s3aba4wwxaf2znxig9anb7mwl6b864clk7bpk5"))
@@ -9864,10 +9860,6 @@
   (crate-source "jsonschema-regex" "0.58.5"
                 "1zfv4qcw7q2467b25lblvavz99dlpw629vayx4sm0lr0qhi9wkl5"))
 
-(define rust-jsonschema-regex-0.60.2
-  (crate-source "jsonschema-regex" "0.60.2"
-                "0ynvgsq0bbiwxgm4f4ajdf08kv2lqpjqqsh921bfp3aby5pynyhh"))
-
 (define rust-jsonschema-regex-0.60.1
   (crate-source "jsonschema-regex" "0.60.1"
                 "122nrpklgmimksr03dbspm1f7j9qy8qvjpw17v048hb1661q92kg"))
@@ -9875,10 +9867,6 @@
 (define rust-jsonschema-value-0.58.5
   (crate-source "jsonschema-value" "0.58.5"
                 "1jml0803c3wzs4j51vxrsn7xlrwcsdbmf0l011ifqmy33b0zlfsf"))
-
-(define rust-jsonschema-value-0.60.2
-  (crate-source "jsonschema-value" "0.60.2"
-                "1fpyhrhlavzbjj6iq9bbk6ff5zrw8jh2myfnzzr38j5vfyqxd0g2"))
 
 (define rust-jsonschema-value-0.60.1
   (crate-source "jsonschema-value" "0.60.1"
@@ -10338,10 +10326,6 @@
 (define rust-libmimalloc-sys2-0.1.63
   (crate-source "libmimalloc-sys2" "0.1.63"
                 "0nc2p9b4psm977vnkmjvaz2lhlji7yk9nyvw1ryi62k2yrcfl4i8"))
-
-(define rust-libmimalloc-sys2-0.1.66
-  (crate-source "libmimalloc-sys2" "0.1.66"
-                "1ddl95vymf5mwar7r1smc4581xkp8zk328sfn4j1yn0djli4kfkx"))
 
 (define rust-libmimalloc-sys2-0.1.65
   (crate-source "libmimalloc-sys2" "0.1.65"
@@ -11111,10 +11095,6 @@
 (define rust-mimalloc-safe-0.1.67
   (crate-source "mimalloc-safe" "0.1.67"
                 "1nhappq32ilfhln0gmg9b70k1hwkbffnm40fkpc7573sifhxb7vz"))
-
-(define rust-mimalloc-safe-0.1.70
-  (crate-source "mimalloc-safe" "0.1.70"
-                "0n648zl55a0cq8v0vzzkvh5nr7g913kb21060mj2wf2xssy8zjny"))
 
 (define rust-mimalloc-safe-0.1.69
   (crate-source "mimalloc-safe" "0.1.69"
@@ -12870,10 +12850,6 @@
 (define rust-oxc-cfg-0.130.0
   (crate-source "oxc_cfg" "0.130.0"
                 "1y132v6584c96mw82xysrscyxxn55q4mwvjzxlsbcxj87s54a1pw"))
-
-(define rust-oxc-cfg-0.156.0
-  (crate-source "oxc_cfg" "0.156.0"
-                "0jk3y6bk6igjadnhpaj9fvd99jaaks9w71d6zlysgmc1fxj786k9"))
 
 (define rust-oxc-codegen-0.130.0
   (crate-source "oxc_codegen" "0.130.0"
@@ -15518,10 +15494,6 @@
   (crate-source "referencing" "0.58.5"
                 "0ih3p8573l3d4gvmbi17046x5hylal583az3q491g7v61bdzl3jr"))
 
-(define rust-referencing-0.60.2
-  (crate-source "referencing" "0.60.2"
-                "0fsd46xcdb4kgkpiaw3ircqy8dla2m1lajacpnkcsdrvdl1iha7l"))
-
 (define rust-referencing-0.60.1
   (crate-source "referencing" "0.60.1"
                 "07yi3x9vaxy767dysv1lszp5hs830y7gw7hgmfs217kg5f0nh8lj"))
@@ -17606,10 +17578,6 @@
   (crate-source "simd-json" "0.18.1"
                 "0cnqdg9wkdwgkbza4dw0qc3xqrdc76qsagz9bm6wqgm2nhg19gkf"))
 
-(define rust-simd-utf16-len-0.3.1
-  (crate-source "simd-utf16-len" "0.3.1"
-                "0iskdv2kw3bbhsjshsbr7g60hmzbpraaa501klz3r968xj323gf5"))
-
 (define rust-simd-utf16-len-0.3.0
   (crate-source "simd-utf16-len" "0.3.0"
                 "0y054639rkg2q0wjkl1zy8ara22xjbbw6q3rd8lk0xrrvplggx6n"))
@@ -18043,10 +18011,6 @@
   (crate-source "sqlx-core" "0.8.6"
                 "1ildwsjy7lwfxsvfh174jwhk0rjqvyw37h87q1lhyslbhfqrhrzf"))
 
-(define rust-sqlx-core-0.9.0
-  (crate-source "sqlx-core" "0.9.0"
-                "1jsw5mfpnlsx807y9ixsx7q2pbrva8x7m9za9kmqx6jppy2lxd05"))
-
 (define rust-sqlx-core-0.9.0.10462fa
   package:rust-sqlx-workspace-0.9.0.10462fa)
 
@@ -18081,10 +18045,6 @@
 (define rust-sqlx-postgres-0.9.0
   (crate-source "sqlx-postgres" "0.9.0"
                 "0pnnviwmykb7q6rd0hss6mc8nl1hh1bfx7ya4njkwsrzx3bbv8l7"))
-
-(define rust-sqlx-sqlite-0.9.0
-  (crate-source "sqlx-sqlite" "0.9.0"
-                "0b4q5vpdn854dz5209kdzjd365lq2yd6dv4s4bj0f856jz1rk3j8"))
 
 (define rust-sqlx-sqlite-0.9.0.10462fa
   package:rust-sqlx-workspace-0.9.0.10462fa)
@@ -24396,10 +24356,6 @@
   (crate-source "chrono" "0.4.23"
                 "07s1hnrw8zpmgf76fj5sx0dzxny5p1xs703p0li4n8h1xpcs7c0n"))
 
-(define rust-clap-2.34.0
-  (crate-source "clap" "2.34.0"
-                "071q5d8jfwbazi6zhik9xwpacx5i6kb2vkzy060vhf0c3120aqd0"))
-
 (define rust-cloudflare-zlib-0.2.9
   (crate-source "cloudflare-zlib" "0.2.9"
                 "0kgrc383jx8z26fgz7k0pfw7czgb6nhl4qvm2pmldw87vysyzz1c"))
@@ -25224,10 +25180,6 @@
   (crate-source "memchr" "2.4.1"
                 "0smq8xzd40njqpfzv5mghigj91fzlfrfg842iz8x0wqvw2dw731h"))
 
-(define rust-memoffset-0.6.5
-  (crate-source "memoffset" "0.6.5"
-                "1kkrzll58a3ayn5zdyy9i1f1v3mx0xgl29x0chq614zazba638ss"))
-
 (define rust-napi-2.10.3
   (crate-source "napi" "2.10.3"
                 "10gw6smshrjvzlm6ssizj5niqcnwm05gk4lvpykibq54kdzf2rx9"))
@@ -26001,10 +25953,6 @@
 (define rust-serde-1.0.188
   (crate-source "serde" "1.0.188"
                 "17jlqzfhimsk8w37ifjwnm86nwjzawlbgwmwc7nhwdwslv5hz7ng"))
-
-(define rust-serde-cbor-0.11.2
-  (crate-source "serde_cbor" "0.11.2"
-                "1xf1bq7ixha30914pd5jl3yw9v1x6car7xgrpimvfvs5vszjxvrb"))
 
 (define rust-serde-derive-1.0.188
   (crate-source "serde_derive" "1.0.188"
@@ -26848,10 +26796,6 @@
   (crate-source "embed-resource" "2.5.2"
                 "0q9xxga7f6y11rg5xvh33z55xpjmncrcds77brplmiyg0h0621nm"))
 
-(define rust-entities-1.0.1
-  (crate-source "entities" "1.0.1"
-                "1jnpr0zvj97wm9pnh7fnl74rzaar39hhg65p03cm08bqqgj0lcmm"))
-
 (define rust-evdev-0.12.2
   (crate-source "evdev" "0.12.2"
                 "19qh6r1z4v8ja6qqigjbg9vckbhlycc6wkqgzfz9fcln7almaq5b"))
@@ -26863,10 +26807,6 @@
 (define rust-fontdue-0.9.3
   (crate-source "fontdue" "0.9.3"
                 "0aqxjgghmn8javsc5jcvx8lqpcrzajndl7v6q1j47zz87xmy2mrf"))
-
-(define rust-fs-err-2.11.0
-  (crate-source "fs-err" "2.11.0"
-                "0hdajzh5sjvvdjg0n15j91mv8ydvb7ff6m909frvdmg1bw81z948"))
 
 (define rust-globset-0.4.19
   (crate-source "globset" "0.4.19"
@@ -26929,10 +26869,6 @@
 (define rust-napi-derive-3.6.11
   (crate-source "napi-derive" "3.6.11"
                 "0lzxfsyv325gjwz7ld0f5g3dxk8p30gw2j0m5gjvg7pplgircdwh"))
-
-(define rust-ndarray-0.16.1
-  (crate-source "ndarray" "0.16.1"
-                "0ha8sg5ad501pgkxw0wczh8myc2ma3gyxgcny4mq8rckrqnxfbl8"))
 
 (define rust-nix-0.23.2
   (crate-source "nix" "0.23.2"
@@ -27049,10 +26985,6 @@
   (crate-source "swc_compiler_base" "65.0.0"
                 "11jlqr4962pki248c5v5zb7a2zfhxmn8srh2w3g42ds8x2jksld1"))
 
-(define rust-swc-ecma-ast-29.0.2
-  (crate-source "swc_ecma_ast" "29.0.2"
-                "1s8f8nxj41fpzird3b408pdv68b275cyq163712986v19v7x4f98"))
-
 (define rust-swc-ecma-codegen-32.0.3
   (crate-source "swc_ecma_codegen" "32.0.3"
                 "1ixb045srg3qk81a714r5bfw9i0kznk6kggk5mqcarkr86kka2qr"))
@@ -27077,10 +27009,6 @@
   (crate-source "swc_ecma_utils" "35.0.2"
                 "030rrxlkz4fcqgg4d0vj5v6ah8dzsq15xgqrm95qhn4isvp3xw4f"))
 
-(define rust-tokio-1.52.1
-  (crate-source "tokio" "1.52.1"
-                "1imw1dkkv38p66i33m5hsyk3d6prsbyrayjvqhndjvz89ybywzdn"))
-
 (define rust-topological-sort-0.2.2
   (crate-source "topological-sort" "0.2.2"
                 "0gcxahg24c058izagz642vs0kfb2zja48my3qrd0kkaf2d730s7a"))
@@ -27088,10 +27016,6 @@
 (define rust-ttf-parser-0.21.1
   (crate-source "ttf-parser" "0.21.1"
                 "1y0wsfgri7yi41cn57g4fzqm30x1v5nlrci6j5mqcxwpys1isn9c"))
-
-(define rust-typed-arena-2.0.2
-  (crate-source "typed-arena" "2.0.2"
-                "0shj0jpmglhgw2f1i4b33ycdzwd1z205pbs1rd5wx7ks2qhaxxka"))
 
 (define rust-unicode-normalization-0.1.26
   (crate-source "unicode-normalization" "0.1.26"
