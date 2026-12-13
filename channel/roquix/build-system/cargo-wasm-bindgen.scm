@@ -21,12 +21,17 @@
                                    #$(file-append linker "/bin/wasm-ld")))
             (setenv "CARGO_BUILD_JOBS" (number->string (parallel-job-count)))
             #$@(map (lambda (module)
-                      #~(invoke "cargo" "build" "--offline" "--release"
+                      #~(begin
+                          (invoke "cargo" "build" "--offline" "--release"
                                 "--target" "wasm32-unknown-unknown" "--package"
                                 #$(wasm-module-crate module)
+                                #$@(if (wasm-module-default-features? module) '() '("--no-default-features"))
                                 #$@(if (null? (wasm-module-features module)) '()
                                        (list "--features"
-                                             (string-join (wasm-module-features module) ",")))))
+                                             (string-join (wasm-module-features module) ","))))
+                          (copy-file #$(string-append "target/wasm32-unknown-unknown/release/"
+                                                      (wasm-module-artifact module) ".wasm")
+                                     #$(string-append (wasm-module-stem module) ".wasm"))))
                     wasm-modules)))
         (replace 'install
           (lambda* (#:key outputs #:allow-other-keys)
@@ -35,8 +40,7 @@
                                 (string-append (assoc-ref outputs "out") "/"
                                                #$(wasm-module-destination module))
                                 "--out-name" #$(wasm-module-stem module)
-                                #$(string-append "target/wasm32-unknown-unknown/release/"
-                                                 (wasm-module-stem module) ".wasm")))
+                                #$(string-append (wasm-module-stem module) ".wasm")))
                     wasm-modules)))))
   (apply (build-system-lower cargo-build-system) name
          #:rust rust
