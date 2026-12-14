@@ -194,6 +194,26 @@ Check licenses, exclusions, profiles, generated sources, module descriptors
 and build plugins manually.  A source archive can omit files required to
 build the library, in which case use the upstream source tree.
 
+** Updating the channel's Java libraries
+Edit the release list in =scripts/update-java-maven.scm= for libraries whose
+definitions can be regenerated directly.  From the repository root, run
+
+#+BEGIN_SRC sh
+guix repl -L channel scripts/update-java-maven.scm > java-maven.scm.new &&
+  mv java-maven.scm.new channel/roquix/packages/java-maven.scm
+#+END_SRC
+
+The script accepts an optional local Maven Central mirror directory.
+Review the diff and build the consumers before committing an update.
+Use =#:name= for conflicting artifact names and =#:provided= for dependencies
+needed only at compile time, including optional Maven dependencies.  Specify
+each dependency as =group:artifact=.
+
+Keep hand-written packages in =channel/roquix/packages/java-sources.scm=.
+If generated packages need a hand-written library such as SLF4J, put that
+library in =channel/roquix/packages/java-sources/modules.scm= to avoid a
+circular module dependency.
+
 * Bun packaging tools
 ** Importing dependencies
 =guix import-bun= generates Guix dependency definitions from =bun.lock= or

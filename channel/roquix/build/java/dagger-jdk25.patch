@@ -1,0 +1,57 @@
+--- a/dagger/internal/codegen/InjectionSiteFactory.java
++++ b/dagger/internal/codegen/InjectionSiteFactory.java
+@@ -102,6 +102,12 @@
+       DeclaredType type = currentType.get();
+       ancestors.add(MoreElements.asType(type.asElement()));
+       for (Element enclosedElement : type.asElement().getEnclosedElements()) {
++        // Member injection applies only to fields and methods. Newer javac
++        // versions also report records and their components as enclosed elements.
++        if (enclosedElement.getKind() != javax.lang.model.element.ElementKind.FIELD
++            && enclosedElement.getKind() != javax.lang.model.element.ElementKind.METHOD) {
++          continue;
++        }
+         Optional<InjectionSite> maybeInjectionSite =
+             injectionSiteVisitor.visit(enclosedElement, type);
+         if (maybeInjectionSite.isPresent()) {
+--- a/dagger/internal/codegen/MapFactoryCreationExpression.java
++++ b/dagger/internal/codegen/MapFactoryCreationExpression.java
+@@ -80,6 +80,13 @@
+     }
+     builder.add(".build()");
+ 
++    // In Dagger 2.59 MapProviderFactory returns an immutable map of
++    // dagger.internal.Provider, which also implements javax.inject.Provider.
++    // Widen its read-only values for consumers of the javax API.
++    if (mapFactoryClassName(binding).equals(
++        dagger.internal.codegen.javapoet.TypeNames.MAP_PROVIDER_FACTORY)) {
++      return CodeBlock.of("($T) $L", Provider.class, builder.build());
++    }
+     return builder.build();
+   }
+ }
+
+Use javac directly without formatting generated code. Guix installs the
+processor service entry, and Maven does not use Gradle metadata.
+
+--- a/dagger/internal/codegen/ProcessingEnvironmentModule.java
++++ b/dagger/internal/codegen/ProcessingEnvironmentModule.java
+@@ -21 +20,0 @@
+-import com.google.googlejavaformat.java.filer.FormattingFiler;
+@@ -57,5 +56 @@
+-    if (compilerOptions.headerCompilation() || !compilerOptions.formatGeneratedSource()) {
+-      return processingEnvironment.getFiler();
+-    } else {
+-      return new FormattingFiler(processingEnvironment.getFiler());
+-    }
++    return processingEnvironment.getFiler();
+--- a/dagger/internal/codegen/ComponentProcessor.java
++++ b/dagger/internal/codegen/ComponentProcessor.java
+@@ -19 +18,0 @@
+-import static net.ltgt.gradle.incap.IncrementalAnnotationProcessorType.ISOLATING;
+@@ -22 +20,0 @@
+-import com.google.auto.service.AutoService;
+@@ -44 +41,0 @@
+-import net.ltgt.gradle.incap.IncrementalAnnotationProcessor;
+@@ -52,2 +48,0 @@
+-@IncrementalAnnotationProcessor(ISOLATING)
+-@AutoService(Processor.class)
