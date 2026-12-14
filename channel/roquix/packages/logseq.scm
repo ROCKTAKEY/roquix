@@ -50,7 +50,8 @@
            "190jml4pfffph31gbnw3fb3r097app88z4bwaswzy5lgjh23vqd1"))
 
 ;; OG pins mldoc 1.5.7, for which upstream did not publish a corresponding
-;; source revision. Use the parser built alongside the DB edition's CLI.
+;; source revision. Both editions use the parser built alongside the DB
+;; CLI. Compare Markdown and Org parsing before changing this dependency.
 (define ocaml-js (logseq-ocaml-js db-source db-version))
 
 (define build-pdf-viewer
@@ -206,6 +207,9 @@
                             bin app)))))))))
     (native-inputs
      (append
+      ;; Before importing each Yarn lock, run release-lock.py in the
+      ;; corresponding directory with the same argument as the build.
+      ;; packages/amplify uses its original lock.
       (node-inputs 'logseq-og #:label "install-logseq-og"
                   #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines"))
       (node-inputs 'logseq-og-libs #:label "install-logseq-og-libs"
@@ -227,6 +231,7 @@
 linked notes and journals in Markdown or Org files.")
     (license license:agpl3)))
 
+;; Match the Electron version in the DB edition's resources/package.json.
 (define logseq-electron
   (package
     (inherit electron-41)
@@ -418,6 +423,10 @@ exec ~a/bin/electron ~a \"$@\"~%"
     (native-inputs
      (append
       db-git-sources
+      ;; The groups below correspond to the pnpm locks in the root, libs,
+      ;; cli and resources. Import the last three with --omit-dev.
+      ;; Check native addon versions in node-sources.scm and the separate
+      ;; Zvec and SQLite recipes when updating these locks.
       (append-map
        (lambda (group label)
          (node-inputs group #:label label #:lockfile "pnpm-lock.yaml"

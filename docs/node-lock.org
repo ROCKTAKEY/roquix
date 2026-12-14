@@ -18,29 +18,8 @@ guix build -L channel vesktop
 #+end_src
 
 For npm, pass the workspace's =package-lock.json=. For Yarn Classic, pass its
-v1 =yarn.lock=. Logseq OG uses the groups =logseq-og=, =logseq-og-tldraw=,
-=logseq-og-amplify=, =logseq-og-libs=, =logseq-og-ui= and =logseq-og-desktop=
-for the root, =tldraw=, =packages/amplify=, =libs=, =packages/ui= and =static=
-directories, respectively. Run =release-lock.py= with the corresponding
-argument (=root=, =tldraw=, =libs=, =ui= or =desktop=) in each directory
-except =packages/amplify= before importing its lock.
-Import each full resulting Yarn lock because v1 locks lack dev-only markers.
-
-For =logseq=, import the root =pnpm-lock.yaml= into =logseq=. Import
-=libs/pnpm-lock.yaml=, =cli/pnpm-lock.yaml= and =resources/pnpm-lock.yaml=
-with =--omit-dev= into =logseq-libs=, =logseq-cli= and =logseq-desktop=.
-Check the Electron version in =resources/package.json= and the OCaml pins
-in =cli/logseq-cli.opam=. The renderer and workers share the OG compiler.
-
-When changing either renderer lock, check the standalone script versions
-in =logseq/browser.scm= against =gulpfile.js= and the resolved dependency
-versions. The browser build reads library sources from the installed
-packages where available. OG uses Tabler 1.96.0 SVG files for the React
-component names expected by its renderer. The icon font has its own version.
-For Logseq's additional icons, =browser.cjs= reads the SVG data from the
-upstream syntax tree without evaluating the bundled code. Run
-=sh tests/logseq-desktop.sh= with both packages, Xvfb and dbus-run-session
-on PATH to exercise the generated scripts in Electron.
+v1 =yarn.lock=. Import the full Yarn Classic lockfile because it does not
+identify dependencies used only for development.
 
 The =-i= option updates the group's entries in the shared catalog and keeps
 definitions used by other groups. Omitting =-i= prints the definitions.
@@ -93,11 +72,6 @@ manifest or patched dependency, can resolve against the group's local archives.
 Use =#:resolve? #t= when an existing lock no longer describes that workspace.
 This mode indexes local manifests for npm or pnpm 10/12. Keep it scoped to the
 affected group. Test both the installed versions and the packages importing them.
-
-For Logseq, check the native addon recipes in =node-sources.scm= and the
-Zvec, SQLite and OCaml inputs under =roquix/packages/logseq/=. The build
-replaces the npm copies of SQLite WASM and the mldoc parser. Both editions
-use the same mldoc build. Compare Markdown and Org parsing when changing it.
 
 Application recipes own their installation layout. The lock build system
 provides dependency installation as a phase, also usable from another build

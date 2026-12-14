@@ -7,6 +7,9 @@
 
 ;; Sources absent from the two renderer locks. Use the release sources
 ;; instead of the browser bundles in the corresponding npm archives.
+;; When either renderer lock changes, compare these pins with the scripts
+;; copied by gulpfile.js and their resolved versions. Exercise the generated
+;; bundles in Electron with sh tests/logseq-desktop.sh.
 (define (source name url hash)
   (list name (origin
                (method url-fetch)
