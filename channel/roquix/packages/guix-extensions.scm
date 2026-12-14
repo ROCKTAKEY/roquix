@@ -64,6 +64,22 @@ and updates groups in a shared roquix catalog.")
 Bun lockfiles and updates roquix input groups.")
     (license license:gpl3+)))
 
+(define-public guix-import-maven
+  (package
+    (name "guix-import-maven")
+    (version "0.1.0")
+    (source (extension-source "import-maven"))
+    (build-system guile-build-system)
+    (arguments (extension-arguments "import-maven"))
+    (native-inputs (list guix))
+    (inputs (list (lookup-package-input guix "guile")))
+    (native-search-paths (list $GUIX_EXTENSIONS_PATH))
+    (home-page "https://github.com/ROCKTAKEY/roquix")
+    (synopsis "Import Java libraries from Maven Central")
+    (description "This Guix extension generates Guix package definitions from Maven
+Central POMs and source archives.")
+    (license license:gpl3+)))
+
 (define-public guix-audit-channel
   (package
     (name "guix-audit-channel")

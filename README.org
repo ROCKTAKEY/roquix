@@ -155,6 +155,7 @@ guix install guix-import-bun guix-import-node-lock
 | Package                      | Command                      |
 |------------------------------+------------------------------|
 | guix-import-bun              | guix import-bun              |
+| guix-import-maven            | guix import-maven            |
 | guix-import-node-lock        | guix import-node-lock        |
 | guix-audit-channel           | guix audit-channel           |
 | guix-audit-registry-inputs   | guix audit-registry-inputs   |
@@ -165,6 +166,33 @@ If you previously used these commands directly after =guix pull=, install
 each one you use. Replace =guix-with-node-import= with =guix-import-node-lock=
 and use =guix import-node-lock= for [[file:docs/node-lock.org][npm, pnpm and Yarn Classic lockfiles]].
 The package includes the path to =yq= for pnpm.
+
+* Importing Java libraries
+Use =guix import-maven=
+with a fixed Maven Central release.  For example, generate and build JCIP
+annotations with the following commands.
+
+#+BEGIN_SRC sh
+guix shell guix-import-maven -- guix import-maven com.github.stephenc.jcip:jcip-annotations:1.0-1 > jcip.scm
+echo java-jcip-annotations >> jcip.scm
+guix build -f jcip.scm
+#+END_SRC
+
+Use =--recursive= to emit dependencies first.  Without it, supply bindings
+for any missing inputs.  The importer reuses a binding from =(gnu packages
+java)= when its version and Maven source path match.  =--repository= accepts
+a local Maven Central mirror for reading POMs and hashing source archives.
+The generated origins still point to Maven Central.  Use =--module-name=
+to supply the requested JAR's =Automatic-Module-Name= when needed.
+
+The definitions use =ant-build-system= and =(roquix packages java-helpers)=
+to compile =-sources.jar= archives.  No importer runs during the build.
+Review the result before committing it.  The importer skips test and optional
+dependencies, places provided dependencies in =inputs= and propagates compile
+and runtime dependencies.  It selects the nearest version on conflicts.
+Check licenses, exclusions, profiles, generated sources, module descriptors
+and build plugins manually.  A source archive can omit files required to
+build the library, in which case use the upstream source tree.
 
 * Bun packaging tools
 ** Importing dependencies

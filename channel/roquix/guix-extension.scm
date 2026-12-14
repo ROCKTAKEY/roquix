@@ -11,7 +11,7 @@
   (define (channel-module? name)
     (match name
       (('roquix . _) #t)
-      (('guix 'import (or 'bun 'node-lock 'pub) . _) #t)
+      (('guix 'import (or 'bun 'maven 'node-lock 'pub) . _) #t)
       (_ #f)))
   (file-union
    (string-append "guix-" command "-source")
