@@ -1,5 +1,6 @@
 (define-module (roquix packages logseq)
   #:use-module (roquix packages logseq browser)
+  #:use-module ((roquix packages node-xyz) #:select (esbuild-0.28.2))
   #:use-module (roquix packages logseq desktop)
   #:use-module ((roquix packages npm-origins)
                 #:select (npm-vite@8.3.4 npm-rolldown@1.2.13
@@ -69,6 +70,38 @@
         (("^//# sourceMappingURL=.*")
          "pdfjsLib.GlobalWorkerOptions.workerSrc = './pdf.worker.mjs';"))))
 
+(define dompurify-2
+  (archive "https://codeload.github.com/cure53/DOMPurify/tar.gz/refs/tags/2.3.8"
+           "dompurify-2.3.8.tar.gz"
+           "0if0yv6si6ydmh1cwdy408gqg8ninmmidpnx79200p1fb8hk83bh"))
+
+(define build-sdk
+  #~(begin
+      (invoke "node" "node_modules/typescript/bin/tsc" "-p" "libs" "--noCheck")
+      ;; Use the SDK's own DOMPurify sources and avoid webpack's browser
+      ;; resolution to the prebuilt UMD file in the npm distribution.
+      (with-directory-excursion "libs/node_modules/dompurify"
+        (invoke #$(file-append esbuild-0.28.2 "/bin/esbuild")
+                (if (file-exists? "src/purify.ts") "src/purify.ts" "src/purify.js")
+                "--bundle" "--format=esm" "--outfile=../../dist/purify.mjs"
+                (if (file-exists? "src/purify.ts")
+                    "--define:VERSION=\"3.4.18\"" "--define:VERSION=\"2.3.8\"")))
+      (substitute* "libs/dist/LSPlugin.core.js"
+        (("from 'dompurify'") "from './purify.mjs'"))
+      ;; Use the SDK's webpack settings with the JS emitted by tsc.
+      ;; The production analyzer starts an interactive HTTP server.
+      (with-directory-excursion "libs"
+        (for-each
+         (lambda (config)
+           (substitute* config
+             (("^.*BundleAnalyzerPlugin.*$") "")
+             (("[.]/src/LSPlugin[.](core|user)[.]ts" _ kind)
+              (string-append "./dist/LSPlugin." kind ".js")))
+           (invoke "node" "../node_modules/webpack/bin/webpack.js"
+                   "--config" config "--mode" "production"))
+         '("webpack.config.core.js" "webpack.config.js"))
+        (copy-file "dist/lsplugin.user.js" "../resources/js/lsplugin.user.js"))))
+
 (define og-commit "680b371f0f53968adf678759e9bfd5cb7ea5790c")
 
 (define-public logseq-og
@@ -116,6 +149,23 @@
                           (search-path %load-path "roquix/packages/logseq/release-lock.py")))
                         "libs"))
               (install-dependencies "libs" "install-logseq-og-libs")
+              ;; OG does not include webpack in its renderer. Keep the DB
+              ;; toolchain isolated so it cannot change OG's module resolution.
+              (extract #$dompurify-2 ".tools/purify")
+              (rename-file ".tools/purify/src" "libs/node_modules/dompurify/src")
+              (extract #$db-source ".tools/sdk")
+              (with-directory-excursion ".tools/sdk"
+                (delete-file-recursively "libs")
+                (rename-file "../../libs" "libs")
+                (install-dependencies "." "sdk-tools")
+                #$build-sdk
+                (for-each
+                 (lambda (file)
+                   (copy-file (string-append "resources/js/" file)
+                              (string-append "../../resources/js/" file)))
+                 '("lsplugin.core.js" "lsplugin.user.js"))
+                (rename-file "libs" "../../libs"))
+              (delete-file-recursively ".tools/sdk")
               (with-directory-excursion "packages/ui"
                 (invoke "python3" #$(local-file (canonicalize-path
                           (search-path %load-path "roquix/packages/logseq/release-lock.py")))
@@ -194,6 +244,7 @@
                   (delete-file-recursively "build")
                   (mkdir-p "build/Release")
                   (rename-file "better_sqlite3.node" "build/Release/better_sqlite3.node"))
+                #$(install-desktop-libraries 'og)
                 #$prune-browser-bundles
                 (delete-file "node_modules/.yarn-integrity")
                 (delete-file "yarn.lock")
@@ -221,6 +272,9 @@
       ;; Before importing each Yarn lock, run release-lock.py in the
       ;; corresponding directory with the same argument as the build.
       ;; packages/amplify uses its original lock.
+      (node-inputs 'logseq #:label "sdk-tools" #:lockfile "pnpm-lock.yaml"
+                   #:install-flags #~'("--config.node-linker=hoisted")
+                   #:manager #~(list #$(file-append pnpm-10 "/bin/pnpm")))
       (node-inputs 'logseq-og #:label "install-logseq-og"
                   #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines"))
       (node-inputs 'logseq-og-libs #:label "install-logseq-og-libs"
@@ -314,20 +368,7 @@ linked notes and journals in Markdown or Org files.")
                    (delete-file file)
                    (copy-file (string-append (assoc-ref inputs "cli-js") "/lib.bc.js") file)))
                '("." "cli"))
-              (invoke "node" "node_modules/typescript/bin/tsc" "-p" "libs" "--noCheck")
-              ;; Use the SDK's webpack settings with the JS emitted by tsc.
-              ;; The production analyzer starts an interactive HTTP server.
-              (with-directory-excursion "libs"
-                (for-each
-                 (lambda (config)
-                   (substitute* config
-                     (("^.*BundleAnalyzerPlugin.*$") "")
-                     (("[.]/src/LSPlugin[.](core|user)[.]ts" _ kind)
-                      (string-append "./dist/LSPlugin." kind ".js")))
-                   (invoke "node" "../node_modules/webpack/bin/webpack.js"
-                           "--config" config "--mode" "production"))
-                 '("webpack.config.core.js" "webpack.config.js"))
-                (copy-file "dist/lsplugin.user.js" "../resources/js/lsplugin.user.js"))
+              #$build-sdk
               ;; Apply Logseq's worker URL changes to the viewer built by Guix.
               #$(build-browser-scripts 'db)
               #$@build-pdf-viewer
@@ -393,7 +434,8 @@ linked notes and journals in Markdown or Org files.")
                   (delete-file-recursively "build")
                   (mkdir-p "build/Release")
                   (rename-file "keytar.node" "build/Release/keytar.node"))
-                #$install-desktop-libraries
+                #$(install-desktop-libraries 'db)
+                #$check-formdata
                 #$prune-browser-bundles
                 (for-each (lambda (file)
                             (when (file-exists? file) (delete-file file)))

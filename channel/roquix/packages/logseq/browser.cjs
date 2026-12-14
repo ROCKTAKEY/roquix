@@ -19,6 +19,64 @@ function bundle(file, global, code, flags = []) {
     '--global-name=' + global, ...flags
   ], {input: code, stdio: ['pipe', 'inherit', 'inherit']});
 }
+// Select the same browser forks as React's scripts/rollup/forks.js.
+// Compile Flow before esbuild resolves the cross-package imports.
+const babel = require('@babel/core');
+const strip = require('./assets/strip');
+function transform(file, plugins = [strip]) {
+  return babel.transformSync(read(file), {plugins, babelrc: false, configFile: false}).code;
+}
+
+function prepareReact() {
+  const root = './assets/facebook/packages/';
+  const expected = og ? '17.0.2' : '19.2.6';
+  for (const name of ['react', 'react-dom']) {
+    if (version(name) !== expected)
+      throw Error('React source and lock versions disagree: ' + name);
+  }
+  const plugins = [strip];
+  if (og) {
+    // Babel now validates the raw text of template literals.
+    const plugin = './assets/facebook/scripts/error-codes/transform-error-messages.js';
+    write(plugin, read(plugin).replace('{raw, cooked: String.raw({raw})}',
+      "{raw: raw.replaceAll('`', '\\\\`'), cooked: raw}"));
+    plugins.push(require(plugin));
+    write(root + 'shared/ReactVersion.js', 'export default ' + JSON.stringify(expected));
+    write(root + 'scheduler/src/SchedulerHostConfig.js',
+          "export * from './forks/SchedulerHostConfig.default'");
+    for (const name of ['ReactFiberReconciler', 'ReactFiberHotReloading']) {
+      const path = root + 'react-reconciler/src/' + name;
+      fs.copyFileSync(path + '.old.js', path + '.js');
+    }
+  }
+  const config = og ? 'ReactFiberHostConfig' : 'ReactFiberConfig';
+  write(root + 'react-reconciler/src/' + config + '.js',
+        "export * from './forks/" + config + ".dom'");
+  const packages = ['react', 'react-dom', 'scheduler', 'shared', 'react-reconciler'];
+  if (!og) packages.push('react-dom-bindings', 'react-client');
+  for (const name of packages) {
+    const dir = root + name + '/';
+    for (const file of fs.readdirSync(dir, {recursive: true})) {
+      if (!file.endsWith('.js') || file.includes('__') || file.includes('/test')) continue;
+      if (!og) {
+        // Normalize type-only syntax introduced after Babel 7's Flow parser.
+        write(dir + file, read(dir + file)
+          .replace(/\bcomponent\((\.\.\.props: any)?\)/g, 'any')
+          .replace(/declare const /g, 'declare var ')
+          .replace(/(false|true|0) as (number|boolean)/g, '$1')
+          .replace(/declare function isArray<T>[^;]*;/, '')
+          .replace(/export type Awaited<T> = [\s\S]*?: T; \/\/ non-thenable/, ''));
+      }
+      write(dir + file, transform(dir + file, plugins));
+    }
+  }
+}
+
+if (process.argv[3] === 'react') {
+  prepareReact();
+  process.exit(0);
+}
+
 const entry = file => 'module.exports = require("./' + file + '").default';
 bundle('eventemitter3.umd.min', 'EventEmitter3', 'module.exports = require("eventemitter3")');
 bundle('magic_portal', 'MagicPortal', entry(src + 'portal/index.js'));
@@ -56,16 +114,12 @@ bundle('highlight.min', 'hljs', highlight + 'module.exports = hljs;', [
 
 if (og) {
   // The 0.16.22 KaTeX sources use Flow. Later releases use TypeScript.
-  const babel = require('@babel/core');
-  const strip = require('./assets/strip');
   fs.mkdirSync('assets/katex');
   for (const file of ['katex.js', ...fs.readdirSync(npm('katex/src'), {recursive: true})
          .filter(name => name.endsWith('.js')).map(name => 'src/' + name)]) {
     const dest = 'assets/katex/' + file;
     fs.mkdirSync(path.dirname(dest), {recursive: true});
-    write(dest, babel.transformSync(read(npm('katex/' + file)), {
-      plugins: [strip], babelrc: false, configFile: false
-    }).code);
+    write(dest, transform(npm('katex/' + file)));
   }
 }
 bundle('katex.min', 'katex', entry(og ? 'assets/katex/katex.js' : npm('katex/katex.ts')),
@@ -91,13 +145,6 @@ if (og) {
   bundle('react.production.min', 'React', 'module.exports = require("react")');
   bundle('react-dom.production.min', 'ReactDOM', 'module.exports = require("react-dom")',
          ['--alias:react=./assets/react.js']);
-  // OG lacks webpack. Match the SDK's two globals and process shim.
-  write('assets/process.js', "export {default as process} from 'process/browser.js'");
-  for (const [kind, global] of [['core', 'LSPlugin'], ['user', 'LSPluginEntry']]) {
-    bundle('lsplugin.' + kind, global, `module.exports = require("./libs/src/LSPlugin.${kind}.ts")`,
-           ['--inject:./assets/process.js', '--jsx=automatic',
-            '--define:LIB_VERSION=' + JSON.stringify(require('./libs/package.json').version)]);
-  }
   bundle('reveal', 'Reveal', entry(npm('reveal.js/js/index.js')), ['--alias:fitty=./assets/fitty/src/fitty.js']);
 } else {
   bundle('prop-types.min', 'PropTypes', 'module.exports = require("prop-types")');

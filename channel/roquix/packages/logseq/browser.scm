@@ -19,6 +19,15 @@
 
 (define common-sources
   (list
+   (source "helper"
+           "https://registry.npmjs.org/@babel/helper-plugin-utils/-/helper-plugin-utils-7.27.1.tgz"
+           "0wg5rsi8z7smhcgmsmzfaxp3v1sdjlhx330lsz1m1pchb1369439")
+   (source "strip"
+           "https://registry.npmjs.org/@babel/plugin-transform-flow-strip-types/-/plugin-transform-flow-strip-types-7.27.1.tgz"
+           "1iq9v9ymk4dd3vfjwqqk6rbz82njb06ldgwzxz1971db066mydyb")
+   (source "syntax"
+           "https://registry.npmjs.org/@babel/plugin-syntax-flow/-/plugin-syntax-flow-7.27.1.tgz"
+           "070cm9qvbf2504w2pp20c2az7r9kxpvzqzrckkv9w29sksgck4wj")
    (source "html"
            "https://codeload.github.com/niklasvh/html2canvas/tar.gz/v1.4.1"
            "19bc434nwkhb56aas4c995ba52v1r38ix0cylrk1f1rbkgivwrgq")
@@ -31,6 +40,9 @@
 
 (define og-sources
   (list
+   (source "facebook"
+           "https://codeload.github.com/facebook/react/tar.gz/v17.0.2"
+           "08dmwiwyzxz19h7wpr5klxbs2596fi0w69v6l1jmmsawqdzagp2p")
    ;; The OG JavaScript API matches 1.96.0. The newer icon font lock
    ;; has 112 renamed or removed exports.
    (source "tabler"
@@ -48,21 +60,15 @@
    (source "freeze10"
            "https://registry.npmjs.org/deep-freeze-es6/-/deep-freeze-es6-1.4.1.tgz"
            "0hxn5fxrms4v9qfv03cc5hx8hh21ddnfijrrbndd5mvz0lr95pjv")
-   (source "helper"
-           "https://registry.npmjs.org/@babel/helper-plugin-utils/-/helper-plugin-utils-7.27.1.tgz"
-           "0wg5rsi8z7smhcgmsmzfaxp3v1sdjlhx330lsz1m1pchb1369439")
-   (source "strip"
-           "https://registry.npmjs.org/@babel/plugin-transform-flow-strip-types/-/plugin-transform-flow-strip-types-7.27.1.tgz"
-           "1iq9v9ymk4dd3vfjwqqk6rbz82njb06ldgwzxz1971db066mydyb")
-   (source "syntax"
-           "https://registry.npmjs.org/@babel/plugin-syntax-flow/-/plugin-syntax-flow-7.27.1.tgz"
-           "070cm9qvbf2504w2pp20c2az7r9kxpvzqzrckkv9w29sksgck4wj")
    (source "fitty"
            "https://codeload.github.com/rikschennink/fitty/tar.gz/2.4.2"
            "0r4mbsy83v7pgsh96i9lg1syppzfcwh73y1hi4zk0485zj2js510")))
 
 (define db-sources
   (list
+   (source "facebook"
+           "https://codeload.github.com/facebook/react/tar.gz/v19.2.6"
+           "1fdrfysx23diyry2zaidxf2byrxnzjmrid56gy7rr4afcym94xg1")
    (source "hl11"
            "https://codeload.github.com/highlightjs/highlight.js/tar.gz/11.11.1"
            "08pzam64ibl0mds0aw1rkz9bvqhpzy28zhzl1pyhqx0mp5kainz7")
@@ -78,6 +84,44 @@
                (search-path %load-path
                             (string-append "roquix/packages/logseq/" name)))))
 
+;; Use the browser forks selected by scripts/rollup/forks.js. Do not
+;; minify these modules before Shadow runs Closure's optimization passes.
+(define (compile-react edition)
+  #~(let ((root "./assets/facebook/packages/")
+          (og? #$(eq? edition 'og)))
+      (define (alias name target)
+        (string-append "--alias:" name "=" root target))
+      (define (compile entry . options)
+        (let ((dest (string-append "node_modules/" entry ".js")))
+          (delete-file dest)
+          (apply invoke "esbuild" (string-append root entry ".js")
+                 "--bundle" "--target=es2015" "--format=cjs"
+                 ;; React publishes plain CommonJS objects, without __esModule.
+                 "--footer:js=module.exports={...module.exports}"
+                 "--define:__DEV__=false" "--define:__PROFILE__=false"
+                 "--define:__EXPERIMENTAL__=false" "--define:__VARIANT__=false"
+                 "--define:__EXTENSION__=false"
+                 (string-append "--outfile=" dest)
+                 (append (map (lambda (name) (alias name name))
+                              (if og? '("shared" "react-reconciler")
+                                  '("shared" "react-reconciler" "react-client"
+                                    "react-dom-bindings")))
+                         options))))
+      (compile "react/index" (alias "react" "react")
+               (alias "shared/ReactSharedInternals"
+                      (if og? "react/src/ReactSharedInternals.js"
+                          "react/src/ReactSharedInternalsClient.js")))
+      (compile "react/jsx-runtime" "--external:react")
+      (compile "scheduler/index" (alias "scheduler" "scheduler"))
+      (apply compile "react-dom/index" "--external:react" "--external:scheduler"
+             (alias "react-dom" "react-dom")
+             (if og? '()
+                 (list (alias "shared/ReactDOMSharedInternals"
+                              "react-dom/src/ReactDOMSharedInternals.js"))))
+      (unless og?
+        (compile "react-dom/client" "--external:react" "--external:react-dom"
+                 "--external:scheduler"))))
+
 (define (build-browser-scripts edition)
   (let ((sources (append common-sources (if (eq? edition 'og) og-sources db-sources))))
     #~(begin
@@ -92,14 +136,15 @@
                (mkdir-p dir)
                (invoke "tar" "xf" archive "--strip-components=1" "-C" dir)))
            '#$(map car sources) (list #$@(map cadr sources)))
+          (mkdir-p "assets/node_modules/@babel")
+          (symlink "../../helper" "assets/node_modules/@babel/helper-plugin-utils")
+          (symlink "../../syntax" "assets/node_modules/@babel/plugin-syntax-flow")
           (when (string=? #$(symbol->string edition) "og")
-            (mkdir-p "assets/node_modules/@babel")
-            (symlink "../../helper" "assets/node_modules/@babel/helper-plugin-utils")
-            (symlink "../../syntax" "assets/node_modules/@babel/plugin-syntax-flow")
-            (symlink "../libs" "libs")
             (invoke "python3" #$(script "icons.py")))
           (copy-file #$(script "browser.cjs") "browser.cjs")
           (setenv "PATH" (string-append #$esbuild-0.28.2 "/bin:" (getenv "PATH")))
+          (invoke "node" "--preserve-symlinks" "browser.cjs" #$(symbol->string edition) "react")
+          #$(compile-react edition)
           (invoke "node" "--preserve-symlinks" "browser.cjs" #$(symbol->string edition)))
         ;; syncResourceFile installs the new bundles. Keep the other gulp
         ;; inputs (fonts, stylesheets, PDF.js, SQLite and Amplify) intact.

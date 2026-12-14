@@ -22,6 +22,24 @@ if (process.type === 'browser') setImmediate(() => {
     }
     web.once('did-finish-load', async () => {
       try {
+        // Resolve from the packaged app, never from the developer's checkout.
+        const load = require('node:module').createRequire(app.getAppPath() + '/package.json')
+        const assert = require('node:assert/strict')
+        const validator = new (load('ajv'))()
+        load('ajv-formats')(validator)
+        assert(validator.validate({type: 'string', format: 'email'}, 'test@example.org'))
+        assert.equal(new (load('ip-address').Address4)('127.0.0.1').address, '127.0.0.1')
+        if (og) {
+          load('electron-deeplink')
+        } else {
+          const events = []
+          load('eventsource-parser').createParser({onEvent: e => events.push(e.data)})
+            .feed('data: hello\n\n')
+          assert.deepEqual(events, ['hello'])
+          assert.equal(load('eventsource').EventSource.CLOSED, 2)
+          const {dataUriToBuffer} = await import(load.resolve('data-uri-to-buffer'))
+          assert.equal(dataUriToBuffer('data:,hello').toString(), 'hello')
+        }
         // Opening a folder while OG restores its demo graph races the restore.
         while (!initialized) await wait(250)
         if (og) {
@@ -60,7 +78,8 @@ if (process.type === 'browser') setImmediate(() => {
           "hljs.getLanguage('sql') && hljs.getLanguage('kotlin')",
           "katex.renderToString(String.raw`\\ce{H2O}`).includes('katex')",
           "tablerIcons.IconBlock({size: 17}).props.width === 17",
-          ...(og ? ["typeof tablerIcons.IconArrowBottomBar === 'function'",
+          ...(og ? ["React.version === '17.0.2' && ReactDOM.version === React.version",
+                    "typeof tablerIcons.IconArrowBottomBar === 'function'",
                     "tablerIcons.IconArrowLeft({}).type === 'svg'",
                     "typeof Reveal === 'function' && typeof Shepherd.Tour === 'function'"]
                  : ["DOMPurify.sanitize('<b onclick=x>ok</b>') === '<b>ok</b>'",
