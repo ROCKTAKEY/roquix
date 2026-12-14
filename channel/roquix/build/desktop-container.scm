@@ -133,7 +133,8 @@
                   (string-append "PULSE_CLIENTCONFIG=" directory "/client.conf"))
             (if cookie (list (string-append "PULSE_COOKIE=" cookie)) '()))))
 
-(define (call-with-private-audio runtime endpoint daemon directory microphone? procedure)
+(define (call-with-private-audio application runtime endpoint daemon directory
+                                 microphone? procedure)
   (let* ((config (string-append directory "/audio.pa"))
          (socket (string-append directory "/pulse-native"))
          (target (string-append (assoc-ref (desktop-runtime-environment runtime)
@@ -165,7 +166,11 @@
            "--high-priority=no" "--realtime=no" "--disable-shm=yes"
            "--enable-memfd=no" "--log-target=stderr" "-n"
            (string-append "--file=" config))
-     (playback-daemon-environment directory)
+     ;; Both tunnel modules identify themselves as PulseAudio.  Attribute
+     ;; host streams to the validated application ID of this launcher.
+     (cons (string-append "PULSE_PROP_OVERRIDE=application.name="
+                          (string-capitalize (desktop-application-name application)))
+           (playback-daemon-environment directory))
      (lambda (pid wait)
        (wait-for-ready wait (lambda () (file-exists? socket)) "playback server")
        (procedure
@@ -378,7 +383,8 @@
                    (call-with-portal application runtime portal-tools directory procedure)
                    (procedure runtime)))
              (if audio
-                 (call-with-private-audio private audio audio-daemon directory microphone? launch)
+                 (call-with-private-audio application private audio audio-daemon
+                                          directory microphone? launch)
                  (launch private))))))
       (lambda ()
         (for-each (lambda (handler)
