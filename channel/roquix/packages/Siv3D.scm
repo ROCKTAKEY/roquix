@@ -45,7 +45,8 @@
                      (map (lambda (directory)
                             (string-append directory "/roquix/packages/patches"))
                           %load-path)))
-                 (search-patches "giflib-make-reallocarray-private.patch")))))
+                 (search-patches "giflib-make-reallocarray-private.patch"
+                                 "giflib-CVE-2026-23868.patch")))))
     (build-system gnu-build-system)
     (outputs '("bin"                    ; utility programs
                "out"))                  ; library
