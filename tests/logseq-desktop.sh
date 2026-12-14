@@ -54,6 +54,41 @@ if (process.type === 'browser') setImmediate(() => {
         } else {
           while (!initialized) await wait(250)
         }
+        // Verify the rebuilt browser globals, including dynamically loaded
+        // math and slideshow scripts that startup alone does not exercise.
+        const og = process.env.TEST_EDITION === 'logseq-og'
+        const scripts = ['lightning-fs.min', 'katex.min', 'mhchem.min', 'glide/glide.min']
+        if (og) scripts.push('reveal', 'shepherd.min', 'photoswipe.umd.min', 'photoswipe-lightbox.umd.min')
+        else scripts.push('purify')
+        for (const name of scripts) {
+          await run(`new Promise((resolve, reject) => {
+            const script = document.createElement('script')
+            script.onload = () => resolve(true)
+            script.onerror = () => reject(Error('loading ${name}'))
+            script.src = './js/${name}.js'
+            document.head.appendChild(script)
+          })`)
+        }
+        const checks = [
+          "typeof LightningFS === 'function'",
+          "typeof MagicPortal === 'function'",
+          "typeof interact === 'function'",
+          "typeof html2canvas === 'function'",
+          "typeof PhotoSwipe === 'function' && typeof PhotoSwipeLightbox === 'function'",
+          "typeof Glide === 'function'",
+          "marked.parse('**test**').includes('<strong>test</strong>')",
+          "hljs.getLanguage('sql') && hljs.getLanguage('kotlin')",
+          "katex.renderToString(String.raw`\\ce{H2O}`).includes('katex')",
+          "tablerIcons.IconBlock({size: 17}).props.width === 17",
+          ...(og ? ["typeof tablerIcons.IconArrowBottomBar === 'function'",
+                    "tablerIcons.IconArrowLeft({}).type === 'svg'",
+                    "typeof Reveal === 'function' && typeof Shepherd.Tour === 'function'"]
+                 : ["DOMPurify.sanitize('<b onclick=x>ok</b>') === '<b>ok</b>'",
+                    "typeof PropTypes.string === 'function'"])
+        ]
+        for (const check of checks) {
+          if (!await run('Boolean(' + check + ')')) throw Error(check)
+        }
         console.log('Logseq window checked')
         app.quit()
       } catch (error) {

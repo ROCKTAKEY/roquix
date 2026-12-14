@@ -32,6 +32,16 @@ with =--omit-dev= into =logseq-libs=, =logseq-cli= and =logseq-desktop=.
 Check the Electron version in =resources/package.json= and the OCaml pins
 in =cli/logseq-cli.opam=. The renderer and workers share the OG compiler.
 
+When changing either renderer lock, check the standalone script versions
+in =logseq/browser.scm= against =gulpfile.js= and the resolved dependency
+versions. The browser build reads library sources from the installed
+packages where available. OG uses Tabler 1.96.0 SVG files for the React
+component names expected by its renderer. The icon font has its own version.
+For Logseq's additional icons, =browser.cjs= reads the SVG data from the
+upstream syntax tree without evaluating the bundled code. Run
+=sh tests/logseq-desktop.sh= with both packages, Xvfb and dbus-run-session
+on PATH to exercise the generated scripts in Electron.
+
 The =-i= option updates the group's entries in the shared catalog and keeps
 definitions used by other groups. Omitting =-i= prints the definitions.
 A new destination is created on first import. Use =node-lock --delete-group GROUP=

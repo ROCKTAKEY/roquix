@@ -1,4 +1,5 @@
 (define-module (roquix packages logseq)
+  #:use-module (roquix packages logseq browser)
   #:use-module (roquix packages logseq cli)
   #:use-module (roquix packages logseq db-classpath)
   #:use-module (roquix packages logseq sqlite)
@@ -121,6 +122,7 @@
               (delete-file "resources/js/react-dom.development.min.js")
               (delete-file "node_modules/mldoc/index.js")
               (copy-file (string-append #$ocaml-js "/lib.bc.js") "node_modules/mldoc/index.js")
+              #$(build-browser-scripts 'og)
               #$@build-pdf-viewer
               (install-dependencies "packages/amplify" "install-logseq-og-amplify")
               (with-directory-excursion "tldraw/apps/tldraw-logseq"
@@ -180,6 +182,7 @@
                   (delete-file-recursively "build")
                   (mkdir-p "build/Release")
                   (rename-file "better_sqlite3.node" "build/Release/better_sqlite3.node"))
+                #$prepare-desktop-modules
                 (delete-file "node_modules/.yarn-integrity")
                 (delete-file "yarn.lock")
                 (call-with-output-file "VERSION"
@@ -299,6 +302,7 @@ linked notes and journals in Markdown or Org files.")
               (copy-file #$(db-script "plugins.cjs") "plugins.cjs")
               (invoke "node" "plugins.cjs")
               ;; Apply Logseq's worker URL changes to the viewer built by Guix.
+              #$(build-browser-scripts 'db)
               #$@build-pdf-viewer
               (let ((dist "node_modules/@sqlite.org/sqlite-wasm/dist"))
                 (delete-file-recursively dist)
@@ -349,6 +353,7 @@ linked notes and journals in Markdown or Org files.")
                   (delete-file-recursively "build")
                   (mkdir-p "build/Release")
                   (rename-file "keytar.node" "build/Release/keytar.node"))
+                #$prepare-desktop-modules
                 (for-each (lambda (file)
                             (when (file-exists? file) (delete-file file)))
                           '("node_modules/.modules.yaml" "node_modules/.pnpm/lock.yaml")))
