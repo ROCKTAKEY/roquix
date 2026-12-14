@@ -50,12 +50,12 @@
      name (package-name package))
    (test-equal "session sharing uses an immutable commit of the requested fork"
      (string-append "https://codeload.github.com/ROCKTAKEY/t3code/tar.gz/"
-                    "f542ad74ff4ee2ce58728659a10a424f98e76505")
+                    "076960ea822d5b97579b47a9db55f79b5501106f")
      (origin-uri (package-source package)))
    (test-assert "the fork version identifies its pinned revision"
      (and (string-prefix? (string-append (package-version t3code) "-")
                           (package-version package))
-          (string-contains (package-version package) "f542ad7")))
+          (string-contains (package-version package) "076960e")))
    (let ((installer (assoc-ref (package-native-inputs package) "node-install")))
      (test-assert "the fork installs the release dependency group in its workspace"
        (and installer
