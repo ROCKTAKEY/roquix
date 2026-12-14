@@ -4,15 +4,10 @@
   #:use-module ((guix licenses)  #:prefix license:)
   #:use-module (guix git-download)
   #:use-module (guix download)
-  #:use-module (guix build-system gnu)
+  #:use-module (guix gexp)
+  #:use-module (guix utils)
   #:use-module (guix build-system cmake)
   #:use-module (gnu packages)
-  #:use-module (gnu packages compression)
-  #:use-module (gnu packages hurd)
-  #:use-module (gnu packages icu4c)
-  #:use-module (gnu packages perl)
-  #:use-module (gnu packages python)
-  #:use-module (gnu packages shells)
   #:use-module (gnu packages gcc)
   #:use-module (gnu packages pkg-config)
   #:use-module (gnu packages linux)
@@ -28,63 +23,41 @@
   #:use-module (gnu packages audio)
   #:use-module (gnu packages xorg))
 
-(define-public giflib-5.1.4
+;; OpenSiv3D's GIF encoder needs GifQuantizeBuffer, which Guix's
+;; giflib 5.2.1 omits from libgif.  Version 6.1.3 exports it again.
+(define-public giflib-6
   (package
-    (name "giflib")
-    (version "5.1.4")
-    (source (origin
-              (method url-fetch)
-              (uri (string-append "mirror://sourceforge/giflib/giflib-"
-                                  version ".tar.bz2"))
-              (sha256
-               (base32
-                "1md83dip8rf29y40cm5r7nn19705f54iraz6545zhwa6y8zyq9yz"))
-              (patches
-               (parameterize
-                   ((%patch-path
-                     (map (lambda (directory)
-                            (string-append directory "/roquix/packages/patches"))
-                          %load-path)))
-                 (search-patches "giflib-make-reallocarray-private.patch"
-                                 "giflib-CVE-2026-23868.patch")))))
-    (build-system gnu-build-system)
-    (outputs '("bin"                    ; utility programs
-               "out"))                  ; library
-    (inputs `(("libx11" ,libx11)
-              ("libice" ,libice)
-              ("libsm" ,libsm)
-              ("perl" ,perl)))
+    (inherit giflib)
+    (version "6.1.3")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (string-append "mirror://sourceforge/giflib/giflib-6.x/giflib-"
+                           version ".tar.gz"))
+       (sha256
+        (base32 "03mbzfprl91jlpa2mjdzlafznppw49pki1zr4lsvj904kywncnxn"))
+       (patches
+        (parameterize
+            ((%patch-path
+              (map (lambda (directory)
+                     (string-append directory "/roquix/packages/patches"))
+                   %load-path)))
+          (search-patches "giflib-count-extension-blocks.patch")))))
     (arguments
-     `(#:phases
-       (modify-phases %standard-phases
-         (add-after 'unpack 'disable-html-doc-gen
-           (lambda _
-             (substitute* "doc/Makefile.in"
-               (("^all: allhtml manpages") ""))
-             #t))
-         (add-after 'install 'install-manpages
-           (lambda* (#:key outputs #:allow-other-keys)
-             (let* ((bin (assoc-ref outputs "bin"))
-                    (man1dir (string-append bin "/share/man/man1")))
-               (mkdir-p man1dir)
-               (for-each (lambda (file)
-                           (let ((base (basename file)))
-                             (format #t "installing `~a' to `~a'~%"
-                                     base man1dir)
-                             (copy-file file
-                                        (string-append
-                                         man1dir "/" base))))
-                         (find-files "doc" "\\.1"))
-               #t))))
-       #:tests? #f))
-    (synopsis "Tools and library for working with GIF images")
-    (description
-     "GIFLIB is a library for reading and writing GIF images.  It is API and
-ABI compatible with libungif which was in wide use while the LZW compression
-algorithm was patented.  Tools are also included to convert, manipulate,
-compose, and analyze GIF images.")
-    (home-page "http://giflib.sourceforge.net/")
-    (license license:x11)))
+     (list
+      #:make-flags
+      #~(list (string-append "CC=" #$(cc-for-target))
+              (string-append "PREFIX=" #$output)
+              (string-append "BINDIR=" #$output:bin "/bin")
+              (string-append "MANDIR=" #$output:bin "/share/man"))
+      #:phases
+      #~(modify-phases %standard-phases
+          (delete 'configure)
+          (add-after 'unpack 'fix-test-paths
+            (lambda _
+              (substitute* "tests/tapview"
+                (("/bin/echo") "echo")))))))
+    (license license:expat)))
 
 (define-public opensiv3d
   (package
@@ -134,7 +107,7 @@ compose, and analyze GIF images.")
                              boost-1.83
                              curl
                              gtk+
-                             giflib-5.1.4
+                             giflib-6
                              glu
                              harfbuzz
                              libmpg123

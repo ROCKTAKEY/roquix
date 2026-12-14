@@ -1,0 +1,14 @@
+GifMakeSavedImage resets the count before copying extension blocks.
+Count each completed block so callers can see it and GifFreeExtensions
+can release its payload, including when a later allocation fails.
+
+--- a/gifalloc.c
++++ b/gifalloc.c
+@@ -414,6 +414,7 @@
+ 						memcpy(dst->Bytes, src->Bytes,
+ 						       src->ByteCount);
+ 					}
++					sp->ExtensionBlockCount++;
+ 				}
+ 			}
+ 		} else {
