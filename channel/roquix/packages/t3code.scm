@@ -810,9 +810,8 @@ tools separately to use their subscriptions.  This package builds the server,
 Web interface, terminal WASM, and native addons from source and runs on Node.js.")
     (license license:expat)))
 
-;; Pin feat/opencode-session-sharing so branch updates cannot change the build.
 (define %t3code-rocktakey-commit
-  "b990e4d55490663151a1e576d45a4ee3c9c81d25")
+  "f542ad74ff4ee2ce58728659a10a424f98e76505")
 
 (define %t3code-rocktakey-version
   (git-version %t3code-version "0" %t3code-rocktakey-commit))
@@ -824,7 +823,7 @@ Web interface, terminal WASM, and native addons from source and runs on Node.js.
           %t3code-rocktakey-commit))
     (file-name (string-append "t3code-rocktakey-" %t3code-rocktakey-version
                               ".tar.gz"))
-    (sha256 (base32 "17ml943winfaw6ka5j73bbdqqa3ll2dfc6pm2miq22svqqb9z100"))
+    (sha256 (base32 "1v2vsdixjj857q9zlh2dxkjjv4i0fpfn26iaql5r2dfcwlj02613"))
     (patches (list %t3code-exclude-proprietary-providers-patch
                    %t3code-disable-agent-feedback-patch
                    %t3code-undici-lock-patch))
@@ -850,7 +849,7 @@ Web interface, terminal WASM, and native addons from source and runs on Node.js.
                "Web coding agents with Codex and OpenCode session sharing"))
     (description (string-append (package-description base)
                   "  This variant includes Codex and OpenCode session sharing
-from the feat/opencode-session-sharing branch of ROCKTAKEY's fork."))))
+and optional forced worktree removal from ROCKTAKEY's fork."))))
 
 (define-public t3code-rocktakey
   (t3code-rocktakey-package t3code))
