@@ -22,7 +22,7 @@
   #:use-module (guix packages)
   #:use-module (guix utils)
   #:use-module (gnu packages rust-crates)
-  #:use-module ((roquix packages pnpm) #:select (pnpm-10))
+  #:use-module ((roquix packages pnpm) #:select (pnpm))
   #:autoload (roquix packages hermes) (hermes)
   #:use-module ((roquix packages hermes interpreter) #:select (hermes-python)))
 
@@ -146,7 +146,7 @@
                     #:categories '("Development")))))))
     (native-inputs
      (modify-inputs (node-inputs 'omher #:directory "apps/omher"
-                                 #:manager #~(list #$(file-append pnpm-10 "/bin/pnpm"))
+                                 #:manager #~(list #$(file-append pnpm "/bin/pnpm"))
                                  #:install-flags #~'("--config.node-linker=hoisted"))
        (prepend curl node patchelf perl pkg-config)))
     (inputs (cons* hermes openssh gtk+ openssl webkitgtk-for-gtk3 libappindicator dbus
