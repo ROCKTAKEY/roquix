@@ -188,6 +188,9 @@
     (description
      "Hermes is an AI agent with tool use, persistent sessions, skills,
 and a gateway for desktop and remote clients.")
+    ;; This is not Meta's Hermes JavaScript engine, so restrict CPE
+    ;; matching to this package's vendor.
+    (properties '((cpe-vendor . "nousresearch")))
     (license license:expat)))
 
 (define hermes-frontends
