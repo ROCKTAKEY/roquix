@@ -2,6 +2,10 @@ GifMakeSavedImage resets the count before copying extension blocks.
 Count each completed block so callers can see it and GifFreeExtensions
 can release its payload, including when a later allocation fails.
 
+This addresses only the fourth problem described in the follow-up
+comment on upstream issue #209 (the missing ExtensionBlockCount).
+https://sourceforge.net/p/giflib/bugs/209/
+
 --- a/gifalloc.c
 +++ b/gifalloc.c
 @@ -414,6 +414,7 @@
