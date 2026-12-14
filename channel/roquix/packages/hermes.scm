@@ -269,6 +269,14 @@ and a gateway for desktop and remote clients.")
     (inherit hermes)
     (build-system node-lock-build-system)
     (name (if light? "hermes-desktop-light" "hermes-desktop"))
+    ;; Light connects to a remote gateway without installing the agent.
+    (properties
+     (let ((properties (package-properties hermes)))
+       (if light?
+           (filter (lambda (entry)
+                     (not (memq (car entry) '(cpe-vendor cpe-name))))
+                   properties)
+           properties)))
     (arguments
      (list
       #:node node-latest

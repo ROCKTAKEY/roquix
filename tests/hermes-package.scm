@@ -33,6 +33,15 @@
                     (list cli desktop light)))
 (when (every package?
              (list cli desktop light))
+  (test-equal "only applications that install the agent use its CPE"
+    '(("nousresearch" "hermes-agent")
+      ("nousresearch" "hermes-agent")
+      (#f "hermes-desktop-light"))
+    (map (lambda (p)
+           (let ((properties (package-properties p)))
+             (list (assq-ref properties 'cpe-vendor)
+                   (or (assq-ref properties 'cpe-name) (package-name p)))))
+         (list cli desktop light)))
   (test-assert "all surfaces use one source revision"
                (every (lambda (p)
                         (eq? (package-source cli)
