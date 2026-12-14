@@ -1,5 +1,4 @@
 (define-module (roquix packages pnpm)
-  #:use-module (guix build-system copy)
   #:use-module (roquix build-system node)
   #:use-module (guix build-system cargo)
   #:use-module (guix download)
@@ -106,37 +105,4 @@
      "pnpm manages JavaScript dependencies using a content-addressable store
 and a lockfile.  It supports workspaces and shares package files between
 projects.")
-    (license license:expat)))
-
-(define-public pnpm-10
-  (package
-    (name "pnpm")
-    (version "10.32.1")
-    (source (origin
-              (method url-fetch)
-              (uri (string-append "https://registry.npmjs.org/pnpm/-/pnpm-" version ".tgz"))
-              (sha256 (base32 "1qrky9ari1nyvi2akr59c0g0jswfad5y9n5ajfwyymcgpja3p54v"))
-              (modules '((guix build utils)))
-              (snippet #~(for-each delete-file (find-files "." "\\.(exe|node)$")))))
-    (build-system copy-build-system)
-    (arguments
-     (list #:install-plan #~'(("." "lib/node_modules/pnpm/"))
-           #:phases
-           #~(modify-phases %standard-phases
-               (add-before 'install 'disable-update-notifier
-                 (lambda _
-                   (call-with-output-file "dist/pnpmrc"
-                     (lambda (port) (display "update-notifier=false\n" port)))))
-               (add-after 'install 'install-commands
-                 (lambda _
-                   (mkdir-p (string-append #$output "/bin"))
-                   (for-each
-                    (lambda (command)
-                      (symlink (string-append "../lib/node_modules/pnpm/bin/" command ".cjs")
-                               (string-append #$output "/bin/" command)))
-                    '("pnpm" "pnpx")))))))
-    (inputs (list node))
-    (home-page "https://pnpm.io")
-    (synopsis "Package manager for Node.js")
-    (description "pnpm installs Node.js packages and runs package scripts.")
     (license license:expat)))
