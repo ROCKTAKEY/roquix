@@ -134,8 +134,11 @@
   "Select the installer registered for GROUP. An explicit lockfile or custom
 catalog can disambiguate groups that share a name."
   (define (bun-group?)
-    (let ((bun ((@ (roquix packages node-packages) lookup-bun-lock-inputs) group)))
-      (when (and bun ((@ (roquix packages node-packages) lookup-node-inputs) group))
+    ;; The catalog imports this module.  Resolve its interface on demand to
+    ;; avoid reading an uninitialized @ binding during Home lowering.
+    (let* ((catalog (resolve-interface '(roquix packages node-packages)))
+           (bun ((module-ref catalog 'lookup-bun-lock-inputs) group)))
+      (when (and bun ((module-ref catalog 'lookup-node-inputs) group))
         (error "ambiguous dependency group; specify its lockfile" group))
       bun))
   (if (or (member lockfile '("bun.lock" "bun.lockb"))
