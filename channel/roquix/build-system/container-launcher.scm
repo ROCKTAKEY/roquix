@@ -34,7 +34,7 @@
                 (preserve-environment '()) (set-environment '())
                 (share '()) (expose '())
                 (network? #f) (emulate-fhs? #f) (no-cwd? #t)
-                desktop-application (desktop-audio? #f) (desktop-network? #f)
+                desktop-application (desktop-audio? #f) (desktop-microphone? #f) (desktop-network? #f)
                 (desktop-portals '())
                 (desktop-temporary-directory "/var/tmp")
                 source inputs native-inputs outputs system target
@@ -55,9 +55,11 @@
   (for-each (lambda (name value)
               (unless (boolean? value)
                 (error "container launcher option must be boolean" name value)))
-            '(network? emulate-fhs? no-cwd? desktop-audio? desktop-network?)
-            (list network? emulate-fhs? no-cwd? desktop-audio? desktop-network?))
+            '(network? emulate-fhs? no-cwd? desktop-audio? desktop-microphone? desktop-network?)
+            (list network? emulate-fhs? no-cwd? desktop-audio? desktop-microphone? desktop-network?))
 
+  (when (and desktop-microphone? (not desktop-audio?))
+    (error "microphone forwarding requires desktop audio"))
   (when (and (or desktop-audio? desktop-network? (not (null? desktop-portals))) (not desktop-application))
     (error "desktop audio, networking and portals require a desktop application"))
   (when (and network? desktop-network?)
@@ -171,6 +173,7 @@
                                                 '#$(sexp->gexp portal-rules)
                                                 #$(and (memq 'Usb desktop-portals) #t)
                                                 #$(or network? desktop-network?)))
+                                  #:microphone? #$desktop-microphone?
                                   #:audio-daemon
                                   #$(and desktop-audio?
                                          (file-append pulseaudio "/bin/pulseaudio"))

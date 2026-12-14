@@ -129,24 +129,32 @@
   (let ((cookie (getenv "PULSE_COOKIE")))
     (append (list (string-append "HOME=" directory)
                   (string-append "XDG_RUNTIME_DIR=" directory)
-                  (string-append "PULSE_CONFIG_PATH=" directory))
+                  (string-append "PULSE_CONFIG_PATH=" directory)
+                  (string-append "PULSE_CLIENTCONFIG=" directory "/client.conf"))
             (if cookie (list (string-append "PULSE_COOKIE=" cookie)) '()))))
 
-(define (call-with-private-playback runtime endpoint daemon directory procedure)
+(define (call-with-private-audio runtime endpoint daemon directory microphone? procedure)
   (let* ((config (string-append directory "/audio.pa"))
          (socket (string-append directory "/pulse-native"))
          (target (string-append (assoc-ref (desktop-runtime-environment runtime)
                                           "XDG_RUNTIME_DIR") "/pulse/native")))
     ;; A host PulseAudio socket also permits recording and controlling other
     ;; clients. Only the trusted tunnel connects to it; the payload's server
-    ;; has one playback sink and forbids replacing modules after startup.
+    ;; exposes the configured directions and forbids loading additional modules.
     ;; https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/Modules/#module-tunnel-sink-new
+    ;; The tunnel clients must also use socket transport with a host that
+    ;; advertises shared memory.  The daemon flags govern its server side.
+    (call-with-output-file (string-append directory "/client.conf")
+      (lambda (port) (display "enable-shm = no\n" port)))
     (call-with-output-file config
       (lambda (port)
         (format port "load-module module-native-protocol-unix socket=~a auth-anonymous=1~%"
                 socket)
         (format port "load-module module-tunnel-sink-new server=unix:~a sink_name=playback~%"
                 (playback-endpoint-socket endpoint))
+        (when microphone?
+          (format port "load-module module-tunnel-source-new server=unix:~a source_name=microphone~%"
+                  (playback-endpoint-socket endpoint)))
         (newline port)))
     (call-with-child
      (list daemon "--daemonize=no" "--use-pid-file=no" "--exit-idle-time=-1"
@@ -161,8 +169,9 @@
         (%desktop-runtime
          (desktop-runtime-share runtime)
          (cons (cons socket target) (desktop-runtime-expose runtime))
-         (cons (cons "PULSE_SERVER" (string-append "unix:" target))
-               (desktop-runtime-environment runtime))
+         (append (if microphone? '(("PULSE_SOURCE" . "microphone")) '())
+                 (list (cons "PULSE_SERVER" (string-append "unix:" target)))
+                 (desktop-runtime-environment runtime))
          (desktop-runtime-arguments runtime)
          (desktop-runtime-network runtime)))))))
 
@@ -305,7 +314,7 @@
         (lambda () (delete-file-recursively instance))))))
 
 (define* (call-with-private-desktop-runtime application compositor procedure
-                                          #:key audio-daemon portal-tools (network? #f)
+                                          #:key audio-daemon (microphone? #f) portal-tools (network? #f)
                                           (temporary-directory "/var/tmp"))
   (call-with-desktop-temporary-directory
    (parse-temporary-base temporary-directory)
@@ -320,10 +329,11 @@
           (desktop-runtime-environment runtime)
           (desktop-runtime-arguments runtime)
           (desktop-runtime-network runtime))))
-      #:audio-daemon audio-daemon #:portal-tools portal-tools #:network? network?))))
+      #:audio-daemon audio-daemon #:microphone? microphone?
+      #:portal-tools portal-tools #:network? network?))))
 
 (define* (call-with-private-desktop-services application compositor procedure
-                                           #:key audio-daemon portal-tools (network? #f))
+                                           #:key audio-daemon (microphone? #f) portal-tools (network? #f))
   "Run PROCEDURE with a compositor that exposes only this application's desktop."
   (let* ((runtime (prepare-desktop-runtime application))
          (host-display (car (car (desktop-runtime-expose runtime))))
@@ -365,7 +375,7 @@
                    (call-with-portal application runtime portal-tools directory procedure)
                    (procedure runtime)))
              (if audio
-                 (call-with-private-playback private audio audio-daemon directory launch)
+                 (call-with-private-audio private audio audio-daemon directory microphone? launch)
                  (launch private))))))
       (lambda ()
         (for-each (lambda (handler)
