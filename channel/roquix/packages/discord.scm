@@ -62,14 +62,6 @@ launcher downloads the desktop runtime into the user's configuration directory
 on first launch.")
     (license (license:nonfree "https://discord.com/terms"))))
 
-(define %discord-runtime-arguments
-  (list #:payload discord-bootstrap
-        #:executable "discord"
-        ;; The downloaded Electron executable and its helpers use the
-        ;; distribution loader path on every launch.
-        #:emulate-fhs? #t
-        #:set-environment '(("LD_LIBRARY_PATH" . "/lib:/lib/nss"))))
-
 (define-public discord
   (package
     (inherit discord-bootstrap)
@@ -77,30 +69,24 @@ on first launch.")
     (source #f)
     (build-system container-launcher-build-system)
     (arguments
-     (append %discord-runtime-arguments
-             (list #:network? #t
-                   #:share '((environment "HOME") (environment "XDG_RUNTIME_DIR")
-                             "/tmp" "/dev")
-                   #:preserve-environment
-                   '("DISPLAY" "WAYLAND_DISPLAY" "XAUTHORITY" "XDG_RUNTIME_DIR"
-                     "DBUS_SESSION_BUS_ADDRESS" "PULSE_SERVER" "XDG_CONFIG_HOME"))))
+     (list #:payload discord-bootstrap
+           #:executable "discord"
+           ;; The runtime downloaded at first launch uses the distribution loader.
+           #:emulate-fhs? #t
+           #:desktop-application "discord"
+           #:desktop-portals '(FileChooser)
+           #:desktop-network? #t
+           #:desktop-audio? #t
+           #:set-environment
+           (list (cons "LD_LIBRARY_PATH" "/lib:/lib/nss")
+                 (cons "FONTCONFIG_FILE"
+                       (file-append fontconfig "/etc/fonts/fonts.conf")))))
     (inputs
      (list (list gcc "lib") bash coreutils gtk+ nss nspr alsa-lib
            libx11 libxcb libxcomposite libxdamage libxext libxfixes libxrandr
            libxkbcommon libxtst mesa libdrm libglvnd cups dbus expat pulseaudio
-           pipewire eudev fontconfig font-dejavu xdg-utils nss-certs))))
+           pipewire eudev fontconfig font-dejavu font-ipa xdg-utils nss-certs))
+    (synopsis "Desktop client for Discord in a Guix container")))
 
 (define-public discord-container
-  (package
-    (inherit discord)
-    (name "discord-container")
-    (arguments
-     (append %discord-runtime-arguments
-             (list #:desktop-application "discord"
-                   #:desktop-network? #t
-                   #:desktop-audio? #t)))
-    (synopsis "Discord desktop client in an isolated Wayland session")
-    (description
-     "Run Discord with its own persistent home, a private Wayland display,
-outbound network access and audio playback.  Discord downloads its runtime
-into the private home on first launch.")))
+  (deprecated-package "discord-container" discord))

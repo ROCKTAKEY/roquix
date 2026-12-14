@@ -4,9 +4,11 @@
 
 (test-begin "discord-container")
 
-(let ((args (package-arguments discord-container)))
+(let ((args (package-arguments discord)))
   (test-equal "persistent home belongs to the Discord sandbox"
     "discord" (cadr (memq #:desktop-application args)))
+  (test-equal "files are selected through the file chooser portal"
+    '(FileChooser) (cadr (memq #:desktop-portals args)))
   (test-assert "outbound connections use the private network"
     (and (cadr (memq #:desktop-network? args)) (not (memq #:network? args))))
   (test-assert "host files and session sockets have no extra mappings"
