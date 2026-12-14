@@ -1,5 +1,11 @@
 (define-module (roquix packages logseq)
   #:use-module (roquix packages logseq browser)
+  #:use-module (roquix packages logseq desktop)
+  #:use-module ((roquix packages npm-origins)
+                #:select (npm-vite@8.3.4 npm-rolldown@1.2.13
+                          npm-@rolldown/pluginutils@1.0.1))
+  #:use-module ((roquix packages node-sources)
+                #:select (npm-rolldown+binding-linux-x64-gnu-1.2.13))
   #:use-module (roquix packages logseq cli)
   #:use-module (roquix packages logseq db-classpath)
   #:use-module (roquix packages logseq sqlite)
@@ -115,10 +121,6 @@
                           (search-path %load-path "roquix/packages/logseq/release-lock.py")))
                         "ui"))
               (install-dependencies "packages/ui" "install-logseq-og-ui")
-              (copy-file #$(local-file (canonicalize-path
-                            (search-path %load-path "roquix/packages/logseq/og-ui.cjs")))
-                         "og-ui.cjs")
-              (invoke "node" "og-ui.cjs")
               (delete-file "resources/js/react.development.js")
               (delete-file "resources/js/react-dom.development.min.js")
               (delete-file "node_modules/mldoc/index.js")
@@ -141,6 +143,10 @@
                  '("lmdb" "msgpackr-extract" "@parcel/watcher"))
                 (invoke "node" "node_modules/.bin/parcel" "build" "./src/amplify.ts"
                         "--no-source-maps"))
+              (with-directory-excursion "packages/ui"
+                (invoke "node" "../amplify/node_modules/.bin/parcel" "build"
+                        "--target" "ui" "--no-source-maps" "--no-autoinstall")
+                (copy-file "dist/index.js" "../../resources/js/ui.js"))
               (setenv "NODE_ENV" "production")
               (substitute* "gulpfile.js"
                 (("exec\\(`yarn css:build`, \\{\\}\\)")
@@ -168,6 +174,11 @@
                       "clojure.main" "-m" "shadow.cljs.devtools.cli"
                       "release" "app" "electron" "publishing")
               (with-directory-excursion "static"
+                ;; Drop unused telemetry clients before computing the Yarn closure.
+                (when (zero? (system* "grep" "-Eq" "@sentry/electron|posthog-js" "electron.js"))
+                  (error "review OG desktop telemetry dependencies"))
+                (substitute* "package.json"
+                  (("^ +\"(@sentry/electron|posthog-js)\":.*,") ""))
                 ;; Forge and its makers are for producing upstream installers.
                 ;; The three resolution overrides follow static/yarn.lock, which
                 ;; differs from the ranges in resources/package.json.
@@ -183,7 +194,7 @@
                   (delete-file-recursively "build")
                   (mkdir-p "build/Release")
                   (rename-file "better_sqlite3.node" "build/Release/better_sqlite3.node"))
-                #$prepare-desktop-modules
+                #$prune-browser-bundles
                 (delete-file "node_modules/.yarn-integrity")
                 (delete-file "yarn.lock")
                 (call-with-output-file "VERSION"
@@ -304,8 +315,19 @@ linked notes and journals in Markdown or Org files.")
                    (copy-file (string-append (assoc-ref inputs "cli-js") "/lib.bc.js") file)))
                '("." "cli"))
               (invoke "node" "node_modules/typescript/bin/tsc" "-p" "libs" "--noCheck")
-              (copy-file #$(db-script "plugins.cjs") "plugins.cjs")
-              (invoke "node" "plugins.cjs")
+              ;; Use the SDK's webpack settings with the JS emitted by tsc.
+              ;; The production analyzer starts an interactive HTTP server.
+              (with-directory-excursion "libs"
+                (for-each
+                 (lambda (config)
+                   (substitute* config
+                     (("^.*BundleAnalyzerPlugin.*$") "")
+                     (("[.]/src/LSPlugin[.](core|user)[.]ts" _ kind)
+                      (string-append "./dist/LSPlugin." kind ".js")))
+                   (invoke "node" "../node_modules/webpack/bin/webpack.js"
+                           "--config" config "--mode" "production"))
+                 '("webpack.config.core.js" "webpack.config.js"))
+                (copy-file "dist/lsplugin.user.js" "../resources/js/lsplugin.user.js"))
               ;; Apply Logseq's worker URL changes to the viewer built by Guix.
               #$(build-browser-scripts 'db)
               #$@build-pdf-viewer
@@ -334,10 +356,23 @@ linked notes and journals in Markdown or Org files.")
                       "app" "db-worker" "db-worker-node" "electron" "publishing")
               (invoke "node" "node_modules/webpack/bin/webpack.js" "build"
                       "--mode" "production" "--config-name" "app")
-              (copy-file #$(db-script "bundle.cjs") "bundle.cjs")
-              (invoke "node" "bundle.cjs" "worker")
+              ;; Use a Vite release compatible with Guix's source-built
+              ;; Rolldown binding for both upstream Node bundles.
+              (for-each
+               (lambda (name archive)
+                 (let ((dir (string-append "node_modules/" name)))
+                   (delete-file-recursively dir)
+                   (mkdir-p dir)
+                   (invoke "tar" "xf" archive "--strip-components=1" "-C" dir)))
+               '("vite" "rolldown" "@rolldown/pluginutils" "@rolldown/binding-linux-x64-gnu")
+               (list #$npm-vite@8.3.4 #$npm-rolldown@1.2.13
+                     #$npm-@rolldown/pluginutils@1.0.1
+                     #$(car npm-rolldown+binding-linux-x64-gnu-1.2.13)))
+              (invoke "node" "scripts/build-db-worker-node-bundle.mjs")
               (copy-recursively (assoc-ref inputs "cli-js") "cli/_build/default")
-              (invoke "node" "bundle.cjs" "cli")
+              (copy-file "cli/vite.config.mjs" "cli/_build/default/vite.config.mjs")
+              (with-directory-excursion "cli/_build/default"
+                (invoke "node" "../../../node_modules/vite/bin/vite.js" "build"))
               (invoke "node" "scripts/stage-cli-runtime.mjs")
               (invoke "node" "scripts/prepare-desktop-runtime-js.mjs")
               (with-directory-excursion "resources"
@@ -358,7 +393,8 @@ linked notes and journals in Markdown or Org files.")
                   (delete-file-recursively "build")
                   (mkdir-p "build/Release")
                   (rename-file "keytar.node" "build/Release/keytar.node"))
-                #$prepare-desktop-modules
+                #$install-desktop-libraries
+                #$prune-browser-bundles
                 (for-each (lambda (file)
                             (when (file-exists? file) (delete-file file)))
                           '("node_modules/.modules.yaml" "node_modules/.pnpm/lock.yaml")))

@@ -3,7 +3,7 @@
   #:use-module (guix download)
   #:use-module (guix gexp)
   #:use-module ((roquix packages node-xyz) #:select (esbuild-0.28.2))
-  #:export (build-browser-scripts prepare-desktop-modules))
+  #:export (build-browser-scripts))
 
 ;; Sources absent from the two renderer locks. Use the release sources
 ;; instead of the browser bundles in the corresponding npm archives.
@@ -63,9 +63,6 @@
 
 (define db-sources
   (list
-   (source "streams"
-           "https://codeload.github.com/MattiasBuelens/web-streams-polyfill/tar.gz/v3.3.3"
-           "1rq2w5lhp4hkgbkjb22d1p0pi644irnhyi4fg63rl0v3aw9797hx")
    (source "hl11"
            "https://codeload.github.com/highlightjs/highlight.js/tar.gz/11.11.1"
            "08pzam64ibl0mds0aw1rkz9bvqhpzy28zhzl1pyhqx0mp5kainz7")
@@ -99,6 +96,7 @@
             (mkdir-p "assets/node_modules/@babel")
             (symlink "../../helper" "assets/node_modules/@babel/helper-plugin-utils")
             (symlink "../../syntax" "assets/node_modules/@babel/plugin-syntax-flow")
+            (symlink "../libs" "libs")
             (invoke "python3" #$(script "icons.py")))
           (copy-file #$(script "browser.cjs") "browser.cjs")
           (setenv "PATH" (string-append #$esbuild-0.28.2 "/bin:" (getenv "PATH")))
@@ -107,36 +105,3 @@
         ;; inputs (fonts, stylesheets, PDF.js, SQLite and Amplify) intact.
         (substitute* "gulpfile.js"
           (("^[ ]*'node_modules/[^']+\\.js',") "")))))
-
-(define prepare-desktop-modules
-  #~(begin
-      (invoke "node" #$(script "desktop.cjs"))
-      ;; Remove the optional browser bundles unused by these Node packages.
-      (for-each
-       (lambda (dir)
-         (let ((path (string-append "node_modules/" dir)))
-           (when (file-exists? path)
-             (for-each delete-file (find-files path "[.]min[.]js$")))))
-       '("ipaddr.js" "@fastify/proxy-addr/node_modules/ipaddr.js"
-         "sprintf-js" "dequal" "base64-js" "web-streams-polyfill"
-         "@js-joda/core" "js-yaml"))
-      (when (file-exists? "node_modules/formdata-polyfill")
-        (with-directory-excursion "node_modules/formdata-polyfill"
-          ;; node-fetch imports this ESM entry explicitly. Use the runtime's
-          ;; FormData implementation and the upstream multipart encoder.
-          (delete-file "esm.min.js")
-          (delete-file "formdata.min.js")
-          (call-with-output-file "esm.js"
-            (lambda (port)
-              (display "export const FormData = globalThis.FormData;
-export {formDataToBlob} from './formdata-to-blob.js';" port)))
-          (invoke "esbuild" "esm.js" "--bundle" "--format=esm" "--minify"
-                  "--outfile=esm.min.js")
-          (delete-file "esm.js")
-          (invoke "esbuild" "FormData.js" "--minify" "--outfile=formdata.min.js"))
-        (invoke "node" "--input-type=module" "-e"
-                "import {FormData, Request} from 'node-fetch';
-                 const form = new FormData();
-                 form.append('key', 'value');
-                 const req = new Request('https://example.invalid', {method: 'POST', body: form});
-                 if (!(await req.text()).includes('value')) throw Error('multipart encoding failed');"))))

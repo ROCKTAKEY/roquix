@@ -18396,9 +18396,6 @@
 (define npm-lru-cache-9.1.1
   (npm-source npm-lru-cache@9.1.1))
 
-(define npm-lru_map-0.3.3
-  (npm-source npm-lru_map@0.3.3))
-
 (define npm-lru_map-0.4.1
   (npm-source npm-lru_map@0.4.1))
 
@@ -30074,9 +30071,6 @@
 (define npm-sentry+browser-6.2.5
   (npm-source npm-@sentry/browser@6.2.5))
 
-(define npm-sentry+browser-6.7.1
-  (npm-source npm-@sentry/browser@6.7.1))
-
 (define npm-sentry+browser-utils-10.75.0
   (npm-source npm-@sentry/browser-utils@10.75.0))
 
@@ -30098,14 +30092,8 @@
 (define npm-sentry+core-6.2.5
   (npm-source npm-@sentry/core@6.2.5))
 
-(define npm-sentry+core-6.7.1
-  (npm-source npm-@sentry/core@6.7.1))
-
 (define npm-sentry+core-7.77.0
   (npm-source npm-@sentry/core@7.77.0))
-
-(define npm-sentry+electron-2.5.1
-  (npm-source npm-@sentry/electron@2.5.1))
 
 (define npm-sentry+electron-7.11.0
   (npm-source npm-@sentry/electron@7.11.0))
@@ -30122,9 +30110,6 @@
 (define npm-sentry+hub-6.2.5
   (npm-source npm-@sentry/hub@6.2.5))
 
-(define npm-sentry+hub-6.7.1
-  (npm-source npm-@sentry/hub@6.7.1))
-
 (define npm-sentry+integrations-6.2.5
   (npm-source npm-@sentry/integrations@6.2.5))
 
@@ -30134,17 +30119,11 @@
 (define npm-sentry+minimal-6.2.5
   (npm-source npm-@sentry/minimal@6.2.5))
 
-(define npm-sentry+minimal-6.7.1
-  (npm-source npm-@sentry/minimal@6.7.1))
-
 (define npm-sentry+node-10.47.0
   (npm-source npm-@sentry/node@10.47.0))
 
 (define npm-sentry+node-10.75.0
   (npm-source npm-@sentry/node@10.75.0))
-
-(define npm-sentry+node-6.7.1
-  (npm-source npm-@sentry/node@6.7.1))
 
 (define npm-sentry+node-7.77.0
   (npm-source npm-@sentry/node@7.77.0))
@@ -30179,17 +30158,11 @@
 (define npm-sentry+tracing-6.19.7
   (npm-source npm-@sentry/tracing@6.19.7))
 
-(define npm-sentry+tracing-6.7.1
-  (npm-source npm-@sentry/tracing@6.7.1))
-
 (define npm-sentry+types-6.19.7
   (npm-source npm-@sentry/types@6.19.7))
 
 (define npm-sentry+types-6.2.5
   (npm-source npm-@sentry/types@6.2.5))
-
-(define npm-sentry+types-6.7.1
-  (npm-source npm-@sentry/types@6.7.1))
 
 (define npm-sentry+types-7.77.0
   (npm-source npm-@sentry/types@7.77.0))
@@ -30199,9 +30172,6 @@
 
 (define npm-sentry+utils-6.2.5
   (npm-source npm-@sentry/utils@6.2.5))
-
-(define npm-sentry+utils-6.7.1
-  (npm-source npm-@sentry/utils@6.7.1))
 
 (define npm-sentry+utils-7.77.0
   (npm-source npm-@sentry/utils@7.77.0))
@@ -48893,7 +48863,6 @@
                                     (list npm-abbrev-4.0.0
                                      npm-abort-controller-3.0.0
                                      npm-abstract-logging-2.0.1
-                                     npm-agent-base-6.0.2
                                      npm-agent-base-7.1.3
                                      npm-ajv-8.17.1
                                      npm-ajv-formats-3.0.1
@@ -48925,7 +48894,6 @@
                                      npm-color-convert-2.0.1
                                      npm-color-name-1.1.4
                                      npm-command-exists-1.2.9
-                                     npm-cookie-0.4.2
                                      npm-cookie-1.0.2
                                      npm-cross-spawn-7.0.6
                                      npm-debug-2.6.9
@@ -48984,7 +48952,6 @@
                                      npm-fastq-1.19.1
                                      npm-fd-slicer-1.1.0
                                      npm-fdir-6.5.0
-                                     npm-fflate-0.4.8
                                      npm-file-uri-to-path-1.0.0
                                      npm-fill-range-7.1.1
                                      npm-find-my-way-9.3.0
@@ -49010,7 +48977,6 @@
                                      npm-http-cache-semantics-4.1.1
                                      npm-http-proxy-agent-7.0.2
                                      npm-http2-wrapper-1.0.3
-                                     npm-https-proxy-agent-5.0.1
                                      npm-https-proxy-agent-7.0.2
                                      npm-https-proxy-agent-7.0.6
                                      npm-iconv-lite-0.6.3
@@ -49055,7 +49021,6 @@
                                      npm-lowercase-keys-2.0.0
                                      npm-lru-cache-11.2.2
                                      npm-lru-cache-6.0.0
-                                     npm-lru_map-0.3.3
                                      npm-make-fetch-happen-15.0.3
                                      npm-matcher-3.0.0
                                      npm-mime-db-1.54.0
@@ -49107,7 +49072,6 @@
                                      npm-pino-9.6.0
                                      npm-pino-abstract-transport-2.0.0
                                      npm-pino-std-serializers-7.0.0
-                                     npm-posthog-js-1.10.2
                                      npm-prebuild-install-7.1.3
                                      npm-proc-log-6.0.0
                                      npm-process-warning-4.0.1
@@ -49140,15 +49104,6 @@
                                      npm-semver-7.7.1
                                      npm-semver-7.7.3
                                      npm-semver-compare-1.0.0
-                                     npm-sentry+browser-6.7.1
-                                     npm-sentry+core-6.7.1
-                                     npm-sentry+electron-2.5.1
-                                     npm-sentry+hub-6.7.1
-                                     npm-sentry+minimal-6.7.1
-                                     npm-sentry+node-6.7.1
-                                     npm-sentry+tracing-6.7.1
-                                     npm-sentry+types-6.7.1
-                                     npm-sentry+utils-6.7.1
                                      npm-serialize-error-7.0.1
                                      npm-set-cookie-parser-2.7.1
                                      npm-shebang-command-2.0.0
@@ -49185,8 +49140,6 @@
                                      npm-to-regex-range-5.0.1
                                      npm-toad-cache-3.7.0
                                      npm-tr46-0.0.3
-                                     npm-tslib-1.14.1
-                                     npm-tslib-2.8.1
                                      npm-tunnel-agent-0.6.0
                                      npm-type-fest-0.13.1
                                      npm-types+cacheable-request-6.0.3

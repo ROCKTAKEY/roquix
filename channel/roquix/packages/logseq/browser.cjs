@@ -20,6 +20,7 @@ function bundle(file, global, code, flags = []) {
   ], {input: code, stdio: ['pipe', 'inherit', 'inherit']});
 }
 const entry = file => 'module.exports = require("./' + file + '").default';
+bundle('eventemitter3.umd.min', 'EventEmitter3', 'module.exports = require("eventemitter3")');
 bundle('magic_portal', 'MagicPortal', entry(src + 'portal/index.js'));
 bundle('html2canvas.min', 'html2canvas', entry(src + 'html/src/index.ts'));
 bundle('lightning-fs.min', 'LightningFS', 'module.exports = require("@isomorphic-git/lightning-fs/src/index.js")');
@@ -85,6 +86,18 @@ if (og) {
   }
   bundle('shepherd.min', 'Shepherd', entry('assets/shepherd/shepherd.js'),
          ['--loader:.svelte=js', '--alias:svelte=./assets/svelte']);
+  // Parcel's UI target aliases both React packages to renderer globals.
+  write('assets/react.js', 'module.exports = window.React');
+  bundle('react.production.min', 'React', 'module.exports = require("react")');
+  bundle('react-dom.production.min', 'ReactDOM', 'module.exports = require("react-dom")',
+         ['--alias:react=./assets/react.js']);
+  // OG lacks webpack. Match the SDK's two globals and process shim.
+  write('assets/process.js', "export {default as process} from 'process/browser.js'");
+  for (const [kind, global] of [['core', 'LSPlugin'], ['user', 'LSPluginEntry']]) {
+    bundle('lsplugin.' + kind, global, `module.exports = require("./libs/src/LSPlugin.${kind}.ts")`,
+           ['--inject:./assets/process.js', '--jsx=automatic',
+            '--define:LIB_VERSION=' + JSON.stringify(require('./libs/package.json').version)]);
+  }
   bundle('reveal', 'Reveal', entry(npm('reveal.js/js/index.js')), ['--alias:fitty=./assets/fitty/src/fitty.js']);
 } else {
   bundle('prop-types.min', 'PropTypes', 'module.exports = require("prop-types")');
@@ -130,31 +143,32 @@ function extensions() {
   }
   visit(tree);
   if (!icons.IconAddLink || !icons.IconBlock) throw Error('missing Logseq icons');
-  write('assets/extensions.json', JSON.stringify(icons));
+  return icons;
 }
 
-extensions();
-function buildIcons(file, data, stroke) {
-  bundle(file, 'tablerIcons', `
-    const React = ${og ? 'window.React' : 'require("react")'};
-    const icons = window.tablerIcons || {};
-    const geometry = require("./assets/${data}.json");
-    for (const [name, tree] of Object.entries(geometry)) {
-      icons[name] = ({size = 24, color = 'currentColor', color2 = 'white',
-                      stroke = ${stroke}, ...rest} = {}) => {
-        const params = {size, color, color2, stroke};
-        function draw([tag, attrs, children]) {
-          const props = {};
-          for (const [k, v] of Object.entries(attrs)) {
-            props[k] = typeof v === 'string' && v.startsWith('$') ? params[v.slice(1)] : v;
-          }
-          if (tag === 'svg') Object.assign(props, rest);
-          return React.createElement(tag, props, ...children.map(draw));
-        }
-        return draw(tree);
-      };
-    }
-    module.exports = icons;`);
+// Emit ordinary React calls at build time. Only the SVG attributes that
+// depend on component props need to be evaluated by the renderer.
+function element([tag, attrs, children]) {
+  const props = Object.entries(attrs).map(([key, value]) => {
+    const expression = /^\$(size|color|color2|stroke)$/.test(value)
+      ? value.slice(1) : JSON.stringify(value);
+    return JSON.stringify(key) + ':' + expression;
+  });
+  if (tag === 'svg') props.push('...rest');
+  const args = [JSON.stringify(tag), '{' + props.join(',') + '}', ...children.map(element)];
+  return 'React.createElement(' + args.join(',') + ')';
 }
-if (og) buildIcons('tabler.min', 'tabler', 2);
-buildIcons('tabler.ext', 'extensions', 0);
+
+function buildIcons(file, icons, stroke) {
+  const source = [
+    'const React = ' + (og ? 'window.React' : 'require("react")'),
+    'const icons = module.exports = window.tablerIcons || {}'
+  ];
+  for (const [name, tree] of Object.entries(icons)) {
+    source.push(`icons[${JSON.stringify(name)}] = ({size = 24, color = 'currentColor',
+      color2 = 'white', stroke = ${stroke}, ...rest} = {}) => ${element(tree)}`);
+  }
+  bundle(file, 'tablerIcons', source.join(';\n'));
+}
+if (og) buildIcons('tabler.min', require('./assets/tabler.json'), 2);
+buildIcons('tabler.ext', extensions(), 0);

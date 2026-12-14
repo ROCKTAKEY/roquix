@@ -20570,10 +20570,6 @@
   (npm-archive "@sentry/browser" "6.2.5"
                "15caygqqqgbkrm1jm2y9nzyqwpas9wafp176s4y8fp0lzivxgh2q"))
 
-(define-public npm-@sentry/browser@6.7.1
-  (npm-archive "@sentry/browser" "6.7.1"
-               "0gkx08isg647x4b4fcfj6svs3a5vs4pg7c0d5pgz85lpmnzyh9f1"))
-
 (define-public npm-@sentry/browser-utils@10.71.0
   (npm-archive "@sentry/browser-utils" "10.71.0"
                "09jp44jb4z43hbf4gzr0c2cvpf8pza1kxbclvsj2arphwf7cg987"))
@@ -20654,17 +20650,9 @@
   (npm-archive "@sentry/core" "6.2.5"
                "13kw816pk9iw813jmi0lslaw8qgw4wmpiwcxi0x2cywbxrays08b"))
 
-(define-public npm-@sentry/core@6.7.1
-  (npm-archive "@sentry/core" "6.7.1"
-               "00375jwhnfpzy630wl8dzgvd48q0bd3zyi8l608h2wnf7mcwvyd5"))
-
 (define-public npm-@sentry/core@7.77.0
   (npm-archive "@sentry/core" "7.77.0"
                "1y3mqs372vr2c0fl6n0lqyrc8031dv1hhsv8ky161mpwqcwzz7cq"))
-
-(define-public npm-@sentry/electron@2.5.1
-  (npm-archive "@sentry/electron" "2.5.1"
-               "06yd2qx6xl47vlypq144bh9a4q54yppdg7jxhzp6chr06fg478z9"))
 
 (define-public npm-@sentry/electron@7.11.0
   (npm-archive "@sentry/electron" "7.11.0"
@@ -20690,10 +20678,6 @@
   (npm-archive "@sentry/hub" "6.2.5"
                "1varp13742ihrrszb5bgiqqjhwg84lrbfzqfmxd23p35h5jwy8f5"))
 
-(define-public npm-@sentry/hub@6.7.1
-  (npm-archive "@sentry/hub" "6.7.1"
-               "0wlq06kcym9694zk505152rn5k1hzrssc0jx3dkb7vnd7hasbnwg"))
-
 (define-public npm-@sentry/integrations@6.2.5
   (npm-archive "@sentry/integrations" "6.2.5"
                "0gp950aa06axdr9ifmsaqacnv4yn6b2rlbfm1y99nmgm60yz1595"))
@@ -20706,10 +20690,6 @@
   (npm-archive "@sentry/minimal" "6.2.5"
                "18xq2rppqrv8bc14q9qagin13brldzlid19zim9siwaf1c7hgcqa"))
 
-(define-public npm-@sentry/minimal@6.7.1
-  (npm-archive "@sentry/minimal" "6.7.1"
-               "06k20bpyily40ahqqc51kqddn045vxkrhxvprwp8hlgkcsgqi5kc"))
-
 (define-public npm-@sentry/node@10.47.0
   (npm-archive "@sentry/node" "10.47.0"
                "17yvbzqdzjqgw2qn4znh8a85l4q79hf1b9lqk9cdm3cnh81gay0i"))
@@ -20721,10 +20701,6 @@
 (define-public npm-@sentry/node@10.75.0
   (npm-archive "@sentry/node" "10.75.0"
                "1g1ndg60f9848x072m3ssq94ykq1a80q8vb7ic7930aq0wypvvb0"))
-
-(define-public npm-@sentry/node@6.7.1
-  (npm-archive "@sentry/node" "6.7.1"
-               "0j98s4i1qqd4bagiw6mhz2mp53xh6i7yhhsdc355sz4wqg6zm697"))
 
 (define-public npm-@sentry/node@7.77.0
   (npm-archive "@sentry/node" "7.77.0"
@@ -20794,10 +20770,6 @@
   (npm-archive "@sentry/tracing" "6.19.7"
                "1dlb6ipasgxv7qsva4z2aczkdk64kx27vrhk55fnh9r02q4nvn0q"))
 
-(define-public npm-@sentry/tracing@6.7.1
-  (npm-archive "@sentry/tracing" "6.7.1"
-               "186ka5mg18yyjs003nxfcdlbsxmfvcr2ifbcr7bqfxymxif9k5c8"))
-
 (define-public npm-@sentry/types@6.19.7
   (npm-archive "@sentry/types" "6.19.7"
                "13h3gbi6p8cl4igx0qgj79q8wznj52q8a6njd8p8kb9lq93bdcq0"))
@@ -20805,10 +20777,6 @@
 (define-public npm-@sentry/types@6.2.5
   (npm-archive "@sentry/types" "6.2.5"
                "1x23bv0g6ppik8j9akj2qhspq7gdj8wp8nbgspfs8rbwh6q22g7q"))
-
-(define-public npm-@sentry/types@6.7.1
-  (npm-archive "@sentry/types" "6.7.1"
-               "0gm1fgcacndxsirx5kc46nqidi62wl0aa3019ky53pf4fc2ykkl6"))
 
 (define-public npm-@sentry/types@7.120.4
   (npm-archive "@sentry/types" "7.120.4"
@@ -20825,10 +20793,6 @@
 (define-public npm-@sentry/utils@6.2.5
   (npm-archive "@sentry/utils" "6.2.5"
                "0rgz6shlrdvp9h594hr49f0xhf8c2an2n1wxyn2iy5z6y170lizn"))
-
-(define-public npm-@sentry/utils@6.7.1
-  (npm-archive "@sentry/utils" "6.7.1"
-               "0qy24jnhc9s843wkjbmbzq7smxj7myv9s538i153r8nax3qqljnn"))
 
 (define-public npm-@sentry/utils@7.77.0
   (npm-archive "@sentry/utils" "7.77.0"
@@ -43269,10 +43233,6 @@
 (define-public npm-lru-cache@9.1.1
   (npm-archive "lru-cache" "9.1.1"
                "16hp51gg8jfazv0madpkmq5fnrks1xndmg9bf5irqjnc0zgb0ihm"))
-
-(define-public npm-lru_map@0.3.3
-  (npm-archive "lru_map" "0.3.3"
-               "1zy1lpqwy2xld86sfk8fzlyji0kgbi0mdwdvjcmfihpdd2x7sjnp"))
 
 (define-public npm-lru_map@0.4.1
   (npm-archive "lru_map" "0.4.1"
