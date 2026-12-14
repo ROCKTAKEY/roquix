@@ -264,140 +264,133 @@ and a gateway for desktop and remote clients.")
        (sha256
         (base32 "1jpx807hy9bkscxsx8r7bbsn25s253bn63x8hk38crqxr2fk3yfj"))))))
 
-(define (make-hermes-desktop light?)
+(define* (hermes-desktop-arguments command
+                                   #:key variant app-name wm-class agent
+                                   (patches '()))
+  (list
+   #:node node-latest
+   #:modules '((roquix build node-lock-build-system)
+               (guix build utils)
+               (roquix build hermes staging))
+   #:imported-modules `(,@%node-lock-build-system-modules
+                        (roquix build hermes staging) (guix base64) (guix build union))
+   #:phases
+   (with-extensions (list guile-json-4)
+     #~(modify-phases %standard-phases
+       (delete 'strip)
+       (add-after 'install-node-inputs 'prepare-dependencies
+         (lambda* (#:key inputs #:allow-other-keys)
+           (setenv "HOME"
+                   (string-append (getcwd) "/home"))
+           (mkdir-p (getenv "HOME"))
+           (setenv "NODE_OPTIONS" "--max-old-space-size=8192")
+           (setenv "CC" (which "gcc"))
+           (for-each (lambda (patch) (invoke "patch" "-p1" "-i" patch))
+                     '#$patches)
+           #$(sanitize-hermes-dependencies)
+           #$%prepare-node-tools
+           (prepare-desktop #$%hermes-version #$variant)))
+       (replace 'build
+         (lambda _
+           (invoke "node"
+                   "apps/desktop/scripts/stage-native-deps.mjs"
+                   "--source"
+                   (getcwd)
+                   "--out"
+                   "apps/desktop/build/native-deps"
+                   "--platform"
+                   "linux"
+                   "--arch"
+                   "x64")
+           (invoke "node"
+                   "scripts/build/desktop.mjs"
+                   "--source"
+                   (getcwd)
+                   "--out"
+                   "apps/desktop/dist"
+                   "--icons"
+                   (getcwd)
+                   "--stamp"
+                   "install-stamp.json"
+                   "--native-deps"
+                   "apps/desktop/build/native-deps"
+                   "--platform"
+                   "linux")))
+       (delete 'check)
+       (replace 'install
+         (lambda _
+           (let* ((command #$command)
+                  (app (string-append #$output "/share/" command))
+                  (bin (string-append #$output "/bin/" command))
+                  (icon (string-append #$output "/share/pixmaps/" command
+                                       ".png")))
+             (mkdir-p app)
+             (copy-recursively "apps/desktop/dist"
+                               (string-append app "/dist"))
+             (copy-file "apps/desktop/package.json"
+                        (string-append app "/package.json"))
+             (copy-file "install-stamp.json"
+                        (string-append app "/install-stamp.json"))
+             (copy-recursively "apps/desktop/assets"
+                               (string-append app "/assets"))
+             (substitute* (string-append app "/dist/electron-main.mjs")
+               (("process.resourcesPath")
+                (format #f "~s" app)))
+             (mkdir-p (dirname bin))
+             (call-with-output-file bin
+               (lambda (port)
+                 (format port
+                         (string-append "#!~a/bin/bash~%"
+                                        "exec ~a/bin/electron ~s \"$@\"~%")
+                         #$bash-minimal
+                         #$hermes-electron app)))
+             (chmod bin #o755)
+             (apply wrap-program bin
+                    (append (if #$agent
+                                `(("HERMES_DESKTOP_HERMES" = (#$agent)))
+                                '())
+                            `(("PATH" prefix
+                               (#$(file-append git-minimal "/bin")
+                                #$(file-append openssh "/bin")
+                                #$(file-append xdg-utils "/bin")
+                                #$(file-append desktop-file-utils "/bin")))
+                              ("HERMES_DESKTOP_APP_NAME" =
+                               (#$app-name))
+                              ("FONTCONFIG_FILE" =
+                               (#$(file-append fontconfig
+                                               "/etc/fonts/fonts.conf")))
+                              ("FONTCONFIG_PATH" =
+                               (#$(file-append fontconfig "/etc/fonts")))
+                              ("GDK_PIXBUF_MODULE_FILE" =
+                               (#$(file-append gtk+
+                                   "/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache")))
+                              ("GSETTINGS_SCHEMA_DIR" =
+                               (#$(file-append gtk+
+                                               "/share/glib-2.0/schemas")))
+                              ("XDG_DATA_DIRS" prefix
+                               (#$(file-append shared-mime-info "/share"))))))
+             (mkdir-p (dirname icon))
+             (copy-file "apps/desktop/assets/icon.png" icon)
+             (make-desktop-entry-file
+              (string-append #$output "/share/applications/" command ".desktop")
+              #:name #$app-name
+              #:exec (string-append bin " %U")
+              #:icon icon
+              #:startup-w-m-class #$wm-class
+              #:terminal #f
+              #:categories '("Development")))))))))
+
+(define-public hermes-desktop
   (package
     (inherit hermes)
+    (name "hermes-desktop")
     (build-system node-lock-build-system)
-    (name (if light? "hermes-desktop-light" "hermes-desktop"))
-    ;; Light connects to a remote gateway without installing the agent.
-    (properties
-     (let ((properties (package-properties hermes)))
-       (if light?
-           (filter (lambda (entry)
-                     (not (memq (car entry) '(cpe-vendor cpe-name))))
-                   properties)
-           properties)))
     (arguments
-     (list
-      #:node node-latest
-      #:modules '((roquix build node-lock-build-system)
-                  (guix build utils)
-                  (roquix build hermes staging))
-      #:imported-modules `(,@%node-lock-build-system-modules
-                           (roquix build hermes staging) (guix base64) (guix build union))
-      #:phases
-      (with-extensions (list guile-json-4)
-        #~(modify-phases %standard-phases
-          (delete 'strip)
-          (add-after 'install-node-inputs 'prepare-dependencies
-            (lambda* (#:key inputs #:allow-other-keys)
-              (setenv "HOME"
-                      (string-append (getcwd) "/home"))
-              (mkdir-p (getenv "HOME"))
-              (setenv "NODE_OPTIONS" "--max-old-space-size=8192")
-              (setenv "CC" (which "gcc"))
-              ;; The upstream Light stamp classifies the artifact, but its
-              ;; source resolver and onboarding still offer local installation.
-              (when #$light?
-                (invoke "patch" "-p1" "-i"
-                        #$(hermes-file "light-remote-only.patch")))
-              #$(sanitize-hermes-dependencies)
-              #$%prepare-node-tools
-              (prepare-desktop #$%hermes-version
-                               #$(if light? "light" "bootstrap"))))
-          (replace 'build
-            (lambda _
-              (invoke "node"
-                      "apps/desktop/scripts/stage-native-deps.mjs"
-                      "--source"
-                      (getcwd)
-                      "--out"
-                      "apps/desktop/build/native-deps"
-                      "--platform"
-                      "linux"
-                      "--arch"
-                      "x64")
-              (invoke "node"
-                      "scripts/build/desktop.mjs"
-                      "--source"
-                      (getcwd)
-                      "--out"
-                      "apps/desktop/dist"
-                      "--icons"
-                      (getcwd)
-                      "--stamp"
-                      "install-stamp.json"
-                      "--native-deps"
-                      "apps/desktop/build/native-deps"
-                      "--platform"
-                      "linux")))
-          (delete 'check)
-          (replace 'install
-            (lambda _
-              (let* ((command #$(if light? "hermes-desktop-light"
-                                    "hermes-desktop"))
-                     (app (string-append #$output "/share/" command))
-                     (bin (string-append #$output "/bin/" command))
-                     (icon (string-append #$output "/share/pixmaps/" command
-                                          ".png")))
-                (mkdir-p app)
-                (copy-recursively "apps/desktop/dist"
-                                  (string-append app "/dist"))
-                (copy-file "apps/desktop/package.json"
-                           (string-append app "/package.json"))
-                (copy-file "install-stamp.json"
-                           (string-append app "/install-stamp.json"))
-                (copy-recursively "apps/desktop/assets"
-                                  (string-append app "/assets"))
-                (substitute* (string-append app "/dist/electron-main.mjs")
-                  (("process.resourcesPath")
-                   (format #f "~s" app)))
-                (mkdir-p (dirname bin))
-                (call-with-output-file bin
-                  (lambda (port)
-                    (format port
-                            (string-append "#!~a/bin/bash~%"
-                                           "exec ~a/bin/electron ~s \"$@\"~%")
-                            #$bash-minimal
-                            #$hermes-electron app)))
-                (chmod bin #o755)
-                (apply wrap-program bin
-                       (append (if #$light?
-                                   '()
-                                   `(("HERMES_DESKTOP_HERMES" =
-                                      (#$(if light? ""
-                                             (file-append hermes "/bin/hermes"))))))
-                               `(("PATH" prefix
-                                  (#$(file-append git-minimal "/bin")
-                                   #$(file-append openssh "/bin")
-                                   #$(file-append xdg-utils "/bin")
-                                   #$(file-append desktop-file-utils "/bin")))
-                                 ("HERMES_DESKTOP_APP_NAME" =
-                                  (#$(if light? "Hermes Light" "Hermes")))
-                                 ("FONTCONFIG_FILE" =
-                                  (#$(file-append fontconfig
-                                                  "/etc/fonts/fonts.conf")))
-                                 ("FONTCONFIG_PATH" =
-                                  (#$(file-append fontconfig "/etc/fonts")))
-                                 ("GDK_PIXBUF_MODULE_FILE" =
-                                  (#$(file-append gtk+
-                                      "/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache")))
-                                 ("GSETTINGS_SCHEMA_DIR" =
-                                  (#$(file-append gtk+
-                                                  "/share/glib-2.0/schemas")))
-                                 ("XDG_DATA_DIRS" prefix
-                                  (#$(file-append shared-mime-info "/share"))))))
-                (mkdir-p (dirname icon))
-                (copy-file "apps/desktop/assets/icon.png" icon)
-                (make-desktop-entry-file
-                 (string-append #$output "/share/applications/" command ".desktop")
-                 #:name #$(if light? "Hermes Light" "Hermes")
-                 #:exec (string-append bin " %U")
-                 #:icon icon
-                 #:startup-w-m-class #$(if light? "hermes-light" "hermes")
-                 #:terminal #f
-                 #:categories '("Development")))))))))
-
+     (hermes-desktop-arguments name
+                               #:variant "bootstrap"
+                               #:app-name "Hermes"
+                               #:wm-class "hermes"
+                               #:agent (file-append hermes "/bin/hermes")))
     (native-inputs (cons*
                          (list "python" python)
                          (list "pkg-config" pkg-config)
@@ -415,22 +408,33 @@ and a gateway for desktop and remote clients.")
                   (list "desktop-file-utils" desktop-file-utils)
                   (list "libx11" libx11)
                   (list "libxi" libxi)))
-    (propagated-inputs (if light?
-                           '()
-                           (list hermes)))
-    (synopsis (if light? "Remote client for Hermes Agent"
-                  "Desktop interface for Hermes Agent"))
-    (description (if light?
-                  "Hermes Light connects to a remote Hermes gateway without
-installing a local agent."
-                  "Hermes Desktop provides a graphical interface to the packaged
-Hermes agent and remote gateways."))))
-
-(define-public hermes-desktop
-  (make-hermes-desktop #f))
+    (propagated-inputs (list hermes))
+    (synopsis "Desktop interface for Hermes Agent")
+    (description
+     "Hermes Desktop provides a graphical interface to the packaged
+Hermes agent and remote gateways.")))
 
 (define-public hermes-desktop-light
-  (make-hermes-desktop #t))
+  (package
+    (inherit hermes-desktop)
+    (name "hermes-desktop-light")
+    (arguments
+     (hermes-desktop-arguments name
+                               #:variant "light"
+                               #:app-name "Hermes Light"
+                               #:wm-class "hermes-light"
+                               ;; Upstream still offers local installation in Light.
+                               #:patches (list (hermes-file "light-remote-only.patch"))))
+    (propagated-inputs '())
+    ;; Light connects to a remote gateway without installing the agent.
+    (properties
+     (filter (lambda (entry)
+               (not (memq (car entry) '(cpe-vendor cpe-name))))
+             (package-properties hermes-desktop)))
+    (synopsis "Remote client for Hermes Agent")
+    (description
+     "Hermes Light connects to a remote Hermes gateway without
+installing a local agent.")))
 
 (define %hermes-electron-headers
   (origin
