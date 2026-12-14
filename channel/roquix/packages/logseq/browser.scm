@@ -40,6 +40,15 @@
 
 (define og-sources
   (list
+   (source "capacitor"
+           "https://codeload.github.com/ionic-team/capacitor/tar.gz/591d300a69d4b1c9fccbf0b6f27135bd427b6726"
+           "0pkrq40zzj8flcv410hh3l5wxg1al0hb3lrb5g1fw8y88nvjqi6b")
+   (source "navigation"
+           "https://codeload.github.com/Cap-go/capacitor-navigation-bar/tar.gz/c5d9bd540602a0e5e37282ca25b1dc035fe82b7f"
+           "1fz308czw821c9zmjkg92vcflgg0gfriv2zbkshk6r376zayd5zh")
+   (source "intent"
+           "https://codeload.github.com/carsten-klaffke/send-intent/tar.gz/eb64da9717b10b694bcd77e692d15d053cf5a17b"
+           "1sfcd6q3xhlsqxlhc84bw5izyigcq86ndglsm8ny60sfiycc3pz0")
    (source "facebook"
            "https://codeload.github.com/facebook/react/tar.gz/v17.0.2"
            "08dmwiwyzxz19h7wpr5klxbs2596fi0w69v6l1jmmsawqdzagp2p")
@@ -48,6 +57,12 @@
    (source "tabler"
            "https://registry.npmjs.org/@tabler/icons/-/icons-1.96.0.tgz"
            "0c094sgzfx8d8p7p78yqgv34r4s0r4iqm988x00wbx47c0rzvy0z")
+   (source "roarr"
+           "https://codeload.github.com/gajus/roarr/tar.gz/449dd3d7c10fd87a7c9f332bc3a18b4cd0426418"
+           "14625vwwr9n5qw255qixjx487ryicwv32zlglppyzdia7sq4p97d")
+   (source "global-agent"
+           "https://codeload.github.com/gajus/global-agent/tar.gz/ee7d160ad5547738a6e0d6ce3a352d53f28add14"
+           "17iqm0n6r9ib98vpf7b7whs968m22nimndalfsw5w79v007zk2h9")
    (source "hl10"
            "https://codeload.github.com/highlightjs/highlight.js/tar.gz/10.4.1"
            "0bca2f0fbdls4xanmd5gq3mwnf8skplrnbylbm1dbvcdxqh286k2")
@@ -66,6 +81,9 @@
 
 (define db-sources
   (list
+   (source "capacitor"
+           "https://codeload.github.com/ionic-team/capacitor/tar.gz/c3b666fefeb3741f57c8933cbf4577004bc43534"
+           "0fpigv3prsfpsa8h04ynpagfy6d7qx3ycryn2hc5yxy4x4kcpl5x")
    (source "facebook"
            "https://codeload.github.com/facebook/react/tar.gz/v19.2.6"
            "1fdrfysx23diyry2zaidxf2byrxnzjmrid56gy7rr4afcym94xg1")
@@ -145,6 +163,7 @@
           (setenv "PATH" (string-append #$esbuild-0.28.2 "/bin:" (getenv "PATH")))
           (invoke "node" "--preserve-symlinks" "browser.cjs" #$(symbol->string edition) "react")
           #$(compile-react edition)
+          (invoke "python3" #$(script "build-capacitor.py"))
           (invoke "node" "--preserve-symlinks" "browser.cjs" #$(symbol->string edition)))
         ;; syncResourceFile installs the new bundles. Keep the other gulp
         ;; inputs (fonts, stylesheets, PDF.js, SQLite and Amplify) intact.

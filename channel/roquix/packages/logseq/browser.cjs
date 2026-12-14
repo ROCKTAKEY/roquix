@@ -113,6 +113,18 @@ bundle('highlight.min', 'hljs', highlight + 'module.exports = hljs;', [
 ]);
 
 if (og) {
+  // These two OG main-process libraries also use Flow. Retain the
+  // module layout so that Node resolves each dependency from its caller.
+  for (const name of ['global-agent', 'roarr']) {
+    const dir = src + name + '/src/';
+    for (const file of fs.readdirSync(dir, {recursive: true})) {
+      if (!file.endsWith('.js') || file.includes('__')) continue;
+      const dest = src + name + '/dist/' + file;
+      fs.mkdirSync(path.dirname(dest), {recursive: true});
+      write(dest, execFileSync('esbuild', ['--format=cjs', '--platform=node'],
+                               {input: transform(dir + file)}));
+    }
+  }
   // The 0.16.22 KaTeX sources use Flow. Later releases use TypeScript.
   fs.mkdirSync('assets/katex');
   for (const file of ['katex.js', ...fs.readdirSync(npm('katex/src'), {recursive: true})

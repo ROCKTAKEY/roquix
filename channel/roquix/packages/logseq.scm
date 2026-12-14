@@ -2,6 +2,7 @@
   #:use-module (roquix packages logseq browser)
   #:use-module ((roquix packages node-xyz) #:select (esbuild-0.28.2))
   #:use-module (roquix packages logseq desktop)
+  #:use-module (roquix packages logseq distributions)
   #:use-module ((roquix packages npm-origins)
                 #:select (npm-vite@8.3.4 npm-rolldown@1.2.13
                           npm-@rolldown/pluginutils@1.0.1))
@@ -244,6 +245,13 @@
                   (delete-file-recursively "build")
                   (mkdir-p "build/Release")
                   (rename-file "better_sqlite3.node" "build/Release/better_sqlite3.node"))
+                (for-each
+                 (lambda (name)
+                   (let ((dist (string-append "node_modules/" name "/dist")))
+                     (delete-file-recursively dist)
+                     (copy-recursively (string-append "../.browser/assets/" name "/dist") dist)))
+                 '("global-agent" "roarr"))
+                #$(install-distributions 'og)
                 #$(install-desktop-libraries 'og)
                 #$prune-browser-bundles
                 (delete-file "node_modules/.yarn-integrity")
@@ -434,6 +442,13 @@ linked notes and journals in Markdown or Org files.")
                   (delete-file-recursively "build")
                   (mkdir-p "build/Release")
                   (rename-file "keytar.node" "build/Release/keytar.node"))
+                ;; Node can import js-yaml's CommonJS sources directly. The
+                ;; standalone browser bundles of js-yaml and qs are unused.
+                (substitute* "node_modules/js-yaml/package.json"
+                  (("[.]/dist/js-yaml[.]mjs") "./index.js"))
+                (for-each delete-file-recursively
+                          '("node_modules/js-yaml/dist" "node_modules/qs/dist"))
+                #$(install-distributions 'db)
                 #$(install-desktop-libraries 'db)
                 #$check-formdata
                 #$prune-browser-bundles

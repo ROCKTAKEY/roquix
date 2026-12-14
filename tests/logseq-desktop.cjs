@@ -31,7 +31,17 @@ if (process.type === 'browser') setImmediate(() => {
         assert.equal(new (load('ip-address').Address4)('127.0.0.1').address, '127.0.0.1')
         if (og) {
           load('electron-deeplink')
+          const {Response} = load('node-fetch')
+          assert.equal(await new Response('hello').text(), 'hello')
+          assert.equal(typeof load('@electron/get').downloadArtifact, 'function')
+          assert.equal(typeof load('dugite').GitProcess.exec, 'function')
         } else {
+          const {Hono} = load('hono')
+          const router = new Hono()
+          router.get('/test', ctx => ctx.text('hello'))
+          assert.equal(await (await router.request('/test')).text(), 'hello')
+          assert.equal(typeof load('@modelcontextprotocol/sdk/server/mcp.js').McpServer, 'function')
+          assert.equal(load('zod').string().parse('hello'), 'hello')
           const events = []
           load('eventsource-parser').createParser({onEvent: e => events.push(e.data)})
             .feed('data: hello\n\n')
