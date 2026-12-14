@@ -605,8 +605,9 @@ tunnel to the host's local PulseAudio-compatible socket.  This option requires
 When the host sets =PULSE_COOKIE=, the private daemon inherits the cookie
 file path for authentication.  The container receives only the private socket.
 =#:desktop-microphone? #t= requires =#:desktop-audio? #t= and forwards the
-host's default recording source as =microphone= for the lifetime of the
-launcher.  Microphone forwarding is disabled by default.
+host's default recording source as =microphone=.  The private server suspends
+the tunnel when no client is recording.  Microphone forwarding is disabled
+by default.
 If no default socket exists, the application starts without audio.
 =#:desktop-network? #t= enables LAN and Internet connections through
 =slirp4netns= in a separate network namespace.  It requires

@@ -153,6 +153,9 @@
         (format port "load-module module-tunnel-sink-new server=unix:~a sink_name=playback~%"
                 (playback-endpoint-socket endpoint))
         (when microphone?
+          ;; The tunnel records in both IDLE and RUNNING states.  Suspend it
+          ;; immediately when the last recording client stops.
+          (display "load-module module-suspend-on-idle timeout=0\n" port)
           (format port "load-module module-tunnel-source-new server=unix:~a source_name=microphone~%"
                   (playback-endpoint-socket endpoint)))
         (newline port)))
