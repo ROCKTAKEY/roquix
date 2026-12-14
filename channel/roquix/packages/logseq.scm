@@ -283,6 +283,13 @@
       (node-inputs 'logseq #:label "sdk-tools" #:lockfile "pnpm-lock.yaml"
                    #:install-flags #~'("--config.node-linker=hoisted")
                    #:manager #~(list #$(file-append pnpm-10 "/bin/pnpm")))
+      ;; Source-build exception for OG's block UUID matching and sync:
+      ;; bundle diff-merge.umd.cjs from the pinned @logseq/diff-merge@0.2.2
+      ;; npm archive.  It contains declarations but no TypeScript sources
+      ;; or license notice.  The library's license remains unconfirmed.
+      ;; Revisit when upstream publishes the sources and license.  The
+      ;; repository linked below (logseq/diff-merge) returned HTTP 404.
+      ;; https://github.com/logseq/logseq/pull/9238#issuecomment-1538076607
       (node-inputs 'logseq-og #:label "install-logseq-og"
                   #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines"))
       (node-inputs 'logseq-og-libs #:label "install-logseq-og-libs"
