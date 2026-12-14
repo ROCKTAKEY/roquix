@@ -188,9 +188,10 @@
     (description
      "Hermes is an AI agent with tool use, persistent sessions, skills,
 and a gateway for desktop and remote clients.")
-    ;; This is not Meta's Hermes JavaScript engine, so restrict CPE
-    ;; matching to this package's vendor.
-    (properties '((cpe-vendor . "nousresearch")))
+    ;; CVE-2026-14617 identifies Hermes Agent as nousresearch:hermes-agent.
+    ;; The product name "hermes" also matches Meta's JavaScript engine.
+    (properties '((cpe-vendor . "nousresearch")
+                  (cpe-name . "hermes-agent")))
     (license license:expat)))
 
 (define hermes-frontends
