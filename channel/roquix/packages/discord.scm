@@ -77,6 +77,7 @@ on first launch.")
            #:desktop-portals '(FileChooser)
            #:desktop-network? #t
            #:desktop-audio? #t
+           #:desktop-microphone? #t
            #:set-environment
            (list (cons "LD_LIBRARY_PATH" "/lib:/lib/nss")
                  (cons "FONTCONFIG_FILE"
