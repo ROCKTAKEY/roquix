@@ -740,10 +740,25 @@ Instance Metadata Service.")
 
 ;; Additional package definitions required by existing propagated-inputs.
 
+;; Tailscale SSH needs the non-blocking ioctl changes after pty 1.1.24.
+(define go-github-com-creack-pty-for-tailscale
+  (package
+    (inherit go-github-com-creack-pty)
+    (version "1.1.25-0.20260601142114-9246436fffe8")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/creack/pty")
+             (commit (go-version->git-ref version))))
+       (file-name (git-file-name "go-github-com-creack-pty" version))
+       (sha256
+        (base32 "1qi9m0vfmrmkyl0cmfdr9vir65lbm52n32x93mdbysrjld0249bb"))))))
+
 (define-public go-tailscale-com
   (package
     (name "go-tailscale-com")
-    (version "1.106.5")
+    (version "1.106.6")
     (source
      (origin
        (method git-fetch)
@@ -752,7 +767,7 @@ Instance Metadata Service.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0wjp85i5ari3pyx8rza031k0blmhbscba3ymw996a261b78qbih3"))))
+        (base32 "1n02026qnw3v0rsych7iqs2i4i9swg9hn31ibwhy9ji6qi6jyp7l"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -771,7 +786,7 @@ Instance Metadata Service.")
                              go-github-com-coder-websocket
                              go-github-com-coreos-go-iptables
                              go-github-com-creachadair-msync
-                             go-github-com-creack-pty
+                             go-github-com-creack-pty-for-tailscale
                              go-github-com-digitalocean-go-smbios
                              go-github-com-djherbis-times
                              go-github-com-fogleman-gg
