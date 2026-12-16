@@ -310,6 +310,34 @@
   (npm-archive "@ampproject/remapping" "2.3.0"
                "0s6kpwcaxxrp6snyh7ydyiv3q6d3rdir91fxhfy5lv3510h73gzq"))
 
+(define-public npm-@anomaly/tear@0.1.0
+  (npm-archive "@anomaly/tear" "0.1.0"
+               "1d2mygxns194lb2fl7lwr8zpg3fp7zwq1dmbg75y6yxxib6l3lbl"))
+
+(define-public npm-@anomaly/tear-cli-darwin-arm64@0.1.0
+  (npm-archive "@anomaly/tear-cli-darwin-arm64" "0.1.0"
+               "1k4ikm9q1ls1jg4alkj8zjw3f86bz42d17a104wx190nmz8c9cmf"))
+
+(define-public npm-@anomaly/tear-cli-darwin-x64@0.1.0
+  (npm-archive "@anomaly/tear-cli-darwin-x64" "0.1.0"
+               "1bpnpqvwa2zkcrs9gg0zipnjk7npfv1rfn3n8mdpc478y3idzkip"))
+
+(define-public npm-@anomaly/tear-cli-linux-arm64@0.1.0
+  (npm-archive "@anomaly/tear-cli-linux-arm64" "0.1.0"
+               "0yri7c8nz41cb0pdm896bksldq9bdgr7qhahb3wm47yckciyvz0g"))
+
+(define-public npm-@anomaly/tear-cli-linux-x64@0.1.0
+  (npm-archive "@anomaly/tear-cli-linux-x64" "0.1.0"
+               "0qmjmyqm4dnl7im0wcfmp3wfhlkbx80nka6qj6zm4yp4mwazsq9w"))
+
+(define-public npm-@anomaly/tear-cli-win32-arm64@0.1.0
+  (npm-archive "@anomaly/tear-cli-win32-arm64" "0.1.0"
+               "1i8p1pimzxvgpvdrjp66714glh864rgnf51lpxbl5gd6552h0zx0"))
+
+(define-public npm-@anomaly/tear-cli-win32-x64@0.1.0
+  (npm-archive "@anomaly/tear-cli-win32-x64" "0.1.0"
+               "01jv8spw52accshbi7d4v4rf7xdx1r0mjnp1kbl6ry20nf63j9w7"))
+
 (define-public npm-@antfu/install-pkg@1.1.0
   (npm-archive "@antfu/install-pkg" "1.1.0"
                "1dbksk9k5rck9lys729660cji1l38v16z24gpry31m56zg9d0r1f"))
@@ -6430,10 +6458,6 @@
   (npm-archive "@effect/openapi-generator" "4.2.0"
                "11fs62nydj18pkgpbkraprlfmv3iphc2w022pz58a6vpa0vv18vs"))
 
-(define-public npm-@effect/opentelemetry@4.1.0
-  (npm-archive "@effect/opentelemetry" "4.1.0"
-               "0smzxgfdfxy1nvyx2kqhskj8qzv20hngph0k1x1kjvrry378qyxf"))
-
 (define-public npm-@effect/platform-bun@4.2.0
   (npm-archive "@effect/platform-bun" "4.2.0"
                "032fv1fkxfcg0c3m6shxlikf0ibgh1l48jw6kv1pmsa3wyx7d9q1"))
@@ -9450,33 +9474,33 @@
   (npm-archive "@highlightjs/cdn-assets" "10.4.1"
                "1a3wsminqss9nxj5qa2awm6yj2dx73fhviriyk10sk5r98dwcfg9"))
 
-(define-public npm-@hona/strobe@0.42.0
-  (npm-archive "@hona/strobe" "0.42.0"
-               "1s8rpib29j8qr3rnz85yv06i5k51crv2vqcgf1sd9pa29dg3fcsp"))
+(define-public npm-@hona/strobe@0.44.1
+  (npm-archive "@hona/strobe" "0.44.1"
+               "0f6rnfsw80yfbmpayr5y3kvqzb3kkkm99f8x055c2fz17533k43c"))
 
-(define-public npm-@hona/strobe-darwin-arm64@0.42.0
-  (npm-archive "@hona/strobe-darwin-arm64" "0.42.0"
-               "1r71dlaa6x1dphkzwyvc0fx5v8lk1539zbv5wnx8gmigdkar1br3"))
+(define-public npm-@hona/strobe-darwin-arm64@0.44.1
+  (npm-archive "@hona/strobe-darwin-arm64" "0.44.1"
+               "0zwlrqzk4q2as83z8f7wgz9ii9cgw86jld1nas1lnn5qs3kaaqfd"))
 
-(define-public npm-@hona/strobe-darwin-x64@0.42.0
-  (npm-archive "@hona/strobe-darwin-x64" "0.42.0"
-               "1s8afqx8iphm4qgiamaanimhn6z3w4zl8664hgqs8yj5jzlrnl09"))
+(define-public npm-@hona/strobe-darwin-x64@0.44.1
+  (npm-archive "@hona/strobe-darwin-x64" "0.44.1"
+               "1fxqhwapg3908whi9l7909d1f2d78ql41ylpy46h4sa8s1dcp6ll"))
 
-(define-public npm-@hona/strobe-linux-arm64@0.42.0
-  (npm-archive "@hona/strobe-linux-arm64" "0.42.0"
-               "0afbzfl9bgfqxdzh83cr683pswwkr3pjq952fy49dwhk736x6lnq"))
+(define-public npm-@hona/strobe-linux-arm64@0.44.1
+  (npm-archive "@hona/strobe-linux-arm64" "0.44.1"
+               "0hkmypai4w2dxh8rymp9m21fl4s655fivycjp756fkl88pazdd2i"))
 
-(define-public npm-@hona/strobe-linux-x64@0.42.0
-  (npm-archive "@hona/strobe-linux-x64" "0.42.0"
-               "0r6na7v7lm2h95jcgig2b6c75cbfd2yqqgx35bkvchhcx2hg10xh"))
+(define-public npm-@hona/strobe-linux-x64@0.44.1
+  (npm-archive "@hona/strobe-linux-x64" "0.44.1"
+               "0hyvj6ya2gfwi4k67ws15k75p898f2hvsy4f48vpcagmfymw6q32"))
 
-(define-public npm-@hona/strobe-win32-arm64@0.42.0
-  (npm-archive "@hona/strobe-win32-arm64" "0.42.0"
-               "1c2zslskh892s5kwn65nfgwkn31q5vx5gffnh4n92zfixnqpkbjx"))
+(define-public npm-@hona/strobe-win32-arm64@0.44.1
+  (npm-archive "@hona/strobe-win32-arm64" "0.44.1"
+               "04b449rp7gpjlkjs35ay7319kg7f66ihswb60s53p8qhmw81xgv6"))
 
-(define-public npm-@hona/strobe-win32-x64@0.42.0
-  (npm-archive "@hona/strobe-win32-x64" "0.42.0"
-               "1ymgqjjh1s0mwhsyd8xhg1x7xc8f9xdkqakjwaa5gbgsi6z5pcw6"))
+(define-public npm-@hona/strobe-win32-x64@0.44.1
+  (npm-archive "@hona/strobe-win32-x64" "0.44.1"
+               "1kvikzx27scvp0xymgcfcdivqqwnhp9bdh5lh0nxv9fpjgg8v9jy"))
 
 (define-public npm-@hono/node-server@1.19.11
   (npm-archive "@hono/node-server" "1.19.11"
@@ -12562,6 +12586,54 @@
   (npm-archive "@npmcli/run-script" "11.0.0"
                "0cl5xm04pgs48xknpigxvq1v25bgv16hsarvpxqv0vjxyz5sklbk"))
 
+(define-public npm-@number0/iroh@1.2.0
+  (npm-archive "@number0/iroh" "1.2.0"
+               "0r6bb36jxlgnzzb7smjaqr59y5jrj4bsbn28g0prxllqf0s00r0x"))
+
+(define-public npm-@number0/iroh-android-arm-eabi@1.2.0
+  (npm-archive "@number0/iroh-android-arm-eabi" "1.2.0"
+               "1w47ak8sfw73axz1a2mvlzcv5xbyizmnjzrhmbwy4g8cz4p5w55l"))
+
+(define-public npm-@number0/iroh-android-arm64@1.2.0
+  (npm-archive "@number0/iroh-android-arm64" "1.2.0"
+               "0wk2ni42hfrljhxdpya7slnszzh00nxs7pxn4w2fhsmir4g3dpd2"))
+
+(define-public npm-@number0/iroh-darwin-arm64@1.2.0
+  (npm-archive "@number0/iroh-darwin-arm64" "1.2.0"
+               "0i3nnav2w1j39ah13nsz8g50b1z2s2v0lhla4s8151bjzfki5xb2"))
+
+(define-public npm-@number0/iroh-linux-arm-gnueabihf@1.2.0
+  (npm-archive "@number0/iroh-linux-arm-gnueabihf" "1.2.0"
+               "0x4r012z91bvxwqgsjpacmxlhiva8ihj9ba572c5sflp9jy1bggp"))
+
+(define-public npm-@number0/iroh-linux-arm-musleabihf@1.2.0
+  (npm-archive "@number0/iroh-linux-arm-musleabihf" "1.2.0"
+               "1qa1fjrcx2pk07n21yydlvj39rqcpf8yzm70hgbgc9jnl7c6wn3q"))
+
+(define-public npm-@number0/iroh-linux-arm64-gnu@1.2.0
+  (npm-archive "@number0/iroh-linux-arm64-gnu" "1.2.0"
+               "1kfvg1iykxsd9rdzmnp5xhg3rbndzwyyn1x0ilqnzy685ah62095"))
+
+(define-public npm-@number0/iroh-linux-arm64-musl@1.2.0
+  (npm-archive "@number0/iroh-linux-arm64-musl" "1.2.0"
+               "1rp2lpbm214lf24s7qp37kzjpcgrckjc75ll2p6s51qd44x0jaw8"))
+
+(define-public npm-@number0/iroh-linux-x64-gnu@1.2.0
+  (npm-archive "@number0/iroh-linux-x64-gnu" "1.2.0"
+               "08rlsmzqpgw79g02lspsyb4g3wnj0db5cfg29c5i04qqx5y6s4ws"))
+
+(define-public npm-@number0/iroh-linux-x64-musl@1.2.0
+  (npm-archive "@number0/iroh-linux-x64-musl" "1.2.0"
+               "04hif8ypwgj6bz8iz16y93d287wr3asxcsy8kd969dli6434z2b5"))
+
+(define-public npm-@number0/iroh-win32-arm64-msvc@1.2.0
+  (npm-archive "@number0/iroh-win32-arm64-msvc" "1.2.0"
+               "12hv91n8jfj88blndw9rmvy2qrvs1s0khqf42ghr0488mgfsl8ah"))
+
+(define-public npm-@number0/iroh-win32-x64-msvc@1.2.0
+  (npm-archive "@number0/iroh-win32-x64-msvc" "1.2.0"
+               "1y0nzg70n2a5rda6x1sj19d0l4schb46b2c6vkzzhhwinl3vl67a"))
+
 (define-public npm-@nuxt/opencollective@0.4.1
   (npm-archive "@nuxt/opencollective" "0.4.1"
                "03g4yyx30hs0pzbjwqdksji3dm3z0q3hmd62a6p2cbpz2mgzcg79"))
@@ -13018,10 +13090,6 @@
   (npm-archive "@opentelemetry/api-logs" "0.214.0"
                "1ld6y0kjbyhv1rq12mik5fa3597c094qc5acvnhrf5gry4yb4cwl"))
 
-(define-public npm-@opentelemetry/api-logs@0.219.0
-  (npm-archive "@opentelemetry/api-logs" "0.219.0"
-               "1w7i4xhb2alsb69l5jfr0i53h3cz2gz2f0yvshffj1s199qmm1yf"))
-
 (define-public npm-@opentelemetry/api-logs@0.220.0
   (npm-archive "@opentelemetry/api-logs" "0.220.0"
                "004x6zvbjirn1042681d4q6a0i8f4h025x31912nh1dp96li715c"))
@@ -13029,10 +13097,6 @@
 (define-public npm-@opentelemetry/context-async-hooks@2.6.1
   (npm-archive "@opentelemetry/context-async-hooks" "2.6.1"
                "1wb9s5dfh5p7q47zm6bw4cwgqiag4c1ribhkh1cz2w3gm2f6rqai"))
-
-(define-public npm-@opentelemetry/context-async-hooks@2.8.0
-  (npm-archive "@opentelemetry/context-async-hooks" "2.8.0"
-               "099lllkiq7pmfbl4gsfaaccdz6vaqp5dvdf20y4l3y4jqpah1z1i"))
 
 (define-public npm-@opentelemetry/core@2.10.0
   (npm-archive "@opentelemetry/core" "2.10.0"
@@ -13045,14 +13109,6 @@
 (define-public npm-@opentelemetry/core@2.6.1
   (npm-archive "@opentelemetry/core" "2.6.1"
                "1mh8gcpbd2i4d682hda5xm6wz8grd15v470k66j3zw18qzpp55fm"))
-
-(define-public npm-@opentelemetry/core@2.8.0
-  (npm-archive "@opentelemetry/core" "2.8.0"
-               "1804z6bjf039yj39a4fih6dgadgwg4y9ns9xfnd6h2qqpx0a2wly"))
-
-(define-public npm-@opentelemetry/exporter-trace-otlp-http@0.219.0
-  (npm-archive "@opentelemetry/exporter-trace-otlp-http" "0.219.0"
-               "0nnircz48cw6ica8va24ibaazfmginzxigkbpnpcdvy10ca2jq3f"))
 
 (define-public npm-@opentelemetry/instrumentation@0.207.0
   (npm-archive "@opentelemetry/instrumentation" "0.207.0"
@@ -13158,14 +13214,6 @@
   (npm-archive "@opentelemetry/instrumentation-undici" "0.24.0"
                "0kag3bsc1fdwk32ay8bbfsg8lphq3v76c3k7i35k9gri83qxv3dr"))
 
-(define-public npm-@opentelemetry/otlp-exporter-base@0.219.0
-  (npm-archive "@opentelemetry/otlp-exporter-base" "0.219.0"
-               "0vdjxxb06zqli2x62krbjbyd2mds3bvnvbmjqzz27wvjqwzbm9a0"))
-
-(define-public npm-@opentelemetry/otlp-transformer@0.219.0
-  (npm-archive "@opentelemetry/otlp-transformer" "0.219.0"
-               "02czlmdhz2lpcypq2cq1qh6rww172y4ykv21cix3n0pn725awhdq"))
-
 (define-public npm-@opentelemetry/redis-common@0.38.2
   (npm-archive "@opentelemetry/redis-common" "0.38.2"
                "04cha3x8c598np076q68f6qgbiw4dpyivn4ip31zq5kd4a6phy7h"))
@@ -13181,18 +13229,6 @@
 (define-public npm-@opentelemetry/resources@2.6.1
   (npm-archive "@opentelemetry/resources" "2.6.1"
                "0aw1y89r5063y4zk6yrlr7ihalq61kkzlcp2ijq2ni80wpkk6pmh"))
-
-(define-public npm-@opentelemetry/resources@2.8.0
-  (npm-archive "@opentelemetry/resources" "2.8.0"
-               "0ihi4byp70qdsqp7q42g0m2iaiblmjc8igf2ifh6vxvh9nrbrm0f"))
-
-(define-public npm-@opentelemetry/sdk-logs@0.219.0
-  (npm-archive "@opentelemetry/sdk-logs" "0.219.0"
-               "1ab102nwygcf7avnhvmb6ql6pf84mk834v51x5fiz4l0lkj2xn5x"))
-
-(define-public npm-@opentelemetry/sdk-metrics@2.8.0
-  (npm-archive "@opentelemetry/sdk-metrics" "2.8.0"
-               "0zfip4xyg40lbwmzxscxgwsywlpa0ffi0d46x24kpqssd36cmjs6"))
 
 (define-public npm-@opentelemetry/sdk-trace@2.10.0
   (npm-archive "@opentelemetry/sdk-trace" "2.10.0"
@@ -13214,14 +13250,6 @@
   (npm-archive "@opentelemetry/sdk-trace-base" "2.6.1"
                "1fz2lih1qn2p1mj7dxngcbgvshm2wwzil2358a78svnk6qa7kh22"))
 
-(define-public npm-@opentelemetry/sdk-trace-base@2.8.0
-  (npm-archive "@opentelemetry/sdk-trace-base" "2.8.0"
-               "1x7z27qzhig60n7jwkyclqbxw18wjgix0jcc9gxipv313n1rvz67"))
-
-(define-public npm-@opentelemetry/sdk-trace-node@2.8.0
-  (npm-archive "@opentelemetry/sdk-trace-node" "2.8.0"
-               "069613q8mf02qqkah80jvj6ywgzggk4gdh73di16i12f8gw9c95i"))
-
 (define-public npm-@opentelemetry/semantic-conventions@1.40.0
   (npm-archive "@opentelemetry/semantic-conventions" "1.40.0"
                "0dr28z9z1jpdmhxqwyv0dra409g0650c3nhwrqv65qg6yrwmm71g"))
@@ -13234,57 +13262,57 @@
   (npm-archive "@opentelemetry/sql-common" "0.41.2"
                "1b0wxrn8k4iyxfym0fnmd3wxixzrw54x88lpkhrqn7l3990m8yr7"))
 
-(define-public npm-@opentui/core@0.8.4
-  (npm-archive "@opentui/core" "0.8.4"
-               "0x0hv60gj4938csghf3nv3flvxlkvimzkki8lb25qllhz3y2jc26"))
+(define-public npm-@opentui/core@0.9.13
+  (npm-archive "@opentui/core" "0.9.13"
+               "1ywyygyza9bn993zakdpywafczrsg873va3f7cx6bvl50d6qf1w6"))
 
-(define-public npm-@opentui/core-darwin-arm64@0.8.4
-  (npm-archive "@opentui/core-darwin-arm64" "0.8.4"
-               "19z1wsgv0i41i4zgylxgl4gkhngag84wljpjiskda8gsmbjb0f75"))
+(define-public npm-@opentui/core-darwin-arm64@0.9.13
+  (npm-archive "@opentui/core-darwin-arm64" "0.9.13"
+               "0mx1ri7w0wnc50z04kmqyzxjk5gfrwi1gy7figa89xcsnf8vhzzc"))
 
-(define-public npm-@opentui/core-darwin-x64@0.8.4
-  (npm-archive "@opentui/core-darwin-x64" "0.8.4"
-               "0s2yfdzbfz8w4sinq6ipcmnarcv14ddx524lm968pvgkzjaf7shf"))
+(define-public npm-@opentui/core-darwin-x64@0.9.13
+  (npm-archive "@opentui/core-darwin-x64" "0.9.13"
+               "1h1nxms8ly76i00l6nqv5c0rh8h9qy781qmwazaaqbf94ibl2jhg"))
 
-(define-public npm-@opentui/core-linux-arm64@0.8.4
-  (npm-archive "@opentui/core-linux-arm64" "0.8.4"
-               "1islrl43a670lp9vgymm1mpb1wx54icnsd68pjjcifv5nasp42qr"))
+(define-public npm-@opentui/core-linux-arm64@0.9.13
+  (npm-archive "@opentui/core-linux-arm64" "0.9.13"
+               "1mijqhglywhazx17kbk9nxqi5v536m1s2vhp9hg9lib5s3sllj63"))
 
-(define-public npm-@opentui/core-linux-arm64-musl@0.8.4
-  (npm-archive "@opentui/core-linux-arm64-musl" "0.8.4"
-               "15hrzcprk51jpsx8jaydc8krvzs0v3zsb343gzj8nv7c9yf1104a"))
+(define-public npm-@opentui/core-linux-arm64-musl@0.9.13
+  (npm-archive "@opentui/core-linux-arm64-musl" "0.9.13"
+               "1pa925mbjhhfy3m4p4x5dam42i2fx4qlkgw2lyg8iba7if858inz"))
 
-(define-public npm-@opentui/core-linux-x64@0.8.4
-  (npm-archive "@opentui/core-linux-x64" "0.8.4"
-               "0vihfsl4y1hbzs7yad2v13519ir9hdq5y8hqbjpnr5ysc149q3l0"))
+(define-public npm-@opentui/core-linux-x64@0.9.13
+  (npm-archive "@opentui/core-linux-x64" "0.9.13"
+               "1iy6shr4y43scqz80j0rfvyfm6ni6sp1ib49dsjg7ivlrh9rrv0r"))
 
-(define-public npm-@opentui/core-linux-x64-musl@0.8.4
-  (npm-archive "@opentui/core-linux-x64-musl" "0.8.4"
-               "0hgixb4j0vh27alfxkb7vd6v621pl4n0hjg9k7388km5ddlw2291"))
+(define-public npm-@opentui/core-linux-x64-musl@0.9.13
+  (npm-archive "@opentui/core-linux-x64-musl" "0.9.13"
+               "1hmd94g56d46b7lz65zjcf5lblvscq6ff5a5n15wyvsvl97rjn4a"))
 
-(define-public npm-@opentui/core-win32-arm64@0.8.4
-  (npm-archive "@opentui/core-win32-arm64" "0.8.4"
-               "00avg3122pbqs1kainqfzsalz7sgxd7y1rng8b2as6w8bi9c2da3"))
+(define-public npm-@opentui/core-win32-arm64@0.9.13
+  (npm-archive "@opentui/core-win32-arm64" "0.9.13"
+               "1iwxdbx128k34sjjp6719cfid8wqfzzjg3lc4jc1hr5a6f0fvd3q"))
 
-(define-public npm-@opentui/core-win32-x64@0.8.4
-  (npm-archive "@opentui/core-win32-x64" "0.8.4"
-               "1znf69bvngh94cm5ifcnrqmkbx3pbqr0xmia02w6l7gk977vwb5g"))
+(define-public npm-@opentui/core-win32-x64@0.9.13
+  (npm-archive "@opentui/core-win32-x64" "0.9.13"
+               "0ynbyv7np66lklk3a8xrsyp7wpignrkcd6gf85xx3zi06lqpa3li"))
 
-(define-public npm-@opentui/keymap@0.8.4
-  (npm-archive "@opentui/keymap" "0.8.4"
-               "03rwvp2gf61jgyhnlc20a6mnphhviqlzgrb7pfrb8kysb5ybr51x"))
+(define-public npm-@opentui/keymap@0.9.13
+  (npm-archive "@opentui/keymap" "0.9.13"
+               "07d4c7kx51spharh73y80mjsbdrrcvpimnqsgrcmrx86r9yqjdxx"))
 
-(define-public npm-@opentui/solid@0.8.4
-  (npm-archive "@opentui/solid" "0.8.4"
-               "03zlh8h741fx3vnbjw57p2pcckspwsmj4b43cr32jyc0q902fyyq"))
+(define-public npm-@opentui/solid@0.9.13
+  (npm-archive "@opentui/solid" "0.9.13"
+               "1y013rnk1hrahla2fp93ipxkxhcxjps5xjmwaxpkdlf2jnlj2z3l"))
 
-(define-public npm-@opentunnel/client@0.6.1
-  (npm-archive "@opentunnel/client" "0.6.1"
-               "1yl1ghilzdmhgs13yd517fxbbb5y9ry31y51250bi6fx0164y4sb"))
+(define-public npm-@opentunnel/client@0.6.2
+  (npm-archive "@opentunnel/client" "0.6.2"
+               "1z4c0zq5azxjfdcy6gawqn1zn8ppypwgdb5h0dbgxq3s9r3cmdrs"))
 
-(define-public npm-@opentunnel/protocol@0.6.1
-  (npm-archive "@opentunnel/protocol" "0.6.1"
-               "0a05s4nzcsfakx4hdz56mcq2lcn4abiv3d2ydrnpcmi56811hvrf"))
+(define-public npm-@opentunnel/protocol@0.6.2
+  (npm-archive "@opentunnel/protocol" "0.6.2"
+               "1vq63mc94i3pz0hv49nm0yk8c49c9f50rgnrg66a5dcc897i31m0"))
 
 (define-public npm-@orama/orama@3.1.18
   (npm-archive "@orama/orama" "3.1.18"
@@ -24682,6 +24710,10 @@
   (npm-archive "@valibot/to-json-schema" "1.6.0"
                "082h3wn4nk6bf8sx2kqch9vprwysg4h7cm9dnscgbzc0xxknaxjv"))
 
+(define-public npm-@valibot/to-json-schema@1.8.0
+  (npm-archive "@valibot/to-json-schema" "1.8.0"
+               "0kkd1k7k6llrz92k4pmxlfjvbhng5g40l1i44wd4ibs102dshnlh"))
+
 (define-public npm-@vencord/discord-types@1.15.14
   (npm-archive "@vencord/discord-types" "1.15.14"
                "02qva1wq4iww682licx862j3xk93ywwysxdiwq8y7zbcm21k4c4m"))
@@ -27309,10 +27341,6 @@
 (define-public npm-babel-plugin-macros@3.1.0
   (npm-archive "babel-plugin-macros" "3.1.0"
                "086k5i9wmw2lhly3lawl3bfjvsm9crnr7aj95zbr9njiwaw84c6h"))
-
-(define-public npm-babel-plugin-module-resolver@5.0.2
-  (npm-archive "babel-plugin-module-resolver" "5.0.2"
-               "0035i9p2xzi2161vrigfdk6iswn048zfh1vk7bfisl5yykkdq6m0"))
 
 (define-public npm-babel-plugin-polyfill-corejs2@0.3.1
   (npm-archive "babel-plugin-polyfill-corejs2" "0.3.1"
@@ -34902,10 +34930,6 @@
   (npm-archive "finalhandler" "2.1.1"
                "0wmqm14f4xd6gf6s6117sn0xgvx935bdcrxyidcv6856a7y9p512"))
 
-(define-public npm-find-babel-config@2.1.2
-  (npm-archive "find-babel-config" "2.1.2"
-               "1vzh9sypmgh1yrizyg1rwmhhxbysf8666nc7ygdpzaalvc1wacr2"))
-
 (define-public npm-find-cache-dir@3.3.1
   (npm-archive "find-cache-dir" "3.3.1"
                "03nsw65pzkxjn3761ykwwh1hn7ggv7mg7m8wskkmavca5szz92y7"))
@@ -35494,10 +35518,6 @@
   (npm-archive "gauge" "4.0.4"
                "1dyvh91p1nkpa410yqj14asn7fnzmcj701j1psi3y966hr6m2cbd"))
 
-(define-public npm-gaxios@7.1.3
-  (npm-archive "gaxios" "7.1.3"
-               "12dv5k1izlszclz9xzb8rciiran8466s6jzmf6cb7pbqk9a1is9h"))
-
 (define-public npm-gaxios@7.1.4
   (npm-archive "gaxios" "7.1.4"
                "1ckyy5x8c0kkq2smsmw6sqh91as7bskf2amhmj3vg30hclzva7r3"))
@@ -35509,10 +35529,6 @@
 (define-public npm-gcp-metadata@8.1.2
   (npm-archive "gcp-metadata" "8.1.2"
                "156v633mndhk6r6c7102idkkdian7irr3lpca90hfp3md34g5hzr"))
-
-(define-public npm-gcp-metadata@8.1.4
-  (npm-archive "gcp-metadata" "8.1.4"
-               "1jrdfp6c1daiwvl7klcrlq3pjyjpjvnz08ybqnp0k4chkanl8fpg"))
 
 (define-public npm-gel@2.2.1
   (npm-archive "gel" "2.2.1"
@@ -35758,9 +35774,9 @@
   (npm-archive "github-url-to-object" "4.0.6"
                "1f11qb0s6ksypn6hx04cr9284hsrcw3q7nhhsz4s2zjsdxr27fa2"))
 
-(define-public npm-gitlab-ai-provider@6.24.0
-  (npm-archive "gitlab-ai-provider" "6.24.0"
-               "0rn7b25y5j8v7k5bpr8rvn9slmrgvq7api234llnvircjryd6lnl"))
+(define-public npm-gitlab-ai-provider@6.25.1
+  (npm-archive "gitlab-ai-provider" "6.25.1"
+               "1ag0fdmqxvm99qwcbv73fwbhc6jk16519gf52l23x371rlryiham"))
 
 (define-public npm-gl-matrix@3.4.3
   (npm-archive "gl-matrix" "3.4.3"
@@ -36030,10 +36046,6 @@
   (npm-archive "gonzales-pe" "4.3.0"
                "12wbsr8ac34jpm542dgjml5c17mnc4saywgs0s95nx164k499m2w"))
 
-(define-public npm-google-auth-library@10.5.0
-  (npm-archive "google-auth-library" "10.5.0"
-               "022f5mp9dsq16vn7j4ii3maykgn33219hlridkq0k4kdy13jy8yy"))
-
 (define-public npm-google-auth-library@10.6.2
   (npm-archive "google-auth-library" "10.6.2"
                "198vxvsblk58fqx68lgnd4lr9as5hzgbhn1p1apaa5z6vbijcykh"))
@@ -36169,10 +36181,6 @@
 (define-public npm-gt-remark@12.0.0-samsara.21
   (npm-archive "gt-remark" "12.0.0-samsara.21"
                "0hp3icqj0b2183f54y0hwapd9n3w23lanzppgwgvgl0riysibz85"))
-
-(define-public npm-gtoken@8.0.0
-  (npm-archive "gtoken" "8.0.0"
-               "02phrblj99sqwd50a3rip7l2rxpnrkqs9w6qhqrync4js9chpms0"))
 
 (define-public npm-gulp@4.0.2
   (npm-archive "gulp" "4.0.2"
@@ -40726,10 +40734,6 @@
   (npm-archive "marked" "16.4.2"
                "0wn8vv9gf2p4bpg5gxxvj92w15mvm5alq8h9adkqlrpry1hpmy7q"))
 
-(define-public npm-marked@17.0.1
-  (npm-archive "marked" "17.0.1"
-               "02x6yn9r49pjj0w1z5v79w0vmvygjc0maqd267qimds8fw3c96yh"))
-
 (define-public npm-marked@17.0.5
   (npm-archive "marked" "17.0.5"
                "1kmc7cls673q4d5hn3by7d829qyhm8fjfbnaxldwnq6i002cmsqs"))
@@ -41993,10 +41997,6 @@
 (define-public npm-minimatch@8.0.4
   (npm-archive "minimatch" "8.0.4"
                "0x6289r3n0zm8smmaahvb8dj9v2n9gchh71z0g7p540k5c0087z3"))
-
-(define-public npm-minimatch@8.0.7
-  (npm-archive "minimatch" "8.0.7"
-               "0bz8p6pmf5gwwmg8b4rpjg94m1mhhwlfv3kni1135rpv2m695hgg"))
 
 (define-public npm-minimatch@9.0.0
   (npm-archive "minimatch" "9.0.0"
@@ -46166,6 +46166,10 @@
   (npm-archive "pstree.remy" "1.1.8"
                "0b4s3lw77yi98qr6m95wbhrarw5c566nswshvcg37gxs31bw1pms"))
 
+(define-public npm-psychoscript@0.16.0
+  (npm-archive "psychoscript" "0.16.0"
+               "01pcjv2sfvk0b7w34v8fvybwxnklwkb1p6470x82jakmr3wi5g90"))
+
 (define-public npm-public-encrypt@4.0.3
   (npm-archive "public-encrypt" "4.0.3"
                "0jq1q88z1g159pdj5c3s398g3i9sksphc1xia4s69gx76jhfq3kz"))
@@ -47897,10 +47901,6 @@
 (define-public npm-resedit@3.1.0
   (npm-archive "resedit" "3.1.0"
                "005n38jp51ivn8i3c2mpy1vbh9n3k2g1drn746pp0wy3ikc5hdqw"))
-
-(define-public npm-reselect@4.1.8
-  (npm-archive "reselect" "4.1.8"
-               "18i9b369l1r549bznc5h92kyingj4m0ghk5vr4rcl82gdd1a4azw"))
 
 (define-public npm-reselect@5.3.0
   (npm-archive "reselect" "5.3.0"
@@ -51306,6 +51306,10 @@
   (npm-archive "tldts" "7.4.2"
                "0s9q2wm8hlwaj9827058xjilj517ck499bw7qzjvb1ic66ak7h1a"))
 
+(define-public npm-tldts@7.5.1
+  (npm-archive "tldts" "7.5.1"
+               "1lw0r6b1pwpbdar73by04bpn1qa54j8r0vg74rhzn5k0iiccwqnh"))
+
 (define-public npm-tldts-core@6.1.86
   (npm-archive "tldts-core" "6.1.86"
                "117ykc56l4p8fdnz30ad55zrg3d60gvy1j24hf6c2z42mb84hm7p"))
@@ -51329,6 +51333,10 @@
 (define-public npm-tldts-core@7.4.20
   (npm-archive "tldts-core" "7.4.20"
                "1g2ks9j3q9ihgk7r4qhqzc6sknqrn0qqflngb1kzpsv3kjp4d0vj"))
+
+(define-public npm-tldts-core@7.5.1
+  (npm-archive "tldts-core" "7.5.1"
+               "1yrhv66620inf2r3zkga95wc8f36m9p66q65rx7ix253qfqlyldx"))
 
 (define-public npm-tldts-icann@7.4.11
   (npm-archive "tldts-icann" "7.4.11"

@@ -17,7 +17,7 @@
   #:use-module (gnu packages rust-apps))
 
 (define %opencode-version
-  "2.3.2")
+  "2.5.1")
 
 (define %opencode-source
   (origin
@@ -26,7 +26,7 @@
           (url "https://github.com/anomalyco/opencode")
           (commit (string-append "v" %opencode-version))))
     (file-name (git-file-name "opencode" %opencode-version))
-    (sha256 (base32 "1av092bdf7ri56ridpv6nzxxbhgs40p8nc7ajb6r6a1l9l7lniy8"))))
+    (sha256 (base32 "0rrkhkmyvbfa8gvgskrzm0ysd15licswqyfpxf26s8qprgxqgrsz"))))
 
 (define-public opencode
   (package
@@ -45,17 +45,7 @@
           (use-modules (ice-9 popen)
                        (ice-9 rdelim))
           (modify-phases %standard-phases
-            (add-after 'unpack 'use-packaged-bun
-              (lambda _
-                ;; packageManager pins upstream's development toolchain.
-                ;; Guix uses its source-bootstrapped runtime and checks its
-                ;; compatibility with the compiled service smoke test below.
-                ;; https://github.com/anomalyco/opencode/blob/v2.3.2/package.json
-                (substitute* "packages/script/src/index.ts"
-                  (("const expectedBunVersionRange = .*")
-                   "const expectedBunVersionRange = \"^1.3.14\"
-"))))
-            (add-after 'use-packaged-bun 'use-current-bun-template
+            (add-after 'unpack 'use-current-bun-template
               (lambda _
                 ;; A platform-qualified target selects Bun's prebuilt
                 ;; compiler artifact from node_modules.  Compile against the
@@ -64,12 +54,10 @@
                 ;; compiled OpenCode executable, so the upstream smoke test is
                 ;; valid without an explicit loader wrapper.
                 (substitute* "packages/cli/script/build.ts"
-                  ;; With Bun 1.3.14, precompiled bytecode crashes during the
-                  ;; MCP WebSocket handshake in the service smoke test.
-                  (("bytecode: true") "bytecode: false")
-                  ;; Bun 1.3.14 exports these constructors from its ws module.
-                  (("createWebSocketStream, extension, Receiver, Sender, subprotocol, WebSocket, WebSocketServer")
-                   "createWebSocketStream, Receiver, Sender, WebSocket, WebSocketServer")
+                  ;; Use the upstream fallback for platforms without a
+                  ;; source-built Iroh binding. Avoid embedding the npm binary.
+                  (("item.os === \"darwin\" && item.arch === \"x64\"")
+                   "true")
                   (("target: target.replace\\(binary, .*CompileTarget,")
                    "// target omitted: use the current Bun runtime"))))
             (add-after 'use-current-bun-template 'use-guix-ripgrep
@@ -79,7 +67,7 @@
                 ;; path so neither a wrapper nor a network fallback is needed.
                 (let ((rg (search-input-file inputs "/bin/rg")))
                   (substitute* "packages/core/src/ripgrep/binary.ts"
-                    (("const system = yield\\* Effect\\.sync\\(.*findExecutable.*\\)")
+                    (("const system = yield\\* Effect\\.sync\\(.*which.*\\)")
                      (string-append "const system = \"" rg "\""))))))
             (add-after 'link-bun-workspaces 'build-native-dependencies
               (lambda _
@@ -125,7 +113,7 @@
                   ;; The published worker inlines the JS loader. Rebundle it
                   ;; against the loader generated alongside our Wasm runtime.
                   (invoke "tar" "xf" #$(package-source opentui-library)
-                          "--strip-components=3" "opentui-0.8.4/packages/core/src")
+                          "--strip-components=3" "opentui-0.9.13/packages/core/src")
                   (invoke "bun" "build" "src/lib/tree-sitter/parser.worker.ts"
                           "--target=node" "--external=*.wasm" "--outfile=parser.worker.js"))))
             (add-after 'build-native-dependencies 'prepare-web-dependencies
@@ -168,7 +156,7 @@
                   (setenv "OPENCODE_DISABLE_MODELS_FETCH" "1")
                   (with-directory-excursion "packages/cli"
                     (invoke bun "--bun" "./script/build.ts" "--single"
-                            "--skip-install")
+                            "--skip-install" "--skip-ripgrep")
                     (invoke bun "--bun" "./script/schema.ts" "cli.json")
                     (invoke bun "--bun" "../schema/script/config-schema.ts"
                             "schema.json")))))
@@ -244,8 +232,6 @@
     (native-inputs
      (modify-inputs (node-inputs 'opencode
                                  #:lockfile "bun.lock"
-                                 #:manager #~(list "bun" #$(local-file
-                                     (search-path %load-path "roquix/packages/opencode/install-dependencies.ts")))
                                  #:install-flags '("--linker" "hoisted"))
        (prepend node python)))
     (inputs (list icu4c ripgrep))
