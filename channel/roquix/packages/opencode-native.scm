@@ -71,12 +71,12 @@ terminal state using libghostty-vt.")
 (define-public opentui-library
   (package
     (name "opentui-library")
-    (version "0.8.4")
+    (version "0.9.13")
     (source (origin
               (method url-fetch)
               (uri (string-append "https://codeload.github.com/anomalyco/opentui/tar.gz/refs/tags/v" version))
               (file-name (string-append name "-" version ".tar.gz"))
-              (sha256 (base32 "1bbqzcfdfxcf56kv800a5625cp6gz1iwglbl3xjfz0196dr2dahj"))))
+              (sha256 (base32 "14cl7f88xhz4mkzdx07yviavn96r9xf21b3bis5c3hyv3ph4sg02"))))
     (build-system gnu-build-system)
     (supported-systems '("x86_64-linux"))
     (arguments
@@ -87,13 +87,16 @@ terminal state using libghostty-vt.")
                  (lambda* (#:key inputs #:allow-other-keys)
                    (chdir "packages/native")
                    (setenv "HOME" (getcwd))
+                   ;; OpenTUI checks the exact patch version of Zig.
+                   (substitute* "build.zig.zon"
+                     (("0\\.17\\.1") "0.17.0"))
                    (invoke "sh" "scripts/prepare-zig-deps.sh")
                    (mkdir-p ".cache/ffmpeg/downloads")
                    (for-each
                     (lambda (name)
                       (symlink (assoc-ref inputs name)
                                (string-append ".cache/ffmpeg/downloads/" name)))
-                    '("ffmpeg-9.0.2.tar.xz" "zlib-1.3.2.tar.gz"))
+                    '("ffmpeg-9.0.2.tar.xz" "zlib-1.4.tar.gz"))
                    (mkdir-p ".cache/ffmpeg/sources")
                    (invoke "tar" "xf" (assoc-ref inputs "ffmpeg-9.0.2.tar.xz")
                            "-C" ".cache/ffmpeg/sources")
@@ -114,6 +117,10 @@ terminal state using libghostty-vt.")
                  (lambda _
                    ;; The build graph also configures unused musl test targets.
                    (substitute* "build.zig"
+                     ;; Only the shared library is embedded. The static archive
+                     ;; additionally bundles Zig's own libc++.
+                     (("for \\(createLibraries.*" loop)
+                      (string-append loop "        if (lib.isStaticLibrary()) continue;\n"))
                      (("if \\(require_video\\)") "if (require_video and std.mem.eql(u8, target_name, \"x86_64-linux\"))"))
                    (invoke "zig" "build" "-Doptimize=ReleaseFast" "-Drequire-video=true"
                            "-Dlibrary-target=x86_64-linux-gnu.2.17"
@@ -135,8 +142,8 @@ terminal state using libghostty-vt.")
                                     (sha256 (base16-string->bytevector digest))))))
                   '(("https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz"
                      "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e")
-                    ("https://zlib.net/fossils/zlib-1.3.2.tar.gz"
-                     "bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16")))))
+                    ("https://zlib.net/fossils/zlib-1.4.tar.gz"
+                     "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584")))))
     (home-page "https://github.com/anomalyco/opentui")
     (synopsis "Native renderer for OpenTUI")
     (description "OpenTUI provides the native terminal renderer used by OpenCode.")
