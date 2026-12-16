@@ -201,12 +201,12 @@ versioned Cargo crates from its pinned upstream Git revision.")
          (display workspace-footer port)
          (close-port port))))
 
-(define-public rust-rmcp-workspace-3.6.0.b11a40d
-  (let ((commit "b11a40d889e022087d7f2b8cd23aa28e19ceaf5b"))
+(define-public rust-rmcp-workspace-3.12.1.f68d901
+  (let ((commit "f68d901718a0df0d05ac8d205bc883d93f09aa3e"))
     (hidden-package
      (package
        (name "rust-rmcp-workspace")
-       (version (git-version "3.6.0" "0" commit))
+       (version (git-version "3.12.1" "0" commit))
        (source
         (origin
           (method git-fetch)
@@ -215,7 +215,7 @@ versioned Cargo crates from its pinned upstream Git revision.")
                 (commit commit)))
           (file-name (git-file-name name version))
           (sha256
-           (base32 "012j4hyxshc436fl37l6p3bp576x5lx9w7qlj98hx8vvg809vrfa"))))
+           (base32 "1hdpwa80y3i47pn4qjl8h988p5vx7fl0mkai5v1m63pflijz1yia"))))
        (build-system cargo-build-system)
        (arguments
         (list #:skip-build? #t
