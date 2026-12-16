@@ -17,7 +17,7 @@
   #:use-module (nongnu packages electron))
 
 (define %mattermost-version
-  "6.3.1")
+  "6.4.2")
 
 (define %mattermost-source
   (origin
@@ -27,12 +27,12 @@
           %mattermost-version))
     (file-name (string-append "mattermost-desktop-" %mattermost-version
                               ".tar.gz"))
-    (sha256 (base32 "0m614w1b2p6j8xfdjv8kins5qqq5x1l07r5v3p5780znl6q135kp"))))
+    (sha256 (base32 "1hpa2hzd17m37aa41apg8xhp3pixsxbqs69icj9rj9fs6shkxl90"))))
 
 (define electron-for-mattermost
   (package
     (inherit electron-41)
-    (version "43.0.0")
+    (version "45.2.1")
     (source
      (origin
        (method url-fetch/zipbomb)
@@ -40,7 +40,7 @@
              "https://github.com/electron/electron/releases/download/v"
              version "/electron-v" version "-linux-x64.zip"))
        (sha256
-        (base32 "074nmymycqkk6ady1wm8myg70h4hgx7gl60kw0lbg1zd2wp5ddak"))))))
+        (base32 "1swv97x3sm6gkg8ak3bhs5xhw0z7fd77gs7hyfjg2jkqwhdgqvk1"))))))
 
 (define-public mattermost-desktop
   (package
@@ -122,7 +122,7 @@
                 (copy-recursively "node_modules/koffi" (string-append application "/node_modules/koffi"))
                 ;; These imports are external to webpack even on Linux.  Their
                 ;; JavaScript guards defer the platform-specific native loads.
-                ;; https://github.com/mattermost/desktop/blob/v6.3.1/webpack.config.main.js
+                ;; https://github.com/mattermost/desktop/blob/v6.4.2/webpack.config.main.js
                 (for-each (lambda (name)
                             (let ((destination
                                    (string-append application "/node_modules/" name)))
@@ -162,7 +162,7 @@
                       "Icon=mattermost-desktop~%Terminal=false~%"
                       "Categories=Network;InstantMessaging;~%"
                       "MimeType=x-scheme-handler/mattermost;~%"
-                      "StartupWMClass=Mattermost~%")
+                      "StartupWMClass=com.Mattermost.Desktop~%")
                      out)))
                 (wrap-program (string-append out "/bin/mattermost-desktop")
                   `("PATH" prefix
@@ -180,7 +180,7 @@
             (lambda* (#:key outputs #:allow-other-keys)
               ;; Use upstream's Linux fuse policy, allowing the unpacked app
               ;; directory installed here instead of requiring an ASAR archive.
-              ;; https://github.com/mattermost/desktop/blob/v6.3.1/scripts/afterpack.js
+              ;; https://github.com/mattermost/desktop/blob/v6.4.2/scripts/afterpack.js
               (substitute* "scripts/afterpack.js"
                 (("\\[FuseV1Options.OnlyLoadAppFromAsar\\]: true")
                  "[FuseV1Options.OnlyLoadAppFromAsar]: false"))
