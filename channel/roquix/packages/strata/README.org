@@ -1,14 +1,16 @@
 #+title: Strata with AMD HIP
 
-=strata-hip= packages Strata 0.2.31 (engine 0.1.80), model preparation tools, and the local server.  It supports x86_64
+=strata-hip= packages Strata 0.2.33 (engine 0.1.83), model preparation tools, and the local server.  It supports x86_64
 Linux with AVX2 and compiles GPU code for =gfx1030=, =gfx1100=, =gfx1101=, =gfx1200=, and
 =gfx1201=.  This includes the RX 7800 XT (=gfx1101=).  Upstream considers
 =gfx1030= support experimental.
 
 For Qwen4-35B-A3B, select =--family qwen4-35b-a3b= in =strata-setup=.
-The Compact, Balanced and Ultra =.strata= builds use =strata-q4-lite=.
-The Unsloth GGUF builds use the separate =strata= binary compiled for
-=q4_lite= geometry.  Setup selects both engines from the Guix package.
+For new Compact, Balanced and Ultra installations, setup defaults to the
+=strata= binary compiled for =q4_lite= geometry when it detects a supported
+AMD GPU.  Set =STRATA_QWEN4_ON_MAIN=0= to select =strata-q4-lite= for
+these =.strata= builds.  Unsloth GGUF builds always use the =q4_lite=
+version of =strata=.
 
 Use =~/.local/share/strata= for configurations and runtime state.
 Keep model weights and prepared packs under =~/models/strata=.
