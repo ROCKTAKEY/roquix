@@ -1023,15 +1023,15 @@
   (crate-source "rmcp" "3.11.0"
                 "0nyq41iapb3c0f1skicrmy7agg7dnc6fl4v5ji6ncs5b64s1a7rr"))
 
-(define rust-rmcp-3.12.1.f68d901
-  package:rust-rmcp-workspace-3.12.1.f68d901)
+(define rust-rmcp-3.14.0.3a03a84
+  package:rust-rmcp-workspace-3.14.0.3a03a84)
 
 (define rust-rmcp-macros-3.11.0
   (crate-source "rmcp-macros" "3.11.0"
                 "1vrab9dq1n1xrx53vp2s48wp06d2jxysyfqkkchvbwjadzry761m"))
 
-(define rust-rmcp-macros-3.12.1.f68d901
-  package:rust-rmcp-workspace-3.12.1.f68d901)
+(define rust-rmcp-macros-3.14.0.3a03a84
+  package:rust-rmcp-workspace-3.14.0.3a03a84)
 
 (define rust-rpm-0.30.2
   (crate-source "rpm" "0.30.2"
@@ -10071,10 +10071,6 @@
 (define rust-lab-0.11.0
   (crate-source "lab" "0.11.0"
                 "13ymsn5cwl5i9pmp5mfmbap7q688dcp9a17q82crkvb784yifdmz"))
-
-(define rust-landlock-0.4.4
-  (crate-source "landlock" "0.4.4"
-                "120hp0x6gsydcy9r5zf1pljrg4j2wv0a8i15lfm6hzf5a9kgvzj9"))
 
 (define rust-language-tags-0.3.2
   (crate-source "language-tags" "0.3.2"
@@ -29809,7 +29805,6 @@
          rust-kqueue-sys-1.0.4
          rust-kstring-2.0.2
          rust-lab-0.11.0
-         rust-landlock-0.4.4
          rust-lazy-static-1.5.0
          rust-leb128fmt-0.1.0
          rust-libbz2-rs-sys-0.2.5
@@ -30111,8 +30106,8 @@
          rust-ring-0.17.14
          rust-rkyv-0.8.18
          rust-rkyv-derive-0.8.18
-         rust-rmcp-3.12.1.f68d901
-         rust-rmcp-macros-3.12.1.f68d901
+         rust-rmcp-3.14.0.3a03a84
+         rust-rmcp-macros-3.14.0.3a03a84
          rust-rtc-0.21.2
          rust-rtc-crypto-0.21.2
          rust-rtc-datachannel-0.21.2
