@@ -16,6 +16,9 @@
     (and (member "rocm-hip-runtime" inputs)
          (member "hipblas" inputs))))
 
+(test-assert "Model conversion has zstandard at runtime"
+  (assoc "python-zstandard" (package-inputs strata-hip)))
+
 (test-equal "Strata supports the Linux HIP platform"
   '("x86_64-linux") (package-supported-systems strata-hip))
 

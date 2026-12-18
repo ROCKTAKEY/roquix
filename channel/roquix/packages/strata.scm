@@ -11,6 +11,7 @@
   #:use-module (gnu packages nss)
   #:use-module (gnu packages pkg-config)
   #:use-module (gnu packages python)
+  #:use-module (gnu packages python-compression)
   #:use-module (gnu packages python-web)
   #:use-module (gnu packages python-xyz)
   #:use-module (gnu packages rocm)
@@ -264,7 +265,8 @@
                   python-tqdm
                   python-requests
                   python-pillow
-                  python-psutil))
+                  python-psutil
+                  python-zstandard))
     (supported-systems '("x86_64-linux"))
     (home-page "https://github.com/Niko1221/Strata")
     (synopsis "Local model inference with AMD HIP")
