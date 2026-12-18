@@ -16,7 +16,9 @@
     (and (member "rocm-hip-runtime" inputs)
          (member "hipblas" inputs))))
 
-(test-assert "Model conversion has zstandard at runtime"
+;; During a fresh Qwen4 setup, the GGUF converter reads the zstd-compressed
+;; manifest from the downloaded .strata file.  Guix disables setup's pip fallback.
+(test-assert "Qwen4 conversion has python-zstandard to decompress the .strata manifest"
   (assoc "python-zstandard" (package-inputs strata-hip)))
 
 (test-equal "Strata supports the Linux HIP platform"
