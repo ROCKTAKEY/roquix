@@ -48,7 +48,7 @@
   #:use-module ((roquix packages pnpm) #:prefix package:))
 
 (define %t3code-version
-  "0.1.16")
+  "0.1.17")
 
 (define %t3code-upstream-source
   (origin
@@ -57,7 +57,7 @@
           "https://codeload.github.com/pingdotgg/t3code/tar.gz/refs/tags/v"
           %t3code-version))
     (file-name (string-append "t3code-" %t3code-version ".tar.gz"))
-    (sha256 (base32 "07fgw24d9nm9k1nkq5xjdix1znipwnq79n2684v4hcm47lndf322"))))
+    (sha256 (base32 "1lpvbi6n84swf80mchcs0y52k41v1gq2cvng6dqip0ykwkfph1p3"))))
 
 (define %t3code-exclude-proprietary-providers-patch
   (local-file (canonicalize-path (search-path %load-path
@@ -82,7 +82,7 @@
 (define electron-for-t3code
   (package
     (inherit electron-41)
-    (version "44.10.1")
+    (version "44.12.2")
     (source
      (origin
        (method url-fetch/zipbomb)
@@ -90,7 +90,7 @@
              "https://github.com/electron/electron/releases/download/v"
              version "/electron-v" version "-linux-x64.zip"))
        (sha256
-        (base32 "0rsimmg9gldafk086ccnbqw4k81md887lmmmwqq1z9qa3fvnis1b"))))))
+        (base32 "0dlrviky4r39b2f10zavxnz5ckw04f0650866bhdv58wgapg7l2c"))))))
 
 (define %ghostty-revision
   "573c4a21e02311ae87844af26b6a7a179f82858e")
@@ -308,7 +308,7 @@
                     (string-append "-Dlib-version-string=1.0.2+"
                                    ghostty-revision)))
           (copy-file "ghostty/zig-out/bin/ghostty-vt.wasm"
-                     "apps/web/src/terminal/ghostty/vendor/ghostty-vt.wasm")
+                     "packages/terminal-ghostty/src/vendor/ghostty-vt.wasm")
           (invoke "zig"
            "build-exe"
            "apps/web/scripts/ghostty-write-pty.zig"
@@ -318,7 +318,7 @@
            "ReleaseSmall"
            "-fno-entry"
            "-rdynamic"
-           "-femit-bin=apps/web/src/terminal/ghostty/vendor/ghostty-write-pty.wasm")
+           "-femit-bin=packages/terminal-ghostty/src/vendor/ghostty-write-pty.wasm")
           ;; Node-API keeps the source-built terminal addon usable by both runtimes.
           ;; Compile the terminal addon instead of using its platform prebuild.
           (with-directory-excursion "apps/server/node_modules/node-pty"
@@ -605,7 +605,7 @@
                         #$playwright-webp-wasm
                         #$sql-js-wasm
                         #$pdfjs-wasm
-                        "apps/web/src/terminal/ghostty/vendor"))))
+                        "packages/terminal-ghostty/src/vendor"))))
           (add-after 'validate-runpath 'check-proprietary-provider-exclusion
             (lambda* (#:key tests? outputs #:allow-other-keys)
               (when tests?
@@ -811,7 +811,7 @@ Web interface, terminal WASM, and native addons from source and runs on Node.js.
     (license license:expat)))
 
 (define %t3code-rocktakey-commit
-  "076960ea822d5b97579b47a9db55f79b5501106f")
+  "be9004d7e246e4f249cc623a7d53ca4e189cf820")
 
 (define %t3code-rocktakey-version
   (git-version %t3code-version "0" %t3code-rocktakey-commit))
@@ -823,7 +823,7 @@ Web interface, terminal WASM, and native addons from source and runs on Node.js.
           %t3code-rocktakey-commit))
     (file-name (string-append "t3code-rocktakey-" %t3code-rocktakey-version
                               ".tar.gz"))
-    (sha256 (base32 "02p5y4vixn5h3a03a5lmj4izlkjcwkvma8ilxkccn54yphf709px"))
+    (sha256 (base32 "0ws327q6cj8avci3g2pzzrihygchdkcvpz8g93csg75pzwcvxn7k"))
     (patches (list %t3code-exclude-proprietary-providers-patch
                    %t3code-disable-agent-feedback-patch
                    %t3code-undici-lock-patch))

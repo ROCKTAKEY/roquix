@@ -1,9 +1,9 @@
 diff --git a/apps/server/package.json b/apps/server/package.json
-index faf9d6be1d..8779671733 100644
+index 804971b6a4..89cdfeb2a0 100644
 --- a/apps/server/package.json
 +++ b/apps/server/package.json
-@@ -79,7 +79,7 @@
-     "stream-json": "3.7.0",
+@@ -80,7 +80,7 @@
+     "tar": "7.5.22",
      "tldts": "catalog:",
      "transcribe-cpp": "0.6.0",
 -    "undici": "catalog:",

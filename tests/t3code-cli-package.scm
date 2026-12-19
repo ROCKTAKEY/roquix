@@ -29,7 +29,7 @@
   "t3code-cli" (package-name t3code-cli))
 
 (test-equal "the desktop packages the stable release"
-  "0.1.16" (package-version t3code))
+  "0.1.17" (package-version t3code))
 
 (test-assert "CLI and desktop use the same pinned source release"
   (and (equal? (package-version t3code) (package-version t3code-cli))
@@ -50,12 +50,12 @@
      name (package-name package))
    (test-equal "session sharing uses an immutable commit of the requested fork"
      (string-append "https://codeload.github.com/ROCKTAKEY/t3code/tar.gz/"
-                    "076960ea822d5b97579b47a9db55f79b5501106f")
+                    "be9004d7e246e4f249cc623a7d53ca4e189cf820")
      (origin-uri (package-source package)))
    (test-assert "the fork version identifies its pinned revision"
      (and (string-prefix? (string-append (package-version t3code) "-")
                           (package-version package))
-          (string-contains (package-version package) "076960e")))
+          (string-contains (package-version package) "be9004d")))
    (let ((installer (assoc-ref (package-native-inputs package) "node-install")))
      (test-assert "the fork installs the release dependency group in its workspace"
        (and installer

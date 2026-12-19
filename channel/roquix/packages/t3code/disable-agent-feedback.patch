@@ -1,28 +1,41 @@
 diff --git a/apps/server/src/binCli.ts b/apps/server/src/binCli.ts
-index e10e67de26..6ff0236e25 100644
+index b375dc8248..b9d9cd8a95 100644
 --- a/apps/server/src/binCli.ts
 +++ b/apps/server/src/binCli.ts
-@@ -24,7 +24,6 @@ import { hasCloudPublicConfig } from "./cloud/publicConfig.ts";
- import { extendConnectionAttemptTimeout, keepOutboundFetchOnHttp1 } from "./outboundHttp.ts";
- import { sharedServerCommandFlags } from "./cli/config.ts";
- import { projectCommand } from "./cli/project.ts";
--import { feedbackCommand } from "./cli/feedback.ts";
- import { threadCommand } from "./cli/thread.ts";
- import { workflowCommand } from "./cli/workflow.ts";
- import { runDefaultServerCommand, serveCommand, startCommand } from "./cli/server.ts";
-@@ -101,7 +100,6 @@ export const makeCli = ({ cloudEnabled = hasCloudPublicConfig } = {}) =>
-       browserCommand,
-       projectCommand,
-       threadCommand,
--      feedbackCommand,
-       workflowCommand,
-       upCommand,
-       statusCommand,
+@@ -20,7 +20,6 @@ import type { browserCommand } from "./cli/browser.ts";
+ import type { mcpCommand } from "./cli/connect.ts";
+ import type { doctorCommand } from "./cli/doctor.ts";
+ import type { environmentCommand } from "./cli/environment.ts";
+-import type { feedbackCommand } from "./cli/feedback.ts";
+ import type { installCommand } from "./cli/install.ts";
+ import type { pairCommand } from "./cli/pair.ts";
+ import type { policyCommand } from "./cli/policy.ts";
+@@ -123,7 +122,6 @@ type LoadedCliSubcommand =
+   | typeof browserCommand
+   | typeof projectCommand
+   | typeof threadCommand
+-  | typeof feedbackCommand
+   | typeof workflowCommand
+   | typeof upCommand
+   | typeof statusCommand
+@@ -224,12 +222,6 @@ function makeSubcommandEntries(
+       description: "Start, message, and read threads on the running server.",
+       load: () => import("./cli/thread.ts").then((m) => m.threadCommand),
+     },
+-    {
+-      name: "feedback",
+-      description:
+-        "Send feedback about T3 Code to the T3 team. Needs Agent feedback set to Automatic in Settings > Labs; to approve a report first, ask your agent in a thread.",
+-      load: () => import("./cli/feedback.ts").then((m) => m.feedbackCommand),
+-    },
+     {
+       name: "workflow",
+       description: "Start, inspect and steer durable workflow runs on the running server.",
 diff --git a/apps/server/src/environment/ServerEnvironment.ts b/apps/server/src/environment/ServerEnvironment.ts
-index 05c2440e0b..ad306f31cf 100644
+index 29dfa259f3..9550b883dd 100644
 --- a/apps/server/src/environment/ServerEnvironment.ts
 +++ b/apps/server/src/environment/ServerEnvironment.ts
-@@ -320,8 +320,8 @@ export const make = Effect.gen(function* () {
+@@ -328,8 +328,8 @@ export const make = Effect.gen(function* () {
        shellThreadFamilies: true,
        shellOlderSettled: true,
        htmlPreviewTheme: true,
@@ -33,10 +46,10 @@ index 05c2440e0b..ad306f31cf 100644
    };
 
 diff --git a/apps/server/src/mcp/McpHttpServer.ts b/apps/server/src/mcp/McpHttpServer.ts
-index e1a109195a..b6368c78f9 100644
+index 04903a9d9c..68b3a534c3 100644
 --- a/apps/server/src/mcp/McpHttpServer.ts
 +++ b/apps/server/src/mcp/McpHttpServer.ts
-@@ -79,9 +79,6 @@ import {
+@@ -81,9 +81,6 @@ import {
  import * as OrchestratorMcpService from "./OrchestratorMcpService.ts";
  import { PreviewControlsToolkit } from "./toolkits/previewControls/tools.ts";
  import * as PreviewControlsHandlers from "./toolkits/previewControls/handlers.ts";
@@ -46,7 +59,7 @@ index e1a109195a..b6368c78f9 100644
  import { EnvironmentToolkit } from "./toolkits/environment/tools.ts";
  import * as EnvironmentHandlers from "./toolkits/environment/handlers.ts";
  import { ThemeToolkit } from "./toolkits/theme/tools.ts";
-@@ -332,7 +329,7 @@ const makeMcpAuthMiddleware = Effect.gen(function* () {
+@@ -337,7 +334,7 @@ const makeMcpAuthMiddleware = Effect.gen(function* () {
    );
    const settingsFlags = serverSettings.getSettings.pipe(
      Effect.map((settings) => ({
@@ -55,12 +68,15 @@ index e1a109195a..b6368c78f9 100644
        workflows: settings.workflowsEnabled,
        threadGroups: settings.threadGroupsEnabled,
      })),
-@@ -1598,17 +1595,6 @@ const layerThemeToolkit = toolkitRegistration(ThemeToolkit, ThemeHandlers.layer)
-
- export const layerProjectRegistration = toolkitRegistration(ProjectToolkit, ProjectHandlers.layer);
+@@ -1667,20 +1664,6 @@ export const layerProjectRegistration = servedToolkitRegistration(
+   ProjectHandlers.layer,
+ );
 
 -// Reports may name any tool this server advertises, read when a report arrives.
--const layerFeedbackToolkit = toolkitRegistration(FeedbackToolkit, FeedbackHandlers.layer).pipe(
+-const layerFeedbackToolkit = servedToolkitRegistration(
+-  FeedbackToolkit,
+-  FeedbackHandlers.layer,
+-).pipe(
 -  Layer.provide(
 -    Layer.unwrap(
 -      Effect.map(McpServer.McpServer, (server) =>
@@ -70,22 +86,22 @@ index e1a109195a..b6368c78f9 100644
 -  ),
 -);
 -
- export const layerAttachmentToolkit = toolkitRegistration(
+ export const layerAttachmentToolkit = servedToolkitRegistration(
    AttachmentToolkit,
    AttachmentHandlers.layer,
-@@ -1673,7 +1659,6 @@ export const layerTools = Layer.mergeAll(
+@@ -1745,7 +1728,6 @@ export const layerTools = Layer.mergeAll(
    layerWorkflowToolkit,
    layerAttachmentToolkit,
    layerProjectRegistration,
 -  layerFeedbackToolkit,
    layerEnvironmentToolkit,
    layerThemeToolkit,
-   layerPreviewControlsRegistration,
+   layerHomeWidgetToolkit,
 diff --git a/apps/server/src/orchestration-v2/ProviderSessionManager.ts b/apps/server/src/orchestration-v2/ProviderSessionManager.ts
-index 9ef840449f..67bd495ec0 100644
+index 03f69e077a..64e70440a2 100644
 --- a/apps/server/src/orchestration-v2/ProviderSessionManager.ts
 +++ b/apps/server/src/orchestration-v2/ProviderSessionManager.ts
-@@ -573,13 +573,6 @@ export const layerWithOptions = (
+@@ -587,13 +587,6 @@ export const layerWithOptions = (
              Effect.map((settings) => settings.backgroundCompactionEnabled),
              Effect.orElseSucceed(() => false),
            );
@@ -99,29 +115,29 @@ index 9ef840449f..67bd495ec0 100644
        const agentAccessSettings = Effect.fn("ProviderSessionManagerV2.agentAccessSettings")(
          function* (threadId: ThreadId) {
            if (Option.isNone(serverSettings))
-@@ -2942,8 +2935,7 @@ export const layerWithOptions = (
-             ),
+@@ -3050,8 +3043,7 @@ export const layerWithOptions = (
            startTurn: (input) =>
              busyTurn(input, () =>
--              agentFeedbackMode.pipe(
+               prepareTextCache(input.message.attachments).pipe(
+-                Effect.andThen(agentFeedbackMode),
 -                Effect.flatMap((agentFeedback) => runtime.startTurn({ ...input, agentFeedback })),
-+              runtime.startTurn({ ...input, agentFeedback: "off" }).pipe(
++                Effect.flatMap(() => runtime.startTurn({ ...input, agentFeedback: "off" })),
                  turnMetrics("send", input.modelSelection.model),
                ),
              ),
 diff --git a/apps/server/src/orchestration-v2/runtimeLayer.ts b/apps/server/src/orchestration-v2/runtimeLayer.ts
-index 8da2e848da..5204e16653 100644
+index b30003569a..c29def2206 100644
 --- a/apps/server/src/orchestration-v2/runtimeLayer.ts
 +++ b/apps/server/src/orchestration-v2/runtimeLayer.ts
-@@ -69,7 +69,6 @@ import * as ThreadForkService from "./ThreadForkService.ts";
+@@ -70,7 +70,6 @@ import * as ThreadForkService from "./ThreadForkService.ts";
  import * as TurnItemPositionStore from "./TurnItemPositionStore.ts";
  import * as ScheduledTaskService from "../scheduledTasks/ScheduledTaskService.ts";
  import * as SecretRequests from "../secrets/SecretRequests.ts";
 -import * as FeedbackStore from "../feedback/FeedbackStore.ts";
  import * as WorkspaceFolders from "../workspace/WorkspaceFolders.ts";
+ import * as AgentSourceControlEnvironment from "../sourceControl/AgentSourceControlEnvironment.ts";
  import * as TaskFolderStore from "../workspace/TaskFolderStore.ts";
-
-@@ -311,10 +310,6 @@ const layerWorkflowsProvided = WorkflowRuntime.layer.pipe(
+@@ -320,10 +319,6 @@ const layerWorkflowsProvided = WorkflowRuntime.layer.pipe(
  const layerSecretRequestsProvided = SecretRequests.layer.pipe(
    Layer.provide(layerThreadManagementProvided),
  );
@@ -132,7 +148,7 @@ index 8da2e848da..5204e16653 100644
  const layerScheduledTaskProvided = ScheduledTaskService.layer.pipe(
    Layer.provide(
      Layer.mergeAll(
-@@ -434,7 +429,6 @@ export const layerProduction = Layer.mergeAll(
+@@ -450,7 +445,6 @@ export const layerProduction = Layer.mergeAll(
    layerWorkflowsProvided,
    layerThreadWorkspaceServiceProvided,
    layerSecretRequestsProvided,
@@ -141,56 +157,56 @@ index 8da2e848da..5204e16653 100644
    UsageLimitRecoveryWorker.layer.pipe(
      Layer.provide(Layer.merge(layerThreadManagementProvided, layerOrchestratorProvided)),
 diff --git a/apps/server/src/ws.ts b/apps/server/src/ws.ts
-index 75f56d0010..10c96acfc4 100644
+index 065ca742f3..f6d5b85ee2 100644
 --- a/apps/server/src/ws.ts
 +++ b/apps/server/src/ws.ts
-@@ -41,6 +41,7 @@ import { rpcInitialItems } from "./rpcInitialItems.ts";
- import { subscribeChatGptHandoff } from "./provider/CodexChatGptHandoff.ts";
- import {
-   AcpRegistryOperationError,
+@@ -108,6 +108,7 @@ import {
+   ProjectSearchEntriesError,
+   ProjectWriteFileError,
+   ProjectMutationError,
 +  AgentFeedbackRequestError,
-   CommandId,
-   authScopeResponse,
-   AuthAccessStreamError,
-@@ -166,7 +167,6 @@ import * as ScheduledTasks from "./scheduledTasks/ScheduledTaskService.ts";
+   ProviderUploadFeedbackError,
+   ProviderSetupError,
+   RelayClientInstallFailedError,
+@@ -172,7 +173,6 @@ import * as ScheduledTasks from "./scheduledTasks/ScheduledTaskService.ts";
  import * as Workflows from "./workflows/Workflows.ts";
  import * as WorkflowRuntime from "./workflows/WorkflowRuntime.ts";
  import * as SecretRequests from "./secrets/SecretRequests.ts";
 -import * as FeedbackStore from "./feedback/FeedbackStore.ts";
  import * as GuestShareService from "./guest/GuestShareService.ts";
  import {
-   applyShellStreamWireOptions,
-@@ -2074,7 +2074,6 @@ export const layerWsRpc = (
-       const toWorkflowRequestError = (error: Workflows.WorkflowError) =>
-         new WorkflowRequestError({ message: error.message });
-       const secretRequests = yield* SecretRequests.SecretRequests;
--      const feedbackStore = yield* FeedbackStore.FeedbackStore;
-       const guestShares = yield* GuestShareService.GuestShareService;
-       const pullRequests = yield* PullRequestService.PullRequestService;
-       const issues = yield* IssueService.IssueService;
-@@ -3224,7 +3223,8 @@ export const layerWsRpc = (
-           Effect.annotateCurrentSpan({ "orchestration_v2.thread_id": input.threadId }).pipe(
-             Effect.andThen(secretRequests.answer(input)),
-           ),
--        [WS_METHODS.agentFeedbackAnswerRequest]: (input) => feedbackStore.answer(input),
-+        [WS_METHODS.agentFeedbackAnswerRequest]: () =>
-+          Effect.fail(new AgentFeedbackRequestError({ reason: "feedback_off" })),
-         [WS_METHODS.scheduledTasksListWebhookDeliveries]: (input) =>
-           Effect.annotateCurrentSpan({ "scheduled_task.id": input.id }).pipe(
-             Effect.andThen(scheduledTasks.listWebhookDeliveries(input)),
+   SHELL_EVENT_BATCH_SIZE,
+@@ -3380,7 +3380,6 @@ const layerWsRpc = (
+         const toWorkflowRequestError = (error: Workflows.WorkflowError) =>
+           new WorkflowRequestError({ message: error.message });
+         const secretRequests = yield* SecretRequests.SecretRequests;
+-        const feedbackStore = yield* FeedbackStore.FeedbackStore;
+         const guestShares = yield* GuestShareService.GuestShareService;
+         const pullRequests = yield* PullRequestService.PullRequestService;
+         const issues = yield* IssueService.IssueService;
+@@ -4009,7 +4008,8 @@ const layerWsRpc = (
+               ),
+               Effect.map((file) => ({ file })),
+             ),
+-          [WS_METHODS.agentFeedbackAnswerRequest]: (input) => feedbackStore.answer(input),
++          [WS_METHODS.agentFeedbackAnswerRequest]: () =>
++            Effect.fail(new AgentFeedbackRequestError({ reason: "feedback_off" })),
+           [WS_METHODS.scheduledTasksListWebhookDeliveries]: (input) =>
+             Effect.annotateCurrentSpan({ "scheduled_task.id": input.id }).pipe(
+               Effect.andThen(scheduledTasks.listWebhookDeliveries(input)),
 diff --git a/apps/web/src/components/chat/TimelineV2EventRow.tsx b/apps/web/src/components/chat/TimelineV2EventRow.tsx
-index 2496e6d196..08a9598bc0 100644
+index 0e304f1bc7..86d14d7817 100644
 --- a/apps/web/src/components/chat/TimelineV2EventRow.tsx
 +++ b/apps/web/src/components/chat/TimelineV2EventRow.tsx
-@@ -12,7 +12,6 @@ import { ChevronDownIcon } from "lucide-react";
- import { cn } from "~/lib/utils";
- import { Collapsible, CollapsibleTrigger, CollapsiblePanel } from "../ui/collapsible";
- import { EnvironmentSubagentAvatar, SubagentElapsed, V2LifecycleRow } from "./V2LifecycleRow";
+@@ -3,7 +3,6 @@ import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
+ import { WorkLogBlock } from "./WorkLog";
+ import { use } from "react";
+ import { V2LifecycleRow } from "./V2LifecycleRow";
 -import { FeedbackRequestCard } from "./FeedbackRequestCard";
  import { HandoffRequestCard } from "./HandoffRequestCard";
  import { LinkRequestCard } from "./LinkRequestCard";
  import { SecretRequestCard } from "./SecretRequestCard";
-@@ -42,13 +41,7 @@ export function V2EventTimelineRow({ row }: { row: Extract<TimelineRow, { kind:
+@@ -59,13 +58,7 @@ export function V2EventTimelineRow({ row }: { row: Extract<TimelineRow, { kind:
      );
    }
    if (item.type === "feedback_request") {
@@ -206,26 +222,26 @@ index 2496e6d196..08a9598bc0 100644
    if (item.type === "handoff_request") {
      return (
 diff --git a/apps/web/src/components/settings/LabsSettingsPanel.tsx b/apps/web/src/components/settings/LabsSettingsPanel.tsx
-index c2db4b4e94..3c57d2a65f 100644
+index 1cb8ae8670..7a04351c83 100644
 --- a/apps/web/src/components/settings/LabsSettingsPanel.tsx
 +++ b/apps/web/src/components/settings/LabsSettingsPanel.tsx
-@@ -6,7 +6,6 @@ import {
- import { useAuth } from "@clerk/react";
- import { Link } from "@tanstack/react-router";
+@@ -8,7 +8,6 @@ import { Link, useLocation, useNavigate } from "@tanstack/react-router";
+ import { FlaskConicalIcon } from "lucide-react";
+ import { useState } from "react";
  import {
 -  AgentFeedbackMode,
    DEFAULT_WORKFLOW_SKIPPED_RUNS_KEPT,
    MAX_WORKFLOW_SKIPPED_RUNS_KEPT,
  } from "@t3tools/contracts";
-@@ -16,7 +15,6 @@ import { hasCloudPublicConfig } from "~/cloud/publicConfig";
- import { useT3ConnectAuthPrompt } from "../clerk/useT3ConnectAuthPrompt";
+@@ -24,7 +23,6 @@ import { useT3ConnectAuthPrompt } from "../clerk/useT3ConnectAuthPrompt";
  import { Button } from "../ui/button";
+ import { toastManager } from "../ui/toast";
  import { NumberField, NumberFieldGroup, NumberFieldInput } from "../ui/number-field";
 -import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
  import { Switch } from "../ui/switch";
  import { commitNumberFieldOnEnter } from "./commitNumberFieldOnEnter";
  import { ScopedSwitch } from "./ScopedSwitch";
-@@ -53,7 +51,6 @@ export function LabsSettingsPanel() {
+@@ -132,7 +130,6 @@ function LabsSettings() {
          <McpGatewayRow />
          <SimlockHostsRow />
          <FastWorktreeCheckoutRow />
@@ -233,7 +249,7 @@ index c2db4b4e94..3c57d2a65f 100644
        </SettingsSection>
      </SettingsPageContainer>
    );
-@@ -422,74 +419,3 @@ function FastWorktreeCheckoutRow() {
+@@ -545,74 +542,3 @@ function FastWorktreeCheckoutRow() {
      />
    );
  }
@@ -309,10 +325,10 @@ index c2db4b4e94..3c57d2a65f 100644
 -  );
 -}
 diff --git a/apps/web/src/components/settings/settingsSearch.ts b/apps/web/src/components/settings/settingsSearch.ts
-index f0605f10db..9779417c5b 100644
+index d016f02982..fb4c5612ec 100644
 --- a/apps/web/src/components/settings/settingsSearch.ts
 +++ b/apps/web/src/components/settings/settingsSearch.ts
-@@ -1146,16 +1146,6 @@ const SETTINGS_SEARCH_ITEMS = [
+@@ -1191,16 +1191,6 @@ const SETTINGS_SEARCH_ITEMS = [
        msg("Instrumented application I/O"),
      ],
    },
