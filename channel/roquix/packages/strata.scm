@@ -20,7 +20,7 @@
   #:use-module (srfi srfi-13))
 
 (define %strata-commit
-  "eb6613fa60b2cf8ce565bd240950988ff67baf22")
+  "1503ce9f3b2b175c7b1feb74c1f2dd5cf58656e2")
 
 (define (strata-resource-path name)
   (canonicalize-path
@@ -46,7 +46,7 @@
 (define-public strata-hip
   (package
     (name "strata-hip")
-    (version "0.2.34")
+    (version "0.2.35")
     (source
      (origin
        (method url-fetch)
@@ -55,7 +55,7 @@
              %strata-commit))
        (file-name (string-append "strata-" version ".tar.gz"))
        (sha256
-        (base32 "03hwjiw6h44wwfsya1hh5rz82039ma9yiidig2zqn8gyd0rn0kzj"))
+        (base32 "0jfpc6hms14c4zbdaslanlzaav37kjf40l2wq4d5mm12xnc6x013"))
        (patches (list (strata-resource-path "strata-hip-setup.patch")
                       (strata-resource-path "strata-parser-timing.patch")
                       (strata-resource-path "strata-server-tests.patch")
@@ -154,7 +154,7 @@
                          "file_expert_source)_test$"))
                 (with-directory-excursion (getenv "STRATA_SOURCE_DIR")
                   ;; The mock engines run through generated shell scripts.
-                  (substitute* (find-files "serve" "^test_(inkling_serve_e2e|qwen4_serve_e2e|ling32_.*)\\.py$")
+                  (substitute* (find-files "serve" "^test_((inkling|nemochonk|qwen4)_serve_e2e|ling32_.*)\\.py$")
                     (("#!/bin/sh") (string-append "#!" (which "sh"))))
                   ;; The Windows ZIP fixture uses strata.exe even on Linux.
                   (invoke "python3" "-c"
@@ -214,7 +214,7 @@
                          "'vision':'none', 'lib_dirs':sys.argv[4:]},"
                          "open(sys.argv[1], 'w'))")
                         (string-append engine "/BUILD.json")
-                        "0.1.84"
+                        "0.1.85"
                         #$(string-join %strata-hip-architectures ";")
                         #$(file-append rocm-hip-runtime "/lib")
                         #$(file-append hipblas "/lib")
