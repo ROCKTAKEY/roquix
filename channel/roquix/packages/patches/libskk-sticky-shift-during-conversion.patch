@@ -1,0 +1,62 @@
+libskk: Start a new preedit on sticky shift during candidate selection
+
+With a typing rule that maps a non-printable key such as Henkan or
+Hiragana_Katakana to "start-preedit-no-delete" (sticky shift), pressing
+that key while a conversion candidate is displayed (▼) committed the
+candidate but was then swallowed instead of starting the next preedit
+(▽).  Printable sticky keys such as ";" and uppercase letters worked,
+because SelectStateHandler returned false for them so that the event
+was reprocessed by NoneStateHandler; the command for other keys was
+treated as consumed.
+
+Return false for the start-preedit commands as well, so that they are
+reprocessed after the candidate is committed.  This mirrors the
+existing handling of printable keys and "delete".
+
+Add Henkan/Hiragana_Katakana mappings to the test-sticky rule and
+regression transitions pressing them while a candidate is displayed.
+
+diff --git a/libskk/state.vala b/libskk/state.vala
+--- a/libskk/state.vala
++++ b/libskk/state.vala
+@@ -1141,6 +1141,9 @@ namespace Skk {
+                     if ((key.modifiers == 0 &&
+                          0x20 <= key.code && key.code <= 0x7E) ||
+                         command == "delete" ||
++                        command == "start-preedit" ||
++                        command == "start-preedit-kana" ||
++                        command == "start-preedit-no-delete" ||
+                          (!state.egg_like_newline &&
+                           command == "commit-unhandled")) {
+                         return false;
+diff --git a/tests/basic.c b/tests/basic.c
+--- a/tests/basic.c
++++ b/tests/basic.c
+@@ -517,6 +517,13 @@ start_preedit_no_delete (void) {
+     { SKK_INPUT_MODE_HIRAGANA, "@ k a n g a @ e r", "r", "考え", SKK_INPUT_MODE_HIRAGANA },
+     { SKK_INPUT_MODE_HIRAGANA, "@ h a @ z", "▽は*z", "", SKK_INPUT_MODE_HIRAGANA },
+     { SKK_INPUT_MODE_HIRAGANA, "@ h a @ z u", "▼恥ず", "", SKK_INPUT_MODE_HIRAGANA },
++    /* Non-printable sticky-shift keys (e.g. Henkan) must also start a
++       new preedit when pressed while a candidate is displayed, like
++       printable sticky keys and uppercase letters do. */
++    { SKK_INPUT_MODE_HIRAGANA, "Henkan a i SPC Henkan", "▽", "愛", SKK_INPUT_MODE_HIRAGANA },
++    { SKK_INPUT_MODE_HIRAGANA, "Henkan a i SPC Henkan k a", "▽か", "愛", SKK_INPUT_MODE_HIRAGANA },
++    { SKK_INPUT_MODE_HIRAGANA, "Hiragana_Katakana a i SPC Hiragana_Katakana k a", "▽か", "愛", SKK_INPUT_MODE_HIRAGANA },
++    { SKK_INPUT_MODE_HIRAGANA, "Henkan h a Henkan z u", "▼恥ず", "", SKK_INPUT_MODE_HIRAGANA },
+     { 0, NULL }
+   };
+ 
+diff --git a/tests/rules/test-sticky/keymap/hiragana.json b/tests/rules/test-sticky/keymap/hiragana.json
+--- a/tests/rules/test-sticky/keymap/hiragana.json
++++ b/tests/rules/test-sticky/keymap/hiragana.json
+@@ -4,7 +4,9 @@
+     ],
+     "define": {
+         "keymap": {
+-            "@": "start-preedit-no-delete"
++            "@": "start-preedit-no-delete",
++            "Henkan": "start-preedit-no-delete",
++            "Hiragana_Katakana": "start-preedit-no-delete"
+         }
+     }
+ }
