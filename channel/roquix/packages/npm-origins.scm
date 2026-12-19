@@ -29134,6 +29134,10 @@
   (npm-archive "cli-truncate" "6.1.1"
                "0jw4xlh8kcrnasq2p2fqi3p3jn42hsynlxiwy5f5pgws5zrrxagi"))
 
+(define-public npm-cli-truncate@6.2.0
+  (npm-archive "cli-truncate" "6.2.0"
+               "0j6mxj7nb6jl261lkvxrabfpfm11x3qlz6i87pwap4d7nv1kn0zm"))
+
 (define-public npm-cli-width@4.1.0
   (npm-archive "cli-width" "4.1.0"
                "1yvzami87nskrakdml9biflyy1hkf3njswg0wd89j5hb1r91ys0p"))
@@ -31702,10 +31706,6 @@
   (npm-archive "electron" "42.11.18"
                "1iw583vga2vcn4jaggn6018hhx2clpk5iy9viibdihkka88c1jzh"))
 
-(define-public npm-electron@43.0.0
-  (npm-archive "electron" "43.0.0"
-               "0dgljzq81pmq3s1z9c0fx4wr7biyj2d5wcsslbjivxjxqj25yh6c"))
-
 (define-public npm-electron@43.8.10
   (npm-archive "electron" "43.8.10"
                "182kdym1l211iggfyfcncwzn21vdbzjyi0id9cbzakr2pj75hmjy"))
@@ -31729,6 +31729,10 @@
 (define-public npm-electron@44.9.1
   (npm-archive "electron" "44.9.1"
                "09w0zj3yaldpn5bl13cwikkx6b47fxj707g0c6kqwl5bgn0db1d2"))
+
+(define-public npm-electron@45.2.1
+  (npm-archive "electron" "45.2.1"
+               "1kkipawiiqcfx5qfpm6haqzpmay9yhr2rwm2i90cimgvyqw4qbcv"))
 
 (define-public npm-electron@45.4.1
   (npm-archive "electron" "45.4.1"
@@ -31782,13 +31786,13 @@
   (npm-archive "electron-builder-squirrel-windows" "27.0.0-alpha.6"
                "131ijj666by0fgf10ky0pgymlal67gd8ncp488imv7aj2hmr192y"))
 
-(define-public npm-electron-context-menu@4.0.4
-  (npm-archive "electron-context-menu" "4.0.4"
-               "0wl2fry7h4p5r3nsqaamxribsdm78crix3lzjm40dzdmldvqps9w"))
-
 (define-public npm-electron-context-menu@5.0.0
   (npm-archive "electron-context-menu" "5.0.0"
                "1dcl9fzk2y6f7vgis659pqlzp0h9ihkcw7ijfhl79g8qilf89wa8"))
+
+(define-public npm-electron-context-menu@5.1.0
+  (npm-archive "electron-context-menu" "5.1.0"
+               "1xn4lzwvi5bg7pja1scxfjxwjhk37nm0r1vvnc09f83b6pkv047w"))
 
 (define-public npm-electron-deeplink@1.0.10
   (npm-archive "electron-deeplink" "1.0.10"
@@ -31805,6 +31809,10 @@
 (define-public npm-electron-dl@4.0.0
   (npm-archive "electron-dl" "4.0.0"
                "0ad37g05yggvdf4pva1fmz2ydm4m1irylb9fzpb2knnyg6nrcxhr"))
+
+(define-public npm-electron-dl@5.0.0
+  (npm-archive "electron-dl" "5.0.0"
+               "0mxgfh7a28gr7dl31qfdn2mnwj5ba5405jfr14hldqsmcrgrnzr5"))
 
 (define-public npm-electron-installer-common@0.10.3
   (npm-archive "electron-installer-common" "0.10.3"
@@ -35542,10 +35550,6 @@
   (npm-archive "get-caller-file" "2.0.5"
                "0pwk4r8iyyq2j0xpxavdm3ldb4h4k4s4xb74m8dlrzs9374f24vv"))
 
-(define-public npm-get-east-asian-width@1.3.0
-  (npm-archive "get-east-asian-width" "1.3.0"
-               "03642lmlrrs0609dwdmiik6y3s2g1ir69y6rw6m1g1m96hvgzi97"))
-
 (define-public npm-get-east-asian-width@1.4.0
   (npm-archive "get-east-asian-width" "1.4.0"
                "1jrpw60fia9xl6cn35zcckb3vkf9kd1ykjxjf7phb60xiad90dvr"))
@@ -38045,6 +38049,10 @@
 (define-public npm-is-retry-allowed@1.2.0
   (npm-archive "is-retry-allowed" "1.2.0"
                "0s2rz0c9fj680dm32fdg0h5335iz0f5ldxn3qr6cb2w89jyj97m4"))
+
+(define-public npm-is-safe-filename@0.1.1
+  (npm-archive "is-safe-filename" "0.1.1"
+               "0qlalxady0cwi75ld8q4w029fg7r9ya7bmcvgdd8zkxn8yzw1cly"))
 
 (define-public npm-is-set@2.0.2
   (npm-archive "is-set" "2.0.2"
@@ -42781,6 +42789,10 @@
 (define-public npm-node-abi@4.37.0
   (npm-archive "node-abi" "4.37.0"
                "0l3cvmmzps5m2lfrqks1gwnzpxpk1dlf8zsxn711k29vrmfp5x50"))
+
+(define-public npm-node-abi@4.39.0
+  (npm-archive "node-abi" "4.39.0"
+               "0q3pxmbdhhqr14i3aak80fq9hi37jdl94qrwqaxpvazmg66a9bmm"))
 
 (define-public npm-node-abi@4.40.0
   (npm-archive "node-abi" "4.40.0"
@@ -49289,6 +49301,10 @@
 (define-public npm-slash@5.1.0
   (npm-archive "slash" "5.1.0"
                "0ypbkl4ihkhj3n49502qs4n2f30rn56vdfibmfl2vchpdlx3y9wf"))
+
+(define-public npm-slice-ansi@10.0.0
+  (npm-archive "slice-ansi" "10.0.0"
+               "1kyv82vfc9gnv6hz0pl7gif1w73x10k21fnv234ax8zw98lj53wc"))
 
 (define-public npm-slice-ansi@3.0.0
   (npm-archive "slice-ansi" "3.0.0"
