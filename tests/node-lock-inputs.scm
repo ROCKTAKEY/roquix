@@ -1,6 +1,6 @@
 ;; Run with guix shell yq -- guix repl -L channel -- tests/node-lock-inputs.scm
 (use-modules (guix scripts import node-lock) (guix import node-lock) (roquix build node-lock)
-             (guix tests) (gcrypt hash) (guix base32) (guix utils) (guix base64) (rnrs bytevectors)
+             (guix tests) (guix build utils) (gcrypt hash) (guix base32) (guix utils) (guix base64) (rnrs bytevectors)
              (ice-9 match) (ice-9 regex) (ice-9 textual-ports) (srfi srfi-64))
 
 (define contents (string->utf8 "fixture tarball"))
@@ -51,6 +51,9 @@
          '() (node-lock->expressions pnpm #:fetch-url fetch-fixture #:omit-dev? #t))
        (insert-node-inputs! catalog "npm" expressions)
        (insert-node-inputs! catalog "pnpm" expressions)
+       (substitute* catalog
+         (("^\\(define npm-a-1" prefix)
+          (string-append ";; WARNING: fixture archive\n" prefix)))
        (let ((before (contents catalog)))
          (test-equal "both groups share the source with exclusions"
            2 (length (list-matches "\\(list npm-a-1\\.0\\.0\\)" before)))
@@ -64,6 +67,8 @@
        (test-assert "keep shared dependency" (string-contains (contents catalog) "(define npm-a-1.0.0"))
        (insert-node-inputs! catalog "pnpm" '())
        (test-assert "prune last reference" (not (string-contains (contents catalog) "(define npm-a-1.0.0")))
+       (test-assert "prune warning with the last reference"
+         (not (string-contains (contents catalog) ";; WARNING: fixture archive")))
        (insert-node-inputs! catalog "pnpm" #f)
        (test-assert "delete empty group" (not (string-contains (contents catalog) "(pnpm =>")))
        (let ((watcher `((npm-source "@parcel/watcher" "2.5.6" ,guix-hash))))

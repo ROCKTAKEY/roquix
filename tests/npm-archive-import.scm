@@ -22,9 +22,13 @@
                            (sha256 (base32 ,(bytevector->nix-base32-string digest))))))))
    (call-with-output-file catalog
      (lambda (p)
-       (display "(define-module (roquix packages npm-origins) #:use-module (roquix packages npm-registry))\n" p)))
+       (display "(define-module (roquix packages npm-origins) #:use-module (roquix packages npm-registry))\n" p)
+       (display ";; WARNING: fixture license\n(define-public npm-original@1\n" p)
+       (format p "  (npm-archive ~s ~s ~s))\n" "original" "1" (bytevector->nix-base32-string digest))))
    (call-with-output-file bun (lambda (p) (display "(define-module (fixture bun))\n" p)))
    (import-bun)
+   (test-assert "adding an archive preserves warnings on existing pins"
+     (string-contains (contents catalog) ";; WARNING: fixture license\n(define-public npm-original@1\n"))
    (let ((before (contents catalog)))
      (import-node digest)
      (test-equal "Node reuses the archive imported from Bun" before (contents catalog))

@@ -4,7 +4,8 @@
   #:use-module (guix utils)
   #:use-module (gcrypt hash)
   #:use-module (ice-9 match)
-  #:export (verified-archive-sha256 npm-origin-name with-npm-origins))
+  #:use-module (ice-9 rdelim)
+  #:export (with-catalog-output verified-archive-sha256 npm-origin-name with-npm-origins))
 
 (define (verified-archive-sha256 fetch url integrity)
   "Return the SHA-256 of the downloaded bytes after checking lock INTEGRITY.
@@ -34,6 +35,41 @@ A pinned Git archive can lack an integrity field."
 
 (define (npm-origin-name name version)
   (string->symbol (string-append "npm-" name "@" version)))
+
+(define (with-catalog-output file write-catalog)
+  "Keep single-line WARNING comments attached to the following definition
+or dependency line when regenerating FILE.  Drop warnings for removed lines."
+  (define warnings (make-hash-table))
+  (define (for-each-line port proc)
+    (let loop ()
+      (let ((line (read-line port 'concat)))
+        (unless (eof-object? line)
+          (proc line (string-trim-both line))
+          (loop)))))
+  (when (file-exists? file)
+    (call-with-input-file file
+      (lambda (port)
+        (let ((warning #f))
+          (for-each-line port
+            (lambda (_ text)
+              (when (and warning (not (string-null? text)))
+                (hash-set! warnings text warning))
+              (set! warning (and (string-prefix? ";; WARNING: " text) text))))))))
+  (with-atomic-file-output file
+    (lambda (port)
+      (chmod port #o644)
+      (if (zero? (hash-count (const #t) warnings))
+          (write-catalog port)
+          (call-with-input-string (call-with-output-string write-catalog)
+            (lambda (input)
+              (for-each-line input
+                (lambda (line text)
+                  (let ((warning (hash-ref warnings text)))
+                    (when warning
+                      (display (substring line 0 (string-skip line char-set:whitespace)) port)
+                      (display warning port)
+                      (newline port)))
+                  (display line port)))))))))
 
 (define (with-npm-origins file proc)
   (let* ((parent (dirname file))
@@ -75,7 +111,7 @@ A pinned Git archive can lack an integrity field."
                       header))))
               (define (save)
                 (when changed?
-                  (with-atomic-file-output catalog
+                  (with-catalog-output catalog
                     (lambda (port)
                       (display ";;; Registry tarballs shared by the Node and Bun lockfile importers.\n" port)
                       (format port "(define-module ~s\n  #:use-module (roquix packages npm-registry))\n" (cadr header))
@@ -89,8 +125,7 @@ A pinned Git archive can lack an integrity field."
                              (lambda (a b)
                                (if (string=? (car a) (car b))
                                    (string<? (cadr a) (cadr b))
-                                   (string<? (car a) (car b))))))
-                      (chmod port #o644)))))
+                                   (string<? (car a) (car b))))))))))
               (proc register save))
             (proc #f (lambda () #t))))
       (lambda () (close-port lock)))))
