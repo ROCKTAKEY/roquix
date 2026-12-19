@@ -6192,14 +6192,14 @@
 (define npm-cli-truncate-3.1.0
   (npm-source npm-cli-truncate@3.1.0))
 
-(define npm-cli-truncate-4.0.0
-  (npm-source npm-cli-truncate@4.0.0))
-
 (define npm-cli-truncate-5.2.0
   (npm-source npm-cli-truncate@5.2.0))
 
 (define npm-cli-truncate-6.1.1
   (npm-source npm-cli-truncate@6.1.1))
+
+(define npm-cli-truncate-6.2.0
+  (npm-source npm-cli-truncate@6.2.0))
 
 (define npm-cli-width-4.1.0
   (npm-source npm-cli-width@4.1.0))
@@ -8810,9 +8810,6 @@
 (define npm-electron-42.11.18
   (npm-source npm-electron@42.11.18))
 
-(define npm-electron-43.0.0
-  (npm-source npm-electron@43.0.0))
-
 (define npm-electron-43.8.10
   (npm-source npm-electron@43.8.10))
 
@@ -8827,6 +8824,9 @@
 
 (define npm-electron-44.7.0
   (npm-source npm-electron@44.7.0))
+
+(define npm-electron-45.2.1
+  (npm-source npm-electron@45.2.1))
 
 (define npm-electron-45.4.1
   (npm-source npm-electron@45.4.1))
@@ -8861,8 +8861,8 @@
 (define npm-electron-builder-squirrel-windows-27.0.0-alpha.6
   (npm-source npm-electron-builder-squirrel-windows@27.0.0-alpha.6))
 
-(define npm-electron-context-menu-4.0.4
-  (npm-source npm-electron-context-menu@4.0.4))
+(define npm-electron-context-menu-5.1.0
+  (npm-source npm-electron-context-menu@5.1.0))
 
 (define npm-electron-deeplink-1.0.10
   (npm-source npm-electron-deeplink@1.0.10))
@@ -8875,6 +8875,9 @@
 
 (define npm-electron-dl-4.0.0
   (npm-source npm-electron-dl@4.0.0))
+
+(define npm-electron-dl-5.0.0
+  (npm-source npm-electron-dl@5.0.0))
 
 (define npm-electron-forge+cli-7.11.2
   (npm-source npm-@electron-forge/cli@7.11.2))
@@ -13192,9 +13195,6 @@
 (define npm-get-caller-file-2.0.5
   (npm-source npm-get-caller-file@2.0.5))
 
-(define npm-get-east-asian-width-1.3.0
-  (npm-source npm-get-east-asian-width@1.3.0))
-
 (define npm-get-east-asian-width-1.4.0
   (npm-source npm-get-east-asian-width@1.4.0))
 
@@ -15588,6 +15588,9 @@
 
 (define npm-is-retry-allowed-1.2.0
   (npm-source npm-is-retry-allowed@1.2.0))
+
+(define npm-is-safe-filename-0.1.1
+  (npm-source npm-is-safe-filename@0.1.1))
 
 (define npm-is-set-2.0.2
   (npm-source npm-is-set@2.0.2))
@@ -20445,6 +20448,9 @@
 
 (define npm-node-abi-4.37.0
   (npm-source npm-node-abi@4.37.0))
+
+(define npm-node-abi-4.39.0
+  (npm-source npm-node-abi@4.39.0))
 
 (define npm-node-abi-4.40.0
   (npm-source npm-node-abi@4.40.0))
@@ -25383,6 +25389,9 @@
 (define npm-pupa-3.1.0
   (npm-source npm-pupa@3.1.0))
 
+(define npm-pupa-3.3.0
+  (npm-source npm-pupa@3.3.0))
+
 (define npm-puppeteer+browsers-2.13.2
   (npm-source npm-@puppeteer/browsers@2.13.2))
 
@@ -30083,6 +30092,9 @@
 
 (define npm-slash-5.1.0
   (npm-source npm-slash@5.1.0))
+
+(define npm-slice-ansi-10.0.0
+  (npm-source npm-slice-ansi@10.0.0))
 
 (define npm-slice-ansi-3.0.0
   (npm-source npm-slice-ansi@3.0.0))
@@ -48488,13 +48500,13 @@
                                  npm-ansi-escapes-4.3.2
                                  npm-ansi-regex-2.1.1
                                  npm-ansi-regex-5.0.1
-                                 npm-ansi-regex-6.1.0
                                  npm-ansi-regex-6.2.2
+                                 npm-ansi-regex-6.5.0
                                  npm-ansi-styles-3.2.1
                                  npm-ansi-styles-4.3.0
                                  npm-ansi-styles-5.2.0
-                                 npm-ansi-styles-6.2.1
                                  npm-ansi-styles-6.2.3
+                                 npm-ansi-styles-7.0.0
                                  npm-anymatch-3.1.3
                                  npm-anynum-1.0.0
                                  npm-app-builder-bin-5.0.0-alpha.12
@@ -48706,7 +48718,7 @@
                                  npm-cli-cursor-3.1.0
                                  npm-cli-spinners-2.9.2
                                  npm-cli-truncate-2.1.0
-                                 npm-cli-truncate-4.0.0
+                                 npm-cli-truncate-6.2.0
                                  npm-cliui-7.0.4
                                  npm-cliui-8.0.1
                                  npm-clone-1.0.4
@@ -48805,12 +48817,12 @@
                                  npm-electron+rebuild-4.0.3
                                  npm-electron+universal-2.0.3
                                  npm-electron+windows-sign-1.2.2
-                                 npm-electron-43.0.0
+                                 npm-electron-45.2.1
                                  npm-electron-builder-26.6.0
                                  npm-electron-builder-squirrel-windows-26.6.0
-                                 npm-electron-context-menu-4.0.4
+                                 npm-electron-context-menu-5.1.0
                                  npm-electron-devtools-installer-4.0.0
-                                 npm-electron-dl-4.0.0
+                                 npm-electron-dl-5.0.0
                                  npm-electron-internal+extract-zip-1.0.4
                                  npm-electron-is-dev-2.0.0
                                  npm-electron-is-dev-3.0.1
@@ -48956,7 +48968,7 @@
                                  npm-gauge-2.7.4
                                  npm-gensync-1.0.0-beta.2
                                  npm-get-caller-file-2.0.5
-                                 npm-get-east-asian-width-1.3.0
+                                 npm-get-east-asian-width-1.7.0
                                  npm-get-intrinsic-1.3.0
                                  npm-get-package-type-0.1.0
                                  npm-get-proto-1.0.1
@@ -49048,7 +49060,6 @@
                                  npm-is-finalizationregistry-1.0.2
                                  npm-is-fullwidth-code-point-1.0.0
                                  npm-is-fullwidth-code-point-3.0.0
-                                 npm-is-fullwidth-code-point-4.0.0
                                  npm-is-generator-fn-2.1.0
                                  npm-is-generator-function-1.0.10
                                  npm-is-glob-4.0.3
@@ -49061,6 +49072,7 @@
                                  npm-is-plain-obj-1.1.0
                                  npm-is-plain-object-2.0.4
                                  npm-is-regex-1.1.4
+                                 npm-is-safe-filename-0.1.1
                                  npm-is-set-2.0.3
                                  npm-is-shared-array-buffer-1.0.3
                                  npm-is-stream-2.0.1
@@ -49271,7 +49283,7 @@
                                  npm-no-case-3.0.4
                                  npm-nodable+entities-2.2.0
                                  npm-node-abi-2.30.1
-                                 npm-node-abi-4.32.0
+                                 npm-node-abi-4.39.0
                                  npm-node-addon-api-1.7.2
                                  npm-node-addon-api-3.0.0
                                  npm-node-addon-api-3.2.1
@@ -49438,7 +49450,7 @@
                                  npm-proxy-agent-negotiate-1.1.0
                                  npm-pump-3.0.0
                                  npm-punycode-2.3.1
-                                 npm-pupa-3.1.0
+                                 npm-pupa-3.3.0
                                  npm-pure-rand-6.1.0
                                  npm-queue-microtask-1.2.3
                                  npm-quick-lru-5.1.1
@@ -49555,8 +49567,8 @@
                                  npm-slash-2.0.0
                                  npm-slash-3.0.0
                                  npm-slash-4.0.0
+                                 npm-slice-ansi-10.0.0
                                  npm-slice-ansi-3.0.0
-                                 npm-slice-ansi-5.0.0
                                  npm-smart-buffer-4.2.0
                                  npm-socks-2.8.7
                                  npm-socks-proxy-agent-10.1.0
@@ -49584,7 +49596,7 @@
                                  npm-string-width-1.0.2
                                  npm-string-width-4.2.3
                                  npm-string-width-5.1.2
-                                 npm-string-width-7.2.0
+                                 npm-string-width-8.3.0
                                  npm-string.prototype.matchall-4.0.11
                                  npm-string.prototype.padend-3.1.6
                                  npm-string.prototype.trim-1.2.9
@@ -49594,8 +49606,8 @@
                                  npm-string_decoder-1.3.0
                                  npm-strip-ansi-3.0.1
                                  npm-strip-ansi-6.0.1
-                                 npm-strip-ansi-7.1.0
                                  npm-strip-ansi-7.1.2
+                                 npm-strip-ansi-7.2.0
                                  npm-strip-bom-3.0.0
                                  npm-strip-bom-4.0.0
                                  npm-strip-final-newline-2.0.0
