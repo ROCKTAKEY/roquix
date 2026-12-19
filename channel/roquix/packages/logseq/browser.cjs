@@ -23,8 +23,8 @@ function bundle(file, global, code, flags = []) {
 // Compile Flow before esbuild resolves the cross-package imports.
 const babel = require('@babel/core');
 const strip = require('./assets/strip');
-function transform(file, plugins = [strip]) {
-  return babel.transformSync(read(file), {plugins, babelrc: false, configFile: false}).code;
+function transform(file, plugins = [strip], parserOpts = {}) {
+  return babel.transformSync(read(file), {plugins, parserOpts, babelrc: false, configFile: false}).code;
 }
 
 function prepareReact() {
@@ -74,6 +74,17 @@ function prepareReact() {
 
 if (process.argv[3] === 'react') {
   prepareReact();
+  for (const file of ['react-is/src/ReactIs.js', 'shared/isValidElementType.js',
+                      'shared/ReactSymbols.js']) {
+    const source = 'assets/react-is/packages/' + file;
+    write(source, transform(source));
+  }
+  if (og) {
+    const dir = npm('react-draggable/lib/');
+    for (const file of fs.readdirSync(dir, {recursive: true})) {
+      if (file.endsWith('.js')) write(dir + file, transform(dir + file, [strip], {plugins: ['jsx']}));
+    }
+  }
   process.exit(0);
 }
 

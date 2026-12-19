@@ -98,6 +98,9 @@ if (process.type === 'browser') setImmediate(() => {
         for (const check of checks) {
           if (!await run('Boolean(' + check + ')')) throw Error(check)
         }
+        // Exercise the graph view with software OpenGL under Xvfb.
+        await run('location.hash="#/graph"')
+        await until("Array.from(document.querySelectorAll('canvas')).some(c => c.width && c.height && (c.getContext('webgl2') || c.getContext('webgl')))")
         console.log('Logseq window checked')
         app.quit()
       } catch (error) {

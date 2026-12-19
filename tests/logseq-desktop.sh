@@ -23,7 +23,8 @@ export TEST_GRAPH=$HOME/graph
 
 run_desktop() {
   if ! timeout -k 3 75 dbus-run-session -- env TEST_EDITION="$1" \
-      NODE_OPTIONS="--require=$HOME/probe.cjs" "$1" --disable-gpu --enable-logging >"$2" 2>&1 ||
+      LIBGL_ALWAYS_SOFTWARE=1 NODE_OPTIONS="--require=$HOME/probe.cjs" "$1" \
+      --use-gl=angle --use-angle=gl --ignore-gpu-blocklist --enable-logging >"$2" 2>&1 ||
       ! grep -q 'Logseq window checked' "$2" ||
       grep -E 'Uncaught (TypeError|ReferenceError|SyntaxError)' "$2"; then
     tail -c 2500 "$2" >&2

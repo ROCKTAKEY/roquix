@@ -141,8 +141,8 @@
               (setenv "PATH" (string-append #$yarn-classic "/bin:"
                                             (getenv "PATH")))
               (setenv "LD_LIBRARY_PATH" (string-append #$gcc:lib "/lib"))
-              (setenv "RAYON_NUM_THREADS" "4")
-              (setenv "PARCEL_WORKERS" "4")
+              (setenv "RAYON_NUM_THREADS" "2")
+              (setenv "PARCEL_WORKERS" "2")
               (invoke "python3" #$(local-file (canonicalize-path
                                     (search-path %load-path "roquix/packages/logseq/release-lock.py"))) "root")
               (install-dependencies "." "install-logseq-og")
@@ -220,7 +220,7 @@
                   "(.setSpellCheckerDictionaryDownloadURL s "
                   "(.-href (.pathToFileURL URL (node-path/join (.getPath app \"userData\") \"dictionaries/\"))))))\n"
                   "(defonce *quitting?")))
-              (invoke "java" "-Xmx6g" "-XX:ActiveProcessorCount=4" "-cp"
+              (invoke "java" "-Xmx2304m" "-XX:+UseSerialGC" "-XX:ActiveProcessorCount=2" "-cp"
                       (string-join
                        (append '("src/dev-cljs" "src/test" "src/electron" "src/main"
                                  "src/resources" ".tools/cljs-time/src" "deps/common/src"
@@ -350,7 +350,7 @@ linked notes and journals in Markdown or Org files.")
               (substitute* "src/main/frontend/worker/db_worker_node.cljs"
                 (("\\(\\.address server\\)") "(.address ^js server)"))
               (setenv "LD_LIBRARY_PATH" (string-append #$gcc:lib "/lib"))
-              (setenv "RAYON_NUM_THREADS" "4")
+              (setenv "RAYON_NUM_THREADS" "2")
               (setenv "LOGSEQ_BUILD_TIME" "2026-12-04T14:28:04Z")
               (setenv "LOGSEQ_REVISION"
                       #$(string-append version "-0-g" (substring db-commit 0 7)))
@@ -404,7 +404,7 @@ linked notes and journals in Markdown or Org files.")
                 (("pnpm css:build")
                  "node node_modules/postcss-cli/index.js tailwind.all.css -o static/css/style.css --env production"))
               (invoke "node" "node_modules/gulp/bin/gulp.js" "build")
-              (invoke "java" "-Xmx7g" "-XX:ActiveProcessorCount=6" "-cp"
+              (invoke "java" "-Xmx4g" "-XX:ActiveProcessorCount=3" "-cp"
                       (string-join (append '#$db-source-paths
                                            (list ".deps/sources.jar" #$@logseq-classpath-jars)) ":")
                       "clojure.main" "-m" "shadow.cljs.devtools.cli" "release"
