@@ -100,9 +100,26 @@
               (setenv "STRATA_SOURCE_DIR" (canonicalize-path "terminal"))
               (setenv "PYTHONDONTWRITEBYTECODE" "1")
               (chdir "engine")
+              ;; Upstream hard-codes CUDA in the ncx --version banner.
+              (substitute* "src/nemochonk/ncx/ncx_main.cu"
+                ((", CUDA[)]") ", HIP)"))
               ;; Clang requires alignas before HIP's shared-storage attribute.
               (substitute* (find-files "src/inkling2/hip" "\\.h(pp)?$")
                 (("__shared__ alignas\\(16\\)") "alignas(16) __shared__"))))
+          ;; The standalone HIP project names the .strata runtime target ncx.
+          (add-after 'configure 'build-nemochonk
+            (lambda* (#:key configure-flags parallel-build? #:allow-other-keys)
+              (apply invoke "cmake" "-S"
+                     (string-append (getenv "STRATA_SOURCE_DIR")
+                                    "/../engine/src/nemochonk/hip")
+                     "-B" "nemochonk" "-DCMAKE_BUILD_TYPE=Release"
+                     #$(string-append "-DNC_HIP_ARCH="
+                                      (string-join %strata-hip-architectures ";"))
+                     configure-flags)
+              (invoke "cmake" "--build" "nemochonk" "--target" "ncx"
+                      "--parallel"
+                      (number->string (if parallel-build?
+                                          (parallel-job-count) 1)))))
           (add-before 'build 'build-qwen4-engines
             (lambda* (#:key configure-flags parallel-build? #:allow-other-keys)
               (let ((source (string-append (getenv "STRATA_SOURCE_DIR") "/../engine"))
@@ -146,6 +163,7 @@
                 ;; Build workers have no GPU; run device tests on the installed
                 ;; package, while keeping CPU and server tests in the build.
                 (invoke "./q4-native/strata-q4-lite" "--version")
+                (invoke "./nemochonk/strata-nemochonk" "--version")
                 (invoke "./strata-hy4" "--version")
                 (invoke "./src/inkling2/strata-inkling" "--version")
                 (invoke "ctest" "--output-on-failure" "-R"
@@ -193,7 +211,8 @@
                               (symlink (string-append engine "/" exe)
                                        (string-append bin "/" exe))))
                           '("strata" "strata-device" "strata-gguf"
-                            "strata-plan" "strata-hy4" "src/inkling2/strata-inkling"))
+                            "strata-plan" "strata-hy4" "src/inkling2/strata-inkling"
+                            "nemochonk/strata-nemochonk"))
                 (for-each (lambda (name)
                             (copy-recursively (string-append source "/" name)
                                               (string-append share "/" name)))
@@ -271,9 +290,9 @@
     (home-page "https://github.com/Niko1221/Strata")
     (synopsis "Local model inference with AMD HIP")
     (description
-     "Strata runs Qwen4-35B-A3B, Qwen3.8-Flash-Next, Hy4-Flash and Inkling-2-Mini
-using GPU memory,
-system RAM, and SSD storage.  This package provides the AMD HIP engines, model
-preparation tools, and a local web server with OpenAI- and Anthropic-compatible
-APIs.  Model weights are downloaded separately into user-selected storage.")
+     "Strata runs Qwen4-35B-A3B, Qwen3.8-Flash-Next, Hy4-Flash, Inkling-2-Mini,
+and NemoChonk-Nano-95B-A7B using GPU memory, system RAM, and SSD storage.
+This package provides the AMD HIP engines, model preparation tools, and a
+local web server with OpenAI- and Anthropic-compatible APIs.  Model weights
+are downloaded separately into user-selected storage.")
     (license (list license:expat license:silofl1.1))))

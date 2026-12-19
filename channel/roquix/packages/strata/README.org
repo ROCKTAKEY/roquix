@@ -106,6 +106,25 @@ guix shell -L channel strata-hip -- strata-setup --family inkling-2-mini
 Both specialized engines handle vision internally.  Use =--vision no= for
 text-only setup.  Qwen configurations use text inference.
 
+For Mistral 5 Nano (NemoChonk-Nano-95B-A7B), setup uses the packaged
+=strata-nemochonk= HIP engine.  Check GPU memory access without a model,
+then prepare the Compact text model and start the server separately:
+
+#+begin_src sh
+guix shell -L channel strata-hip -- strata-nemochonk vmmtest
+guix shell -L channel strata-hip -- strata-setup \
+  --family nemochonk --model Compact --vision no --no-start \
+  --models-dir "$HOME/models/strata" --port 18098
+guix shell -L channel strata-hip -- strata-server \
+  --config "$HOME/.local/share/strata/strata-nemochonk-compact.json" \
+  --host 127.0.0.1 --port 18098
+#+end_src
+
+Setup downloads the model and tokenizer into =~/models/strata/nemochonk=.
+The model alone takes 35.53 GiB for =Compact= or 47.22 GiB for =Ultra=.
+For Ultra, use =--model Ultra= and =strata-nemochonk-ultra.json=.
+Omit =--vision no= to enable the optional vision download.
+
 The commands above store model configurations, logs, and run scripts in
 =~/.local/share/strata=.  =STRATA_STATE_DIR= selects this directory;
 =--data-dir= selects the separate model directory, remembered in

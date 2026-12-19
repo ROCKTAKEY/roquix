@@ -79,7 +79,7 @@ class SetupTests(unittest.TestCase):
         setup = self.adapter
         prepared = setup.PackagedStrata.load(self.package).prepare(self.root / "state")
         setup.ROOT = prepared.state
-        for family in (setup.hy4_family, setup.inkling_family):
+        for family in (setup.hy4_family, setup.inkling_family, setup.nemochonk_family):
             with self.subTest(family=family.FAMILY), patch.dict(
                 setup.SHAPE_ENGINE, {"shape": family.SHAPE}
             ), patch.object(setup, "shape_engine_fetch", side_effect=AssertionError):
@@ -94,6 +94,10 @@ class SetupTests(unittest.TestCase):
                                               "exe": f"component:{family.EXE}"}))
                 prepared.refresh_engine_configurations()
                 self.assertEqual(expected, json.loads(config.read_text())["exe"])
+
+    def test_nemochonk_uses_its_builtin_vision_support(self):
+        args = ["--family", "nemochonk", "--model", "Compact", "--vision", "gpu"]
+        self.assertEqual(tuple(args), self.adapter.SetupRequest.parse(args).arguments)
 
     def test_qwen4_engines_for_new_and_existing_configs(self):
         setup = self.adapter
