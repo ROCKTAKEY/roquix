@@ -18282,6 +18282,7 @@
 (define npm-logseq+capacitor-file-sync-5.0.2
   (npm-source npm-@logseq/capacitor-file-sync@5.0.2))
 
+;; WARNING: Prebuilt JavaScript with no implementation source or license notice.
 (define npm-logseq+diff-merge-0.2.2
   (npm-source npm-@logseq/diff-merge@0.2.2))
 
@@ -47255,6 +47256,7 @@
                              npm-lodash.uniq-4.5.0
                              npm-log-symbols-4.1.0
                              npm-logseq+capacitor-file-sync-5.0.2
+                             ;; WARNING: Prebuilt, license unverified.  See logseq-og in logseq.scm.
                              npm-logseq+diff-merge-0.2.2
                              npm-logseq+react-tweet-embed-1.3.1-1
                              npm-longest-streak-2.0.4

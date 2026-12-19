@@ -105,6 +105,11 @@
 
 (define og-commit "680b371f0f53968adf678759e9bfd5cb7ea5790c")
 
+;; WARNING: OG bundles diff-merge.umd.cjs from @logseq/diff-merge@0.2.2
+;; for block UUID matching and sync.  The npm archive has no implementation
+;; sources or license notice.  The linked repository returned HTTP 404.
+;; Verify the license and build from source when upstream publishes it.
+;; https://github.com/logseq/logseq/pull/9238#issuecomment-1538076607
 (define-public logseq-og
   (package
     (name "logseq-og")
@@ -283,13 +288,7 @@
       (node-inputs 'logseq #:label "sdk-tools" #:lockfile "pnpm-lock.yaml"
                    #:install-flags #~'("--config.node-linker=hoisted")
                    #:manager #~(list #$(file-append pnpm-10 "/bin/pnpm")))
-      ;; Source-build exception for OG's block UUID matching and sync:
-      ;; bundle diff-merge.umd.cjs from the pinned @logseq/diff-merge@0.2.2
-      ;; npm archive.  It contains declarations but no TypeScript sources
-      ;; or license notice.  The library's license remains unconfirmed.
-      ;; Revisit when upstream publishes the sources and license.  The
-      ;; repository linked below (logseq/diff-merge) returned HTTP 404.
-      ;; https://github.com/logseq/logseq/pull/9238#issuecomment-1538076607
+      ;; WARNING: OG uses prebuilt @logseq/diff-merge@0.2.2 with an unverified license.
       (node-inputs 'logseq-og #:label "install-logseq-og"
                   #:lockfile "yarn.lock" #:install-flags #~'("--ignore-engines"))
       (node-inputs 'logseq-og-libs #:label "install-logseq-og-libs"

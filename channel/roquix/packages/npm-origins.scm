@@ -12086,6 +12086,7 @@
   (npm-archive "@logseq/capacitor-file-sync" "5.0.2"
                "14h5nz1qwggff43mlcyw318np89lvjjzqslf634lvb6bc99vsiv3"))
 
+;; WARNING: The archive lacks implementation sources and a license notice.
 (define-public npm-@logseq/diff-merge@0.2.2
   (npm-archive "@logseq/diff-merge" "0.2.2"
                "0hd3dl7xjlcjgg9bv96whs102svql0vbbz2c1vw31005mq63yyw9"))
