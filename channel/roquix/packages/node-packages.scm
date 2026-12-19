@@ -67809,6 +67809,13 @@
         npm-@ai-sdk/provider@3.0.8
         npm-@ai-sdk/provider-utils@4.0.23
         npm-@ampproject/remapping@2.3.0
+        npm-@anomaly/tear@0.1.0
+        npm-@anomaly/tear-cli-darwin-arm64@0.1.0
+        npm-@anomaly/tear-cli-darwin-x64@0.1.0
+        npm-@anomaly/tear-cli-linux-arm64@0.1.0
+        npm-@anomaly/tear-cli-linux-x64@0.1.0
+        npm-@anomaly/tear-cli-win32-arm64@0.1.0
+        npm-@anomaly/tear-cli-win32-x64@0.1.0
         npm-@anthropic-ai/claude-agent-sdk@0.3.301
         npm-@anthropic-ai/claude-agent-sdk-darwin-arm64@0.3.301
         npm-@anthropic-ai/claude-agent-sdk-darwin-x64@0.3.301
@@ -68000,7 +68007,6 @@
         npm-@dnd-kit/solid@0.5.0
         npm-@dnd-kit/state@0.5.0
         npm-@drizzle-team/brocli@0.12.0
-        npm-@effect/opentelemetry@4.1.0
         npm-@effect/platform-node@4.1.0
         npm-@effect/platform-node-shared@4.1.0
         npm-@effect/sql-sqlite-bun@4.1.0
@@ -68121,13 +68127,13 @@
         npm-@gar/promise-retry@1.0.3
         npm-@graphql-typed-document-node/core@3.2.0
         npm-@happy-dom/global-registrator@20.0.11
-        npm-@hona/strobe@0.42.0
-        npm-@hona/strobe-darwin-arm64@0.42.0
-        npm-@hona/strobe-darwin-x64@0.42.0
-        npm-@hona/strobe-linux-arm64@0.42.0
-        npm-@hona/strobe-linux-x64@0.42.0
-        npm-@hona/strobe-win32-arm64@0.42.0
-        npm-@hona/strobe-win32-x64@0.42.0
+        npm-@hona/strobe@0.44.1
+        npm-@hona/strobe-darwin-arm64@0.44.1
+        npm-@hona/strobe-darwin-x64@0.44.1
+        npm-@hona/strobe-linux-arm64@0.44.1
+        npm-@hona/strobe-linux-x64@0.44.1
+        npm-@hona/strobe-win32-arm64@0.44.1
+        npm-@hona/strobe-win32-x64@0.44.1
         npm-@hono/node-server@2.1.5
         npm-@ibm/plex@6.4.1
         npm-@ibm/telemetry-js@1.11.0
@@ -68209,7 +68215,6 @@
         npm-@img/sharp-win32-x64@0.35.4
         npm-@img/sharp-win32-x64@0.35.5
         npm-@internationalized/number@3.6.7
-        npm-@isaacs/cliui@8.0.2
         npm-@isaacs/cliui@9.0.0
         npm-@isaacs/fs-minipass@4.0.1
         npm-@isaacs/string-locale-compare@1.1.0
@@ -68265,6 +68270,18 @@
         npm-@npmcli/query@5.0.0
         npm-@npmcli/redact@4.0.0
         npm-@npmcli/run-script@10.0.4
+        npm-@number0/iroh@1.2.0
+        npm-@number0/iroh-android-arm-eabi@1.2.0
+        npm-@number0/iroh-android-arm64@1.2.0
+        npm-@number0/iroh-darwin-arm64@1.2.0
+        npm-@number0/iroh-linux-arm-gnueabihf@1.2.0
+        npm-@number0/iroh-linux-arm-musleabihf@1.2.0
+        npm-@number0/iroh-linux-arm64-gnu@1.2.0
+        npm-@number0/iroh-linux-arm64-musl@1.2.0
+        npm-@number0/iroh-linux-x64-gnu@1.2.0
+        npm-@number0/iroh-linux-x64-musl@1.2.0
+        npm-@number0/iroh-win32-arm64-msvc@1.2.0
+        npm-@number0/iroh-win32-x64-msvc@1.2.0
         npm-@octokit/auth-app@8.0.1
         npm-@octokit/auth-oauth-app@9.0.4
         npm-@octokit/auth-oauth-device@8.0.4
@@ -68299,39 +68316,27 @@
         npm-@opencode/pty-linux-x64-musl@0.6.0
         npm-@opencode/pty-win32-arm64@0.6.0
         npm-@opencode/pty-win32-x64@0.6.0
-        npm-@opentelemetry/api@1.9.0
         npm-@opentelemetry/api@1.9.1
-        npm-@opentelemetry/api-logs@0.219.0
         npm-@opentelemetry/api-logs@0.220.0
-        npm-@opentelemetry/context-async-hooks@2.8.0
         npm-@opentelemetry/core@2.11.0
-        npm-@opentelemetry/core@2.8.0
-        npm-@opentelemetry/exporter-trace-otlp-http@0.219.0
         npm-@opentelemetry/instrumentation@0.220.0
-        npm-@opentelemetry/otlp-exporter-base@0.219.0
-        npm-@opentelemetry/otlp-transformer@0.219.0
         npm-@opentelemetry/resources@2.11.0
-        npm-@opentelemetry/resources@2.8.0
-        npm-@opentelemetry/sdk-logs@0.219.0
-        npm-@opentelemetry/sdk-metrics@2.8.0
         npm-@opentelemetry/sdk-trace@2.11.0
         npm-@opentelemetry/sdk-trace-base@2.11.0
-        npm-@opentelemetry/sdk-trace-base@2.8.0
-        npm-@opentelemetry/sdk-trace-node@2.8.0
         npm-@opentelemetry/semantic-conventions@1.43.0
-        npm-@opentui/core@0.8.4
-        npm-@opentui/core-darwin-arm64@0.8.4
-        npm-@opentui/core-darwin-x64@0.8.4
-        npm-@opentui/core-linux-arm64@0.8.4
-        npm-@opentui/core-linux-arm64-musl@0.8.4
-        npm-@opentui/core-linux-x64@0.8.4
-        npm-@opentui/core-linux-x64-musl@0.8.4
-        npm-@opentui/core-win32-arm64@0.8.4
-        npm-@opentui/core-win32-x64@0.8.4
-        npm-@opentui/keymap@0.8.4
-        npm-@opentui/solid@0.8.4
-        npm-@opentunnel/client@0.6.1
-        npm-@opentunnel/protocol@0.6.1
+        npm-@opentui/core@0.9.13
+        npm-@opentui/core-darwin-arm64@0.9.13
+        npm-@opentui/core-darwin-x64@0.9.13
+        npm-@opentui/core-linux-arm64@0.9.13
+        npm-@opentui/core-linux-arm64-musl@0.9.13
+        npm-@opentui/core-linux-x64@0.9.13
+        npm-@opentui/core-linux-x64-musl@0.9.13
+        npm-@opentui/core-win32-arm64@0.9.13
+        npm-@opentui/core-win32-x64@0.9.13
+        npm-@opentui/keymap@0.9.13
+        npm-@opentui/solid@0.9.13
+        npm-@opentunnel/client@0.6.2
+        npm-@opentunnel/protocol@0.6.2
         npm-@oxc-parser/binding-android-arm-eabi@0.141.0
         npm-@oxc-parser/binding-android-arm64@0.141.0
         npm-@oxc-parser/binding-darwin-arm64@0.141.0
@@ -68407,7 +68412,6 @@
         npm-@pierre/theming@1.0.0
         npm-@pierre/theming@1.0.2
         npm-@pierre/trees@1.0.0-beta.6
-        npm-@pkgjs/parseargs@0.11.0
         npm-@planetscale/database@1.19.0
         npm-@playwright/test@1.60.0
         npm-@poppinss/colors@4.1.6
@@ -68687,6 +68691,7 @@
         npm-@typescript/typescript-win32-x64@7.1.0-beta
         npm-@typescript/typescript6@6.0.2
         npm-@ungap/structured-clone@1.3.3
+        npm-@valibot/to-json-schema@1.8.0
         npm-@vitejs/plugin-react@4.7.0
         npm-@webgpu/types@0.1.54
         npm-@xmldom/xmldom@0.8.14
@@ -68710,6 +68715,7 @@
         npm-abbrev@4.0.0
         npm-accepts@2.0.0
         npm-acorn@8.15.0
+        npm-acorn@8.16.0
         npm-acorn@8.18.0
         npm-acorn-jsx@5.3.2
         npm-agent-base@6.0.2
@@ -68741,7 +68747,6 @@
         npm-axe-core@4.13.0
         npm-babel-plugin-jsx-dom-expressions@0.40.10
         npm-babel-plugin-jsx-dom-expressions@0.40.11
-        npm-babel-plugin-module-resolver@5.0.2
         npm-babel-plugin-polyfill-corejs2@0.4.17
         npm-babel-plugin-polyfill-corejs3@0.14.2
         npm-babel-plugin-polyfill-regenerator@0.6.8
@@ -68838,7 +68843,7 @@
         npm-cors@2.8.6
         npm-cross-dirname@0.1.0
         npm-cross-fetch@3.2.0
-        npm-cross-spawn@7.0.6
+        npm-cross-spawn@7.1.2
         npm-crossws@0.4.15
         npm-crypto-random-string@2.0.0
         npm-csp_evaluator@1.1.8
@@ -68903,7 +68908,6 @@
         npm-drizzle-orm@1.0.0-rc.5-169397b
         npm-dunder-proto@1.0.1
         npm-duplexer2@0.1.4
-        npm-eastasianwidth@0.2.0
         npm-ecdsa-sig-formatter@1.0.11
         npm-ee-first@1.1.1
         npm-effect@4.1.0
@@ -68922,7 +68926,6 @@
         npm-electron-winstaller@5.4.0
         npm-emoji-regex@10.6.0
         npm-emoji-regex@8.0.0
-        npm-emoji-regex@9.2.2
         npm-emoji-regex-xs@2.0.1
         npm-encodeurl@2.0.0
         npm-end-of-stream@1.4.5
@@ -68996,8 +68999,6 @@
         npm-filelist@1.0.6
         npm-fill-range@7.1.1
         npm-finalhandler@2.1.1
-        npm-find-babel-config@2.1.2
-        npm-find-up@3.0.0
         npm-find-up@5.0.0
         npm-for-each@0.3.5
         npm-foreground-child@3.3.1
@@ -69019,9 +69020,8 @@
         npm-function.prototype.name@1.2.0
         npm-functions-have-names@1.2.3
         npm-fuzzysort@3.1.0
-        npm-gaxios@7.1.3
         npm-gaxios@7.3.1
-        npm-gcp-metadata@8.1.4
+        npm-gcp-metadata@8.1.2
         npm-generator-function@2.0.1
         npm-gensync@1.0.0-beta.2
         npm-get-caller-file@2.0.5
@@ -69035,17 +69035,15 @@
         (list "@GH@anomalyco-ghostty-web-e91e38a@@@1"
               ghostty-web-10hln680rlqmjf3i)
         npm-github-slugger@2.0.0
-        npm-gitlab-ai-provider@6.24.0
-        npm-glob@10.5.0
+        npm-gitlab-ai-provider@6.25.1
         npm-glob@11.1.0
         npm-glob@13.0.5
         npm-glob@13.0.6
         npm-glob@7.2.3
-        npm-glob@9.3.5
         npm-glob-parent@5.1.2
         npm-global-agent@3.0.0
         npm-globalthis@1.0.4
-        npm-google-auth-library@10.5.0
+        npm-google-auth-library@10.9.1
         npm-google-logging-utils@1.1.3
         npm-google-logging-utils@1.2.0
         npm-gopd@1.2.0
@@ -69054,7 +69052,6 @@
         npm-graphql@16.14.2
         npm-graphql-request@6.1.0
         npm-gray-matter@4.0.3
-        npm-gtoken@8.0.0
         npm-h3@2.0.7
         npm-happy-dom@20.11.1
         npm-harfbuzzjs@0.10.0
@@ -69161,7 +69158,6 @@
         npm-isexe@3.1.5
         npm-isexe@4.0.0
         npm-isomorphic-ws@5.0.0
-        npm-jackspeak@3.4.3
         npm-jackspeak@4.2.3
         npm-jake@10.9.4
         npm-jiti@2.7.0
@@ -69241,7 +69237,6 @@
         npm-lightningcss-win32-x64-msvc@1.32.0
         npm-lightningcss-win32-x64-msvc@1.33.0
         npm-linebreak@1.1.0
-        npm-locate-path@3.0.0
         npm-locate-path@6.0.0
         npm-lodash@4.18.1
         npm-lodash-es@4.18.1
@@ -69251,7 +69246,6 @@
         npm-longest-streak@3.1.0
         npm-lookup-closest-locale@6.2.0
         npm-lowercase-keys@2.0.0
-        npm-lru-cache@10.4.3
         npm-lru-cache@11.5.2
         npm-lru-cache@5.1.1
         npm-lru-cache@6.0.0
@@ -69260,7 +69254,6 @@
         npm-make-fetch-happen@15.0.6
         npm-markdown-extensions@2.0.0
         npm-markdown-table@3.0.4
-        npm-marked@17.0.1
         npm-marked@18.0.11
         npm-marky@1.3.0
         npm-matcher@3.0.0
@@ -69339,11 +69332,9 @@
         npm-minimatch@10.2.5
         npm-minimatch@3.1.5
         npm-minimatch@5.1.9
-        npm-minimatch@8.0.7
         npm-minimatch@9.0.9
         npm-minimist@1.2.8
         npm-minipass@3.3.6
-        npm-minipass@4.2.8
         npm-minipass@7.1.3
         npm-minipass-collect@2.0.1
         npm-minipass-fetch@5.0.2
@@ -69401,12 +69392,9 @@
         npm-oxc-parser@0.141.0
         npm-oxlint@1.93.0
         npm-p-cancelable@2.1.1
-        npm-p-limit@2.3.0
         npm-p-limit@3.1.0
-        npm-p-locate@3.0.0
         npm-p-locate@5.0.0
         npm-p-map@7.0.6
-        npm-p-try@2.2.0
         npm-package-json-from-dist@1.0.1
         npm-pacote@21.5.1
         npm-pagefind@1.5.2
@@ -69417,13 +69405,11 @@
         npm-parse-latin@7.0.0
         npm-parse5@7.3.0
         npm-parseurl@1.3.3
-        npm-path-exists@3.0.0
         npm-path-exists@4.0.0
         npm-path-exists@5.0.0
         npm-path-is-absolute@1.0.1
         npm-path-key@3.1.1
         npm-path-parse@1.0.7
-        npm-path-scurry@1.11.1
         npm-path-scurry@2.0.2
         npm-path-to-regexp@6.3.0
         npm-path-to-regexp@8.4.2
@@ -69435,7 +69421,6 @@
         npm-picomatch@4.0.5
         npm-picomatch@4.0.7
         npm-pkce-challenge@5.0.1
-        npm-pkg-up@3.1.0
         npm-pkijs@3.4.0
         npm-playwright@1.60.0
         npm-playwright-core@1.59.1
@@ -69465,6 +69450,7 @@
         npm-property-information@7.2.0
         npm-proxy-addr@2.0.8
         npm-proxy-from-env@1.1.0
+        npm-psychoscript@0.16.0
         npm-pump@3.0.4
         npm-pupa@3.3.0
         npm-puppeteer-core@25.9.0
@@ -69513,7 +69499,6 @@
         npm-require-from-string@2.0.2
         npm-require-in-the-middle@8.0.1
         npm-resedit@1.7.2
-        npm-reselect@4.1.8
         npm-resolve@1.22.12
         npm-resolve-alpn@1.2.1
         npm-resolve-pkg-maps@1.0.0
@@ -69525,7 +69510,6 @@
         npm-retry@0.12.0
         npm-reusify@1.1.0
         npm-rimraf@2.6.3
-        npm-rimraf@5.0.10
         npm-roarr@2.15.4
         npm-robots-parser@3.0.1
         npm-rolldown@1.2.14
@@ -69618,7 +69602,6 @@
         npm-statuses@2.0.2
         npm-stop-iteration-iterator@1.1.0
         npm-string-width@4.2.3
-        npm-string-width@5.1.2
         npm-string-width@7.2.0
         npm-string-width@8.2.2
         npm-string.prototype.codepointat@0.2.1
@@ -69658,7 +69641,9 @@
         npm-tiny-typed-emitter@2.1.0
         npm-tinyexec@0.3.2
         npm-tinyglobby@0.2.17
+        npm-tldts@7.5.1
         npm-tldts-core@7.4.11
+        npm-tldts-core@7.5.1
         npm-tldts-icann@7.4.11
         npm-tmp@0.2.7
         npm-tmp-promise@3.0.3
@@ -69723,6 +69708,7 @@
         npm-uqr@0.1.3
         npm-utf8-byte-length@1.0.5
         npm-util-deprecate@1.0.2
+        npm-valibot@1.5.0
         npm-validate-npm-package-name@7.0.2
         npm-vary@1.1.2
         npm-vfile@6.0.3
@@ -69778,7 +69764,6 @@
         npm-wrangler@4.110.0
         npm-wrangler@4.156.2
         npm-wrap-ansi@7.0.0
-        npm-wrap-ansi@8.1.0
         npm-wrap-ansi@9.0.2
         npm-wrappy@1.0.2
         npm-write-file-atomic@7.0.1
