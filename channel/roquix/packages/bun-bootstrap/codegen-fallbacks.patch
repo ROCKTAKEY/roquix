@@ -1,0 +1,54 @@
+diff --git a/src/codegen/bundle-modules.ts b/src/codegen/bundle-modules.ts
+index 490a18bb..82f12965 100644
+--- a/src/codegen/bundle-modules.ts
++++ b/src/codegen/bundle-modules.ts
+@@ -182,7 +182,9 @@ ${processed.result.slice(1).trim()}
+       verbose("directory did not exist after mkdir twice:", path.dirname(outputPath));
+     }
+ 
+-    fileToTranspile = "// @ts-nocheck\n" + fileToTranspile;
++    // Mark every entry as ESM, including node:fs which declares a local
++    // variable named exports. A CommonJS wrapper cannot run inside JSC.
++    fileToTranspile = "// @ts-nocheck\nexport {};\n" + fileToTranspile;
+ 
+     try {
+       await writeFile(outputPath, fileToTranspile);
+@@ -263,7 +265,7 @@ for (const entrypoint of bundledEntryPoints) {
+       .replace(/import.meta.require\((.*?)\)/g, (expr, specifier) => {
+         throw new Error(`Builtin Bundler: do not use import.meta.require() (in ${file_path}))`);
+       })
+-      .replace(/return \$\nexport /, "return")
++      .replace(/return \$export\{/, "return {")
+       .replace(/__intrinsic__/g, "@")
+       .replace(/__no_intrinsic__/g, "") + "\n";
+   captured = captured.replace(
+diff --git a/src/node-fallbacks/build-fallbacks.ts b/src/node-fallbacks/build-fallbacks.ts
+index c2d9d98c..695997fb 100644
+--- a/src/node-fallbacks/build-fallbacks.ts
++++ b/src/node-fallbacks/build-fallbacks.ts
+@@ -1,3 +1,5 @@
++import {execFile} from "node:child_process";
++import {promisify} from "node:util";
+ import * as fs from "fs";
+ import * as Module from "module";
+ import { basename, extname } from "path";
+@@ -28,12 +30,15 @@ for (let fileIndex = 0; fileIndex < allFiles.length; fileIndex++) {
+   // Build all files at once with specific options
+   const externalModules = builtins
+     .concat(moduleFiles.filter(f => f !== name))
+-    .flatMap(b => [`--external:node:${b}`, `--external:${b}`])
+-    .join(" ");
++    .flatMap(b => [`--external:node:${b}`, `--external:${b}`]);
+ 
+   // Create the build command with all the specified options
+-  const buildCommand =
+-    Bun.$`bun build --define=process.env.NODE_DEBUG:"false" --define=process.env.READABLE_STREAM="'enable'" --define=global:globalThis --outdir=${outdir} ${name} --minify-syntax --minify-whitespace --format=${name.includes("stream") ? "cjs" : "esm"} --target=node ${{ raw: externalModules }}`.text();
++  const buildCommand = promisify(execFile)("esbuild", [
++    name, "--bundle", "--platform=node", "--define:process.env.NODE_DEBUG=false",
++    "--define:process.env.READABLE_STREAM='enable'", "--define:global=globalThis",
++    "--outdir=" + outdir, "--minify-syntax", "--minify-whitespace",
++    "--format=" + (name.includes("stream") ? "cjs" : "esm"), ...externalModules,
++  ]);
+ 
+   commands.push(
+     buildCommand.then(async text => {
