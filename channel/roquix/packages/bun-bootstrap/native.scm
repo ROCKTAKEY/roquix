@@ -263,12 +263,20 @@ directory = '~a'~%" (local "cargo-vendor"))))
 using Node.js for code generation and a local build of JavaScriptCore.")))
 
 ;; Use a fresh source tree so no generated files from the seed can leak
-;; into the runtime. Keep the installed channel on its existing Bun until
-;; this self-hosted pass and its downstream consumers have been tested.
+;; into the runtime.
 (define-public bun-bootstrap-1.4.4
   (package
     (inherit bun-seed)
-    (name "bun-bootstrap")
+    (name "bun")
+    (arguments
+     (substitute-keyword-arguments (package-arguments bun-seed)
+       ((#:phases phases)
+        #~(modify-phases #$phases
+            (add-after 'install 'install-bunx
+              (lambda _
+                (let ((bunx (string-append #$output "/bin/bunx")))
+                  (symlink "bun" bunx)
+                  (invoke bunx "--help"))))))))
     (native-inputs
      (cons (list "seed" bun-seed) (package-native-inputs bun-seed)))
     (synopsis "JavaScript runtime built with a locally bootstrapped Bun")
