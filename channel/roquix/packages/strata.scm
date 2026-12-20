@@ -20,7 +20,7 @@
   #:use-module (srfi srfi-13))
 
 (define %strata-commit
-  "1503ce9f3b2b175c7b1feb74c1f2dd5cf58656e2")
+  "498e83443241ed51e7054ce5c89dcd90406aa10f")
 
 (define (strata-resource-path name)
   (canonicalize-path
@@ -46,7 +46,7 @@
 (define-public strata-hip
   (package
     (name "strata-hip")
-    (version "0.2.35")
+    (version "0.2.36")
     (source
      (origin
        (method url-fetch)
@@ -55,7 +55,7 @@
              %strata-commit))
        (file-name (string-append "strata-" version ".tar.gz"))
        (sha256
-        (base32 "0jfpc6hms14c4zbdaslanlzaav37kjf40l2wq4d5mm12xnc6x013"))
+        (base32 "0x621nlml8cn1y5813g3f8p5g7wwhc8ylqyh6zs2rvmc07ix0l6w"))
        (patches (list (strata-resource-path "strata-hip-setup.patch")
                       (strata-resource-path "strata-parser-timing.patch")
                       (strata-resource-path "strata-server-tests.patch")
@@ -100,9 +100,6 @@
               (setenv "STRATA_SOURCE_DIR" (canonicalize-path "terminal"))
               (setenv "PYTHONDONTWRITEBYTECODE" "1")
               (chdir "engine")
-              ;; Upstream hard-codes CUDA in the ncx --version banner.
-              (substitute* "src/nemochonk/ncx/ncx_main.cu"
-                ((", CUDA[)]") ", HIP)"))
               ;; Clang requires alignas before HIP's shared-storage attribute.
               (substitute* (find-files "src/inkling2/hip" "\\.h(pp)?$")
                 (("__shared__ alignas\\(16\\)") "alignas(16) __shared__"))))
