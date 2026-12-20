@@ -67,6 +67,22 @@
 (test-assert "complete bootstrap chain stages evaluate"
              (every package? %bootstrap-chain))
 
+(let* ((runtime (@ (roquix packages bun-bootstrap native) bun-bootstrap-1.4.4))
+       (seed (cadr (assoc "seed" (package-native-inputs runtime))))
+       (inputs (package-native-inputs seed)))
+  (test-equal "the seed and the runtime use the same source"
+              (package-source runtime) (package-source seed))
+  (test-assert "the first pass uses Node and esbuild without an earlier Bun"
+    (and (assoc "node" inputs)
+         (assoc "esbuild" inputs)
+         (not (any (lambda (input)
+                     (let ((value (cadr input)))
+                       (and (package? value)
+                            (string-prefix? "bun" (package-name value)))))
+                   inputs))))
+  (test-assert "JavaScriptCore is built from a pinned source checkout"
+    (git-reference? (origin-uri (cadr (assoc "webkit" inputs))))))
+
 (test-assert "CPU affinity limiter restores the original mask"
              (let ((original (getaffinity 0)))
                (and (call-with-limited-cpu-affinity
