@@ -54,7 +54,9 @@
     (bun-lol-html-1.2.0 . 60)
     (bun-lol-html-1.2.17 . 62)
     (bun-lol-html-1.3.1 . 42)
-    (bun-lol-html-1.3.13 . 43)))
+    (bun-lol-html-1.3.13 . 43)
+    (bun-1.4.4 . 180)
+    (bun-std-1.98.1 . 30)))
 
 (test-begin "bun-bootstrap")
 

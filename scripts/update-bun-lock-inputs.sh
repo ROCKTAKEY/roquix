@@ -67,7 +67,7 @@ import_bun_version()
 
 if test "$#" -eq 0; then
     set -- 1.0.7 1.0.30 1.1.4 1.1.26 1.1.30 1.1.38 1.2.0 1.2.17 \
-        1.3.1 1.3.13 1.3.14 opencode
+        1.3.1 1.3.13 1.3.14 1.4.4 opencode
 fi
 
 for target in "$@"; do
@@ -81,7 +81,7 @@ for target in "$@"; do
         1.2.0|1.2.17)
             import_bun_version "$target" bun.lock no yes
             ;;
-        1.3.1|1.3.13|1.3.14)
+        1.3.1|1.3.13|1.3.14|1.4.4)
             import_bun_version "$target" bun.lock yes yes
             ;;
         opencode)

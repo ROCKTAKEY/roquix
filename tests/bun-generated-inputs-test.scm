@@ -21,7 +21,9 @@
   (test-equal "OpenCode has one stable key" '(opencode) (map car entries))
   (test-assert "bootstrap versions coexist"
     (every (lambda (key) (assq key bootstrap))
-           '(%bun-1.0.7-npm-inputs %bun-1.3.14-npm-inputs)))
+           '(%bun-1.0.7-npm-inputs %bun-1.3.14-npm-inputs
+             %bun-1.4.4-npm-inputs %bun-1.4.4-bun-error-npm-inputs
+             %bun-1.4.4-node-fallbacks-npm-inputs)))
   (test-assert "every group contains its package list"
     (every (lambda (entry)
              (and (pair? (caddr entry)) (eq? 'list (car (caddr entry)))))

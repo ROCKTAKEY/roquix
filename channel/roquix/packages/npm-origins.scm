@@ -23010,6 +23010,10 @@
   (npm-archive "@types/node" "25.9.5"
                "1ymyh2vgsvbbi6cavwq39f5mig4gyx73qg8i8r9wn20dz3f7wfk9"))
 
+(define-public npm-@types/node@26.2.0
+  (npm-archive "@types/node" "26.2.0"
+               "1jfyznnf57wznm00d232ncv6jhr7wfwziczvm0gb2w2mwjlsqg01"))
+
 (define-public npm-@types/node@26.6.2
   (npm-archive "@types/node" "26.6.2"
                "1fr21lykrlx7j562a8g18h6f3z4mznwk8ddm5z1nxsrlncmyiyav"))
@@ -23242,6 +23246,10 @@
   (npm-archive "@types/react" "18.3.3"
                "1plx2iad1sbb8vs0gcqrsryfs9k3zr21bdaksd5ybd9s8xfdkhbp"))
 
+(define-public npm-@types/react@18.3.31
+  (npm-archive "@types/react" "18.3.31"
+               "189wqbffkl6vy9bipd1pyb3xkfk3jy3wl9z05nk7702rpbsxsh63"))
+
 (define-public npm-@types/react@19.1.10
   (npm-archive "@types/react" "19.1.10"
                "1yjkyhalm99kkhln2ijk8pzfx2fvm0dj0h5hv7v01n3y6444wwif"))
@@ -23289,6 +23297,10 @@
 (define-public npm-@types/react-dom@18.0.6
   (npm-archive "@types/react-dom" "18.0.6"
                "0i4mqwlxldvsnvnjhzp4nazgm8an9gxsl274lccddhlqm2kdl04z"))
+
+(define-public npm-@types/react-dom@18.3.7
+  (npm-archive "@types/react-dom" "18.3.7"
+               "1956g28n3vrmvcm1nyhxhsvfal6j9w75cp9ccnwh5am3zapb8n3d"))
 
 (define-public npm-@types/react-dom@19.2.3
   (npm-archive "@types/react-dom" "19.2.3"
@@ -52449,6 +52461,10 @@
 (define-public npm-undici-types@7.24.6
   (npm-archive "undici-types" "7.24.6"
                "1x50j292z2sbq1np2mp6n26h376q9bn4i211a4lx4zdqhrd5kgra"))
+
+(define-public npm-undici-types@8.3.0
+  (npm-archive "undici-types" "8.3.0"
+               "1wm1c8jkj2z0cbb8bvyxizzl1dp82i6y6zbm4j67kpfh5k5j39q7"))
 
 (define-public npm-undici-types@8.9.0
   (npm-archive "undici-types" "8.9.0"

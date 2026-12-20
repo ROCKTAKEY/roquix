@@ -3253,3 +3253,8 @@ if(NOT DOWNLOAD_URL OR NOT DOWNLOAD_PATH)"))))
   (package
     (inherit (make-bun-bootstrap-1.3.14 bun-bootstrap-1.3.14))
     (name "bun-bootstrap-self-rebuild")))
+
+(define %bun-1.4.4-source
+  (git-origin "bun" "https://github.com/oven-sh/bun"
+              "38afee6c84fcf48c0edb2466aa4b27d287a59c30"
+              "1gvnw87qhg32a7q58g7qmbcir8sg1fpwfwr3wdxwmp7yfbf87vgh"))

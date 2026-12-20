@@ -53,4 +53,14 @@ for index in "${!CRATE_NAMES[@]}"; do
   guix import --insert="${CRATES_FILE}" crate "${name}" \
     --lockfile="${lock}"
 done
+# The Rust rewrite builds both the Bun workspace and Rust's standard
+# library. Each already ships a lockfile, so neither needs resolution.
+bun_source="$(guix build -L "${CHANNEL_DIR}" -e \
+  '(@@ (roquix packages bun-bootstrap stages) %bun-1.4.4-source)')"
+rust_source="$(guix build rust@1.98.1 | grep -- '-rust-src$')"
+guix import --insert="${CRATES_FILE}" crate bun-1.4.4 \
+  --lockfile="${bun_source}/Cargo.lock"
+guix import --insert="${CRATES_FILE}" crate bun-std-1.98.1 \
+  --lockfile="${rust_source}/lib/rustlib/src/rust/library/Cargo.lock"
+
 guix repl -L "${CHANNEL_DIR}" -- "${SCRIPT_DIR}/prune-crates.scm"
