@@ -20,3 +20,15 @@
                                   {"anthropic-version": "2023-06-01"})
          self.assertEqual(status, 200, data)
          self.assertIn("event: message_start", data)
+--- a/terminal/serve/test_vision_workdir.py
++++ b/terminal/serve/test_vision_workdir.py
+@@ -97,7 +97,8 @@
+         v.dir = self.tmp / "strata-vision-running"
+         v.dir.mkdir()
+         v.cache = {}
+-        v.lock = threading.Lock()
++        # Match Vision.__init__ since encode holds the lock while calling restart.
++        v.lock = threading.RLock()
+         v.max_tokens = 0
+         v.proc = None
+         v.stopped = True

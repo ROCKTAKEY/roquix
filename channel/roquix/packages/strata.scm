@@ -20,7 +20,7 @@
   #:use-module (srfi srfi-13))
 
 (define %strata-commit
-  "5e99cab09deed62e2628d2b5a710dfe99cee9ab8")
+  "7c98495a367b22cd968bb46f0a474058dbaf377b")
 
 (define (strata-resource-path name)
   (canonicalize-path
@@ -46,7 +46,7 @@
 (define-public strata-hip
   (package
     (name "strata-hip")
-    (version "0.2.36.1")
+    (version "0.2.37")
     (source
      (origin
        (method url-fetch)
@@ -55,7 +55,7 @@
              %strata-commit))
        (file-name (string-append "strata-" version ".tar.gz"))
        (sha256
-        (base32 "19zlsj7jjj56j1wxxsidscp5g71syjy2bzi0j85xh3j1liy89n8z"))
+        (base32 "0ksf9aagbv2wps1vy26il1mh5z74b8746cwn5mg7lmdkkpbff2qn"))
        (patches (list (strata-resource-path "strata-hip-setup.patch")
                       (strata-resource-path "strata-parser-timing.patch")
                       (strata-resource-path "strata-server-tests.patch")

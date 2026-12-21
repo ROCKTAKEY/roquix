@@ -49,7 +49,7 @@
  
  
  NVFP4_LOCAL_REQUIREMENTS = ROOT / "requirements-nvfp4-local.txt"
-@@ -5782,63 +5782,8 @@
+@@ -6345,73 +6326,8 @@
  
  
  def build_engine_hip(gpu, llama, vision="none") -> Path:
@@ -74,7 +74,16 @@
 -        return eng
 -    if engine_ok:
 -        return build_vision_hip(eng, stamp, meta, llama, vsrc, archs, vision)
--    if not (shutil.which("c++") or shutil.which("g++")) or not shutil.which("git"):
+-    vcvars = find_vcvars() if WIN else None
+-    if WIN:
+-        # No c++/g++ on Windows: ROCm's clang compiles the host code against MSVC's headers and linker, so the
+-        # requirement is Visual Studio's vcvars environment (found by vswhere, or STRATA_VCVARS), not a compiler
+-        # name on PATH - a plain PowerShell has neither cl nor clang++ on PATH though VS2022 is installed.
+-        if not vcvars or not shutil.which("git"):
+-            fail("Visual Studio 2022 C++ build tools and git are needed to compile the AMD engine on Windows",
+-                 "install Visual Studio 2022 Build Tools, workload 'Desktop development with C++' (or set "
+-                 "STRATA_VCVARS=<its vcvars64.bat>), then run setup again")
+-    elif not (shutil.which("c++") or shutil.which("g++")) or not shutil.which("git"):
 -        fail("a C++ compiler and git are needed to compile the AMD engine",
 -             "Ubuntu/Debian: sudo apt install build-essential git   Fedora: sudo dnf install gcc-c++ git")
 -    root, dirs = rocm_root(archs)
@@ -97,7 +106,8 @@
 -                 f"-DCMAKE_HIP_COMPILER={rocm_clang(root)}", f"-DCMAKE_HIP_COMPILER_ROCM_ROOT={root}",
 -                 "-DCMAKE_PREFIX_PATH=" + ";".join([str(root), *libs]),
 -                 f"-DCMAKE_HIP_FLAGS=-isystem {root}/include --rocm-path={root} --rocm-device-lib-path={bitcode}",
--                 *isa_floor_defs(floor, ROOT / "build-hip", meta)], None, "")
+-                 *hip_host_compiler_defs(root),
+-                 *isa_floor_defs(floor, ROOT / "build-hip", meta)], vcvars, "build-hip.bat" if WIN else "")
 -    if stale_binary(ROOT / "build-hip" / EXE):            # #2054: no stamp for a binary of another version
 -        fail(f"the engine build finished without a new engine ({EXE} is version "
 -             f"{binary_engine_version(ROOT / 'build-hip' / EXE)}, this source is {source_version()}): "
