@@ -34,27 +34,7 @@
      if SHAPE_ENGINE.get("shape"):
          return shape_engine_step(a, gpu, vision, hip=hip, cuda_tk=cuda_tk)
      if CONTROL:
-@@ -10196,13 +10211,18 @@
-     def parse(cls, arguments: list[str]) -> "SetupRequest":
-         parser = argparse.ArgumentParser(prog="strata-setup", add_help=False)
-         parser.add_argument("--backend", choices=["hip"])
--        parser.add_argument("--vision", choices=["none", "no"])
-+        parser.add_argument("--family")
-+        parser.add_argument("--vision")
-         parser.add_argument("--build", action="store_true")
-         parser.add_argument("--prebuilt")
-         parser.add_argument("--dsv41-package")
-         options, _ = parser.parse_known_args(arguments)
-         if options.build or options.prebuilt is not None or options.dsv41_package is not None:
-             parser.error("Guix manages the engine; use guix upgrade strata-hip")
-+        if options.family in (hy4_family.FAMILY, inkling_family.FAMILY, nemochonk_family.FAMILY) or options.family in QWEN4_FAMILIES:
-+            return cls(tuple(arguments))
-+        if options.vision not in (None, "none", "no"):
-+            parser.error("the packaged general engine has no external vision encoder")
-         return cls(("--vision", "none", *arguments))
- 
- 
-@@ -10287,7 +10307,17 @@
+@@ -10287,7 +10302,17 @@
      def refresh_engine_configurations(self) -> None:
          for path in installed_configs():
              config = json.loads(path.read_text(encoding="utf-8-sig"))

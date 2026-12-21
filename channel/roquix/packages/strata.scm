@@ -103,8 +103,24 @@
               ;; Clang requires alignas before HIP's shared-storage attribute.
               (substitute* (find-files "src/inkling2/hip" "\\.h(pp)?$")
                 (("__shared__ alignas\\(16\\)") "alignas(16) __shared__"))))
+          (add-after 'configure 'build-vision
+            (lambda* (#:key configure-flags parallel-build? #:allow-other-keys)
+              ;; The HIP reader falls back to a separate CPU-only executable.
+              (for-each
+               (lambda (directory hip?)
+                 (apply invoke "cmake" "-S"
+                        (string-append (getenv "STRATA_SOURCE_DIR") "/tools/vision")
+                        "-B" directory "-DCMAKE_BUILD_TYPE=Release"
+                        (string-append "-DSTRATA_VISION_HIP=" (if hip? "ON" "OFF"))
+                        #$(string-append "-DSTRATA_VISION_HIP_ARCHS="
+                                         (string-join %strata-hip-architectures ";"))
+                        configure-flags)
+                 (invoke "cmake" "--build" directory "--target" "strata-vision"
+                         "--parallel"
+                         (number->string (if parallel-build? (parallel-job-count) 1))))
+               '("vision-cpu" "vision-hip") '(#f #t))))
           ;; The standalone HIP project names the .strata runtime target ncx.
-          (add-after 'configure 'build-nemochonk
+          (add-after 'build-vision 'build-nemochonk
             (lambda* (#:key configure-flags parallel-build? #:allow-other-keys)
               (apply invoke "cmake" "-S"
                      (string-append (getenv "STRATA_SOURCE_DIR")
@@ -159,6 +175,12 @@
                         #$%strata-ca-bundle)
                 ;; Build workers have no GPU; run device tests on the installed
                 ;; package, while keeping CPU and server tests in the build.
+                (invoke "cmake" "--build" "vision-cpu" "--target"
+                        "strata-vision-arch-test" "strata-vision-own-test")
+                (invoke "./vision-cpu/bin/strata-vision-arch-test")
+                (invoke "./vision-cpu/own/strata-vision-own-test")
+                (invoke "./vision-cpu/bin/strata-vision" "--version")
+                (invoke "./vision-hip/bin/strata-vision-hip" "--version")
                 (invoke "./q4-native/strata-q4-lite" "--version")
                 (invoke "./nemochonk/strata-nemochonk" "--version")
                 (invoke "./strata-hy4" "--version")
@@ -197,11 +219,6 @@
                      (source (getenv "STRATA_SOURCE_DIR")))
                 (mkdir-p bin)
                 (mkdir-p engine)
-                (let ((qwen4 (string-append engine "/q4_lite")))
-                  (install-file "q4-native/strata-q4-lite" qwen4)
-                  (install-file "q4-gguf/strata" qwen4)
-                  (symlink (string-append qwen4 "/strata-q4-lite")
-                           (string-append bin "/strata-q4-lite")))
                 (for-each (lambda (name)
                             (install-file name engine)
                             (let ((exe (basename name)))
@@ -209,7 +226,18 @@
                                        (string-append bin "/" exe))))
                           '("strata" "strata-device" "strata-gguf"
                             "strata-plan" "strata-hy4" "src/inkling2/strata-inkling"
+                            "vision-cpu/bin/strata-vision"
+                            "vision-hip/bin/strata-vision-hip"
                             "nemochonk/strata-nemochonk"))
+                (let ((qwen4 (string-append engine "/q4_lite")))
+                  (install-file "q4-native/strata-q4-lite" qwen4)
+                  (install-file "q4-gguf/strata" qwen4)
+                  (for-each (lambda (name)
+                              (symlink (string-append "../" name)
+                                       (string-append qwen4 "/" name)))
+                            '("strata-vision" "strata-vision-hip"))
+                  (symlink (string-append qwen4 "/strata-q4-lite")
+                           (string-append bin "/strata-q4-lite")))
                 (for-each (lambda (name)
                             (copy-recursively (string-append source "/" name)
                                               (string-append share "/" name)))
@@ -227,7 +255,7 @@
                         (string-append "import json,sys; json.dump({"
                          "'backend':'hip', 'source':'guix', 'version':sys.argv[2],"
                          "'archs':sys.argv[3].split(';'),"
-                         "'vision':'none', 'lib_dirs':sys.argv[4:]},"
+                         "'vision':'gpu', 'lib_dirs':sys.argv[4:]},"
                          "open(sys.argv[1], 'w'))")
                         (string-append engine "/BUILD.json")
                         "0.1.85"
@@ -289,7 +317,7 @@
     (description
      "Strata runs Qwen4-35B-A3B, Qwen3.8-Flash-Next, Hy4-Flash, Inkling-2-Mini,
 and NemoChonk-Nano-95B-A7B using GPU memory, system RAM, and SSD storage.
-This package provides the AMD HIP engines, model preparation tools, and a
-local web server with OpenAI- and Anthropic-compatible APIs.  Model weights
-are downloaded separately into user-selected storage.")
+This package provides AMD HIP engines, CPU and HIP image encoders, model
+preparation tools, and a local web server with OpenAI- and Anthropic-compatible
+APIs.  Model weights are downloaded separately into user-selected storage.")
     (license (list license:expat license:silofl1.1))))

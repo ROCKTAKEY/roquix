@@ -237,14 +237,14 @@
 +    def parse(cls, arguments: list[str]) -> "SetupRequest":
 +        parser = argparse.ArgumentParser(prog="strata-setup", add_help=False)
 +        parser.add_argument("--backend", choices=["hip"])
-+        parser.add_argument("--vision", choices=["none", "no"])
++        parser.add_argument("--vision", choices=["yes", "no", "none", "gpu", "cpu"])
 +        parser.add_argument("--build", action="store_true")
 +        parser.add_argument("--prebuilt")
 +        parser.add_argument("--dsv41-package")
 +        options, _ = parser.parse_known_args(arguments)
 +        if options.build or options.prebuilt is not None or options.dsv41_package is not None:
 +            parser.error("Guix manages the engine; use guix upgrade strata-hip")
-+        return cls(("--vision", "none", *arguments))
++        return cls(tuple(arguments))
 +
 +
 +@dataclass(frozen=True)

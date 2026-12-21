@@ -40,9 +40,24 @@ space for the model and its prepared files (upstream estimates 70–120 GB):
 guix shell -L channel strata-hip -- env \
   STRATA_STATE_DIR="$HOME/.local/share/strata" \
   strata-setup \
-  --family qwen --model IQ2_XS --context 131072 --kv-streaming on --port 18095 \
+  --family qwen --model IQ2_XS --vision no --context 131072 --kv-streaming on --port 18095 \
   --data-dir "$HOME/models/strata" --no-start --yes
 #+end_src
+
+For image input, rerun the setup command above with =--vision yes= in
+place of =--vision no=, then restart =strata-server= with the regenerated
+configuration.  An existing text-only configuration stays text-only until
+setup writes the =vision= entry.  Setup reuses the model files and fetches
+the matching image encoder weights (about 0.9 GB for Qwen3.8-Flash-Next)
+if missing.
+
+For Qwen3.8-Flash-Next, the default reader runs on the CPU below 24 GiB
+of VRAM and on the GPU from 24 GiB.  Use =--vision cpu= or =--vision gpu=
+to choose explicitly.  The HIP reader can fall back to the CPU reader
+if it cannot start.  To send a local image to =/v1/chat/completions=,
+include an =image_url= part with a =data:image/png;base64,...= URL in
+the user message alongside the text.  An HTTP(S) URL makes the server
+fetch the image from that address.
 
 The model sources follow [[https://github.com/Niko1221/Strata/blob/4b9e05a2a806a3fe24f7b2560d98626c37dade35/docs/MODELS.md][Strata's model recommendations]].  For 64 GB RAM,
 upstream recommends =IQ2_XS=.  =IQ3_S= needs more free RAM; =Coder= is the
@@ -104,7 +119,7 @@ guix shell -L channel strata-hip -- strata-setup --family inkling-2-mini
 #+end_src
 
 Both specialized engines handle vision internally.  Use =--vision no= for
-text-only setup.  Qwen configurations use text inference.
+text-only setup.
 
 For Mistral 5 Nano (NemoChonk-Nano-95B-A7B), setup uses the packaged
 =strata-nemochonk= HIP engine.  Check GPU memory access without a model,

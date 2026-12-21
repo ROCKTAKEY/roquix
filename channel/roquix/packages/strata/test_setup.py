@@ -63,7 +63,7 @@ class SetupTests(unittest.TestCase):
         self.assertEqual(state, self.adapter.ROOT)
         self.assertEqual(self.package / "engine", (state / "engine").resolve())
         self.assertEqual(["--backend", "hip", "--data-dir", str(state / "models-data"),
-                          "--vision", "none", "--check"], arguments)
+                          "--check"], arguments)
 
     def test_engine_support_comes_from_the_packaged_build_metadata(self):
         manifest = self.package / "engine/BUILD.json"
@@ -222,10 +222,12 @@ class SetupTests(unittest.TestCase):
         self.adapter.update_installed_engine("https://example.invalid/engine")
         self.assertEqual(config, json.loads(path.read_text()))
 
-    def test_setup_defaults_to_the_packaged_text_support(self):
+    def test_setup_preserves_upstream_vision_choices(self):
         request = self.adapter.SetupRequest.parse(["--model", "IQ2_XS"])
-        self.assertEqual(("--vision", "none", "--model", "IQ2_XS"), request.arguments)
-        self._assert_request_rejected(["--vision", "gpu"])
+        self.assertEqual(("--model", "IQ2_XS"), request.arguments)
+        for mode in ("gpu", "cpu", "yes", "no", "none"):
+            args = ["--vision", mode]
+            self.assertEqual(tuple(args), self.adapter.SetupRequest.parse(args).arguments)
 
     def _assert_request_rejected(self, arguments):
         output = io.StringIO()
