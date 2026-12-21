@@ -48,14 +48,8 @@ See the [[https://github.com/VOICEVOX/onnxruntime-builder/releases/tag/voicevox_
 and [[https://voicevox.hiroshiba.jp/term/][VOICEVOX software terms]].
 
 * Docker Compose
-The =docker-compose= package builds [[https://github.com/docker/compose][Docker Compose]] from source with pinned Go
-dependencies. After adding this channel and running =guix pull=, install it
-with:
-
-#+BEGIN_SRC sh
-guix install docker-compose
-docker-compose version
-#+END_SRC
+Docker does not search Guix profiles for CLI plugins automatically. Register
+=docker-compose= using Guix Home or manually as described below.
 
 With Guix Home, import =(roquix home services docker)= and
 =(roquix packages docker)=, then add this service to the =services= field of
@@ -80,13 +74,10 @@ updates and removals follow the Home configuration. The service uses Docker's
 default =~/.docker= configuration directory, so =DOCKER_CONFIG= must be unset
 or point there. It does not start a Docker daemon.
 
-Without Guix Home, use the following manual registration.
-
-To use =docker compose= with an installed Docker CLI, register the plugin in
-Docker's user plugin directory. Docker does not search Guix profiles for
-plugins automatically:
+Without Guix Home, install =docker-compose= and register it manually:
 
 #+BEGIN_SRC sh
+guix install docker-compose
 mkdir -p "${DOCKER_CONFIG:-$HOME/.docker}/cli-plugins"
 ln -s "$HOME/.guix-profile/lib/docker/cli-plugins/docker-compose" \
   "${DOCKER_CONFIG:-$HOME/.docker}/cli-plugins/docker-compose"
@@ -98,16 +89,7 @@ path. The link follows package upgrades in the profile. If a Compose plugin
 is already registered at that location, update that registration to point to
 this profile. Running containers requires a reachable Docker daemon.
 
-* Bun and OpenCode
-After adding this channel and running =guix pull=, install Bun or OpenCode with:
-
-#+BEGIN_SRC sh
-guix install bun
-guix install opencode
-#+END_SRC
-
-These packages support =x86_64-linux=.
-
+* Bun packaging tools
 ** Importing dependencies
 =guix import-bun= generates Guix dependency definitions from =bun.lock= or
 =bun.lockb=. Run it using the Guix profile produced by =guix pull= with this
@@ -637,16 +619,6 @@ desktop files and icons from its own output.  Desktop =Exec= and =TryExec=
 entries invoke the container launcher, including desktop actions.  The desktop
 environment must include the installed Guix profile's =share= directory in
 =XDG_DATA_DIRS= to discover them.
-
-* Feishin
-Install the source-built desktop player with =guix install -L channel feishin=.
-
-* Logseq
-Install the source-built desktop application with =guix install -L channel logseq=.
-
-* Slack
-Install Slack with =guix install -L channel slack=. Its command and desktop
-entry launch the official client in a container with the FileChooser portal.
 
 * AppImage build system
 =roquix= includes =appimage-build-system= for repackaging Type 2 AppImages as
