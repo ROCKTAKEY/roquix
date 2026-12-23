@@ -105,19 +105,22 @@
                                    (find-files "src/glimmer/hip" "\\.cuh$"))
                 (("__shared__ (alignas\\([0-9]+\\))" _ alignment)
                  (string-append alignment " __shared__")))))
-          ;; Only Glimmer's standalone CMake project supports HIP.
-          (add-after 'configure 'build-glimmer
+          ;; Glimmer requires its standalone project for HIP.  DeepSeek
+          ;; accepts the same flags and builds its own HIP kernels.
+          (add-after 'configure 'build-standalone-engines
             (lambda* (#:key configure-flags parallel-build? #:allow-other-keys)
-              (apply invoke "cmake" "-S"
-                     (string-append (getenv "STRATA_SOURCE_DIR")
-                                    "/../engine/src/glimmer")
-                     "-B" "glimmer" "-DCMAKE_BUILD_TYPE=Release"
-                     configure-flags)
-              (invoke "cmake" "--build" "glimmer" "--target" "strata-glimmer"
-                      "--parallel"
-                      (number->string (if parallel-build?
-                                          (parallel-job-count) 1)))))
-          (add-after 'build-glimmer 'build-vision
+              (for-each
+               (lambda (name)
+                 (apply invoke "cmake" "-S"
+                        (string-append (getenv "STRATA_SOURCE_DIR")
+                                       "/../engine/src/" name)
+                        "-B" name "-DCMAKE_BUILD_TYPE=Release"
+                        configure-flags)
+                 (invoke "cmake" "--build" name "--target"
+                         (string-append "strata-" name) "--parallel"
+                         (number->string (if parallel-build? (parallel-job-count) 1))))
+               '("dsv41" "glimmer"))))
+          (add-after 'build-standalone-engines 'build-vision
             (lambda* (#:key configure-flags parallel-build? #:allow-other-keys)
               ;; The HIP reader falls back to a separate CPU-only executable.
               (for-each
@@ -196,6 +199,7 @@
                 (invoke "./vision-cpu/bin/strata-vision" "--version")
                 (invoke "./vision-hip/bin/strata-vision-hip" "--version")
                 (invoke "./q4-native/strata-q4-lite" "--version")
+                (invoke "./dsv41/strata-dsv41" "--version")
                 (invoke "./glimmer/strata-glimmer" "--version")
                 (invoke "./nemochonk/strata-nemochonk" "--version")
                 (invoke "./strata-hy4" "--version")
@@ -243,6 +247,7 @@
                             "strata-plan" "strata-hy4" "src/inkling2/strata-inkling"
                             "vision-cpu/bin/strata-vision"
                             "vision-hip/bin/strata-vision-hip"
+                            "dsv41/strata-dsv41"
                             "glimmer/strata-glimmer"
                             "nemochonk/strata-nemochonk"))
                 (let ((qwen4 (string-append engine "/q4_lite")))
@@ -262,7 +267,12 @@
                             (install-file (string-append source "/" name)
                                           share))
                           '("setup.py" "requirements.txt" "requirements-monitor.txt"))
+                ;; The DeepSeek sources carry Project Maya's MIT notice.
                 (install-file (string-append source "/../LICENSE") share)
+                (substitute* (string-append share "/LICENSE")
+                  (("^Copyright .*" line)
+                   (string-append "Copyright (c) 2026 Peasant Smith and the Project Maya contributors\n"
+                                  line)))
                 (install-file (string-append source "/../engine/src/glimmer/hip/LICENSE.gufo")
                               share)
                 (for-each
@@ -340,8 +350,8 @@
     (synopsis "Local model inference with AMD HIP")
     (description
      "Strata runs Qwen4-35B-A3B, Qwen3.8-Flash-Next, Hy4-Flash, Inkling-2-Mini,
-NemoChonk-Nano-95B-A7B, and Muse-Glimmer 1.5 30B using GPU memory, system RAM,
-and SSD storage.
+NemoChonk-Nano-95B-A7B, Muse-Glimmer 1.5 30B, and DeepSeek-V4.1-Flash-1214
+using GPU memory, system RAM, and SSD storage.
 This package provides AMD HIP engines, CPU and HIP image encoders, model
 preparation tools, and a local web server with OpenAI- and Anthropic-compatible
 APIs.  Model weights are downloaded separately into user-selected storage.")

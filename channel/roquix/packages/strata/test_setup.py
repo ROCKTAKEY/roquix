@@ -79,8 +79,8 @@ class SetupTests(unittest.TestCase):
         setup = self.adapter
         prepared = setup.PackagedStrata.load(self.package).prepare(self.root / "state")
         setup.ROOT = prepared.state
-        for family in (setup.glimmer_family, setup.hy4_family, setup.inkling_family,
-                       setup.nemochonk_family):
+        for family in (setup.dsv41_family, setup.glimmer_family, setup.hy4_family,
+                       setup.inkling_family, setup.nemochonk_family):
             with self.subTest(family=family.FAMILY), patch.dict(
                 setup.SHAPE_ENGINE, {"shape": family.SHAPE}
             ), patch.object(setup, "shape_engine_fetch", side_effect=AssertionError):
@@ -213,7 +213,7 @@ class SetupTests(unittest.TestCase):
             with self.subTest(arguments=arguments):
                 self._assert_request_rejected(arguments)
 
-    def test_refresh_preserves_unpackaged_deepseek_config(self):
+    def test_refresh_updates_deepseek_engine_and_preserves_model_data(self):
         prepared = self.adapter.PackagedStrata.load(self.package).prepare(self.root / "state")
         self.adapter.ROOT = prepared.state
         path = prepared.state / "strata-deepseek-v4.1-flash-ist-das-2.00bpw.json"
@@ -221,6 +221,8 @@ class SetupTests(unittest.TestCase):
                   "args": ["--pack", "/models/deepseek"], "tokenizer": "/models/tokenizer"}
         path.write_text(json.dumps(config))
         self.adapter.update_installed_engine("https://example.invalid/engine")
+        config["exe"] = str(prepared.state / "engine/strata-dsv41")
+        config["lib_dirs"] = ["/store/rocm/lib"]
         self.assertEqual(config, json.loads(path.read_text()))
 
     def test_setup_preserves_upstream_vision_choices(self):

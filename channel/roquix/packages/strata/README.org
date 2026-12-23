@@ -16,6 +16,12 @@ selected GGUF weights separately.  To use local weights, pass
 =--gguf-dir= with the GGUF file or its directory.  The HIP engine runs
 the optional image encoder on the CPU.
 
+For DeepSeek-V4.1-Flash-1214, run =strata-setup --family deepseek41=.
+Guix supplies =strata-dsv41=.  Setup downloads the selected GGUF shards
+and companion files from Hugging Face.  To use local files without
+downloading weights, pass =--gguf-dir= with the directory containing
+all five shards and any Engram, DSpark-3, or vision files you want to use.
+
 Use =~/.local/share/strata= for configurations and runtime state.
 Keep model weights and prepared packs under =~/models/strata=.
 Setup remembers the model directory in
