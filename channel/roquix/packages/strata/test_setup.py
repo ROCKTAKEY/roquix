@@ -213,7 +213,7 @@ class SetupTests(unittest.TestCase):
             with self.subTest(arguments=arguments):
                 self._assert_request_rejected(arguments)
 
-    def test_refresh_preserves_retired_deepseek_config(self):
+    def test_refresh_preserves_unpackaged_deepseek_config(self):
         prepared = self.adapter.PackagedStrata.load(self.package).prepare(self.root / "state")
         self.adapter.ROOT = prepared.state
         path = prepared.state / "strata-deepseek-v4.1-flash-ist-das-2.00bpw.json"

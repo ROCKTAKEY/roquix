@@ -34,10 +34,12 @@
      if SHAPE_ENGINE.get("shape"):
          return shape_engine_step(a, gpu, vision, hip=hip, cuda_tk=cuda_tk)
      if CONTROL:
-@@ -10287,7 +10302,17 @@
+@@ -10287,7 +10302,19 @@
      def refresh_engine_configurations(self) -> None:
          for path in installed_configs():
              config = json.loads(path.read_text(encoding="utf-8-sig"))
++            if config.get("arch") == dsv41_family.ARCH:
++                continue
 -            config["exe"] = str(self.state / "engine/strata")
 +            name = next((family.EXE for family in PACKAGED_SHAPES.values()
 +                         if config.get("arch") == family.ARCH), EXE)
