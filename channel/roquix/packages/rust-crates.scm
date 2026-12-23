@@ -830,6 +830,16 @@
   (crate-source "moto-rt" "0.16.0"
                 "18fvnd0gqp2467dv4pplsiij1v62m4wfrq44181qw9gbvzvskbi9"))
 
+(define rust-mxc-sdk-1.2.0.d666552
+  ;; TODO REVIEW: Define standalone package if this is a workspace.
+  (origin
+    (method git-fetch)
+    (uri (git-reference
+          (url "https://github.com/microsoft/mxc")
+          (commit "d666552e8d88074f337ac522973341221f5f15cb")))
+    (file-name (git-file-name "rust-mxc-sdk" "1.2.0.d666552"))
+    (sha256 (base32 "001pkqipxpxddy3vh837vr2q8cvjmcpb3mjr6hrs4mcm5dxbfcdd"))))
+
 (define rust-n0-dns-resolver-0.1.0
   (crate-source "n0-dns-resolver" "0.1.0"
                 "1xs82h6rmq0xlp31nvjk8cn5qh3p4kyf8bjx2lafggl6lz4rjp2k"))
@@ -11386,16 +11396,6 @@
   (crate-source "mutate_once" "0.1.2"
                 "1byj4yz6h0mdx3mmj0mq23ma59kw41pckspr2gz8rl22k0y27lhk"))
 
-(define rust-mxc-sdk-1.1.0.c662018
-  ;; TODO REVIEW: Define standalone package if this is a workspace.
-  (origin
-    (method git-fetch)
-    (uri (git-reference
-          (url "https://github.com/microsoft/mxc")
-          (commit "c66201839d63cae2239db5e92f1f1d6076cf5181")))
-    (file-name (git-file-name "rust-mxc-sdk" "1.1.0.c662018"))
-    (sha256 (base32 "0s9nxip13rk83vjv2l7m3cp6zqvna2yf809jf3rba4nsjhlvm1zg"))))
-
 (define rust-n0-future-0.3.2
   (crate-source "n0-future" "0.3.2"
                 "1gib66rfk891ffavl09x9668pa23a9kawd1xhml0wib1p3grkaz2"))
@@ -15362,10 +15362,6 @@
   (crate-source "redox_syscall" "0.5.8"
                 "0d48ylyd6gsamynyp257p6n2zl4dw2fhnn5z9y3nhgpri6rn5a03"))
 
-(define rust-redox-syscall-0.7.0
-  (crate-source "redox_syscall" "0.7.0"
-                "09zfw2jp6hgpn5pkayv9wh01sw410566qk8zwkljm7p6i44gxws9"))
-
 (define rust-redox-syscall-0.7.1
   (crate-source "redox_syscall" "0.7.1"
                 "0axziqgk7mg2cwmr03qq250z24gxhqn02cn29zi05p5d22k5m61m"))
@@ -17869,51 +17865,25 @@
   (crate-source "sqlx" "0.8.6"
                 "1p4pgppy10ch4vj0fyay9q3g8y5xhzsayyfrrnfncacli69vivqz"))
 
-(define rust-sqlx-0.9.0
-  (crate-source "sqlx" "0.9.0"
-                "0wgxkdhqx5480wrk6irhqgf9pmc8dbkikj71iffwhqjwqb6211ip"))
-
 (define rust-sqlx-core-0.8.6
   (crate-source "sqlx-core" "0.8.6"
                 "1ildwsjy7lwfxsvfh174jwhk0rjqvyw37h87q1lhyslbhfqrhrzf"))
-
-(define rust-sqlx-core-0.9.0.10462fa
-  package:rust-sqlx-workspace-0.9.0.10462fa)
 
 (define rust-sqlx-macros-0.8.6
   (crate-source "sqlx-macros" "0.8.6"
                 "0pbiwsv5ysv3qcx1g4p1pvsqlz0xp67k9g5xw3szpb6aijc55m52"))
 
-(define rust-sqlx-macros-0.9.0
-  (crate-source "sqlx-macros" "0.9.0"
-                "1gv0dg1dsz4jazi42jd2sjxl2jlk3jhqbivyy9g7199rpkr88axx"))
-
 (define rust-sqlx-macros-core-0.8.6
   (crate-source "sqlx-macros-core" "0.8.6"
                 "16r1slvkzfdxjkc2v5i3yd5l4xzcwbcy35hzfihmmb14262c3a8r"))
-
-(define rust-sqlx-macros-core-0.9.0
-  (crate-source "sqlx-macros-core" "0.9.0"
-                "1hy7va6r1xvmbxaldw4qpa07wqzc4fsk4d41xk2ab1fwbzg9d3gv"))
 
 (define rust-sqlx-mysql-0.8.6
   (crate-source "sqlx-mysql" "0.8.6"
                 "09n5k60z9j1ilbdmggcla6s27np3zwxc3fnbzsw4wy6z7003y05a"))
 
-(define rust-sqlx-mysql-0.9.0
-  (crate-source "sqlx-mysql" "0.9.0"
-                "09zaxfn188mdcq178z2j75461iarxzbha9gsbcj2qpvww47h5f4h"))
-
 (define rust-sqlx-postgres-0.8.6
   (crate-source "sqlx-postgres" "0.8.6"
                 "0insvvaql0pz6nk64dbss4q4qzilj7zh2j0m9cc7rw1wlpazqn6v"))
-
-(define rust-sqlx-postgres-0.9.0
-  (crate-source "sqlx-postgres" "0.9.0"
-                "0pnnviwmykb7q6rd0hss6mc8nl1hh1bfx7ya4njkwsrzx3bbv8l7"))
-
-(define rust-sqlx-sqlite-0.9.0.10462fa
-  package:rust-sqlx-workspace-0.9.0.10462fa)
 
 (define rust-sse-stream-0.2.4
   (crate-source "sse-stream" "0.2.4"
@@ -30081,7 +30051,7 @@
          rust-libdbus-sys-0.2.7
          rust-libloading-0.8.9
          rust-libm-0.2.16
-         rust-libredox-0.1.12
+         rust-libredox-0.1.25
          rust-libsqlite3-sys-0.39.1
          rust-libz-sys-1.1.33
          rust-line-clipping-0.3.7
@@ -30131,7 +30101,7 @@
          rust-multimap-0.10.1
          rust-munge-0.4.7
          rust-munge-macro-0.4.7
-         rust-mxc-sdk-1.1.0.c662018
+         rust-mxc-sdk-1.2.0.d666552
          rust-native-tls-0.2.14
          rust-ndk-0.9.0
          rust-ndk-context-0.1.1
@@ -30187,6 +30157,7 @@
          rust-objc2-local-authentication-0.3.2
          rust-objc2-quartz-core-0.3.2
          rust-objc2-security-0.3.2
+         rust-objc2-system-configuration-0.3.2
          rust-objc2-ui-kit-0.3.2
          rust-objc2-user-notifications-0.3.2
          rust-object-0.37.3
@@ -30258,6 +30229,7 @@
          rust-piper-0.2.4
          rust-pkcs8-0.10.2
          rust-pkg-config-0.3.32
+         rust-plain-0.2.3
          rust-plist-1.10.0
          rust-png-0.18.1
          rust-polling-3.11.0
@@ -30357,7 +30329,7 @@
          rust-rayon-core-1.13.0
          rust-rcgen-0.14.9
          rust-redox-syscall-0.5.18
-         rust-redox-syscall-0.7.0
+         rust-redox-syscall-0.9.5
          rust-redox-users-0.4.6
          rust-redox-users-0.5.2
          rust-ref-cast-1.0.25
@@ -30502,13 +30474,13 @@
          rust-spiffe-0.18.0
          rust-spin-0.9.8
          rust-spki-0.7.3
-         rust-sqlx-0.9.0
-         rust-sqlx-core-0.9.0.10462fa
-         rust-sqlx-macros-0.9.0
-         rust-sqlx-macros-core-0.9.0
-         rust-sqlx-mysql-0.9.0
-         rust-sqlx-postgres-0.9.0
-         rust-sqlx-sqlite-0.9.0.10462fa
+         rust-sqlx-0.9.1
+         rust-sqlx-core-0.9.1
+         rust-sqlx-macros-0.9.1
+         rust-sqlx-macros-core-0.9.1
+         rust-sqlx-mysql-0.9.1
+         rust-sqlx-postgres-0.9.1
+         rust-sqlx-sqlite-0.9.1
          rust-sse-stream-0.2.5
          rust-stable-deref-trait-1.2.1
          rust-starlark-0.14.2

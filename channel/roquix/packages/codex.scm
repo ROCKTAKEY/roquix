@@ -115,7 +115,7 @@ sandbox-enabled rusty_v8 static library used by Codex code mode.")
     (license (list license:expat license:bsd-3))))
 
 (define %codex-release-version
-  "0.179.0")
+  "0.180.0")
 
 (define-public codex
   (package
@@ -131,7 +131,7 @@ sandbox-enabled rusty_v8 static library used by Codex code mode.")
              (commit (string-append "rust-v" %codex-release-version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0nqvrin4815rr2khlzv52a3fxf2hy3cfsgxdcrafi9yk4zpqjz2d"))))
+        (base32 "1khlmqrw77i3k3kzy8jlg73lr8gjwr27n5czmc96d4493a3r1fi2"))))
     (build-system cargo-build-system)
     (supported-systems '("x86_64-linux" "aarch64-linux"))
     (inputs (cons* ;clang-toolchain
@@ -198,8 +198,6 @@ sandbox-enabled rusty_v8 static library used by Codex code mode.")
                       ;; Cargo's offline vendor directory resolves these
                       ;; dependencies through Guix's versioned crate inputs.
                       (substitute* "Cargo.toml"
-                        (("sqlx-(core|sqlite) = .*git = .*transact-rs/sqlx.*")
-                         "")
                         (("rmcp = \\{ git = \"https://github.com/modelcontextprotocol/rust-sdk\", rev = \"[0-9a-f]+\", ")
                          "rmcp = { ")
                         (("runfiles = \\{ git = \"https://github.com/dzbarsky/rules_rust\", rev = \"b56cbaa8465e74127f1ea216f813cd377295ad81\" \\}")
