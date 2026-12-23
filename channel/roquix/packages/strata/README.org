@@ -1,6 +1,6 @@
 #+title: Strata with AMD HIP
 
-=strata-hip= packages Strata 0.2.37 (engine 0.1.89), model preparation tools, and the local server.  It supports x86_64
+=strata-hip= packages Strata 0.2.38 (engine 0.1.90), model preparation tools, and the local server.  It supports x86_64
 Linux with AVX2 and compiles GPU code for =gfx1030=, =gfx1100=, =gfx1101=, =gfx1200=, and
 =gfx1201=.  This includes the RX 7800 XT (=gfx1101=).  Upstream considers
 =gfx1030= support experimental.
@@ -9,6 +9,12 @@ For Qwen4-35B-A3B, select =--family qwen4-35b-a3b= in =strata-setup=.
 New setups use the =strata= binary compiled for =q4_lite= geometry for
 both =.strata= and GGUF models.  The Guix package keeps =strata-q4-lite=
 for existing configurations that use the older =--model= interface.
+
+For Meta Muse-Glimmer 1.5 30B, run =strata-setup --family glimmer=.
+Guix supplies the HIP engine as =strata-glimmer=.  Setup downloads the
+selected GGUF weights separately.  To use local weights, pass
+=--gguf-dir= with the GGUF file or its directory.  The HIP engine runs
+the optional image encoder on the CPU.
 
 Use =~/.local/share/strata= for configurations and runtime state.
 Keep model weights and prepared packs under =~/models/strata=.

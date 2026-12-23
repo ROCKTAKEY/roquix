@@ -1,5 +1,6 @@
 Keep gfx11 cross-lane operations active across the full wave before
-conditional stores in Q6_K, gated recurrent projections and fused MoE.
+conditional stores in Q6_K, gated recurrent projections, fused MoE and
+Glimmer.  Without this, Muse-Glimmer repeats tokens on the RX 7800 XT.
 
 --- a/engine/src/kernels/cuda/rdna_mmvq.cu
 +++ b/engine/src/kernels/cuda/rdna_mmvq.cu
@@ -33,3 +34,17 @@ conditional stores in Q6_K, gated recurrent projections and fused MoE.
                              float gt = acc[mt][nt][i];
                              if constexpr (WT == T_NVFP4) { gt *= t_gate; up *= t_up; }
                              hv[i] = gt / (1.0f + __expf(-gt)) * up;
+--- a/engine/src/glimmer/hip/glimmer_hip_compat.hpp
++++ b/engine/src/glimmer/hip/glimmer_hip_compat.hpp
+@@ -546,4 +546,5 @@
+     v += __int_as_float(__builtin_amdgcn_update_dpp(0, __float_as_int(v), 0x168, 0xf, 0xf, false));
+     v += __int_as_float(__builtin_amdgcn_permlanex16(0, __float_as_int(v), 0x76543210, 0xfedcba98, false, false));
++    asm volatile("" : "+v"(v));
+     return v;
+ #else
+@@ -561,4 +562,5 @@
+     v = fmaxf(v, __int_as_float(__builtin_amdgcn_update_dpp(0, __float_as_int(v), 0x168, 0xf, 0xf, false)));
+     v = fmaxf(v, __int_as_float(__builtin_amdgcn_permlanex16(0, __float_as_int(v), 0x76543210, 0xfedcba98, false, false)));
++    asm volatile("" : "+v"(v));
+     return v;
+ #else

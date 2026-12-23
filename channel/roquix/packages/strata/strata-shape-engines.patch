@@ -4,7 +4,7 @@
  SHAPE_ENGINE: dict = {}       # the model-shape engine the chosen model runs on: {"shape": "q4_lite"} (strata_control/shape_engine.py); empty: the Strata engine
  
  
-+PACKAGED_SHAPES = {family.SHAPE: family for family in (hy4_family, inkling_family, nemochonk_family, qwen4_family)}
++PACKAGED_SHAPES = {family.SHAPE: family for family in (glimmer_family, hy4_family, inkling_family, nemochonk_family, qwen4_family)}
 +
 +
  def engine_exe(eng: Path) -> str:

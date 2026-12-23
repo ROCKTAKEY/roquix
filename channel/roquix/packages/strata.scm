@@ -20,7 +20,7 @@
   #:use-module (srfi srfi-13))
 
 (define %strata-commit
-  "7c98495a367b22cd968bb46f0a474058dbaf377b")
+  "91eb3c22e7e3986030e2304a5d6c77d7672c3494")
 
 (define (strata-resource-path name)
   (canonicalize-path
@@ -46,7 +46,7 @@
 (define-public strata-hip
   (package
     (name "strata-hip")
-    (version "0.2.37")
+    (version "0.2.38")
     (source
      (origin
        (method url-fetch)
@@ -55,7 +55,7 @@
              %strata-commit))
        (file-name (string-append "strata-" version ".tar.gz"))
        (sha256
-        (base32 "0ksf9aagbv2wps1vy26il1mh5z74b8746cwn5mg7lmdkkpbff2qn"))
+        (base32 "0k373yqx06s51cl8s6sbdzy7jgqhz5haw54wr49jcvh4li3qsc8v"))
        (patches (list (strata-resource-path "strata-hip-setup.patch")
                       (strata-resource-path "strata-parser-timing.patch")
                       (strata-resource-path "strata-server-tests.patch")
@@ -101,9 +101,23 @@
               (setenv "PYTHONDONTWRITEBYTECODE" "1")
               (chdir "engine")
               ;; Clang requires alignas before HIP's shared-storage attribute.
-              (substitute* (find-files "src/inkling2/hip" "\\.h(pp)?$")
-                (("__shared__ alignas\\(16\\)") "alignas(16) __shared__"))))
-          (add-after 'configure 'build-vision
+              (substitute* (append (find-files "src/inkling2/hip" "\\.h(pp)?$")
+                                   (find-files "src/glimmer/hip" "\\.cuh$"))
+                (("__shared__ (alignas\\([0-9]+\\))" _ alignment)
+                 (string-append alignment " __shared__")))))
+          ;; Only Glimmer's standalone CMake project supports HIP.
+          (add-after 'configure 'build-glimmer
+            (lambda* (#:key configure-flags parallel-build? #:allow-other-keys)
+              (apply invoke "cmake" "-S"
+                     (string-append (getenv "STRATA_SOURCE_DIR")
+                                    "/../engine/src/glimmer")
+                     "-B" "glimmer" "-DCMAKE_BUILD_TYPE=Release"
+                     configure-flags)
+              (invoke "cmake" "--build" "glimmer" "--target" "strata-glimmer"
+                      "--parallel"
+                      (number->string (if parallel-build?
+                                          (parallel-job-count) 1)))))
+          (add-after 'build-glimmer 'build-vision
             (lambda* (#:key configure-flags parallel-build? #:allow-other-keys)
               ;; The HIP reader falls back to a separate CPU-only executable.
               (for-each
@@ -182,6 +196,7 @@
                 (invoke "./vision-cpu/bin/strata-vision" "--version")
                 (invoke "./vision-hip/bin/strata-vision-hip" "--version")
                 (invoke "./q4-native/strata-q4-lite" "--version")
+                (invoke "./glimmer/strata-glimmer" "--version")
                 (invoke "./nemochonk/strata-nemochonk" "--version")
                 (invoke "./strata-hy4" "--version")
                 (invoke "./src/inkling2/strata-inkling" "--version")
@@ -228,6 +243,7 @@
                             "strata-plan" "strata-hy4" "src/inkling2/strata-inkling"
                             "vision-cpu/bin/strata-vision"
                             "vision-hip/bin/strata-vision-hip"
+                            "glimmer/strata-glimmer"
                             "nemochonk/strata-nemochonk"))
                 (let ((qwen4 (string-append engine "/q4_lite")))
                   (install-file "q4-native/strata-q4-lite" qwen4)
@@ -247,6 +263,14 @@
                                           share))
                           '("setup.py" "requirements.txt" "requirements-monitor.txt"))
                 (install-file (string-append source "/../LICENSE") share)
+                (install-file (string-append source "/../engine/src/glimmer/hip/LICENSE.gufo")
+                              share)
+                (for-each
+                 (lambda (name)
+                   (install-file (string-append source "/../engine/third_party/"
+                                                name "/LICENSE")
+                                 (string-append share "/third_party/" name)))
+                 '("ggml" "stb"))
                 (install-file (string-append source "/../engine/CMakeLists.txt") share)
                 (copy-recursively (string-append source "/../engine/third_party/strata-gguf-py")
                                   (string-append share "/third_party/strata-gguf-py"))
@@ -258,7 +282,7 @@
                          "'vision':'gpu', 'lib_dirs':sys.argv[4:]},"
                          "open(sys.argv[1], 'w'))")
                         (string-append engine "/BUILD.json")
-                        "0.1.85"
+                        "0.1.90"
                         #$(string-join %strata-hip-architectures ";")
                         #$(file-append rocm-hip-runtime "/lib")
                         #$(file-append hipblas "/lib")
@@ -316,7 +340,8 @@
     (synopsis "Local model inference with AMD HIP")
     (description
      "Strata runs Qwen4-35B-A3B, Qwen3.8-Flash-Next, Hy4-Flash, Inkling-2-Mini,
-and NemoChonk-Nano-95B-A7B using GPU memory, system RAM, and SSD storage.
+NemoChonk-Nano-95B-A7B, and Muse-Glimmer 1.5 30B using GPU memory, system RAM,
+and SSD storage.
 This package provides AMD HIP engines, CPU and HIP image encoders, model
 preparation tools, and a local web server with OpenAI- and Anthropic-compatible
 APIs.  Model weights are downloaded separately into user-selected storage.")

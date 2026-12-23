@@ -79,7 +79,8 @@ class SetupTests(unittest.TestCase):
         setup = self.adapter
         prepared = setup.PackagedStrata.load(self.package).prepare(self.root / "state")
         setup.ROOT = prepared.state
-        for family in (setup.hy4_family, setup.inkling_family, setup.nemochonk_family):
+        for family in (setup.glimmer_family, setup.hy4_family, setup.inkling_family,
+                       setup.nemochonk_family):
             with self.subTest(family=family.FAMILY), patch.dict(
                 setup.SHAPE_ENGINE, {"shape": family.SHAPE}
             ), patch.object(setup, "shape_engine_fetch", side_effect=AssertionError):
