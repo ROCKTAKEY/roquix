@@ -1,4 +1,5 @@
 (define-module (roquix packages node-wasm)
+  #:use-module ((gnu packages regex) #:select (oniguruma))
   #:use-module (roquix packages typescript)
   #:use-module (guix packages)
   #:use-module (guix modules)
@@ -129,59 +130,53 @@ from C sources for use by Marp's proxy auto-configuration resolver.")
               (number->string (parallel-job-count)))))
 
 (define-public vscode-oniguruma
-  (let ((commit "08d36110c5670c815ad6d6f969e578049d209080"))
-    (package
-      (name "vscode-oniguruma")
-      (version "2.0.1")
-      (source (origin
-                (method url-fetch)
-                (uri (string-append "https://codeload.github.com/microsoft/vscode-oniguruma/tar.gz/refs/tags/v" version))
-                (file-name (string-append name "-" version ".tar.gz"))
-                (sha256 (base32 "0q3av7bn5cqwjdrgw190skppmck1cr64d4q9lv7bc1zv072msard"))))
-      (build-system node-emscripten-build-system)
-      (native-inputs
-       (list (list "cmake" cmake-minimal) (list "python" python)
-             (list "esbuild" esbuild-0.28.2)
-             (list "oniguruma-source"
-                   (origin
-                     (method url-fetch)
-                     (uri (string-append "https://codeload.github.com/kkos/oniguruma/tar.gz/" commit))
-                     (file-name (string-append "oniguruma-" commit ".tar.gz"))
-                     (sha256 (base32 "0vqfz84zkdap47v70n0plhr1ajrwwmzq4lp6jp54a4p7nq0xqyqr"))))))
-      (arguments
-       (list #:phases
-             #~(modify-phases %standard-phases
-                 (add-before 'build 'configure-oniguruma
-                   (lambda* (#:key inputs #:allow-other-keys)
-                     (invoke "tar" "xf" (assoc-ref inputs "oniguruma-source")
-                             "-C" "deps/oniguruma" "--strip-components=1")
-                     (for-each unsetenv (list "C_INCLUDE_PATH" "CPLUS_INCLUDE_PATH" "CPATH" "LIBRARY_PATH"))
-                     (invoke "emcmake" "cmake" "-S" "deps/oniguruma" "-B" "onig-build"
-                             "-DBUILD_SHARED_LIBS=OFF" "-DBUILD_TESTING=OFF")))
-                 (replace 'build
-                   (lambda _
-                     (invoke "cmake" "--build" "onig-build" "--target" "onig"
-                             "-j" (number->string (parallel-job-count)))
-                     (mkdir-p "release")
-                     (invoke "em++" "-O2" (car (find-files "onig-build" "^libonig\\.a$"))
-                             "src/onig.cc" "-Ideps/oniguruma/src" "-Ionig-build"
-                             "--bind" "-sENVIRONMENT=shell" "-sFILESYSTEM=0"
-                             "-sMODULARIZE=1" "-sEXPORT_NAME=Onig" "-sALLOW_MEMORY_GROWTH=1"
-                             "-sEXPORTED_RUNTIME_METHODS=['UTF8ToString']" "-o" "src/onig.js")
-                     (invoke "esbuild" "src/index.ts" "--bundle" "--platform=neutral" "--format=cjs"
-                             "--outfile=release/main.js")
-                     (copy-file "src/onig.wasm" "release/onig.wasm")))
-                 (replace 'check (lambda _ (invoke "node" "-e" "require('./release/main.js')")))
-                 (replace 'install
-                   (lambda _
-                     (mkdir-p #$output)
-                     (copy-recursively "release" (string-append #$output "/release"))
-                     (for-each (lambda (file) (install-file file #$output))
-                               '("package.json" "main.d.ts" "LICENSE.txt" "NOTICES.txt")))))))
-      (home-page "https://github.com/microsoft/vscode-oniguruma")
-      (synopsis "WebAssembly bindings for Oniguruma")
-      (description "This package builds the Oniguruma regular expression engine for VS Code.")
-      (license license:expat))))
+  (package
+    (name "vscode-oniguruma")
+    (version "2.0.1")
+    (source (origin
+              (method url-fetch)
+              (uri (string-append "https://codeload.github.com/microsoft/vscode-oniguruma/tar.gz/refs/tags/v" version))
+              (file-name (string-append name "-" version ".tar.gz"))
+              (sha256 (base32 "0q3av7bn5cqwjdrgw190skppmck1cr64d4q9lv7bc1zv072msard"))))
+    (build-system node-emscripten-build-system)
+    (native-inputs
+     (list (list "cmake" cmake-minimal) (list "python" python)
+           (list "esbuild" esbuild-0.28.2)
+           (list "oniguruma-source" (package-source oniguruma))))
+    (arguments
+     (list #:phases
+           #~(modify-phases %standard-phases
+               (add-before 'build 'configure-oniguruma
+                 (lambda* (#:key inputs #:allow-other-keys)
+                   (copy-recursively (assoc-ref inputs "oniguruma-source")
+                                     "deps/oniguruma")
+                   (for-each unsetenv (list "C_INCLUDE_PATH" "CPLUS_INCLUDE_PATH" "CPATH" "LIBRARY_PATH"))
+                   (invoke "emcmake" "cmake" "-S" "deps/oniguruma" "-B" "onig-build"
+                           "-DBUILD_SHARED_LIBS=OFF" "-DBUILD_TESTING=OFF")))
+               (replace 'build
+                 (lambda _
+                   (invoke "cmake" "--build" "onig-build" "--target" "onig"
+                           "-j" (number->string (parallel-job-count)))
+                   (mkdir-p "release")
+                   (invoke "em++" "-O2" (car (find-files "onig-build" "^libonig\\.a$"))
+                           "src/onig.cc" "-Ideps/oniguruma/src" "-Ionig-build"
+                           "--bind" "-sENVIRONMENT=shell" "-sFILESYSTEM=0"
+                           "-sMODULARIZE=1" "-sEXPORT_NAME=Onig" "-sALLOW_MEMORY_GROWTH=1"
+                           "-sEXPORTED_RUNTIME_METHODS=['UTF8ToString','HEAPU8','HEAPU32']" "-o" "src/onig.js")
+                   (invoke "esbuild" "src/index.ts" "--bundle" "--platform=neutral" "--format=cjs"
+                           "--outfile=release/main.js")
+                   (copy-file "src/onig.wasm" "release/onig.wasm")))
+               (replace 'check (lambda _ (invoke "node" "-e" "require('./release/main.js')")))
+               (replace 'install
+                 (lambda _
+                   (mkdir-p #$output)
+                   (copy-recursively "release" (string-append #$output "/release"))
+                   (for-each (lambda (file) (install-file file #$output))
+                             '("package.json" "main.d.ts" "LICENSE.txt" "NOTICES.txt")))))))
+    (home-page "https://github.com/microsoft/vscode-oniguruma")
+    (synopsis "WebAssembly bindings for Oniguruma")
+    (description "This package builds the Oniguruma regular expression engine for VS Code.")
+    (license license:expat)))
 
 (define-public shiki-oniguruma-wasm
   (package
