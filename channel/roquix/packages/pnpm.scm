@@ -6,6 +6,7 @@
   #:use-module ((guix licenses) #:prefix license:)
   #:use-module (guix packages)
   #:use-module (gnu packages check)
+  #:use-module (gnu packages compression)
   #:use-module (gnu packages node)
   #:use-module (gnu packages nss)
   #:use-module (gnu packages pkg-config)
@@ -15,32 +16,74 @@
   #:use-module (gnu packages web)
   #:use-module (gnu packages version-control))
 
+(define dashmap-source
+  (origin
+    (method url-fetch)
+    (uri (string-append "https://codeload.github.com/pnpm/dashmap/tar.gz/"
+                        "4401b5c0b2626266dd5d5a9202677bca8b53e57a"))
+    (file-name "dashmap-4401b5c.tar.gz")
+    (sha256
+     (base32 "182m4xq42cfmacja4zrsnba9d3svzfiizm1jfvfmbqxbps6qz0jk"))))
+
+(define libsql-source
+  (origin
+    (method url-fetch)
+    (uri (string-append "https://codeload.github.com/pnpm/libsql/tar.gz/"
+                        "f1163c94b50cb45670496caf9154436bfefa4625"))
+    (file-name "libsql-f1163c9.tar.gz")
+    (sha256
+     (base32 "1aniiq4ii42c1pjk85caiiw1rbkyplrk65pmam3irh04xm99wnji"))))
+
+(define node-semver-source
+  (origin
+    (method url-fetch)
+    (uri (string-append "https://codeload.github.com/pnpm/node-semver-rs/tar.gz/"
+                        "35c62d50b64e4a945d578c0b1687f0f5dc8dd209"))
+    (file-name "node-semver-rs-35c62d5.tar.gz")
+    (sha256
+     (base32 "198m3qy3yrbd7j55bzg09j7ba5wb5jbjr5pw791cg7nqp57kzxg4"))))
+
 (define-public pnpm
   (package
     (name "pnpm")
-    (version "12.14.0")
+    (version "12.31.0")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://codeload.github.com/pnpm/pnpm/tar.gz/refs/tags/v"
                            version))
        (file-name (string-append name "-" version ".tar.gz"))
-       (sha256 (base32 "11kz3f1nfjcdzx00axl8wi2dbahnp8p61ip9l9i5jhsmgyr62g29"))))
+       (sha256 (base32 "1s4dvmba78iwz8c3fafhyzqc5r1d9qhj1r7w82avpjw851wn60av"))))
     (build-system cargo-build-system)
     (arguments
      (list
-      #:rust rust-1.96
+      #:rust rust-1.98
       #:install-source? #f
       #:cargo-install-paths ''("pnpm/crates/cli")
       #:cargo-build-flags ''("--release" "--package" "pnpm-cli")
       #:phases
       #~(modify-phases %standard-phases
-          (add-after 'unpack 'use-vendored-semver
+          (add-after 'unpack 'unpack-cargo-patches
             (lambda _
-              ;; Keep the fork pinned by Cargo.lock in Guix's offline vendor set.
+              ;; Keep the forks pinned by Cargo.lock outside the workspace so
+              ;; libsql's crates inherit their own workspace metadata.
+              (mkdir "../dashmap")
+              (invoke "tar" "xf" #$dashmap-source "-C" "../dashmap"
+                      "--strip-components=1")
+              (mkdir "../libsql")
+              (invoke "tar" "xf" #$libsql-source "-C" "../libsql"
+                      "--strip-components=1")
+              (mkdir "../node-semver")
+              (invoke "tar" "xf" #$node-semver-source "-C" "../node-semver"
+                      "--strip-components=1")
               (substitute* "Cargo.toml"
-                (("node-semver = \\{ git = [^\n]+\n") ""))))
-          (add-after 'use-vendored-semver 'configure-optimization
+                (("^dashmap = [{] git = .*")
+                 "dashmap = { path = \"../dashmap\" }\n")
+                (("^libsql = [{] git = .*")
+                 "libsql = { path = \"../libsql/libsql\" }\n")
+                (("^node-semver = [{] git = .*")
+                 "node-semver = { path = \"../node-semver\" }\n"))))
+          (add-after 'unpack-cargo-patches 'configure-optimization
             (lambda _
               ;; Parallelize optimization across this large CLI workspace.
               (setenv "CARGO_PROFILE_RELEASE_LTO" "thin")
@@ -50,14 +93,19 @@
               ;; Generated scripts and test fixtures must run in a non-FHS store.
               (substitute* (find-files "pnpm/crates" "\\.rs$")
                 (("/bin/sh") (which "sh")))))
-          (add-after 'unpack-rust-crates 'adjust-iterator-msrv
+          (add-after 'unpack 'disable-update-notifier-by-default
             (lambda _
-              ;; This iterator inherits its upstream workspace MSRV but uses
-              ;; APIs available in Guix's Rust 1.96.
-              ;; https://docs.rs/crate/tree-sitter-iter/1.29.0/source/src/lib.rs
-              (substitute* "guix-vendor/rust-tree-sitter-iter-1.29.0.tar.gz/Cargo.toml"
-                (("rust-version = \"1.97.0\"")
-                 "rust-version = \"1.96.0\""))))
+              ;; Guix manages upgrades.  Keep updateNotifier available as an
+              ;; opt-in without contacting the registry for it by default.
+              (invoke "sed" "-i"
+                      "/updateNotifier`:/,/pub update_notifier:/s/default = true/default = false/"
+                      "pnpm/crates/config/src/settings.rs")))
+          (add-after 'unpack-rust-crates 'adjust-cargo-util-schemas-msrv
+            (lambda _
+              ;; This crate inherits Cargo's workspace compiler requirement.
+              (substitute* "guix-vendor/rust-cargo-util-schemas-0.16.0.tar.gz/Cargo.toml"
+                (("rust-version = \"1.99\"")
+                 "rust-version = \"1.98\""))))
           (add-before 'build 'prepare-loader
             (lambda _
               (with-directory-excursion "pnpm/esm-loader"
@@ -69,7 +117,7 @@
             (lambda _
               (invoke "patch" "-p1" "-d" "pnpm/esm-loader/node_modules/graceful-fs"
                       "-i" (string-append (getcwd)
-                                          "/__patches__/graceful-fs@4.2.11.patch"))
+                                          "/.config/pnpm/patches/graceful-fs.patch"))
               (invoke "esbuild" "pnpm/esm-loader/install-register.mjs"
                       "--bundle" "--minify" "--platform=node" "--format=esm"
                       "--outfile=pnpm/crates/deps-restorer/src/cas-loader.mjs.inc"
@@ -86,7 +134,7 @@
             (lambda* (#:key tests? #:allow-other-keys)
               ;; Handshake caches are process-global; upstream uses nextest to
               ;; isolate each test from servers reused by other tests.
-              ;; https://github.com/pnpm/pnpm/blob/v12.14.0/.github/workflows/pacquet-ci.yml
+              ;; https://github.com/pnpm/pnpm/blob/v12.31.0/.github/workflows/pacquet-ci.yml
               (when tests?
                 (invoke "cargo" "nextest" "run" "--offline" "--release"
                         "--package" "pnpm-cli" "--lib" "--no-fail-fast"
@@ -97,7 +145,7 @@
                           #:lockfile "package-lock.json")
              (list (list "cargo-nextest" cargo-nextest) (list "pkg-config" pkg-config)
                    (list "node" node) (list "esbuild" esbuild) (list "git" git-minimal))))
-    (inputs (append (list openssl sqlite-next)
+    (inputs (append (list openssl sqlite-next (list zstd "lib"))
                     (cargo-inputs 'pnpm #:module '(roquix packages rust-crates))))
     (home-page "https://pnpm.io")
     (synopsis "Fast, disk space efficient package manager")

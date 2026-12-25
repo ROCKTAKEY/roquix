@@ -24476,9 +24476,6 @@
 (define npm-pngjs-7.0.0
   (npm-source npm-pngjs@7.0.0))
 
-(define npm-pnpm-11.15.1
-  (npm-source npm-pnpm@11.15.1))
-
 (define npm-points-on-curve-0.2.0
   (npm-source npm-points-on-curve@0.2.0))
 
@@ -58059,7 +58056,6 @@
                          npm-pathe-2.0.3
                          npm-picocolors-1.1.1
                          npm-picomatch-4.0.7
-                         npm-pnpm-11.15.1
                          npm-poppinss+colors-4.1.6
                          npm-poppinss+dumper-0.6.5
                          npm-poppinss+exception-1.2.3
@@ -58551,7 +58547,6 @@
                               npm-pele-1.13.0
                               npm-picocolors-1.1.1
                               npm-picomatch-4.0.7
-                              npm-pnpm-11.15.1
                               npm-poppinss+colors-4.1.6
                               npm-poppinss+dumper-0.6.5
                               npm-poppinss+exception-1.2.3

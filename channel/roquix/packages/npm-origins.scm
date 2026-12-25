@@ -45286,10 +45286,6 @@
   (npm-archive "pngjs" "7.0.0"
                "1gl0l24ixiqfyg3pq30qy90gxan7hlhvdp5ixvajsscasiriidy4"))
 
-(define-public npm-pnpm@11.15.1
-  (npm-archive "pnpm" "11.15.1"
-               "07xpgng5wjisbw30l3n241l9i61knm9jg24qgx760481n4lhcii7"))
-
 (define-public npm-points-on-curve@0.2.0
   (npm-archive "points-on-curve" "0.2.0"
                "1gyxwmr66dfgvk5zl1v1ywllbpgqnqpq45m3mqaw6078b96hzh5d"))

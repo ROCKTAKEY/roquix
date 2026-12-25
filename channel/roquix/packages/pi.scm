@@ -61,6 +61,19 @@
     (description "This Node addon provides X11 clipboard access for Pi.")
     (license license:expat)))
 
+(define remove-unused-pnpm
+  #~(lambda _
+    ;; The selected workspaces build with tsc and npm.
+    (invoke "node" "-e" "
+const fs = require('node:fs');
+for (const file of ['package.json', 'package-lock.json']) {
+  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const root = data.packages ? data.packages[''] : data;
+  delete root.devDependencies.pnpm;
+  if (data.packages) delete data.packages['node_modules/pnpm'];
+  fs.writeFileSync(file, JSON.stringify(data, null, 2));
+}")))
+
 (define-public pi-coding-agent
   (package
     (name "pi-coding-agent")
@@ -76,6 +89,7 @@
      (list
       #:phases
       #~(modify-phases %standard-phases
+          (add-after 'unpack 'remove-unused-pnpm #$remove-unused-pnpm)
           (replace 'build
             (lambda _
               (for-each
@@ -206,6 +220,7 @@ shell tools, extensions, and persistent sessions.")
       #:test-target "check:model-data"
       #:phases
       #~(modify-phases %standard-phases
+          (add-after 'unpack 'remove-unused-pnpm #$remove-unused-pnpm)
           (add-before 'build 'prepare-release
             (lambda _
               ;; The upstream release checks each daemon before and after packing.

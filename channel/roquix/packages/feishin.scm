@@ -12,6 +12,7 @@
   #:use-module (gnu packages nss)
   #:use-module (gnu packages python)
   #:use-module (gnu packages video)
+  #:use-module (roquix packages pnpm)
   #:use-module (nongnu packages electron))
 
 (define feishin-version "1.15.1")
@@ -23,12 +24,6 @@
                         feishin-version))
     (file-name (string-append "feishin-" feishin-version ".tar.gz"))
     (sha256 (base32 "1w50d2kvdwmbh3dhsh218ck3haz4nrmkxz71mqdbv8j4q4wf8094"))))
-
-(define pnpm-cli
-  (origin
-    (method url-fetch)
-    (uri "https://registry.npmjs.org/pnpm/-/pnpm-11.5.2.tgz")
-    (sha256 (base32 "169cd8zdr6jpdn0whsfd7w6pg16afz0k5bms2kjfkk9xpm7wb7bl"))))
 
 (define (fetch-modules production?)
   (lambda* (source algorithm hash #:optional name #:key system #:allow-other-keys)
@@ -43,9 +38,9 @@
                    #+(file-append nss-certs "/etc/ssl/certs/ca-certificates.crt"))
            (setenv "HOME" (getcwd))
            (setenv "CI" "1")
-           (invoke "tar" "xf" #+pnpm-cli)
            (invoke "tar" "xf" #+source "--strip-components=1")
-           (apply invoke "node" "package/bin/pnpm.mjs" "install"
+           (invoke "npm" "pkg" "delete" "packageManager")
+           (apply invoke #+(file-append pnpm "/bin/pnpm") "install"
                   "--frozen-lockfile" "--ignore-scripts"
                   (if #$production?
                       '("--prod")
@@ -67,10 +62,10 @@
     (sha256 hash)))
 
 (define build-modules
-  (modules #f (base32 "02msghcq7whlbvcnn9zpkw0q89qay9qxdnb6wlwr1r6drvv54bcs")))
+  (modules #f (base32 "1bm3skf7jrhdm97h5ci5firvc5warfjl9zqagjpwd3h2ikmmqn4a")))
 
 (define runtime-modules
-  (modules #t (base32 "1z715a7pjn21zhhsm2fwrga0qv16bhaf7qp482z0g3c16p2pnsfj")))
+  (modules #t (base32 "1cn315cr6s8l2qavj0zab69asi7dz4h8yc4g37wxfkdvv41jbvs7")))
 
 (define electron-headers
   (origin
@@ -94,10 +89,8 @@
           (replace 'configure
             (lambda _
               (setenv "HOME" (getcwd))
-              (invoke "tar" "xf" #+build-modules)
-              (invoke "tar" "xf" #+pnpm-cli)
-              (symlink "pnpm.mjs" "package/bin/pnpm")
-              (setenv "PATH" (string-append (getcwd) "/package/bin:" (getenv "PATH")))))
+              (invoke "npm" "pkg" "delete" "packageManager")
+              (invoke "tar" "xf" #+build-modules)))
           (replace 'build
             (lambda _
               (mkdir "headers")
@@ -159,7 +152,7 @@
                             (string-append #$output "/share/metainfo"))
               (rename-file "resources/icon.png" "org.jeffvli.feishin.png")
               (install-file "org.jeffvli.feishin.png" (string-append #$output "/share/pixmaps")))))))
-    (native-inputs (list node python-minimal))
+    (native-inputs (list node pnpm python-minimal))
     (inputs (list bash-minimal))
     (home-page "https://github.com/jeffvli/feishin")
     (synopsis "Modern music player for self-hosted music servers")
