@@ -52758,13 +52758,13 @@
   (npm-archive "undici-types" "7.24.6"
                "1x50j292z2sbq1np2mp6n26h376q9bn4i211a4lx4zdqhrd5kgra"))
 
-(define-public npm-undici-types@8.3.0
-  (npm-archive "undici-types" "8.3.0"
-               "1wm1c8jkj2z0cbb8bvyxizzl1dp82i6y6zbm4j67kpfh5k5j39q7"))
-
 (define-public npm-undici-types@8.14.1
   (npm-archive "undici-types" "8.14.1"
                "14hrkg96rd4r5p1ji93dihvn828d0h4n4sazlf3dpx0wg4syn1cy"))
+
+(define-public npm-undici-types@8.3.0
+  (npm-archive "undici-types" "8.3.0"
+               "1wm1c8jkj2z0cbb8bvyxizzl1dp82i6y6zbm4j67kpfh5k5j39q7"))
 
 (define-public npm-undici-types@8.9.0
   (npm-archive "undici-types" "8.9.0"

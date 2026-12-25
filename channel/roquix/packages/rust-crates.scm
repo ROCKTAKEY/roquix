@@ -303,13 +303,13 @@
   (crate-source "cargo-mobile2" "0.22.5"
                 "0imf4nl7nhjam2c40jqbgbr5i36cd58qy6whg9n7pfv2rkrfwahh"))
 
-(define rust-cc-1.2.0
-  (crate-source "cc" "1.2.0"
-                "1f3dndil5f864zhyc6f513xshs6b8mlxn0ipqww0awdxb0hr7sqs"))
-
 (define rust-cc-1.11.2
   (crate-source "cc" "1.11.2"
                 "0i8xv6psbly5zn2vpmv283cnl402jwlw3x6gjmx5r92lh4z9xvrk"))
+
+(define rust-cc-1.2.0
+  (crate-source "cc" "1.2.0"
+                "1f3dndil5f864zhyc6f513xshs6b8mlxn0ipqww0awdxb0hr7sqs"))
 
 (define rust-cfg-expr-0.20.10
   (crate-source "cfg-expr" "0.20.10"
@@ -1548,13 +1548,13 @@
   (crate-source "umya-spreadsheet" "3.1.1"
                 "1l44qlbyyckyrcj2fhgrsliq5dnk7iwnn3lldhp6xb1f1ls20ah3"))
 
-(define rust-unwinding-0.2.8
-  (crate-source "unwinding" "0.2.8"
-                "0vdx3c8183gz5rkxl5bxiflc0hi94lgkkif8kprrj5plbs22qqb0"))
-
 (define rust-unicode-segmentation-1.14.0
   (crate-source "unicode-segmentation" "1.14.0"
                 "1p4dvyvlrnr8fpsbzmbgw9vz3h29ijdzx2vj42rwkj58yz5rnc4d"))
+
+(define rust-unwinding-0.2.8
+  (crate-source "unwinding" "0.2.8"
+                "0vdx3c8183gz5rkxl5bxiflc0hi94lgkkif8kprrj5plbs22qqb0"))
 
 (define rust-usvg-0.47.0
   (crate-source "usvg" "0.47.0"
