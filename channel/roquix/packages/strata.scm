@@ -20,7 +20,7 @@
   #:use-module (srfi srfi-13))
 
 (define %strata-commit
-  "b931c30634583e5db46bb8ef95433b13d588c249")
+  "64056e7d70b1a39ab2a69bb5bb33896e881a7bfd")
 
 (define (strata-resource-path name)
   (canonicalize-path
@@ -46,7 +46,7 @@
 (define-public strata-hip
   (package
     (name "strata-hip")
-    (version "0.2.41")
+    (version "0.2.42")
     (source
      (origin
        (method url-fetch)
@@ -55,7 +55,7 @@
              %strata-commit))
        (file-name (string-append "strata-" version ".tar.gz"))
        (sha256
-        (base32 "11xc2vxq4cmy1gywdswgi3c9gaz3njq9iz8cgaraka49kfyz8smf"))
+        (base32 "1i51704ai72rg8kfahr4dx6x5lc0clf595xd5lzr57b1339wqxc5"))
        (patches (list (strata-resource-path "strata-hip-setup.patch")
                       (strata-resource-path "strata-parser-timing.patch")
                       (strata-resource-path "strata-server-tests.patch")
@@ -292,7 +292,7 @@
                          "'vision':'gpu', 'lib_dirs':sys.argv[4:]},"
                          "open(sys.argv[1], 'w'))")
                         (string-append engine "/BUILD.json")
-                        "0.1.93"
+                        "0.1.94"
                         #$(string-join %strata-hip-architectures ";")
                         #$(file-append rocm-hip-runtime "/lib")
                         #$(file-append hipblas "/lib")
