@@ -48,7 +48,7 @@
   #:use-module ((roquix packages pnpm) #:prefix package:))
 
 (define %t3code-version
-  "0.1.17")
+  "0.1.18")
 
 (define %t3code-upstream-source
   (origin
@@ -57,7 +57,7 @@
           "https://codeload.github.com/pingdotgg/t3code/tar.gz/refs/tags/v"
           %t3code-version))
     (file-name (string-append "t3code-" %t3code-version ".tar.gz"))
-    (sha256 (base32 "1lpvbi6n84swf80mchcs0y52k41v1gq2cvng6dqip0ykwkfph1p3"))))
+    (sha256 (base32 "144s42b96qcggbpyfhwnh5gqk8vg56xdqnp2n5mdpmxsgpq5dls5"))))
 
 (define %t3code-exclude-proprietary-providers-patch
   (local-file (canonicalize-path (search-path %load-path
@@ -71,18 +71,25 @@
   (local-file (canonicalize-path (search-path %load-path
                   "roquix/packages/t3code/disable-agent-feedback.patch"))))
 
+;; BetterOffice's TypeScript sources use single quotes and spaces where
+;; the published JavaScript has compact URL expressions.
+(define %t3code-office-engine-urls-patch
+  (local-file (canonicalize-path (search-path %load-path
+                  "roquix/packages/t3code/office-engine-urls.patch"))))
+
 (define %t3code-source
   (origin
     (inherit %t3code-upstream-source)
     (patches (list %t3code-exclude-proprietary-providers-patch
                    %t3code-disable-agent-feedback-patch
-                   %t3code-undici-lock-patch))
+                   %t3code-undici-lock-patch
+                   %t3code-office-engine-urls-patch))
     (patch-flags #~("-p1" "--fuzz=0"))))
 
 (define electron-for-t3code
   (package
     (inherit electron-41)
-    (version "44.12.2")
+    (version "44.13.3")
     (source
      (origin
        (method url-fetch/zipbomb)
@@ -90,7 +97,7 @@
              "https://github.com/electron/electron/releases/download/v"
              version "/electron-v" version "-linux-x64.zip"))
        (sha256
-        (base32 "0dlrviky4r39b2f10zavxnz5ckw04f0650866bhdv58wgapg7l2c"))))))
+        (base32 "1wlbsbjj56jm8pin77nx99h7fy757kaxdkay4qhvfrrrflyrznd0"))))))
 
 (define %ghostty-revision
   "573c4a21e02311ae87844af26b6a7a179f82858e")
@@ -811,7 +818,7 @@ Web interface, terminal WASM, and native addons from source and runs on Node.js.
     (license license:expat)))
 
 (define %t3code-rocktakey-commit
-  "be9004d7e246e4f249cc623a7d53ca4e189cf820")
+  "bf8b2a98d853c10b8339fec4f172157d2fddf1c7")
 
 (define %t3code-rocktakey-version
   (git-version %t3code-version "0" %t3code-rocktakey-commit))
@@ -823,10 +830,11 @@ Web interface, terminal WASM, and native addons from source and runs on Node.js.
           %t3code-rocktakey-commit))
     (file-name (string-append "t3code-rocktakey-" %t3code-rocktakey-version
                               ".tar.gz"))
-    (sha256 (base32 "0ws327q6cj8avci3g2pzzrihygchdkcvpz8g93csg75pzwcvxn7k"))
+    (sha256 (base32 "0jxv2q2chlsvk7cxxjcf0xbyyc021h1c9ns967j514k4pg344d5f"))
     (patches (list %t3code-exclude-proprietary-providers-patch
                    %t3code-disable-agent-feedback-patch
-                   %t3code-undici-lock-patch))
+                   %t3code-undici-lock-patch
+                   %t3code-office-engine-urls-patch))
     (patch-flags #~("-p1" "--fuzz=0"))))
 
 (define* (t3code-rocktakey-package base

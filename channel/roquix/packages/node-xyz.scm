@@ -422,11 +422,11 @@
       (license license:expat))))
 
 (define-public node-ffi-rs-native
-  (let ((commit "9c5ba3452d8cedbb0b30c7ce4dd0138135bd06ea")
+  (let ((commit "d93e1748d68f5f688e9d57cb8efa8e4007ac29f4")
         (revision "0"))
     (package
       (name "node-ffi-rs-native")
-      (version (git-version "1.3.2" revision commit))
+      (version (git-version "1.3.7" revision commit))
       (source
        (origin
          (method git-fetch)
@@ -434,7 +434,7 @@
                (url "https://github.com/zhangyuang/node-ffi-rs")
                (commit commit)))
          (file-name (git-file-name name version))
-         (sha256 (base32 "1mnfwn32xh86pdvzzf8bxm8fncz2m8xxvjdp606wa0h9ym2nd0vj"))))
+         (sha256 (base32 "0n7ayim16ipd4bxbmfxrg753i4r5idn8s3p4rn748n4hz9k20k05"))))
       (build-system cargo-build-system)
       (arguments
        (list #:rust rust-1.95
@@ -693,6 +693,27 @@
                 (setenv "RUSTC_BOOTSTRAP" "1")
                 (setenv "RUSTFLAGS" "-Zcrate-attr=feature(uint_bit_width,isolate_most_least_significant_one)")))))))
     (inputs (cargo-inputs 'oxc-transform-react-native-0.156
+                          #:module '(roquix packages rust-crates)))))
+
+(define-public oxc-transform-react-native-0.164
+  (package
+    (inherit oxc-transform-react-native-0.156)
+    (version "0.164.0")
+    (source (origin
+              (method url-fetch)
+              (uri "https://codeload.github.com/oxc-project/oxc/tar.gz/949033f39bff1314a434fd988df05c039f16fd1a")
+              (file-name (string-append "oxc-" version ".tar.gz"))
+              (sha256 (base32 "0b0i1cwb7ywzp1qb6dadr1ci0pqghr9k6lsb3dml9n2d1qih10jr"))))
+    (arguments
+     (substitute-keyword-arguments (package-arguments oxc-transform-react-native-0.156)
+       ((#:phases phases)
+        #~(modify-phases #$phases
+            (add-after 'enable-rust-1.96-features 'enable-rust-1.98-features
+              (lambda _
+                (setenv "RUSTFLAGS"
+                        (string-append (getenv "RUSTFLAGS")
+                                       " -Zcrate-attr=feature(result_option_map_or_default,strip_circumfix)"))))))))
+    (inputs (cargo-inputs 'oxc-transform-react-native-0.164
                           #:module '(roquix packages rust-crates)))))
 
 (define-public esbuild-0.28.2
@@ -1104,6 +1125,11 @@
 (define-public koffi-linux-x64-3.3.6
   (koffi-distribution "3.3.6" "1a894d9e1d5041c25d4cd31c93a345a5a77cb1a2"
                       "0m5q8jqk55dq4s5dhzpfv7p81ww8v6mp1zk0fxyar1xps8fmdyyc"
+                      #t esbuild-0.28.2))
+
+(define-public koffi-linux-x64-3.3.8
+  (koffi-distribution "3.3.8" "fd5d52f9afbeaf081d133c852876718ff19a2234"
+                      "0sf7v87kgqh7rjwrfzgqlq6rl33ldkac4403h01nj9axnkqpacix"
                       #t esbuild-0.28.2))
 
 (define-public parcel-watcher-native

@@ -441,6 +441,7 @@ a.deepEqual(p.parse_to_json('root=true\\n').body, [{ type: 'Pair', key: 'root', 
                   (lambda _
                     ;; Rust 1.95 lacks isolate_lowest_one; x & -x selects the same bit.
                     (substitute* (filter file-exists? '("crates/docx-edit/src/resident_geometry.rs"
+                                                        "crates/docx-edit/src/segments.rs"
                                                         "crates/xlsx-render/src/geometry.rs"))
                       (("([a-z]+)\\.isolate_lowest_one\\(\\)" _ value)
                        (string-append "(" value " & " value ".wrapping_neg())")))))
@@ -494,7 +495,7 @@ a.deepEqual(p.parse_to_json('root=true\\n').body, [{ type: 'Pair', key: 'root', 
   by T3 Code's web build.")
       (license license:asl2.0)))
 
-(define %betteroffice-0.6-modules
+(define %betteroffice-0.7-modules
   (append
    (list %betteroffice-opc
          %betteroffice-docx-edit
@@ -523,11 +524,11 @@ a.deepEqual(p.parse_to_json('root=true\\n').body, [{ type: 'Pair', key: 'root', 
         '("pptx" "xlsx"))))
 
 (define-public betteroffice-wasm
-  (make-betteroffice-wasm "betteroffice-wasm" "0.6.1"
-                          "9655353dcf94b46db8abf4072d326a2b236fbbf8"
-                          "1cijx0hc9sq08qdqj05cj612p41byv4mdapq164ikbah0hliwlx8"
+  (make-betteroffice-wasm "betteroffice-wasm" "0.7.1"
+                          "d2505e6165d35c42b3c55dd71af14510372bc344"
+                          "1ksrm85f1s8r5rw81502jifmnmg4l8yh6wk80iandc886kpzhyfl"
                           '("docx" "pptx" "xlsx")
-                          %betteroffice-0.6-modules
+                          %betteroffice-0.7-modules
                           wasm-bindgen-cli-0.2.129
                           #:yrs-source (@@ (roquix packages rust-crates)
                                           rust-yrs-0.27.3.5349f4e)))

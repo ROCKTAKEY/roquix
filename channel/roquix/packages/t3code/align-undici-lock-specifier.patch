@@ -1,8 +1,8 @@
 diff --git a/apps/server/package.json b/apps/server/package.json
-index 804971b6a4..89cdfeb2a0 100644
+index 6a6ddc20d..7fc23d158 100644
 --- a/apps/server/package.json
 +++ b/apps/server/package.json
-@@ -80,7 +80,7 @@
+@@ -84,7 +84,7 @@
      "tar": "7.5.22",
      "tldts": "catalog:",
      "transcribe-cpp": "0.6.0",

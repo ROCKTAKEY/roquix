@@ -1,0 +1,13 @@
+diff --git a/apps/server/vite.config.ts b/apps/server/vite.config.ts
+index deeca1c33..adfac1d7a 100644
+--- a/apps/server/vite.config.ts
++++ b/apps/server/vite.config.ts
+@@ -131,7 +131,7 @@ export default mergeConfig(
+             handler: (source) => ({
+               map: null,
+               code: source.replaceAll(
+-                /new URL\("\.\/generated\/(?:edit\/)?((?:docx_edit|pptx_wasm|xlsx_wasm)_bg)\.wasm",import\.meta\.url\)/g,
++                /new URL\(["']\.\/generated\/(?:edit\/)?((?:docx_edit|pptx_wasm|xlsx_wasm)_bg)\.wasm["'],\s*import\.meta\.url\)/g,
+                 (_, engine: string) => {
+                   bundledOfficeEngines.add(engine);
+                   const assets = 'new URL("./client/assets/",import.meta.url)';

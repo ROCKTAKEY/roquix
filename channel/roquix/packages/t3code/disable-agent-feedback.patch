@@ -1,8 +1,8 @@
 diff --git a/apps/server/src/binCli.ts b/apps/server/src/binCli.ts
-index b375dc8248..b9d9cd8a95 100644
+index 6e563f329..c20d05ae2 100644
 --- a/apps/server/src/binCli.ts
 +++ b/apps/server/src/binCli.ts
-@@ -20,7 +20,6 @@ import type { browserCommand } from "./cli/browser.ts";
+@@ -22,7 +22,6 @@ import type { browserCommand } from "./cli/browser.ts";
  import type { mcpCommand } from "./cli/connect.ts";
  import type { doctorCommand } from "./cli/doctor.ts";
  import type { environmentCommand } from "./cli/environment.ts";
@@ -10,46 +10,48 @@ index b375dc8248..b9d9cd8a95 100644
  import type { installCommand } from "./cli/install.ts";
  import type { pairCommand } from "./cli/pair.ts";
  import type { policyCommand } from "./cli/policy.ts";
-@@ -123,7 +122,6 @@ type LoadedCliSubcommand =
+@@ -131,7 +130,6 @@ type LoadedCliSubcommand =
    | typeof browserCommand
    | typeof projectCommand
    | typeof threadCommand
 -  | typeof feedbackCommand
+   | typeof usageCommand
    | typeof workflowCommand
    | typeof upCommand
-   | typeof statusCommand
-@@ -224,12 +222,6 @@ function makeSubcommandEntries(
-       description: "Start, message, and read threads on the running server.",
-       load: () => import("./cli/thread.ts").then((m) => m.threadCommand),
+@@ -238,12 +236,6 @@ function makeSubcommandEntries(
+       description: "Read usage and subscription limits as JSON from the running local server.",
+       load: () => import("./cli/usage.ts").then((m) => m.usageCommand),
      },
 -    {
 -      name: "feedback",
 -      description:
--        "Send feedback about T3 Code to the T3 team. Needs Agent feedback set to Automatic in Settings > Labs; to approve a report first, ask your agent in a thread.",
+-        "Send feedback about T3 Code to the T3 team. Set Agent feedback to Automatic in Settings > Maintenance to send from the CLI. To review a report first, ask your agent in a thread.",
 -      load: () => import("./cli/feedback.ts").then((m) => m.feedbackCommand),
 -    },
      {
        name: "workflow",
        description: "Start, inspect and steer durable workflow runs on the running server.",
 diff --git a/apps/server/src/environment/ServerEnvironment.ts b/apps/server/src/environment/ServerEnvironment.ts
-index 29dfa259f3..9550b883dd 100644
+index 52654bd72..3d8e0e332 100644
 --- a/apps/server/src/environment/ServerEnvironment.ts
 +++ b/apps/server/src/environment/ServerEnvironment.ts
-@@ -328,8 +328,8 @@ export const make = Effect.gen(function* () {
-       shellThreadFamilies: true,
+@@ -337,10 +337,10 @@ export const make = Effect.gen(function* () {
        shellOlderSettled: true,
+       wrappedHistory: true,
        htmlPreviewTheme: true,
 -      agentFeedback: true,
+       cloudMintKeyManifests: true,
+       telemetryTiers: true,
        wsAckWindow: MAX_SOCKET_ACK_WINDOW,
 +      agentFeedback: false,
      },
    };
 
 diff --git a/apps/server/src/mcp/McpHttpServer.ts b/apps/server/src/mcp/McpHttpServer.ts
-index 04903a9d9c..68b3a534c3 100644
+index 26ee76129..9bfff65d0 100644
 --- a/apps/server/src/mcp/McpHttpServer.ts
 +++ b/apps/server/src/mcp/McpHttpServer.ts
-@@ -81,9 +81,6 @@ import {
+@@ -85,9 +85,6 @@ import {
  import * as OrchestratorMcpService from "./OrchestratorMcpService.ts";
  import { PreviewControlsToolkit } from "./toolkits/previewControls/tools.ts";
  import * as PreviewControlsHandlers from "./toolkits/previewControls/handlers.ts";
@@ -59,7 +61,7 @@ index 04903a9d9c..68b3a534c3 100644
  import { EnvironmentToolkit } from "./toolkits/environment/tools.ts";
  import * as EnvironmentHandlers from "./toolkits/environment/handlers.ts";
  import { ThemeToolkit } from "./toolkits/theme/tools.ts";
-@@ -337,7 +334,7 @@ const makeMcpAuthMiddleware = Effect.gen(function* () {
+@@ -341,7 +338,7 @@ const makeMcpAuthMiddleware = Effect.gen(function* () {
    );
    const settingsFlags = serverSettings.getSettings.pipe(
      Effect.map((settings) => ({
@@ -68,7 +70,7 @@ index 04903a9d9c..68b3a534c3 100644
        workflows: settings.workflowsEnabled,
        threadGroups: settings.threadGroupsEnabled,
      })),
-@@ -1667,20 +1664,6 @@ export const layerProjectRegistration = servedToolkitRegistration(
+@@ -1699,20 +1696,6 @@ export const layerProjectRegistration = servedToolkitRegistration(
    ProjectHandlers.layer,
  );
 
@@ -89,7 +91,7 @@ index 04903a9d9c..68b3a534c3 100644
  export const layerAttachmentToolkit = servedToolkitRegistration(
    AttachmentToolkit,
    AttachmentHandlers.layer,
-@@ -1745,7 +1728,6 @@ export const layerTools = Layer.mergeAll(
+@@ -1777,7 +1760,6 @@ export const layerTools = Layer.mergeAll(
    layerWorkflowToolkit,
    layerAttachmentToolkit,
    layerProjectRegistration,
@@ -98,10 +100,10 @@ index 04903a9d9c..68b3a534c3 100644
    layerThemeToolkit,
    layerHomeWidgetToolkit,
 diff --git a/apps/server/src/orchestration-v2/ProviderSessionManager.ts b/apps/server/src/orchestration-v2/ProviderSessionManager.ts
-index 03f69e077a..64e70440a2 100644
+index 4bba602eb..605fe8774 100644
 --- a/apps/server/src/orchestration-v2/ProviderSessionManager.ts
 +++ b/apps/server/src/orchestration-v2/ProviderSessionManager.ts
-@@ -587,13 +587,6 @@ export const layerWithOptions = (
+@@ -633,13 +633,7 @@ export const layerWithOptions = (
              Effect.map((settings) => settings.backgroundCompactionEnabled),
              Effect.orElseSucceed(() => false),
            );
@@ -112,10 +114,11 @@ index 03f69e077a..64e70440a2 100644
 -            Effect.map((settings) => settings.agentFeedback.mode),
 -            Effect.orElseSucceed(() => "off" as const),
 -          );
-       const agentAccessSettings = Effect.fn("ProviderSessionManagerV2.agentAccessSettings")(
-         function* (threadId: ThreadId) {
-           if (Option.isNone(serverSettings))
-@@ -3050,8 +3043,7 @@ export const layerWithOptions = (
++      const agentFeedbackMode = Effect.succeed("off" as const);
+       const mcpProjectFor = (settings: ServerSettingsValue, thread: OrchestrationV2AppThread) => ({
+         id: thread.projectId,
+         servers: new Set(
+@@ -3245,8 +3239,7 @@ export const layerWithOptions = (
            startTurn: (input) =>
              busyTurn(input, () =>
                prepareTextCache(input.message.attachments).pipe(
@@ -126,10 +129,10 @@ index 03f69e077a..64e70440a2 100644
                ),
              ),
 diff --git a/apps/server/src/orchestration-v2/runtimeLayer.ts b/apps/server/src/orchestration-v2/runtimeLayer.ts
-index b30003569a..c29def2206 100644
+index 3c4f05c26..634146903 100644
 --- a/apps/server/src/orchestration-v2/runtimeLayer.ts
 +++ b/apps/server/src/orchestration-v2/runtimeLayer.ts
-@@ -70,7 +70,6 @@ import * as ThreadForkService from "./ThreadForkService.ts";
+@@ -71,7 +71,6 @@ import * as ThreadForkService from "./ThreadForkService.ts";
  import * as TurnItemPositionStore from "./TurnItemPositionStore.ts";
  import * as ScheduledTaskService from "../scheduledTasks/ScheduledTaskService.ts";
  import * as SecretRequests from "../secrets/SecretRequests.ts";
@@ -137,7 +140,7 @@ index b30003569a..c29def2206 100644
  import * as WorkspaceFolders from "../workspace/WorkspaceFolders.ts";
  import * as AgentSourceControlEnvironment from "../sourceControl/AgentSourceControlEnvironment.ts";
  import * as TaskFolderStore from "../workspace/TaskFolderStore.ts";
-@@ -320,10 +319,6 @@ const layerWorkflowsProvided = WorkflowRuntime.layer.pipe(
+@@ -323,10 +322,6 @@ const layerWorkflowsProvided = WorkflowRuntime.layer.pipe(
  const layerSecretRequestsProvided = SecretRequests.layer.pipe(
    Layer.provide(layerThreadManagementProvided),
  );
@@ -148,7 +151,7 @@ index b30003569a..c29def2206 100644
  const layerScheduledTaskProvided = ScheduledTaskService.layer.pipe(
    Layer.provide(
      Layer.mergeAll(
-@@ -450,7 +445,6 @@ export const layerProduction = Layer.mergeAll(
+@@ -456,7 +451,6 @@ export const layerProduction = Layer.mergeAll(
    layerWorkflowsProvided,
    layerThreadWorkspaceServiceProvided,
    layerSecretRequestsProvided,
@@ -157,18 +160,15 @@ index b30003569a..c29def2206 100644
    UsageLimitRecoveryWorker.layer.pipe(
      Layer.provide(Layer.merge(layerThreadManagementProvided, layerOrchestratorProvided)),
 diff --git a/apps/server/src/ws.ts b/apps/server/src/ws.ts
-index 065ca742f3..f6d5b85ee2 100644
+index 0996a9e92..0bab6db1e 100644
 --- a/apps/server/src/ws.ts
 +++ b/apps/server/src/ws.ts
-@@ -108,6 +108,7 @@ import {
-   ProjectSearchEntriesError,
-   ProjectWriteFileError,
-   ProjectMutationError,
-+  AgentFeedbackRequestError,
-   ProviderUploadFeedbackError,
-   ProviderSetupError,
-   RelayClientInstallFailedError,
-@@ -172,7 +173,6 @@ import * as ScheduledTasks from "./scheduledTasks/ScheduledTaskService.ts";
+@@ -1,3 +1,4 @@
++import { AgentFeedbackRequestError } from "@t3tools/contracts/agentFeedback";
+ import {
+   AcpRegistryOperationError,
+   type AcpRegistryDisableProviderInput,
+@@ -195,7 +196,6 @@ import * as ScheduledTasks from "./scheduledTasks/ScheduledTaskService.ts";
  import * as Workflows from "./workflows/Workflows.ts";
  import * as WorkflowRuntime from "./workflows/WorkflowRuntime.ts";
  import * as SecretRequests from "./secrets/SecretRequests.ts";
@@ -176,7 +176,7 @@ index 065ca742f3..f6d5b85ee2 100644
  import * as GuestShareService from "./guest/GuestShareService.ts";
  import {
    SHELL_EVENT_BATCH_SIZE,
-@@ -3380,7 +3380,6 @@ const layerWsRpc = (
+@@ -3464,7 +3464,6 @@ const layerWsRpc = (
          const toWorkflowRequestError = (error: Workflows.WorkflowError) =>
            new WorkflowRequestError({ message: error.message });
          const secretRequests = yield* SecretRequests.SecretRequests;
@@ -184,7 +184,7 @@ index 065ca742f3..f6d5b85ee2 100644
          const guestShares = yield* GuestShareService.GuestShareService;
          const pullRequests = yield* PullRequestService.PullRequestService;
          const issues = yield* IssueService.IssueService;
-@@ -4009,7 +4008,8 @@ const layerWsRpc = (
+@@ -4096,7 +4095,8 @@ const layerWsRpc = (
                ),
                Effect.map((file) => ({ file })),
              ),
@@ -195,7 +195,7 @@ index 065ca742f3..f6d5b85ee2 100644
              Effect.annotateCurrentSpan({ "scheduled_task.id": input.id }).pipe(
                Effect.andThen(scheduledTasks.listWebhookDeliveries(input)),
 diff --git a/apps/web/src/components/chat/TimelineV2EventRow.tsx b/apps/web/src/components/chat/TimelineV2EventRow.tsx
-index 0e304f1bc7..86d14d7817 100644
+index fd784315c..07326ac5d 100644
 --- a/apps/web/src/components/chat/TimelineV2EventRow.tsx
 +++ b/apps/web/src/components/chat/TimelineV2EventRow.tsx
 @@ -3,7 +3,6 @@ import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
@@ -221,121 +221,30 @@ index 0e304f1bc7..86d14d7817 100644
    }
    if (item.type === "handoff_request") {
      return (
-diff --git a/apps/web/src/components/settings/LabsSettingsPanel.tsx b/apps/web/src/components/settings/LabsSettingsPanel.tsx
-index 1cb8ae8670..7a04351c83 100644
---- a/apps/web/src/components/settings/LabsSettingsPanel.tsx
-+++ b/apps/web/src/components/settings/LabsSettingsPanel.tsx
-@@ -8,7 +8,6 @@ import { Link, useLocation, useNavigate } from "@tanstack/react-router";
- import { FlaskConicalIcon } from "lucide-react";
- import { useState } from "react";
- import {
--  AgentFeedbackMode,
-   DEFAULT_WORKFLOW_SKIPPED_RUNS_KEPT,
-   MAX_WORKFLOW_SKIPPED_RUNS_KEPT,
- } from "@t3tools/contracts";
-@@ -24,7 +23,6 @@ import { useT3ConnectAuthPrompt } from "../clerk/useT3ConnectAuthPrompt";
- import { Button } from "../ui/button";
- import { toastManager } from "../ui/toast";
- import { NumberField, NumberFieldGroup, NumberFieldInput } from "../ui/number-field";
--import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
- import { Switch } from "../ui/switch";
- import { commitNumberFieldOnEnter } from "./commitNumberFieldOnEnter";
- import { ScopedSwitch } from "./ScopedSwitch";
-@@ -132,7 +130,6 @@ function LabsSettings() {
-         <McpGatewayRow />
-         <SimlockHostsRow />
-         <FastWorktreeCheckoutRow />
+diff --git a/apps/web/src/components/settings/SettingsPanels.tsx b/apps/web/src/components/settings/SettingsPanels.tsx
+index 7cb7dc2b2..7f02c08d2 100644
+--- a/apps/web/src/components/settings/SettingsPanels.tsx
++++ b/apps/web/src/components/settings/SettingsPanels.tsx
+@@ -2764,7 +2764,6 @@ export function MaintenanceSettingsPanel() {
+       <StorageCleanupSections />
+
+       <SettingsSection id="diagnostics-section" title={gt`Diagnostics`}>
 -        <AgentFeedbackRow />
-       </SettingsSection>
-     </SettingsPageContainer>
-   );
-@@ -545,74 +542,3 @@ function FastWorktreeCheckoutRow() {
-     />
-   );
- }
--
--/** Shows only when every machine in scope honors it; older servers drop the setting. */
--const AGENT_FEEDBACK_MODES = AgentFeedbackMode.literals;
--const AGENT_FEEDBACK_MODE_LABELS: Record<AgentFeedbackMode, string> = {
--  off: msg("Off"),
--  "on-request": msg("When I ask"),
--  auto: msg("Automatic"),
--};
--const AGENT_FEEDBACK_MODE_DESCRIPTIONS: Record<AgentFeedbackMode, string> = {
--  off: msg("Agents send no feedback to the T3 team."),
--  "on-request": msg(
--    "When you ask, agents show you a short report about T3 Code and send it to the T3 team if you approve.",
--  ),
--  auto: msg(
--    "Agents also report T3 Code problems they hit on their own, such as a T3 tool that failed.",
--  ),
--};
--
--function AgentFeedbackRow() {
--  const searchableSetting = useSearchableSetting();
--  const { scope, connectedEnvironments } = useSettingsScope();
--  const settings = useScopedSettings();
--  const updateSettings = useUpdateScopedSettings();
--  const gt = useGT();
--  const m = useMessages();
--  const mixed = useScopedSettingsMixed(["agentFeedback"]);
--  if (
--    scope.kind === "project" ||
--    scope.kind === "checkout" ||
--    connectedEnvironments.length === 0 ||
--    connectedEnvironments.some(
--      (environment) => environment.serverConfig?.environment.capabilities.agentFeedback !== true,
--    )
--  )
--    return null;
--  return (
--    <SettingsRow
--      serverScoped
--      {...searchableSetting("agent-feedback")}
--      settingKeys={["agentFeedback"]}
--      description={
--        mixed
--          ? gt`The selected machines use different agent feedback modes.`
--          : m(AGENT_FEEDBACK_MODE_DESCRIPTIONS[settings.agentFeedback.mode])
--      }
--      control={
--        <Select
--          value={mixed ? null : settings.agentFeedback.mode}
--          onValueChange={(mode) => {
--            if (mode !== null) updateSettings({ agentFeedback: { mode } });
--          }}
--        >
--          <SelectTrigger size="sm" className="w-full sm:w-40" aria-label={gt`Agent feedback`}>
--            <SelectValue>
--              {(mode: AgentFeedbackMode | null) =>
--                mode === null ? gt`Mixed` : m(AGENT_FEEDBACK_MODE_LABELS[mode])
--              }
--            </SelectValue>
--          </SelectTrigger>
--          <SelectPopup align="end" alignItemWithTrigger={false}>
--            {AGENT_FEEDBACK_MODES.map((mode) => (
--              <SelectItem key={mode} hideIndicator value={mode}>
--                {m(AGENT_FEEDBACK_MODE_LABELS[mode])}
--              </SelectItem>
--            ))}
--          </SelectPopup>
--        </Select>
--      }
--    />
--  );
--}
+         <SettingsRow
+           {...setting("diagnostics")}
+           description={
 diff --git a/apps/web/src/components/settings/settingsSearch.ts b/apps/web/src/components/settings/settingsSearch.ts
-index d016f02982..fb4c5612ec 100644
+index a00f440cc..6b4102d67 100644
 --- a/apps/web/src/components/settings/settingsSearch.ts
 +++ b/apps/web/src/components/settings/settingsSearch.ts
-@@ -1191,16 +1191,6 @@ const SETTINGS_SEARCH_ITEMS = [
+@@ -1252,16 +1252,6 @@ const SETTINGS_SEARCH_ITEMS = [
        msg("Instrumented application I/O"),
      ],
    },
 -  {
 -    id: "agent-feedback",
 -    title: msg("Agent feedback"),
--    to: "/settings/labs",
+-    to: "/settings/maintenance",
 -    scope: "environment-defaults",
 -    agentFeedbackOnly: true,
 -    searchTerms: [

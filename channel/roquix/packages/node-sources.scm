@@ -140,10 +140,10 @@
                       #:directory pkg
                       #:built-files (list (file-append pkg "/one_ini_bg.wasm")))))
 
-(define-public npm-betteroffice+docx-0.6.1
+(define-public npm-betteroffice+docx-0.7.1
   (let ((directory (file-append betteroffice-wasm "/npm/docx")))
     (pack-npm-archive
-     #:archive-name "docx-0.6.1.tgz"
+     #:archive-name "docx-0.7.1.tgz"
      #:directory directory
      #:built-files (list (file-append directory "/src/wasm/generated/edit/docx_edit_bg.wasm")
                         (file-append directory "/src/wasm/generated/query/docx_query_bg.wasm")
@@ -172,20 +172,20 @@
                                         #$stem suffix "')});")))
                '("_bg.wasm" "_lean_bg.wasm"))))))))
 
-(define-public npm-betteroffice+pptx-0.6.1
+(define-public npm-betteroffice+pptx-0.7.1
   (let ((directory (betteroffice-editor-directory "pptx")))
     (pack-npm-archive
-     #:archive-name "pptx-0.6.1.tgz"
+     #:archive-name "pptx-0.7.1.tgz"
      #:directory directory
      #:built-files (list (file-append directory "/src/wasm/generated/pptx_wasm_bg.wasm")
                         (file-append directory "/src/wasm/generated/preflight/pptx_preflight_bg.wasm")
                         (file-append directory "/src/wasm/generated/pptx_wasm_lean_bg.wasm")
                         (file-append directory "/src/wasm/generated/metafile_svg_wasm_bg.wasm")))))
 
-(define-public npm-betteroffice+xlsx-0.6.1
+(define-public npm-betteroffice+xlsx-0.7.1
   (let ((directory (betteroffice-editor-directory "xlsx")))
     (pack-npm-archive
-     #:archive-name "xlsx-0.6.1.tgz"
+     #:archive-name "xlsx-0.7.1.tgz"
      #:directory directory
      #:built-files (list (file-append directory "/src/wasm/generated/xlsx_wasm_bg.wasm")
                         (file-append directory "/src/wasm/generated/preflight/xlsx_preflight_bg.wasm")
@@ -298,6 +298,12 @@
    #:archive-name "koffi-linux-x64-3.3.6.tgz"
    #:directory koffi-linux-x64-3.3.6
    #:built-files (list (file-append koffi-linux-x64-3.3.6 "/linux_x64/koffi.node"))))
+
+(define-public npm-koromix+koffi-linux-x64-3.3.8
+  (pack-npm-archive
+   #:archive-name "koffi-linux-x64-3.3.8.tgz"
+   #:directory koffi-linux-x64-3.3.8
+   #:built-files (list (file-append koffi-linux-x64-3.3.8 "/linux_x64/koffi.node"))))
 
 (define-public npm-undici-7.24.8
   (list (file-append undici-source-archive "/undici-7.24.8.tgz")))
@@ -441,7 +447,14 @@
                     #:engine "^20.19.0 || >=22.12.0"
                     #:license "MIT"))
 
-(define-public npm-yuuang+ffi-rs-linux-x64-gnu-1.3.2
+(define-public npm-oxc-transform-react+binding-linux-x64-gnu-0.164.0
+  (pack-npm-archive #:producer oxc-transform-react-native-0.164
+                    #:npm-name "@oxc-transform-react/binding-linux-x64-gnu"
+                    #:native-entry "transform-react.linux-x64-gnu.node"
+                    #:engine "^20.19.0 || >=22.12.0"
+                    #:license "MIT"))
+
+(define-public npm-yuuang+ffi-rs-linux-x64-gnu-1.3.7
   (pack-npm-archive #:producer node-ffi-rs-native
                     #:npm-name "@yuuang/ffi-rs-linux-x64-gnu"
                     #:native-entry "ffi-rs.linux-x64-gnu.node"
