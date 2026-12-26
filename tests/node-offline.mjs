@@ -52,8 +52,8 @@ try {
     assert.equal(fs.readFileSync(original, 'utf8'), contents)
     assert.equal(createRequire(path.join(cwd, 'node_modules/alpha/package.json'))('shared/package.json').version, '1.0.0')
   }
-  for (const format of ['npm-v1', 'npm', 'pnpm']) {
-    const kind = format === 'npm-v1' ? 'npm' : format
+  for (const format of ['npm-v1', 'npm', 'pnpm', 'pnpm-workspace']) {
+    const kind = format.split('-')[0]
     const cwd = path.join(tmp, format)
     fs.mkdirSync(cwd)
     const env = {...process.env, HOME: cwd, XDG_CACHE_HOME: path.join(cwd, 'cache'),
@@ -76,6 +76,28 @@ try {
       const location = name === 'shared' && version === '1.1.0' ? 'bravo/node_modules/shared' : name
       npmLock.packages['node_modules/' + location] = {name, version, dependencies, resolved:url(name, version)}
     }
+    const workspace = {
+      packages: ['packages/*'], catalog: {alpha: '^1'},
+      overrides: {bravo: '1.0.0', 'shared@^1': '1.0.0', 'shared@^2': '2.0.0'},
+    }
+    const child = {name: 'child', peerDependencies: {shared: '~1.0.0'},
+                   dependencies: {alpha: 'catalog:', renamed: 'npm:bravo@1'}}
+    if (format === 'pnpm') pnpmLock.importers['packages/omitted'] = {}
+    if (format === 'pnpm-workspace') {
+      fs.mkdirSync(path.join(cwd, 'packages/child'), {recursive: true})
+      fs.mkdirSync(path.join(cwd, 'packages/no-manifest'))
+      pnpmLock.importers['packages/no-manifest'] = {}
+      write(path.join(cwd, 'packages/child/package.json'), child)
+      write(path.join(cwd, 'pnpm-workspace.yaml'), workspace)
+      pnpmLock.catalogs = {default: {alpha: {specifier: '^1', version: '1.0.0'}}}
+      pnpmLock.overrides = workspace.overrides
+      pnpmLock.importers['.'].dependencies.bravo.specifier = '1.0.0'
+      pnpmLock.importers['packages/child'] = {dependencies: {
+        shared: {specifier: '1.0.0', version: '1.0.0'},
+        alpha: {specifier: 'catalog:', version: '1.0.0'},
+        renamed: {specifier: 'npm:bravo@1', version: 'bravo@1.0.0'},
+      }}
+    }
     const original = path.join(tmp, format + '-original-lock')
     const upstream = kind === 'npm' ? npmLock : pnpmLock
     if (format === 'npm-v1') {
@@ -93,13 +115,40 @@ try {
     fs.chmodSync(original, 0o444)
     fs.symlinkSync(original, path.join(cwd, lock))
     execFileSync(process.execPath, [helper, npmRoot, kind], {...options,
-      input: JSON.stringify({entries, lock, pnpmLock})})
+      input: JSON.stringify({entries, lock, pnpmLock,
+        install: [pnpm, 'install', '--offline', '--frozen-lockfile', '--ignore-scripts']})})
     assert.equal(fs.readFileSync(original, 'utf8'), JSON.stringify(upstream))
-    assert.equal(fs.lstatSync(path.join(cwd, lock)).isSymbolicLink(), false)
+    assert.equal(fs.lstatSync(path.join(cwd, lock)).isSymbolicLink(), kind === 'pnpm')
     if (kind === 'npm') {
       execFileSync(process.execPath, [npm, 'ci', '--offline', '--ignore-scripts'], options)
       execFileSync(process.execPath, [npm, 'ci', '--omit=dev', '--offline', '--ignore-scripts'], options)
-    } else execFileSync(pnpm, ['install', '--offline', '--frozen-lockfile', '--ignore-scripts'], options)
+    } else if (format === 'pnpm-workspace') {
+      const restored = () => {
+        for (const [file, value] of [['package.json', manifest], ['packages/child/package.json', child],
+                                    ['pnpm-workspace.yaml', workspace], [lock, upstream]])
+          assert.equal(fs.readFileSync(path.join(cwd, file), 'utf8'), JSON.stringify(value))
+        assert.equal(fs.readlinkSync(path.join(cwd, lock)), original)
+      }
+      restored()
+      assert.equal(createRequire(path.join(cwd, 'packages/child/package.json'))('renamed/package.json').name, 'bravo')
+      const run = install => execFileSync(process.execPath, [helper, npmRoot, kind], {...options,
+        stdio: 'pipe', input: JSON.stringify({entries, lock, pnpmLock, install})})
+      assert.throws(() => run([process.execPath, '-e', 'throw Error("install failed")']), /install failed/)
+      restored()
+      const shared = pnpmLock.importers['packages/child'].dependencies.shared
+      shared.specifier = '2.0.0'
+      assert.throws(() => run([pnpm, '--version']), /Outdated pnpm specifier for shared/)
+      shared.specifier = '1.0.0'
+      restored()
+      write(path.join(cwd, 'pnpm-workspace.yaml'), {...workspace, overrides: {...workspace.overrides, bravo: '2'}})
+      assert.throws(() => run([pnpm, '--version']), /Outdated pnpm override/)
+      write(path.join(cwd, 'pnpm-workspace.yaml'), workspace)
+      restored()
+      pnpmLock.importers['packages/child'].dependencies.alpha.specifier = 'stale'
+      assert.throws(() => run([pnpm, '--version']), /Outdated pnpm specifier/)
+      pnpmLock.importers['packages/child'].dependencies.alpha.specifier = 'catalog:'
+      restored()
+    }
     for (const [parent, expected] of [['alpha','1.0.0'],['bravo','1.1.0']]) {
       const entry = fs.realpathSync(path.join(cwd, 'node_modules', parent, 'package.json'))
       assert.equal(createRequire(entry)('shared/package.json').version, expected)

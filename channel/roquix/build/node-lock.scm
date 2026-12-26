@@ -155,6 +155,21 @@
          (tool (if (null? manager) (list (cond (yarn? "yarn") (npm? "npm") (else "pnpm"))) manager))
          (cache (or (and npm? (getenv "npm_config_cache"))
                     (mkdtemp (string-append (or (getenv "TMPDIR") "/tmp") "/node-cache-XXXXXX")))))
+    (define frozen-lock (and (not resolve?) lock (file-exists? lock) lock))
+    (define frozen-pnpm? (and (not (or npm? yarn?)) frozen-lock))
+    (define argv
+      (if (pair? command) command
+          (append tool
+                  (if npm?
+                      (list (if frozen-lock "ci" "install")
+                            "--offline" "--ignore-scripts" "--no-audit" "--no-fund")
+                      (list "install" "--offline" "--ignore-scripts"
+                            (if frozen-lock "--frozen-lockfile" "--no-frozen-lockfile")))
+                  (if omit-dev? (list (if npm? "--omit=dev" "--prod")) '())
+                  (append-map (lambda (name)
+                                (list (if npm? "--workspace" "--filter") name))
+                              workspaces)
+                  flags)))
     (when (and yarn? (or resolve? (pair? workspaces)))
       (error "Yarn Classic installation requires a frozen workspace lock"))
     (setenv "npm_config_cache" cache)
@@ -182,8 +197,9 @@
       (when (and (not resolve?) (> (length workspace-locks) 1))
         (error "ambiguous pnpm workspace lock" lock))
       (scm->json `((entries . ,(list->vector (map list->vector entries)))
-                   (lock . ,(and (not resolve?) lock (file-exists? lock) lock))
+                   (lock . ,frozen-lock)
                    (yq . ,yq)
+                   (install . ,(and frozen-pnpm? (list->vector argv)))
                    (pnpmLock . ,(and (pair? workspace-locks) (car workspace-locks)))
                    (omitDev . ,omit-dev?)
                    (roots . ,(list->vector
@@ -191,16 +207,7 @@
                                           documents)))) pipe)
       (unless (zero? (close-pipe pipe)) (error "cannot prepare offline package metadata")))
     (when (and resolve? lock (file-exists? lock)) (delete-file lock))
-    (let ((argv (if (pair? command) command
-                    (append tool
-                            (if npm?
-                                (list (if (file-exists? lock) "ci" "install") "--offline" "--ignore-scripts" "--no-audit" "--no-fund")
-                                (list "install" "--offline" "--ignore-scripts"
-                                      (if (and lock (file-exists? lock))
-                                          "--frozen-lockfile" "--no-frozen-lockfile")))
-                            (if omit-dev? (list (if npm? "--omit=dev" "--prod")) '())
-                            (append-map (lambda (name)
-                                          (list (if npm? "--workspace" "--filter") name))
-                                        workspaces)
-                            flags))))
+    ;; The helper runs frozen pnpm while the temporary importer declarations
+    ;; are in place and restores them before returning.
+    (unless frozen-pnpm?
       (apply execlp (car argv) argv))))

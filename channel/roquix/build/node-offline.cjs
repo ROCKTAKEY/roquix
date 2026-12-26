@@ -128,7 +128,7 @@ async function prepareYarn(lock, entries) {
 async function main() {
   let input = ''
   for await (const chunk of process.stdin) input += chunk
-  const { entries, lock, pnpmLock, yq, omitDev, roots = [] } = JSON.parse(input)
+  const { entries, lock, pnpmLock, yq, install, omitDev, roots = [] } = JSON.parse(input)
   if (kind === 'yarn') return prepareYarn(lock, entries)
   const lockedTags = Object.create(null)
   if (kind === 'npm' && lock) {
@@ -224,7 +224,7 @@ async function main() {
       }
       const key = name + '@file:' + archive
       if (Object.hasOwn(records, key)) throw new Error('Duplicate locked package: ' + key)
-      ids.set(id, {name, key})
+      ids.set(id, {name, key, archive})
       const hash = createHash('sha512')
       for await (const data of createReadStream(archive)) hash.update(data)
       records[key] = {...record, name, version, resolution: {
@@ -235,17 +235,44 @@ async function main() {
       const pos = id.indexOf('(')
       return pos < 0 ? [id, ''] : [id.slice(0, pos), id.slice(pos)]
     }
-    function reference(name, value) {
-      const [base, peers] = split(value)
-      const info = ids.get(name + '@' + base) || ids.get(base)
-      if (!info) return value
-      return (info.name === name ? info.key.slice(name.length + 1) : info.key) + peers
+    const overrides = pnpmLock.overrides || {}
+    const selectors = Object.keys(overrides)
+    const overridden = new Map()
+    function matchesOverride(selector, name, declared) {
+      if (typeof declared !== 'string') return false
+      if (selector === name) return true
+      if (!selector.startsWith(name + '@')) return false
+      const range = selector.slice(name.length + 1)
+      const spec = declared.startsWith('catalog:')
+        ? pnpmLock.catalogs?.[declared.slice(8) || 'default']?.[name]?.specifier
+        : declared
+      return range === spec || (semver.validRange(range) && semver.validRange(spec) &&
+        semver.intersects(range, spec))
     }
-    function dependencies(record, root) {
+    function dependencies(record, manifest) {
       for (const field of ['dependencies', 'optionalDependencies', 'devDependencies']) {
         for (const [name, pin] of Object.entries(record[field] || {})) {
-          if (root) pin.version = reference(name, pin.version)
-          else record[field][name] = reference(name, pin)
+          const [base, peers] = split(manifest ? pin.version : pin)
+          const info = ids.get(name + '@' + base) || ids.get(base)
+          if (!info) continue
+          const local = 'file:' + info.archive
+          const ref = (info.name === name ? local : info.key) + peers
+          if (!manifest) {
+            record[field][name] = ref
+            continue
+          }
+          // With autoInstallPeers, the lock lists peer-only declarations
+          // under dependencies even though the manifest does not.
+          const source = field === 'dependencies' && pnpmLock.settings?.autoInstallPeers &&
+            !Object.hasOwn(manifest.dependencies || {}, name) ? manifest.peerDependencies : manifest[field]
+          const declared = source?.[name]
+          const applicable = selectors.filter(key => matchesOverride(key, name, declared))
+          if (declared === undefined ||
+              (declared !== pin.specifier && !applicable.some(key => overrides[key] === pin.specifier)))
+            throw new Error('Outdated pnpm specifier for ' + name)
+          for (const key of applicable) overridden.set(key, name)
+          pin.version = ref
+          source[name] = pin.specifier = local
         }
       }
     }
@@ -253,12 +280,63 @@ async function main() {
     const snapshots = {}
     for (const [id, record] of Object.entries(pnpmLock.snapshots || {})) {
       const [base, peers] = split(id)
-      dependencies(record, false)
+      dependencies(record)
       snapshots[(ids.get(base)?.key || base) + peers] = record
     }
     pnpmLock.snapshots = snapshots
-    for (const root of Object.values(pnpmLock.importers)) dependencies(root, true)
-    await replaceWorkspaceFile(lock, JSON.stringify(pnpmLock), yq || 'yq')
+    // pnpm validates local archive references against importer declarations.
+    // Expose only the archives selected above, and keep the original ranges
+    // available for later build phases and runtime dependency selection.
+    const saved = []
+    async function temporary(file, value, yaml = false) {
+      const dir = await fs.mkdtemp(path.join(path.dirname(file), '.guix-node-'))
+      const original = path.join(dir, 'original')
+      await fs.rename(file, original)
+      saved.push([file, original, dir])
+      await replaceWorkspaceFile(file, JSON.stringify(value), yaml && (yq || 'yq'))
+    }
+    try {
+      const root = await fs.realpath('.')
+      for (const [dir, importer] of Object.entries(pnpmLock.importers)) {
+        let file, pkg
+        try {
+          const parent = await fs.realpath(dir)
+          if (parent !== root && !parent.startsWith(root + path.sep))
+            throw new Error('Importer outside workspace: ' + dir)
+          file = path.join(parent, 'package.json')
+          pkg = JSON.parse(await fs.readFile(file, 'utf8'))
+        } catch (error) {
+          // Partial checkouts can retain absent projects in the frozen lock.
+          if (error.code === 'ENOENT' && dir !== '.') continue
+          throw error
+        }
+        dependencies(importer, pkg)
+        await temporary(file, pkg)
+      }
+      if (overridden.size) {
+        const file = 'pnpm-workspace.yaml'
+        const workspace = JSON.parse(execFileSync(yq || 'yq', ['-o=json', '.', file]))
+        // A direct override would replace the file specifier again. Keep
+        // unrelated overrides and catalogs intact for pnpm to validate.
+        for (const [selector, name] of overridden) {
+          const spec = workspace.overrides?.[selector]
+          const catalog = spec?.startsWith('catalog:') && (spec.slice(8) || 'default')
+          const range = catalog === 'default' ? workspace.catalog?.[name] : workspace.catalogs?.[catalog]?.[name]
+          if ((catalog ? range : spec) !== overrides[selector])
+            throw new Error('Outdated pnpm override for ' + selector)
+          delete workspace.overrides[selector]
+          delete overrides[selector]
+        }
+        await temporary(file, workspace, true)
+      }
+      await temporary(lock, pnpmLock, true)
+      execFileSync(install[0], install.slice(1), {stdio: 'inherit'})
+    } finally {
+      for (const [file, original, dir] of saved.reverse()) {
+        await fs.rename(original, file)
+        await fs.rmdir(dir)
+      }
+    }
     return
   }
   for (const root of roots) {
