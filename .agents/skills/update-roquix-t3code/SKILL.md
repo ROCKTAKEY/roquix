@@ -10,8 +10,8 @@ description: Update roquix's T3 Code packages and the ROCKTAKEY fork to the same
 Every T3 Code update includes both the upstream packages (`t3code`,
 `t3code-cli`) and the session-sharing variants (`t3code-rocktakey`,
 `t3code-cli-rocktakey`), unless the user explicitly narrows the scope.
-Update the fork's `main` branch to the selected upstream release and update its pinned
-revision as part of the same task. An upstream-only version bump with the
+Rebase the fork's `main` branch onto the selected upstream release and pin
+the resulting commit as part of the same task. An upstream-only version bump with the
 variant left on its old base does not complete the update.
 
 The definitions live in `channel/roquix/packages/t3code.scm`. Use
@@ -19,7 +19,7 @@ The definitions live in `channel/roquix/packages/t3code.scm`. Use
 `build-guix-packages` for build execution and logs, and `verify-guix-pull`
 for channel verification.
 
-## Select the release and update the fork
+## Select the release and rebase the fork
 
 1. Confirm the requested release, or the latest stable tag of
    [pingdotgg/t3code](https://github.com/pingdotgg/t3code/releases), from
@@ -27,19 +27,31 @@ for channel verification.
    patches, native Cargo locks, Electron version, Ghostty revision, and SPDX
    data version with the currently packaged sources.
 2. Maintain the fork's features on [ROCKTAKEY/t3code](https://github.com/ROCKTAKEY/t3code)
-   branch `main`. Fetch its current tip, the packaged commit, and the upstream
-   release into a dedicated checkout. Compare the packaged commit with `main`
-   before updating so changes on either side are preserved.
-3. Merge the selected upstream release into `main` when needed. Preserve Codex
-   and OpenCode session sharing, optional forced worktree removal, and Ollama
-   Cloud usage reporting through OpenCode. Keep these changes in the fork
-   so the package can consume them together from one commit. Follow the fork
-   checkout's `AGENTS.md` and run `vp run check:changed <release-tag>`.
-   Review the diff against the release and verify that both the release and
-   the previous `main` tip are ancestors of the updated commit.
-4. Within the session's publication authorization, push the updated commit
-   to the fork's `main` with a fast-forward push. If the branch has advanced,
-   fetch and reconcile the new changes. Verify the published SHA.
+   branch `main`. In a dedicated checkout, fetch the fork's `main`, the
+   packaged commit, and the upstream release tags. Record the fetched tip
+   as `old_tip` before changing anything. Compare it with the packaged
+   commit and identify the previous upstream release (`old_base`).
+3. Rebase the fork's independent commits onto the selected release. Preserve
+   Codex and OpenCode session sharing, optional forced worktree removal, and
+   Ollama Cloud usage reporting through OpenCode. Keep these in the fork.
+
+   - If the history still includes merge `3f829adb`, first reconstruct a
+     linear series on `v0.1.18`. Start at its second parent (`bf8b2a98`),
+     which already has session sharing and worktree removal. Apply
+     `git cherry-pick -m 2 3f829adb` to retain the adapted Ollama changes,
+     then replay subsequent fork commits through `old_tip` in order.
+     Verify `git diff --exit-code "$old_tip" HEAD` before changing bases.
+   - For a linear series, run `git rebase --onto "$release" "$old_base"`
+     from its tip. Resolve conflicts against the release's interfaces and
+     account for features already integrated upstream. Review the old and
+     new series with `git range-diff`. Verify that `$release` is an ancestor
+     of HEAD and `git rev-list --merges "$release"..HEAD` is empty.
+   - Follow the fork checkout's `AGENTS.md` and run
+     `vp run check:changed <release-tag>`.
+4. Within the session's publication authorization, publish the rebased tip
+   with `git push --force-with-lease=refs/heads/main:"$old_tip" fork HEAD:refs/heads/main`
+   where `fork` points to ROCKTAKEY/t3code. If the lease fails, fetch and
+   reconcile the new changes before retrying. Verify the published SHA.
 5. Pin the full published commit and derive the variant version from its actual
    release base using `git-version`. Download that exact commit's archive and
    compute its hash. Verify that the archive is reachable before declaring
