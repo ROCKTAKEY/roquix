@@ -1,6 +1,6 @@
 ---
 name: update-roquix-t3code
-description: Update roquix's T3 Code packages and rebase the ROCKTAKEY session-sharing variant onto the same upstream release. Use for t3code updates, fork revision bumps, dependency cache regeneration, and Guix verification of desktop and CLI packages.
+description: Update roquix's T3 Code packages and the ROCKTAKEY fork to the same upstream release. Use for t3code updates, fork revision bumps, dependency cache regeneration, and Guix verification of desktop and CLI packages.
 ---
 
 # Update Roquix T3 Code
@@ -10,7 +10,7 @@ description: Update roquix's T3 Code packages and rebase the ROCKTAKEY session-s
 Every T3 Code update includes both the upstream packages (`t3code`,
 `t3code-cli`) and the session-sharing variants (`t3code-rocktakey`,
 `t3code-cli-rocktakey`), unless the user explicitly narrows the scope.
-Rebase the variant onto the selected upstream release and update its pinned
+Update the fork's `main` branch to the selected upstream release and update its pinned
 revision as part of the same task. An upstream-only version bump with the
 variant left on its old base does not complete the update.
 
@@ -19,39 +19,32 @@ The definitions live in `channel/roquix/packages/t3code.scm`. Use
 `build-guix-packages` for build execution and logs, and `verify-guix-pull`
 for channel verification.
 
-## Select the release and rebase the variant
+## Select the release and update the fork
 
 1. Confirm the requested release, or the latest stable tag of
    [pingdotgg/t3code](https://github.com/pingdotgg/t3code/releases), from
    upstream. Compare its manifests, `pnpm-lock.yaml`, `pnpm-workspace.yaml`,
    patches, native Cargo locks, Electron version, Ghostty revision, and SPDX
    data version with the currently packaged sources.
-2. Read the fork URL, branch, and pinned commit from the package definition.
-   The session-sharing source is
-   [ROCKTAKEY/t3code](https://github.com/ROCKTAKEY/t3code), branch
-   `feat/opencode-session-sharing`. Fetch the actual branch tip and upstream
-   release into a dedicated checkout; preserve unrelated work in existing
-   checkouts. Inspect differences between the pinned commit and branch tip
-   before selecting the commits to carry forward.
-3. Identify the fork's base and rebase its feature commits onto the selected
-   release tag. Resolve conflicts by preserving Codex and OpenCode session
-   sharing against the release's current interfaces. Inspect the resulting
-   commit range and use `git range-diff` where useful. Follow the fork
-   checkout's `AGENTS.md` and run `vp run check:changed <release-tag>`; the
-   explicit base includes the rebased feature changes rather than comparing
-   against an unrelated default branch. Account for functionality already
-   supplied by upstream rather than blindly retaining duplicate patches.
-   Verify that the selected release commit is an ancestor of the rebased tip.
-4. Make the rebased revision available at the repository used by the package's
-   source URL, within the session's publication authorization. A local-only SHA
-   cannot serve as a reproducible codeload source. When rewriting an authorized
-   fork branch, use a lease tied to the fetched remote tip; a changed remote
-   tip requires reconciliation rather than an unconditional force push.
-5. Pin the full rebased commit and derive the variant version from its actual
+2. Maintain the fork's features on [ROCKTAKEY/t3code](https://github.com/ROCKTAKEY/t3code)
+   branch `main`. Fetch its current tip, the packaged commit, and the upstream
+   release into a dedicated checkout. Compare the packaged commit with `main`
+   before updating so changes on either side are preserved.
+3. Merge the selected upstream release into `main` when needed. Preserve Codex
+   and OpenCode session sharing, optional forced worktree removal, and Ollama
+   Cloud usage reporting through OpenCode. Keep these changes in the fork
+   so the package can consume them together from one commit. Follow the fork
+   checkout's `AGENTS.md` and run `vp run check:changed <release-tag>`.
+   Review the diff against the release and verify that both the release and
+   the previous `main` tip are ancestors of the updated commit.
+4. Within the session's publication authorization, push the updated commit
+   to the fork's `main` with a fast-forward push. If the branch has advanced,
+   fetch and reconcile the new changes. Verify the published SHA.
+5. Pin the full published commit and derive the variant version from its actual
    release base using `git-version`. Download that exact commit's archive and
    compute its hash. Verify that the archive is reachable before declaring
    the package update complete. Report any unresolved publication constraint
-   explicitly, together with the local rebased SHA and remaining work.
+   explicitly, together with the local SHA and remaining work.
 
 ## Source and dependency identities
 
@@ -63,7 +56,7 @@ for channel verification.
 - Import the patched release lock with
   `guix shell -L channel guix-with-node-import -- guix import -i channel/roquix/packages/node-packages.scm node-lock -f /path/to/pnpm-lock.yaml t3code`.
   Each variant installs the selected workspaces offline in its own build directory.
-- Compare the rebased fork's workspace manifests, lockfile and patches before
+- Compare the updated fork's workspace manifests, lockfile and patches before
   sharing this dependency group. Give the fork its own group if
   its dependency inputs differ.
 - Compare the native helper Cargo locks and native addon versions with

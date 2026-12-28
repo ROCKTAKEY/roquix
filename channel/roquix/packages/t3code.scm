@@ -817,15 +817,11 @@ tools separately to use their subscriptions.  This package builds the server,
 Web interface, terminal WASM, and native addons from source and runs on Node.js.")
     (license license:expat)))
 
-(define %t3code-ollama-cloud-usage-patch
-  (local-file (canonicalize-path (search-path %load-path
-                  "roquix/packages/t3code/ollama-cloud-usage.patch"))))
-
 (define %t3code-rocktakey-commit
-  "bf8b2a98d853c10b8339fec4f172157d2fddf1c7")
+  "3f829adb086ac2442db61c704f1ca8d123e259ab")
 
 (define %t3code-rocktakey-version
-  (git-version %t3code-version "1" %t3code-rocktakey-commit))
+  (git-version %t3code-version "2" %t3code-rocktakey-commit))
 
 (define %t3code-rocktakey-source
   (origin
@@ -834,12 +830,11 @@ Web interface, terminal WASM, and native addons from source and runs on Node.js.
           %t3code-rocktakey-commit))
     (file-name (string-append "t3code-rocktakey-" %t3code-rocktakey-version
                               ".tar.gz"))
-    (sha256 (base32 "0jxv2q2chlsvk7cxxjcf0xbyyc021h1c9ns967j514k4pg344d5f"))
+    (sha256 (base32 "103rfl2107ql5sa499xasjnvsvzqqnsc84xqvmf02b8m8k0fgliw"))
     (patches (list %t3code-exclude-proprietary-providers-patch
                    %t3code-disable-agent-feedback-patch
                    %t3code-undici-lock-patch
-                   %t3code-office-engine-urls-patch
-                   %t3code-ollama-cloud-usage-patch))
+                   %t3code-office-engine-urls-patch))
     (patch-flags #~("-p1" "--fuzz=0"))))
 
 (define* (t3code-rocktakey-package base
