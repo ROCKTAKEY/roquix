@@ -28,6 +28,26 @@
 and updates groups in a shared roquix catalog.")
     (license license:gpl3+)))
 
+(define-public guix-import-pub
+  (package
+    (name "guix-import-pub")
+    (version "0.1.0")
+    (source (extension-source "import-pub"))
+    (build-system guile-build-system)
+    (arguments
+     (extension-arguments
+      "import-pub"
+      #:substitutions
+      (list #~(("\"yq\"") (object->string #$(file-append yq "/bin/yq"))))))
+    (native-inputs (list guix))
+    (inputs (list (lookup-package-input guix "guile")))
+    (native-search-paths (list $GUIX_EXTENSIONS_PATH))
+    (home-page "https://github.com/ROCKTAKEY/roquix")
+    (synopsis "Import Dart Pub lockfiles")
+    (description "This Guix extension generates dependency definitions from pubspec.lock
+and updates groups in a shared roquix catalog.")
+    (license license:gpl3+)))
+
 (define-public guix-import-bun
   (package
     (name "guix-import-bun")

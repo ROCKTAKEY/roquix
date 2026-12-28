@@ -12,7 +12,7 @@ export GUILE_AUTO_COMPILE=0 LC_ALL=C
 unset GUILE_LOAD_PATH GUILE_LOAD_COMPILED_PATH GUIX_PACKAGE_PATH GUIX_EXTENSIONS_PATH GUIX_PROFILE
 mkdir -p "$HOME"
 guix="$root/profile/bin/guix"
-commands='import-node-lock import-bun audit-channel audit-registry-inputs prune-registry-inputs extra-profile'
+commands='import-node-lock import-bun import-pub audit-channel audit-registry-inputs prune-registry-inputs extra-profile'
 
 for command in $commands; do
     if "$guix" "$command" --help > "$root/output" 2>&1; then
@@ -38,6 +38,6 @@ if "$guix" shell guix-audit-channel -- "$guix" audit-registry-inputs --help > "$
 fi
 grep -q 'command not found' "$root/output"
 
-for test in node-lock-import-cli bun-import-cli prune-registry-inputs; do
+for test in node-lock-import-cli bun-import-cli pub-import-cli prune-registry-inputs; do
     sh "$repository/tests/$test.sh" "$root/profile"
 done
