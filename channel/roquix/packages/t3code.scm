@@ -817,11 +817,15 @@ tools separately to use their subscriptions.  This package builds the server,
 Web interface, terminal WASM, and native addons from source and runs on Node.js.")
     (license license:expat)))
 
+(define %t3code-ollama-cloud-usage-patch
+  (local-file (canonicalize-path (search-path %load-path
+                  "roquix/packages/t3code/ollama-cloud-usage.patch"))))
+
 (define %t3code-rocktakey-commit
   "bf8b2a98d853c10b8339fec4f172157d2fddf1c7")
 
 (define %t3code-rocktakey-version
-  (git-version %t3code-version "0" %t3code-rocktakey-commit))
+  (git-version %t3code-version "1" %t3code-rocktakey-commit))
 
 (define %t3code-rocktakey-source
   (origin
@@ -834,7 +838,8 @@ Web interface, terminal WASM, and native addons from source and runs on Node.js.
     (patches (list %t3code-exclude-proprietary-providers-patch
                    %t3code-disable-agent-feedback-patch
                    %t3code-undici-lock-patch
-                   %t3code-office-engine-urls-patch))
+                   %t3code-office-engine-urls-patch
+                   %t3code-ollama-cloud-usage-patch))
     (patch-flags #~("-p1" "--fuzz=0"))))
 
 (define* (t3code-rocktakey-package base
@@ -856,8 +861,9 @@ Web interface, terminal WASM, and native addons from source and runs on Node.js.
                "Desktop coding agents with Codex and OpenCode session sharing"
                "Web coding agents with Codex and OpenCode session sharing"))
     (description (string-append (package-description base)
-                  "  This variant includes Codex and OpenCode session sharing
-and optional forced worktree removal from ROCKTAKEY's fork."))))
+                  "  This variant includes Codex and OpenCode session sharing,
+Ollama Cloud usage limits through OpenCode, and optional forced worktree
+removal from ROCKTAKEY's fork."))))
 
 (define-public t3code-rocktakey
   (t3code-rocktakey-package t3code))
