@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=LocalSend
+GenericName=An open source cross-platform alternative to AirDrop
+Comment=Securely share files and messages with nearby devices over your local network
+Exec=@out@/bin/localsend_app %U
+Icon=localsend
+Terminal=false
+Categories=GTK;FileTransfer;Network;Utility;
+Keywords=Sharing;LAN;Files;
+StartupNotify=true
+StartupWMClass=org.localsend.localsend_app
