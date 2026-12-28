@@ -818,10 +818,10 @@ Web interface, terminal WASM, and native addons from source and runs on Node.js.
     (license license:expat)))
 
 (define %t3code-rocktakey-commit
-  "3f829adb086ac2442db61c704f1ca8d123e259ab")
+  "17ed5ccd52b23e9c91995801055b2191bbc9eaec")
 
 (define %t3code-rocktakey-version
-  (git-version %t3code-version "2" %t3code-rocktakey-commit))
+  (git-version %t3code-version "3" %t3code-rocktakey-commit))
 
 (define %t3code-rocktakey-source
   (origin
@@ -830,7 +830,7 @@ Web interface, terminal WASM, and native addons from source and runs on Node.js.
           %t3code-rocktakey-commit))
     (file-name (string-append "t3code-rocktakey-" %t3code-rocktakey-version
                               ".tar.gz"))
-    (sha256 (base32 "103rfl2107ql5sa499xasjnvsvzqqnsc84xqvmf02b8m8k0fgliw"))
+    (sha256 (base32 "190zhn7lrsvfdc3j32nb5xgplbvlv5w1lzfgzmb3ya84dh7nmh72"))
     (patches (list %t3code-exclude-proprietary-providers-patch
                    %t3code-disable-agent-feedback-patch
                    %t3code-undici-lock-patch

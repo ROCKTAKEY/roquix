@@ -35,19 +35,13 @@ for channel verification.
    Codex and OpenCode session sharing, optional forced worktree removal, and
    Ollama Cloud usage reporting through OpenCode. Keep these in the fork.
 
-   - If the history still includes merge `3f829adb`, first reconstruct a
-     linear series on `v0.1.18`. Start at its second parent (`bf8b2a98`),
-     which already has session sharing and worktree removal. Apply
-     `git cherry-pick -m 2 3f829adb` to retain the adapted Ollama changes,
-     then replay subsequent fork commits through `old_tip` in order.
-     Verify `git diff --exit-code "$old_tip" HEAD` before changing bases.
-   - For a linear series, run `git rebase --onto "$release" "$old_base"`
-     from its tip. Resolve conflicts against the release's interfaces and
-     account for features already integrated upstream. Review the old and
-     new series with `git range-diff`. Verify that `$release` is an ancestor
-     of HEAD and `git rev-list --merges "$release"..HEAD` is empty.
-   - Follow the fork checkout's `AGENTS.md` and run
-     `vp run check:changed <release-tag>`.
+   From the fetched `main` tip, run `git rebase --onto "$release" "$old_base"`.
+   Resolve conflicts against the release's interfaces and account for features
+   already integrated upstream. Review the changes with
+   `git range-diff "$old_base..$old_tip" "$release..HEAD"`. Verify that the
+   release is an ancestor of HEAD and `git rev-list --merges "$release"..HEAD`
+   is empty. Follow the fork checkout's `AGENTS.md` and run
+   `vp run check:changed <release-tag>`.
 4. Within the session's publication authorization, publish the rebased tip
    with `git push --force-with-lease=refs/heads/main:"$old_tip" fork HEAD:refs/heads/main`
    where `fork` points to ROCKTAKEY/t3code. If the lease fails, fetch and
