@@ -8,7 +8,7 @@
 ;;; the Free Software Foundation; either version 3 of the License, or (at
 ;;; your option) any later version.
 
-(define-module (guix extensions import-bun)
+(define-module (roquix extensions import-bun)
   #:use-module (guix import bun)
   #:use-module (guix scripts)
   #:use-module (guix read-print)

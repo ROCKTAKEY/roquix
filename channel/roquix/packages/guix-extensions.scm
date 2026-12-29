@@ -10,3 +10,9 @@
 and updates groups in a shared roquix catalog."
    #:substitutions
    (list #~(("\"yq\"") (object->string #$(file-append yq "/bin/yq"))))))
+
+(define-public guix-import-bun
+  (guix-extension
+   "import-bun" "Import Bun lockfiles"
+   "This Guix extension generates authenticated dependency definitions from
+Bun lockfiles and updates roquix input groups."))

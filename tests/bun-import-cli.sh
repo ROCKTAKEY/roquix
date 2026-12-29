@@ -11,6 +11,8 @@ export XDG_DATA_HOME="$test_root/data"
 export XDG_STATE_HOME="$test_root/state"
 export LC_ALL=C
 unset GUILE_LOAD_PATH GUILE_LOAD_COMPILED_PATH GUIX_PACKAGE_PATH GUIX_EXTENSIONS_PATH GUIX_PROFILE
+GUIX_EXTENSIONS_PATH=$("$profile/bin/guix" shell guix-import-bun -- printenv GUIX_EXTENSIONS_PATH)
+export GUIX_EXTENSIONS_PATH
 export GUILE_AUTO_COMPILE=0
 mkdir -p "$HOME" "$test_root/source"
 guix="$profile/bin/guix"

@@ -1,3 +1,3 @@
-(use-modules (guix extensions import-bun))
+(use-modules (roquix extensions import-bun))
 
 (apply guix-import-bun (cdr (command-line)))
