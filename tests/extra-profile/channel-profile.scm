@@ -49,12 +49,12 @@
      (symlink (string-append repository "/channel/guix")
               (string-append modules "/guix"))
      (mkdir-p (string-append modules "/roquix/packages"))
-     (symlink (string-append repository "/channel/roquix/packages/guix-extra-profile.scm")
-              (string-append modules "/roquix/packages/guix-extra-profile.scm"))
-     (symlink (string-append repository "/channel/roquix/extensions")
-              (string-append modules "/roquix/extensions"))
-     (symlink (string-append repository "/channel/roquix/extra-profiles")
-              (string-append modules "/roquix/extra-profiles"))
+     (for-each
+      (lambda (path)
+        (symlink (string-append repository "/channel/roquix/" path)
+                 (string-append modules "/roquix/" path)))
+      '("guix-extension.scm" "packages/guix-extra-profile.scm"
+        "extensions" "extra-profiles"))
      (mkdir-p (string-append modules "/extra-profile/fixtures"))
      (symlink (string-append repository
                              "/tests/extra-profile/fixtures/packages.scm")
