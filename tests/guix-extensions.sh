@@ -20,6 +20,13 @@ for command in $commands; do
         exit 1
     fi
     grep -q 'command not found' "$root/output"
+    # guix edit must open this package, not the shared build helper.
+    location=$(EDITOR=echo "$guix" edit "guix-$command")
+    line=${location%% *}
+    file=${location#* }
+    sed -n "${line#+}p" "$file" | grep -Fq '(package'
+    sed -n "$((${line#+} + 1))p" "$file" | grep -Fq "(name \"guix-$command\")"
+
     "$guix" shell "guix-$command" -- "$guix" "$command" --help > "$root/help"
     grep -q "guix $command" "$root/help"
 done

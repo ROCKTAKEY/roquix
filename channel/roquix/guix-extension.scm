@@ -1,51 +1,48 @@
 (define-module (roquix guix-extension)
-  #:use-module (guix build-system copy)
   #:use-module (guix gexp)
-  #:use-module ((guix licenses) #:prefix license:)
-  #:use-module (guix packages)
-  #:use-module (guix search-paths)
-  #:export (guix-extension))
+  #:use-module (guix modules)
+  #:use-module (ice-9 match)
+  #:export (extension-source extension-arguments))
 
-(define* (guix-extension command synopsis-text description-text
-                         #:key (directories '()) (substitutions '()))
-  ;; Keep the channel modules outside (guix extensions ...) until installed.
-  (define file (string-append command ".scm"))
-  (define root "share/guix/extensions/1.5")
-  (define channel-root
-    (dirname (dirname (search-path %load-path "roquix/guix-extension.scm"))))
-  (define (channel-source path)
-    (local-file (canonicalize-path (string-append channel-root "/" path))
-                #:recursive? #t))
-  (package
-    (name (string-append "guix-" command))
-    (version "0.1.0")
-    (source
-     (file-union
-      (string-append name "-source")
-      (cons (list file (channel-source (string-append "roquix/extensions/" file)))
-            (map (lambda (dir) (list dir (channel-source dir))) directories))))
-    (build-system copy-build-system)
-    (arguments
-     (list
-      #:install-plan
-      #~'((#$file #$(string-append root "/guix/extensions/" file))
-          #$@(map (lambda (dir)
-                    (list (string-append dir "/")
-                          (string-append root "/" dir "/") #:include '(".scm")))
-                  directories))
-      #:phases
-      #~(modify-phases %standard-phases
-          (add-before 'install 'register-extension
-            (lambda _
-              (substitute* #$file
-                (("define-module \\(roquix extensions ")
-                 "define-module (guix extensions ")
-                #$@substitutions))))))
-    (native-search-paths
-     (list (search-path-specification
-            (variable "GUIX_EXTENSIONS_PATH")
-            (files (list root "share/guix/extensions")))))
-    (home-page "https://github.com/ROCKTAKEY/roquix")
-    (synopsis synopsis-text)
-    (description description-text)
-    (license license:gpl3+)))
+(define (extension-source command)
+  ;; Supply the channel modules needed by guild without installing a second
+  ;; copy of the channel's importers and registry catalogs in the profile.
+  (define module `(roquix extensions ,(string->symbol command)))
+  (define (channel-module? name)
+    (match name
+      (('roquix . _) #t)
+      (('guix 'import (or 'bun 'node-lock) . _) #t)
+      (_ #f)))
+  (file-union
+   (string-append "guix-" command "-source")
+   (map (lambda (name)
+          (let ((file (module-name->file-name name)))
+            (list (if (equal? name module)
+                      (string-append "guix/extensions/" command ".scm")
+                      file)
+                  (local-file (canonicalize-path (search-path %load-path file))))))
+        (source-module-closure (list module) #:select? channel-module?))))
+
+(define* (extension-arguments command #:key (substitutions '())
+                              (modules (string-append "^" command "\\.scm$")))
+  (define file (string-append "guix/extensions/" command ".scm"))
+  (list
+   #:scheme-file-regexp modules
+   #:phases
+   #~(modify-phases %standard-phases
+       ;; The checkout uses (roquix extensions ...) so that pulling the
+       ;; channel alone never registers a command.
+       (add-before 'build 'prepare-extension
+         (lambda _
+           (substitute* #$file
+             (("define-module \\(roquix extensions ")
+              "define-module (guix extensions ")
+             #$@substitutions)))
+       (add-after 'build 'move-to-extension-directory
+         (lambda _
+           (with-directory-excursion #$output
+             (mkdir-p "share/guix/extensions/1.5/guix/extensions")
+             (rename-file (string-append "share/guile/site/"
+                                         (target-guile-effective-version)
+                                         "/" #$file)
+                          (string-append "share/guix/extensions/1.5/" #$file))))))))

@@ -1,36 +1,93 @@
 (define-module (roquix packages guix-extensions)
+  #:use-module (gnu packages package-management)
   #:use-module (gnu packages textutils)
   #:use-module (guix gexp)
+  #:use-module (guix build-system guile)
+  #:use-module ((guix licenses) #:prefix license:)
+  #:use-module (guix packages)
+  #:use-module ((guix search-paths) #:select ($GUIX_EXTENSIONS_PATH))
   #:use-module (roquix guix-extension))
 
 (define-public guix-import-node-lock
-  (guix-extension
-   "import-node-lock" "Import npm, pnpm and Yarn Classic lockfiles"
-   "This Guix extension generates dependency definitions from Node lockfiles
-and updates groups in a shared roquix catalog."
-   #:substitutions
-   (list #~(("\"yq\"") (object->string #$(file-append yq "/bin/yq"))))))
+  (package
+    (name "guix-import-node-lock")
+    (version "0.1.0")
+    (source (extension-source "import-node-lock"))
+    (build-system guile-build-system)
+    (arguments
+     (extension-arguments
+      "import-node-lock"
+      #:substitutions
+      (list #~(("\"yq\"") (object->string #$(file-append yq "/bin/yq"))))))
+    (native-inputs (list guix))
+    (inputs (list (lookup-package-input guix "guile")))
+    (native-search-paths (list $GUIX_EXTENSIONS_PATH))
+    (home-page "https://github.com/ROCKTAKEY/roquix")
+    (synopsis "Import npm, pnpm and Yarn Classic lockfiles")
+    (description "This Guix extension generates dependency definitions from Node lockfiles
+and updates groups in a shared roquix catalog.")
+    (license license:gpl3+)))
 
 (define-public guix-import-bun
-  (guix-extension
-   "import-bun" "Import Bun lockfiles"
-   "This Guix extension generates authenticated dependency definitions from
-Bun lockfiles and updates roquix input groups."))
+  (package
+    (name "guix-import-bun")
+    (version "0.1.0")
+    (source (extension-source "import-bun"))
+    (build-system guile-build-system)
+    (arguments (extension-arguments "import-bun"))
+    (native-inputs (list guix))
+    (inputs (list (lookup-package-input guix "guile")))
+    (native-search-paths (list $GUIX_EXTENSIONS_PATH))
+    (home-page "https://github.com/ROCKTAKEY/roquix")
+    (synopsis "Import Bun lockfiles")
+    (description "This Guix extension generates authenticated dependency definitions from
+Bun lockfiles and updates roquix input groups.")
+    (license license:gpl3+)))
 
 (define-public guix-audit-channel
-  (guix-extension
-   "audit-channel" "Audit roquix packages and registry inputs"
-   "This Guix extension checks roquix packages against Guix CVE data and
-registry dependencies against OSV."))
+  (package
+    (name "guix-audit-channel")
+    (version "0.1.0")
+    (source (extension-source "audit-channel"))
+    (build-system guile-build-system)
+    (arguments (extension-arguments "audit-channel"))
+    (native-inputs (list guix))
+    (inputs (list (lookup-package-input guix "guile")))
+    (native-search-paths (list $GUIX_EXTENSIONS_PATH))
+    (home-page "https://github.com/ROCKTAKEY/roquix")
+    (synopsis "Audit roquix packages and registry inputs")
+    (description "This Guix extension checks roquix packages against Guix CVE data and
+registry dependencies against OSV.")
+    (license license:gpl3+)))
 
 (define-public guix-audit-registry-inputs
-  (guix-extension
-   "audit-registry-inputs" "Audit roquix registry inputs"
-   "This Guix extension lists registry inputs and checks npm and crates.io
-dependencies against OSV."))
+  (package
+    (name "guix-audit-registry-inputs")
+    (version "0.1.0")
+    (source (extension-source "audit-registry-inputs"))
+    (build-system guile-build-system)
+    (arguments (extension-arguments "audit-registry-inputs"))
+    (native-inputs (list guix))
+    (inputs (list (lookup-package-input guix "guile")))
+    (native-search-paths (list $GUIX_EXTENSIONS_PATH))
+    (home-page "https://github.com/ROCKTAKEY/roquix")
+    (synopsis "Audit roquix registry inputs")
+    (description "This Guix extension lists registry inputs and checks npm and crates.io
+dependencies against OSV.")
+    (license license:gpl3+)))
 
 (define-public guix-prune-registry-inputs
-  (guix-extension
-   "prune-registry-inputs" "Prune unused roquix registry inputs"
-   "This Guix extension finds and removes unused registry definitions in a
-roquix checkout."))
+  (package
+    (name "guix-prune-registry-inputs")
+    (version "0.1.0")
+    (source (extension-source "prune-registry-inputs"))
+    (build-system guile-build-system)
+    (arguments (extension-arguments "prune-registry-inputs"))
+    (native-inputs (list guix))
+    (inputs (list (lookup-package-input guix "guile")))
+    (native-search-paths (list $GUIX_EXTENSIONS_PATH))
+    (home-page "https://github.com/ROCKTAKEY/roquix")
+    (synopsis "Prune unused roquix registry inputs")
+    (description "This Guix extension finds and removes unused registry definitions in a
+roquix checkout.")
+    (license license:gpl3+)))
