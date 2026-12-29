@@ -89,11 +89,41 @@ path. The link follows package upgrades in the profile. If a Compose plugin
 is already registered at that location, update that registration to point to
 this profile. Running containers requires a reachable Docker daemon.
 
+* Guix command extensions
+After pulling roquix, choose which commands to enable. Each command has
+its own package. For example, to use the Bun importer for one invocation:
+
+#+BEGIN_SRC sh
+guix shell guix-import-bun -- guix import-bun /path/to/project/bun.lock
+#+END_SRC
+
+To keep commands available, install their packages and activate the profile
+in your current shell. For example:
+
+#+BEGIN_SRC sh
+guix install guix-import-bun guix-import-node-lock
+. "$HOME/.guix-profile/etc/profile"
+#+END_SRC
+
+| Package                      | Command                      |
+|------------------------------+------------------------------|
+| guix-import-bun              | guix import-bun              |
+| guix-import-node-lock        | guix import-node-lock        |
+| guix-audit-channel           | guix audit-channel           |
+| guix-audit-registry-inputs   | guix audit-registry-inputs   |
+| guix-prune-registry-inputs   | guix prune-registry-inputs   |
+| guix-extra-profile           | guix extra-profile           |
+
+If you previously used these commands directly after =guix pull=, install
+each one you use. Replace =guix-with-node-import= with =guix-import-node-lock=
+and use =guix import-node-lock= for [[file:docs/node-lock.org][npm, pnpm and Yarn Classic lockfiles]].
+The package includes the path to =yq= for pnpm.
+
 * Bun packaging tools
 ** Importing dependencies
 =guix import-bun= generates Guix dependency definitions from =bun.lock= or
-=bun.lockb=. Run it using the Guix profile produced by =guix pull= with this
-channel. Importing requires network access to download dependency sources and
+=bun.lockb=. Enable =guix-import-bun= as described in
+[[*Guix command extensions][Guix command extensions]]. Importing requires network access to download dependency sources and
 compute their hashes.
 
 For a text lockfile, provide a source tree containing =bun.lock= and the
@@ -761,6 +791,9 @@ and a local server using Guix-managed AMD HIP dependencies.  See
   This package is licensed by GPLv3. See [[file:LICENSE][LICENSE]].
 
 * Auditing this channel
+Enable the audit and cleanup commands you need as described in
+[[*Guix command extensions][Guix command extensions]].
+
 Run =guix audit-channel= to check the Guix packages exported by
 =(roquix packages ...)= modules against Guix's CVE data and the registry
 dependencies below against OSV. Package checks use Guix's CPE matching,
