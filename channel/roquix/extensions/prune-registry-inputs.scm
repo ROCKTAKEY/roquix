@@ -1,4 +1,4 @@
-(define-module (guix extensions prune-registry-inputs)
+(define-module (roquix extensions prune-registry-inputs)
   #:use-module (guix scripts)
   #:use-module (guix ui)
   #:use-module (ice-9 match)

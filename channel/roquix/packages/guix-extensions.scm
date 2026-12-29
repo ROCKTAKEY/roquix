@@ -16,3 +16,21 @@ and updates groups in a shared roquix catalog."
    "import-bun" "Import Bun lockfiles"
    "This Guix extension generates authenticated dependency definitions from
 Bun lockfiles and updates roquix input groups."))
+
+(define-public guix-audit-channel
+  (guix-extension
+   "audit-channel" "Audit roquix packages and registry inputs"
+   "This Guix extension checks roquix packages against Guix CVE data and
+registry dependencies against OSV."))
+
+(define-public guix-audit-registry-inputs
+  (guix-extension
+   "audit-registry-inputs" "Audit roquix registry inputs"
+   "This Guix extension lists registry inputs and checks npm and crates.io
+dependencies against OSV."))
+
+(define-public guix-prune-registry-inputs
+  (guix-extension
+   "prune-registry-inputs" "Prune unused roquix registry inputs"
+   "This Guix extension finds and removes unused registry definitions in a
+roquix checkout."))

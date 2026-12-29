@@ -1,4 +1,4 @@
-(define-module (guix extensions audit-registry-inputs)
+(define-module (roquix extensions audit-registry-inputs)
   #:use-module (roquix registry-inputs)
   #:use-module (guix scripts)
   #:use-module (guix ui)

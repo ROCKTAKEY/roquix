@@ -1,5 +1,5 @@
 ;; Exercise the audit with a stub OSV query against a catalog with a pin also used by Yarn.
-(use-modules (guix build utils) (guix extensions audit-registry-inputs)
+(use-modules (guix build utils) (roquix extensions audit-registry-inputs)
              (guix utils) (srfi srfi-64))
 
 (test-begin "audit-channel")

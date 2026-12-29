@@ -7,6 +7,8 @@ root=$(mktemp -d)
 trap 'rm -rf "$root"' EXIT HUP INT TERM
 export HOME="$root/home" XDG_CACHE_HOME="$root/cache" GUILE_AUTO_COMPILE=0
 unset GUILE_LOAD_PATH GUILE_LOAD_COMPILED_PATH GUIX_PACKAGE_PATH GUIX_EXTENSIONS_PATH GUIX_PROFILE
+GUIX_EXTENSIONS_PATH=$("$profile/bin/guix" shell guix-prune-registry-inputs -- printenv GUIX_EXTENSIONS_PATH)
+export GUIX_EXTENSIONS_PATH
 cd "$root"
 dir=channel/roquix/packages
 mkdir -p "$HOME" "$dir/bun-bootstrap"
