@@ -1,9 +1,9 @@
 --- a/terminal/setup.py
 +++ b/terminal/setup.py
-@@ -7415,11 +7415,19 @@
+@@ -8984,11 +8984,19 @@
  SHAPE_ENGINE: dict = {}       # the model-shape engine the chosen model runs on: {"shape": "q4_lite"} (strata_control/shape_engine.py); empty: the Strata engine
- 
- 
+
+
 +PACKAGED_SHAPES = {family.SHAPE: family for family in (dsv41_family, glimmer_family, hy4_family, inkling_family, nemochonk_family, qwen4_family)}
 +
 +
@@ -20,7 +20,7 @@
      if SHAPE_ENGINE.get("shape"):
          from strata_control import shape_engine
          if SHAPE_ENGINE.get("program"):               # a component with two programs (strata-q4-lite): the one this model's source runs on
-@@ -9170,6 +9178,13 @@
+@@ -11454,6 +11462,13 @@
  def engine_step(a, gpu, hip, amd, cuda_tk, vision):
      """Step 4: llama.cpp's sources and the engine (ready-made, or compiled here).  Returns (llama, engine folder, its
      BUILD.json, its library folders, the GPU (AMD on Windows: as the engine sees it), the image-encoder choice)."""
@@ -32,9 +32,31 @@
 +            eng = eng / qwen4_family.SHAPE
 +        return None, eng, meta, list(package.library_directories), gpu, vision
      if SHAPE_ENGINE.get("shape"):
-         return shape_engine_step(a, gpu, vision, hip=hip, cuda_tk=cuda_tk)
+         return shape_engine_step(a, gpu, vision, hip=hip, cuda_tk=cuda_tk, amd=amd)
      if CONTROL:
-@@ -10287,7 +10302,17 @@
+@@ -13891,6 +13906,12 @@
+         cfg = json.loads(Path(cfg_path).read_text(encoding="utf-8-sig"))
+     except (OSError, ValueError) as e:
+         return {**res, "failed": True, "note": f"{cfg_path}: could not be read ({e})"}
++    # Older Guix versions also wrote engine/strata for legacy --model runs.
++    if (isinstance(cfg, dict) and cfg.get("arch") == qwen4_family.ARCH
++            and (qwen4_family.model_arg(cfg.get("args") or []) or "").lower().endswith(".strata")):
++        cfg["exe"] = qwen4_family.q4lite_exe_reference()
++    if reader is None:
++        reader = ROOT / "engine" / qwen4_family.SHAPE / VEXE
+     info = qwen4_move.of_config(cfg, env=env, components=components, vram_gib=vram_gib, ram_gib=ram_gib, free_bytes=free_bytes, reader=reader)
+     if info is None:
+         return res
+@@ -13927,6 +13948,8 @@
+         note = "The picture reader could not be prepared for the faster engine. Nothing was changed, and the next Load tries again."
+         warn(note)
+         return {**res, "failed": True, "reason": "pictures", "note": note}
++    out["exe"] = str(ROOT / "engine" / qwen4_family.SHAPE / qwen4_family.GGUF_PROGRAM)
++    out["lib_dirs"] = list(PackagedStrata.load(PACKAGE_ROOT).library_directories)
+     mine = user_args.capture(cfg)                                                    # the person's own options, taken from the old args before they change
+     user_args.stamp(out, mine)                                                       # args_written follows the new args: the move is setup's own change, not a hand edit
+     try:
+@@ -16957,7 +16980,15 @@
      def refresh_engine_configurations(self) -> None:
          for path in installed_configs():
              config = json.loads(path.read_text(encoding="utf-8-sig"))
@@ -42,14 +64,12 @@
 +            name = next((family.EXE for family in PACKAGED_SHAPES.values()
 +                         if config.get("arch") == family.ARCH), EXE)
 +            if config.get("arch") == qwen4_family.ARCH:
-+                program = qwen4_family.program_of(config.get("exe")) or qwen4_family.GGUF_PROGRAM
-+                # Earlier Guix setups rewrote both executables to engine/strata.
-+                args = config.get("args", [])
-+                if any(flag == "--model" and str(value).lower().endswith(".strata")
-+                       for flag, value in zip(args, args[1:])):
-+                    program = qwen4_family.STRATA_PROGRAM
-+                name = Path(qwen4_family.SHAPE) / program
++                model = qwen4_family.model_arg(config.get("args") or [])
++                if (model or "").lower().endswith(".strata"):
++                    warn(f"Run strata-setup --move-to-main {path} before starting this model")
++                    continue
++                name = Path(qwen4_family.SHAPE) / qwen4_family.GGUF_PROGRAM
 +            config["exe"] = str(self.state / "engine" / name)
              config["lib_dirs"] = list(self.package.library_directories)
              write_config(path, config)
- 
+

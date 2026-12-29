@@ -107,26 +107,49 @@ class SetupTests(unittest.TestCase):
         setup.ROOT = prepared.state
         directory = prepared.state / "engine" / family.SHAPE
         directory.mkdir()
-        for program, args in ((family.GGUF_PROGRAM, ["--trunk", "model.gguf"]),
-                              (family.STRATA_PROGRAM, ["--model", "model.strata"])):
-            with self.subTest(program=program):
-                (directory / program).touch()
-                shape = {"shape": family.SHAPE}
-                if program == family.STRATA_PROGRAM:
-                    shape["program"] = program
-                with patch.dict(setup.SHAPE_ENGINE, shape, clear=True), patch.object(
-                    setup, "shape_engine_fetch", side_effect=AssertionError
-                ):
-                    _, engine, *_ = setup.engine_step(None, {"arch": "gfx1101"}, True,
-                                                      True, None, "none")
-                    self.assertEqual(directory, engine)
-                    self.assertEqual(str(directory / program), setup.engine_exe(engine))
-                config = prepared.state / "strata-qwen4.json"
-                for old in (str(prepared.state / "engine/strata"),
-                            "component:strata-q4-lite" + ("/" + program if program == family.STRATA_PROGRAM else "")):
-                    config.write_text(json.dumps({"arch": family.ARCH, "exe": old, "args": args}))
-                    prepared.refresh_engine_configurations()
-                    self.assertEqual(str(directory / program), json.loads(config.read_text())["exe"])
+        program = directory / family.GGUF_PROGRAM
+        program.touch()
+        with patch.dict(setup.SHAPE_ENGINE, {"shape": family.SHAPE}, clear=True), patch.object(
+            setup, "shape_engine_fetch", side_effect=AssertionError
+        ):
+            _, engine, *_ = setup.engine_step(None, {"arch": "gfx1101"}, True,
+                                              True, None, "none")
+            self.assertEqual(str(program), setup.engine_exe(engine))
+        config = prepared.state / "strata-qwen4.json"
+        for old in (str(prepared.state / "engine/strata"), "component:strata-q4-lite"):
+            config.write_text(json.dumps({"arch": family.ARCH, "exe": old,
+                                          "args": ["--trunk", "model.gguf"]}))
+            prepared.refresh_engine_configurations()
+            self.assertEqual(str(program), json.loads(config.read_text())["exe"])
+
+    def test_legacy_qwen4_requires_conversion_before_switching_engines(self):
+        setup = self.adapter
+        family = setup.qwen4_family
+        prepared = setup.PackagedStrata.load(self.package).prepare(self.root / "state")
+        setup.ROOT = prepared.state
+        config = prepared.state / "strata-qwen4.json"
+        old = {"arch": family.ARCH, "exe": str(prepared.state / "engine/strata"),
+               "backend": "hip", "args": ["--model", "model.strata"]}
+        config.write_text(json.dumps(old))
+        with patch.object(setup, "warn") as warn:
+            prepared.refresh_engine_configurations()
+            self.assertIn("--move-to-main", warn.call_args.args[0])
+        self.assertEqual(old, json.loads(config.read_text()))
+
+        info = dict(build="Compact", minutes=2, ok=True, pictures=False)
+        converted = dict(old, exe="component:strata-q4-lite",
+                         args=["--pack", "pack", "--native", "main/Compact.gguf", "--kv-grow"])
+        with patch.object(setup.qwen4_move, "of_config", return_value=info) as check, \
+             patch.object(setup, "qwen4_main_prepare_if_needed", return_value=converted):
+            result = setup.qwen4_route_move(config, tok=self.root)
+        self.assertTrue(result["moved"])
+        self.assertEqual(family.q4lite_exe_reference(), check.call_args.args[0]["exe"])
+        engine = prepared.state / "engine" / family.SHAPE
+        self.assertEqual(engine / setup.VEXE, check.call_args.kwargs["reader"])
+        saved = json.loads(config.read_text())
+        self.assertEqual(str(engine / family.GGUF_PROGRAM), saved["exe"])
+        self.assertEqual(["/store/rocm/lib"], saved["lib_dirs"])
+        self.assertEqual(old, json.loads(config.with_suffix(".json.bak").read_text()))
 
     def test_package_requires_runtime_libraries_without_cuda_fallback(self):
         manifest = self.package / "engine/BUILD.json"

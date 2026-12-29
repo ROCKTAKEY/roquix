@@ -20,7 +20,7 @@
   #:use-module (srfi srfi-13))
 
 (define %strata-commit
-  "464a7bde8c67caf98a65a971fa8bc9856720941c")
+  "233fe3b3d56092434d36943ce7128b102cda3534")
 
 (define (strata-resource-path name)
   (canonicalize-path
@@ -46,7 +46,7 @@
 (define-public strata-hip
   (package
     (name "strata-hip")
-    (version "0.2.44")
+    (version "0.2.45")
     (source
      (origin
        (method url-fetch)
@@ -55,7 +55,7 @@
              %strata-commit))
        (file-name (string-append "strata-" version ".tar.gz"))
        (sha256
-        (base32 "0myxmgbngs4wbx696qzy40jf4jr9ln1hsc06a0wv5ggxblbf8w1h"))
+        (base32 "1p3vzinsazfjs927c4qdf9rc235dzba90mw5gsj637ps92scfr6m"))
        (patches (list (strata-resource-path "strata-hip-setup.patch")
                       (strata-resource-path "strata-parser-timing.patch")
                       (strata-resource-path "strata-server-tests.patch")
@@ -150,19 +150,10 @@
                       "--parallel"
                       (number->string (if parallel-build?
                                           (parallel-job-count) 1)))))
-          (add-before 'build 'build-qwen4-engines
+          (add-before 'build 'build-qwen4-engine
             (lambda* (#:key configure-flags parallel-build? #:allow-other-keys)
               (let ((source (string-append (getenv "STRATA_SOURCE_DIR") "/../engine"))
                     (jobs (number->string (if parallel-build? (parallel-job-count) 1))))
-                (apply invoke "cmake" "-S" (string-append source "/src/q4lite")
-                       "-B" "q4-native" "-DCMAKE_BUILD_TYPE=Release"
-                       "-DQ4LITE_HIP=ON" "-DQ4LITE_VENDORED_ZSTD=ON"
-                       "-DCMAKE_CXX_FLAGS=-DSTRATA_GGUF_MAIN_DISABLED=1"
-                       #$(string-append "-DQ4LITE_HIP_ARCH="
-                                        (string-join %strata-hip-architectures ";"))
-                       configure-flags)
-                (invoke "cmake" "--build" "q4-native" "--target" "strata-q4-lite"
-                        "--parallel" jobs)
                 (apply invoke "cmake" "-S" source "-B" "q4-gguf"
                        "-DCMAKE_BUILD_TYPE=Release" "-DSTRATA_GEOMETRY=q4_lite"
                        configure-flags)
@@ -198,7 +189,7 @@
                 (invoke "./vision-cpu/own/strata-vision-own-test")
                 (invoke "./vision-cpu/bin/strata-vision" "--version")
                 (invoke "./vision-hip/bin/strata-vision-hip" "--version")
-                (invoke "./q4-native/strata-q4-lite" "--version")
+                (invoke "./q4-gguf/strata" "--version")
                 (invoke "./dsv41/strata-dsv41" "--version")
                 (invoke "./glimmer/strata-glimmer" "--version")
                 (invoke "./nemochonk/strata-nemochonk" "--version")
@@ -218,7 +209,11 @@
                            "import setup,unittest; setup.EXE='strata.exe'; "
                            "unittest.main(module='tools.test_setup_amd')"))
                   (invoke "python3" "tools/test_setup_choices.py")
-                  (invoke "python3" "-m" "pytest" "-q" "serve/test_hy4_flash.py")
+                  ;; Resolve tests.terminal fixtures before installed tests packages.
+                  (call-with-output-file "tests/__init__.py" (const #t))
+                  (invoke "python3" "-m" "pytest" "-q"
+                          "serve/test_hy4_flash.py"
+                          "serve/test_hy4_kind_unified_plan.py")
                   (invoke "python3"
                           "-m"
                           "unittest"
@@ -251,14 +246,11 @@
                             "glimmer/strata-glimmer"
                             "nemochonk/strata-nemochonk"))
                 (let ((qwen4 (string-append engine "/q4_lite")))
-                  (install-file "q4-native/strata-q4-lite" qwen4)
                   (install-file "q4-gguf/strata" qwen4)
                   (for-each (lambda (name)
                               (symlink (string-append "../" name)
                                        (string-append qwen4 "/" name)))
-                            '("strata-vision" "strata-vision-hip"))
-                  (symlink (string-append qwen4 "/strata-q4-lite")
-                           (string-append bin "/strata-q4-lite")))
+                            '("strata-vision" "strata-vision-hip")))
                 (for-each (lambda (name)
                             (copy-recursively (string-append source "/" name)
                                               (string-append share "/" name)))
@@ -292,7 +284,7 @@
                          "'vision':'gpu', 'lib_dirs':sys.argv[4:]},"
                          "open(sys.argv[1], 'w'))")
                         (string-append engine "/BUILD.json")
-                        "0.1.96"
+                        "0.1.97"
                         #$(string-join %strata-hip-architectures ";")
                         #$(file-append rocm-hip-runtime "/lib")
                         #$(file-append hipblas "/lib")
