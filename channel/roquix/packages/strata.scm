@@ -20,7 +20,7 @@
   #:use-module (srfi srfi-13))
 
 (define %strata-commit
-  "233fe3b3d56092434d36943ce7128b102cda3534")
+  "d339af10f7739b49ffcf49349250d7aef39a45a3")
 
 (define (strata-resource-path name)
   (canonicalize-path
@@ -46,7 +46,7 @@
 (define-public strata-hip
   (package
     (name "strata-hip")
-    (version "0.2.45")
+    (version "0.2.46")
     (source
      (origin
        (method url-fetch)
@@ -55,7 +55,7 @@
              %strata-commit))
        (file-name (string-append "strata-" version ".tar.gz"))
        (sha256
-        (base32 "1p3vzinsazfjs927c4qdf9rc235dzba90mw5gsj637ps92scfr6m"))
+        (base32 "0afk4i49hc3yri7cbmr2d0ywdjfbi1j8l8cq0j7k7zngyv1j6iyi"))
        (patches (list (strata-resource-path "strata-hip-setup.patch")
                       (strata-resource-path "strata-parser-timing.patch")
                       (strata-resource-path "strata-server-tests.patch")
@@ -63,8 +63,11 @@
                       (strata-resource-path "strata-gfx11-wave.patch")))
        (modules '((guix build utils)))
        (snippet
-        ;; The optional control vector carries a separate Qwen model license.
-        #~(delete-file-recursively "terminal/data/experimental-speed-projection"))))
+        #~(begin
+            ;; The optional control vector carries a separate Qwen model license.
+            (delete-file-recursively "terminal/data/experimental-speed-projection")
+            ;; The desktop card renderer bundles GT Walsheim Pro fonts.
+            (delete-file-recursively "app/cards")))))
     (build-system cmake-build-system)
     (arguments
      (list
@@ -284,7 +287,7 @@
                          "'vision':'gpu', 'lib_dirs':sys.argv[4:]},"
                          "open(sys.argv[1], 'w'))")
                         (string-append engine "/BUILD.json")
-                        "0.1.97"
+                        "0.1.98"
                         #$(string-join %strata-hip-architectures ";")
                         #$(file-append rocm-hip-runtime "/lib")
                         #$(file-append hipblas "/lib")
