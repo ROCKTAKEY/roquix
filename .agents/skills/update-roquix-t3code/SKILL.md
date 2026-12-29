@@ -60,7 +60,7 @@ for channel verification.
 - Match Electron to the desktop manifest and verify its release archive hash.
   The Electron origin uses `url-fetch/zipbomb`; retain that origin method.
 - Import the patched release lock with
-  `guix shell -L channel guix-with-node-import -- guix import -i channel/roquix/packages/node-packages.scm node-lock -f /path/to/pnpm-lock.yaml t3code`.
+  `guix shell guix-import-node-lock -- guix import-node-lock -i channel/roquix/packages/node-packages.scm -f /path/to/pnpm-lock.yaml t3code`.
   Each variant installs the selected workspaces offline in its own build directory.
 - Compare the updated fork's workspace manifests, lockfile and patches before
   sharing this dependency group. Give the fork its own group if

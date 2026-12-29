@@ -54,7 +54,9 @@
         (symlink (string-append repository "/channel/roquix/" path)
                  (string-append modules "/roquix/" path)))
       '("guix-extension.scm" "packages/guix-extra-profile.scm"
-        "extensions" "extra-profiles"))
+        "packages/guix-extensions.scm" "extensions" "extra-profiles"
+        "build" "import" "registry-inputs.scm" "packages/npm-registry.scm"
+        "packages/node-source-exclusions.scm"))
      (mkdir-p (string-append modules "/extra-profile/fixtures"))
      (symlink (string-append repository
                              "/tests/extra-profile/fixtures/packages.scm")

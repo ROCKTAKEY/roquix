@@ -1,5 +1,5 @@
 ;; Run with guix shell yq -- guix repl -L channel -- tests/node-lock-inputs.scm
-(use-modules (guix scripts import node-lock) (guix import node-lock) (roquix build node-lock)
+(use-modules (roquix extensions import-node-lock) (guix import node-lock) (roquix build node-lock)
              (guix tests) (gcrypt hash) (guix base32) (guix utils) (guix base64) (rnrs bytevectors)
              (ice-9 match) (ice-9 regex) (ice-9 textual-ports) (srfi srfi-64))
 
@@ -38,9 +38,13 @@
        (test-error "Yarn Classic has no dev-only lock metadata" #t
          (node-lock->expressions yarn #:omit-dev? #t))
        (test-equal "CLI accepts separate long option arguments"
-                   `((define npm-a-1.0.0 ,(car expressions)))
+                   `(define npm-a-1.0.0 ,(car expressions))
                    (mock ((guix http-client) http-fetch fetch-fixture)
-                     (guix-import-node-lock "--only" url "--lockfile" pnpm "app")))
+                     (call-with-input-string
+                         (with-output-to-string
+                           (lambda ()
+                             (guix-import-node-lock "--only" url "--lockfile" pnpm "app")))
+                       read)))
        (test-equal "registry origin" `((npm-source "a" "1.0.0" ,guix-hash)) expressions)
        (call-with-output-file pnpm
          (lambda (p)

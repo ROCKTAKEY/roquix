@@ -7,12 +7,19 @@ after applying any patches that affect its dependencies. The group is the
 symbol passed to =node-inputs= in the package definition. A project with
 multiple lockfiles can use a separate group for each workspace.
 
-Run these commands from the channel repository root. The channel's Guix
-variant registers the =node-lock= importer. This example updates Vesktop;
-replace the lockfile path with the path in your checkout.
+After pulling roquix, install the extension once and activate your profile:
 
 #+begin_src sh
-guix shell -L channel guix-with-node-import -- guix import -i channel/roquix/packages/node-packages.scm node-lock -f /path/to/Vesktop/pnpm-lock.yaml vesktop
+guix install guix-import-node-lock
+. "$HOME/.guix-profile/etc/profile"
+#+end_src
+
+For temporary use, prefix the command with =guix shell guix-import-node-lock --=.
+The package supplies =yq= for pnpm YAML files. Run the following example
+from the repository root using the lockfile from your Vesktop checkout.
+
+#+begin_src sh
+guix import-node-lock -i channel/roquix/packages/node-packages.scm -f /path/to/Vesktop/pnpm-lock.yaml vesktop
 git diff -- channel/roquix/packages/node-packages.scm
 guix build -L channel vesktop
 #+end_src
@@ -24,8 +31,9 @@ v1 =yarn.lock=. Logseq uses the groups =logseq=, =logseq-tldraw=,
 Yarn lock because v1 lockfiles contain no dev-only markers.
 The =-i= option updates the group's entries in the shared catalog and keeps
 definitions used by other groups. Omitting =-i= prints the definitions.
-A new destination is created on first import. Use =node-lock --delete-group GROUP=
-with =-i= when retiring a group. Use =--omit-dev= for a production-only dependency group. For a group that
+A new destination is created on first import. To retire a group, run
+=guix import-node-lock -i CATALOG --delete-group GROUP=.
+Use =--omit-dev= for a production-only dependency group. For a group that
 imports a specific subset of archives, pass =--only URL= for each archive.
 
 * Maintain a dependency built from source
