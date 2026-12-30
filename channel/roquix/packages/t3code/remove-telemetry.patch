@@ -1,0 +1,2880 @@
+--- a/apps/server/src/server.ts
++++ b/apps/server/src/server.ts
+@@ -85,9 +85,6 @@
+ import * as PullRequestReviewGuides from "./persistence/PullRequestReviewGuides.ts";
+ import * as PullRequestReviewGuideService from "./pullRequest/PullRequestReviewGuideService.ts";
+ import * as ServerLifecycleEvents from "./serverLifecycleEvents.ts";
+-import * as AnalyticsService from "./telemetry/AnalyticsService.ts";
+-import * as DelegatedTaskAnalytics from "./telemetry/DelegatedTaskAnalytics.ts";
+-import * as ProviderUsageAnalytics from "./telemetry/ProviderUsageAnalytics.ts";
+ import * as ModelManifest from "./provider/ModelManifest.ts";
+ import * as ResetCreditCoordinator from "./provider/resetCreditCoordinator.ts";
+ import * as EventNdjsonLogger from "./provider/EventNdjsonLogger.ts";
+@@ -199,7 +196,6 @@
+ import * as Observability from "./observability/Observability.ts";
+ import * as HeapSnapshot from "./observability/HeapSnapshot.ts";
+ import * as EventLoopMonitor from "./observability/EventLoopMonitor.ts";
+-import * as HealthTelemetry from "./telemetry/HealthTelemetry.ts";
+ import * as ServerEnvironment from "./environment/ServerEnvironment.ts";
+ import * as DirectEndpoints from "./environment/DirectEndpoints.ts";
+ import * as PrivateNetworkListener from "./environment/PrivateNetworkListener.ts";
+@@ -716,7 +712,6 @@
+   Layer.provide(UsageLimitSources.layerResetFallback),
+   Layer.provide(layerTaskFolders),
+   Layer.provide(layerScheduledTaskWebhookOrigin),
+-  Layer.provide(ProviderUsageAnalytics.layer),
+   Layer.provide(layerCheckpointStore),
+   Layer.provide(layerGitWorkflow),
+   Layer.provide(
+@@ -822,7 +817,6 @@
+   ),
+   layerThreadPullRequestWorker,
+   KeepAwake.layer,
+-  DelegatedTaskAnalytics.layer,
+   Layer.effectDiscard(
+     Effect.gen(function* () {
+       const service = yield* PullRequestSyncReactor.PullRequestSyncReactor;
+@@ -989,24 +983,7 @@
+   Layer.provideMerge(layerResourceDiagnostics),
+   Layer.provideMerge(TraceDiagnostics.layer),
+   Layer.provideMerge(TriageService.layer.pipe(Layer.provide(GitVcsDriver.layer))),
+-  // Layers memoize by reference, so this is the same policy the settings layer reads.
+-  // The event loop monitor reports stalls to analytics, so it is built over it.
+-  Layer.provideMerge(
+-    Layer.merge(
+-      EventLoopMonitor.layer,
+-      // The receiver is the one the other layers share: a layer is built once per reference.
+-      HealthTelemetry.layer.pipe(Layer.provide(layerDesktopTelemetryReceiver)),
+-    ).pipe(
+-      Layer.provideMerge(
+-        // The secret store lets analytics read the linked account again after an opt-in.
+-        AnalyticsService.layer.pipe(
+-          Layer.provide(ManagedPolicy.layer),
+-          Layer.provide(layerServerSettings),
+-          Layer.provide(ServerSecretStore.layer),
+-        ),
+-      ),
+-    ),
+-  ),
++  Layer.provideMerge(EventLoopMonitor.layer),
+   Layer.provideMerge(layerExternalLauncher),
+   Layer.provideMerge(RemoteOpenTargets.layer.pipe(Layer.provide(ProcessRunner.layer))),
+   Layer.provideMerge(
+--- a/apps/server/src/serverRuntimeStartup.ts
++++ b/apps/server/src/serverRuntimeStartup.ts
+@@ -4,11 +4,9 @@
+ import type { Project } from "@t3tools/contracts/project";
+ import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+ import { DEFAULT_PROVIDER_INTERACTION_MODE } from "@t3tools/contracts/providerPolicy";
+-import { sendingTelemetryTier } from "@t3tools/contracts/server";
+ import {
+   DEFAULT_AUTOMATIC_GIT_FETCH_INTERVAL,
+   DEFAULT_SERVER_SETTINGS,
+-  resolveProviderInstanceEnabled,
+ } from "@t3tools/contracts/settings";
+ import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
+ import * as Cause from "effect/Cause";
+@@ -23,12 +21,10 @@
+ import * as Exit from "effect/Exit";
+ import * as Fiber from "effect/Fiber";
+ import * as Layer from "effect/Layer";
+-import * as Option from "effect/Option";
+ import * as Path from "effect/Path";
+ import * as Queue from "effect/Queue";
+ import * as Ref from "effect/Ref";
+ import * as Schema from "effect/Schema";
+-import * as Struct from "effect/Struct";
+
+ import * as BackgroundPolicy from "./background/BackgroundPolicy.ts";
+ import * as ServerConfig from "./config.ts";
+@@ -43,7 +39,6 @@
+ import * as ProviderRuntimeRecovery from "./orchestration-v2/ProviderRuntimeRecoveryService.ts";
+ import * as ProviderSessionManager from "./orchestration-v2/ProviderSessionManager.ts";
+ import * as ThreadLaunch from "./orchestration-v2/ThreadLaunchService.ts";
+-import * as ThreadManagement from "./orchestration-v2/ThreadManagementService.ts";
+ import * as ManagedProjectFolders from "./project/ManagedProjectFolders.ts";
+ import * as ProjectService from "./project/ProjectService.ts";
+ import * as GitVcsDriver from "./vcs/GitVcsDriver.ts";
+@@ -51,15 +46,11 @@
+ import { VcsAutomaticFetchInterval } from "./vcs/VcsAutomaticFetchInterval.ts";
+ import { remoteRefreshFailureDelay } from "./vcs/VcsStatusBroadcaster.ts";
+ import * as ProjectionStore from "./orchestration-v2/ProjectionStore.ts";
+-import * as SqlitePersistence from "./persistence/Sqlite.ts";
+ import * as ProjectStore from "./orchestration-v2/ProjectStore.ts";
+ import * as AgentAwarenessRelay from "./relay/AgentAwarenessRelay.ts";
+ import * as ServerLifecycleEvents from "./serverLifecycleEvents.ts";
+ import * as ServerSettings from "./serverSettings.ts";
+ import { forkParked, forkParkedFiber } from "./serverActivation.ts";
+-import * as AnalyticsService from "./telemetry/AnalyticsService.ts";
+-import * as HealthTelemetry from "./telemetry/HealthTelemetry.ts";
+-import { getServerOwners } from "./telemetry/Identify.ts";
+ import * as ServerEnvironment from "./environment/ServerEnvironment.ts";
+ import * as EnvironmentAuth from "./auth/EnvironmentAuth.ts";
+ import { headlessServeOutput, resolveLocalOrigin } from "./startupAccess.ts";
+@@ -153,69 +144,6 @@
+     }),
+     enqueueCommand,
+   } satisfies CommandGate;
+-});
+-
+-const recordStartupHeartbeat = Effect.gen(function* () {
+-  const analytics = yield* AnalyticsService.AnalyticsService;
+-  const tier = sendingTelemetryTier(yield* analytics.status);
+-  if (tier === "off") return;
+-  const projects = yield* ProjectService.ProjectService;
+-  const threads = yield* ThreadManagement.ThreadManagementService;
+-
+-  const { threadCount, projectCount } = yield* Effect.all({
+-    projects: projects.snapshot,
+-    threadCount: threads.countThreads(),
+-  }).pipe(
+-    Effect.map(({ projects: projectSnapshot, threadCount }) => ({
+-      projectCount: projectSnapshot.projects.length,
+-      threadCount,
+-    })),
+-    Effect.catch((cause) =>
+-      Effect.logWarning("failed to gather V2 startup counts for telemetry", {
+-        cause,
+-      }).pipe(
+-        Effect.as({
+-          threadCount: 0,
+-          projectCount: 0,
+-        }),
+-      ),
+-    ),
+-  );
+-
+-  yield* analytics.record("server.boot.heartbeat", {
+-    threadCount,
+-    projectCount,
+-    ...(tier === "full" ? yield* fullStartupProperties : {}),
+-  });
+-  yield* analytics.recordOwners(yield* getServerOwners, "server");
+-});
+-
+-const fullStartupProperties = Effect.gen(function* () {
+-  const settings = yield* Effect.serviceOption(ServerSettings.ServerSettingsService).pipe(
+-    Effect.flatMap(
+-      Option.match({
+-        onNone: () => Effect.succeed(DEFAULT_SERVER_SETTINGS),
+-        onSome: (service) => service.getSettings,
+-      }),
+-    ),
+-    Effect.orElseSucceed(() => DEFAULT_SERVER_SETTINGS),
+-  );
+-  const instances = Object.values(settings.providerInstances);
+-  return {
+-    providerInstanceCount: instances.length,
+-    enabledDrivers: [
+-      ...new Set(instances.filter(resolveProviderInstanceEnabled).map(({ driver }) => driver)),
+-    ].toSorted(),
+-    nonDefaultSettingKeys: Struct.keys(DEFAULT_SERVER_SETTINGS)
+-      .filter(
+-        (key) =>
+-          !key.startsWith("telemetryTier") &&
+-          JSON.stringify(settings[key]) !== JSON.stringify(DEFAULT_SERVER_SETTINGS[key]),
+-      )
+-      .toSorted(),
+-    dbSetupMs: SqlitePersistence.lastSetup.durationMs,
+-    dbMigrated: SqlitePersistence.lastSetup.migrated,
+-  };
+ });
+
+ const getAutoBootstrapThreadModelSelection = (): ModelSelection => ({
+@@ -549,7 +477,6 @@
+   const serverEnvironment = yield* ServerEnvironment.ServerEnvironment;
+   const random = yield* SecureRandom.SecureRandom;
+   const launcher = yield* ServiceLauncherClient.ServiceLauncherClient;
+-  const healthTelemetry = yield* Effect.serviceOption(HealthTelemetry.HealthTelemetry);
+
+   const commandGate = yield* makeCommandGate;
+   const httpListening = yield* Deferred.make<void>();
+@@ -741,13 +668,6 @@
+
+     yield* forkParked(
+       Effect.gen(function* () {
+-        yield* Effect.logDebug("startup phase: recording startup heartbeat");
+-        yield* recordStartupHeartbeat.pipe(
+-          Effect.withSpan("server.startup.heartbeat.record", {
+-            attributes: { "startup.phase": "heartbeat.record" },
+-          }),
+-          Effect.ignoreCause({ log: true }),
+-        );
+         if (serverConfig.startupPresentation === "headless") {
+           yield* Effect.logDebug("startup phase: headless access info");
+           const output = yield* headlessServeOutput({
+@@ -769,9 +689,6 @@
+     yield* runStartupPhase("auxiliary-roots.parked", options?.awaitAuxiliaryParked ?? Effect.void);
+
+     const updateOutcome = yield* launcher.prepareTrial({ baseDir: serverConfig.baseDir });
+-    if (updateOutcome !== undefined && Option.isSome(healthTelemetry)) {
+-      yield* healthTelemetry.value.updateSettled(updateOutcome);
+-    }
+
+     yield* Effect.logDebug("startup phase: publishing welcome event", {
+       environmentId: environment.environmentId,
+--- a/apps/server/src/ws.ts
++++ b/apps/server/src/ws.ts
+@@ -26,11 +26,6 @@
+ import {
+   CommandId,
+   AuthSessionId,
+-  ClientConnectionMethod,
+-  ClientDeviceType,
+-  ClientOs,
+-  ClientSurface,
+-  ClientWebDeployment,
+   RpcClientId,
+   ThreadId,
+   type MessageId,
+@@ -66,7 +61,6 @@
+ import { OrchestrationDispatchCommandError } from "@t3tools/contracts/orchestrationDispatch";
+ import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
+ import {
+-  type OrchestrationV2Command,
+   type OrchestrationV2SearchThreadInput,
+   type OrchestrationV2ThreadProjection,
+   type OrchestrationV2GetArchivedShellSnapshotInput,
+@@ -109,7 +103,7 @@
+   type ServerConfig as ClientServerConfig,
+   type ServerConfigStreamEvent,
+   type ServerDirectEndpoint,
+-  type ServerTelemetryStatus,
++  TelemetryLockedError,
+   type ServerLifecycleStreamEvent,
+   type ServerProvider,
+   compactProviderModelCapabilities,
+@@ -120,7 +114,6 @@
+   usageLimitSourceCheckStamps,
+ } from "@t3tools/contracts/server";
+ import {
+-  CLIENT_LABS_SETTING_KEYS,
+   SERVER_SETTINGS_DEFAULTS_DIGEST,
+   diffServerSettingsWire,
+   encodeSparseServerSettings,
+@@ -155,7 +148,6 @@
+ import * as Duration from "effect/Duration";
+ import * as Base64 from "effect/encoding/Base64";
+ import * as Effect from "effect/Effect";
+-import * as Equal from "effect/Equal";
+ import * as Fiber from "effect/Fiber";
+ import * as FileSystem from "effect/FileSystem";
+ import * as Layer from "effect/Layer";
+@@ -270,7 +262,6 @@
+ import * as ProviderInstallation from "./provider/providerInstallation.ts";
+ import * as ServerSelfUpdate from "./cloud/selfUpdate.ts";
+ import * as NpmRelease from "./cloud/npmRelease.ts";
+-import * as RelayTracing from "./cloud/relayTracing.ts";
+ import * as ServerLifecycleEvents from "./serverLifecycleEvents.ts";
+ import * as ServerRuntimeStartup from "./serverRuntimeStartup.ts";
+ import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
+@@ -335,9 +326,6 @@
+ import * as ProcessResourceMonitor from "./diagnostics/ProcessResourceMonitor.ts";
+ import * as ResourceTelemetry from "./resourceTelemetry/ResourceTelemetry.ts";
+ import * as HostResources from "./resourceTelemetry/HostResources.ts";
+-import * as AnalyticsService from "./telemetry/AnalyticsService.ts";
+-import { commandFeatureUsage, featureUsage } from "./telemetry/FeatureUsage.ts";
+-import type { TelemetryOwner } from "./telemetry/Identify.ts";
+ import * as UsageService from "./usage/UsageService.ts";
+ import * as WrappedService from "./wrapped/WrappedService.ts";
+ import * as TraceDiagnostics from "./diagnostics/TraceDiagnostics.ts";
+@@ -374,7 +362,6 @@
+   SOCKET_FRAME_PARTS_QUERY_PARAM,
+   splitLargeSocketFrames,
+ } from "@t3tools/shared/socketFrameParts";
+-import { isTelemetryIdHash } from "@t3tools/shared/telemetryId";
+ import {
+   sameUsageLimitCommandCoverage,
+   withUsageLimitsCommands,
+@@ -1417,16 +1404,6 @@
+   }
+ }
+
+-const isClientSurface = Schema.is(ClientSurface);
+-const isClientLabsSettingKey = Schema.is(Schema.Literals(CLIENT_LABS_SETTING_KEYS));
+-const isClientConnectionMethod = Schema.is(ClientConnectionMethod);
+-const isClientDeviceType = Schema.is(ClientDeviceType);
+-const isClientOs = Schema.is(ClientOs);
+-const isClientWebDeployment = Schema.is(ClientWebDeployment);
+-const MAX_CLIENT_APP_VERSION_LENGTH = 64;
+-const MAX_CLIENT_BROWSER_LENGTH = 64;
+-const MAX_CLIENT_DEVICE_MODEL_LENGTH = 80;
+-
+ function hasCompatibleOrchestrationProtocol(url: URL): boolean {
+   return (
+     url.searchParams.get(ORCHESTRATION_PROTOCOL_QUERY_PARAM) ===
+@@ -1448,78 +1425,6 @@
+   readonly acceptDeferredWork?: boolean;
+ }): boolean {
+   return input.acceptBoundedSnapshot === true;
+-}
+-
+-// Keep telemetry per socket; several client types can connect simultaneously.
+-function readClientAnalyticsProps(request: HttpServerRequest.HttpServerRequest) {
+-  const url = requestUrl(request);
+-  if (Option.isNone(url)) {
+-    return {};
+-  }
+-
+-  const surface = url.value.searchParams.get("clientSurface");
+-  const appVersion = url.value.searchParams.get("clientAppVersion")?.trim() ?? "";
+-  const deviceType = url.value.searchParams.get("clientDeviceType");
+-  const os = url.value.searchParams.get("clientOs");
+-  const webDeployment = url.value.searchParams.get("clientWebDeployment");
+-  const browser = url.value.searchParams.get("clientBrowser")?.trim() ?? "";
+-  const connectionMethod = url.value.searchParams.get("connectionMethod");
+-  // Sent by a client at Full only. Names from the closed list, never a value.
+-  const clientLabs = (url.value.searchParams.get("clientLabs") ?? "")
+-    .split(",")
+-    .filter(isClientLabsSettingKey);
+-  const rawOsMajorVersion = url.value.searchParams.get("clientOsMajorVersion") ?? "";
+-  const osMajorVersion = Number(rawOsMajorVersion);
+-  const deviceModel = url.value.searchParams.get("clientDeviceModel")?.trim() ?? "";
+-  const isMobile = surface === "mobile";
+-  const hasOsMajorVersion =
+-    isMobile && rawOsMajorVersion !== "" && Number.isInteger(osMajorVersion) && osMajorVersion > 0;
+-  const hasDeviceModel =
+-    isMobile && deviceModel !== "" && deviceModel.length <= MAX_CLIENT_DEVICE_MODEL_LENGTH;
+-
+-  return {
+-    ...(isClientSurface(surface) ? { surface } : {}),
+-    ...(appVersion !== "" && appVersion.length <= MAX_CLIENT_APP_VERSION_LENGTH
+-      ? { appVersion, clientAppVersion: appVersion }
+-      : {}),
+-    ...(isClientOs(os)
+-      ? {
+-          clientOs: os,
+-          ...(isMobile && (os === "iOS" || os === "Android") ? { os } : {}),
+-        }
+-      : {}),
+-    ...(isClientDeviceType(deviceType) ? { clientDeviceType: deviceType } : {}),
+-    ...(surface === "web" && isClientWebDeployment(webDeployment) ? { webDeployment } : {}),
+-    ...(surface === "web" && browser !== "" && browser.length <= MAX_CLIENT_BROWSER_LENGTH
+-      ? { clientBrowser: browser }
+-      : {}),
+-    ...(hasOsMajorVersion ? { osMajorVersion, clientOsMajorVersion: osMajorVersion } : {}),
+-    ...(hasDeviceModel ? { deviceModel, clientDeviceModel: deviceModel } : {}),
+-    ...(isClientConnectionMethod(connectionMethod) ? { connectionMethod } : {}),
+-    ...(clientLabs.length > 0 ? { clientLabs } : {}),
+-  };
+-}
+-
+-/**
+- * Owners a connecting client reports: its hashed T3 Connect account and its
+- * hashed device id. Only hashes are accepted, so a raw id never reaches analytics.
+- */
+-function readClientOwners(
+-  request: HttpServerRequest.HttpServerRequest,
+-): ReadonlyArray<TelemetryOwner> {
+-  const url = requestUrl(request);
+-  if (Option.isNone(url)) {
+-    return [];
+-  }
+-  const params = url.value.searchParams;
+-  return (
+-    [
+-      ["connect", params.get("clientOwner")],
+-      ["device", params.get("clientDevice")],
+-    ] as const
+-  ).flatMap(([source, ownerId]) =>
+-    ownerId !== null && isTelemetryIdHash(ownerId) ? [{ source, ownerId }] : [],
+-  );
+ }
+
+ const enrichProjectShells = Effect.fn("ws.orchestrationV2.enrichProjectShells")(
+@@ -2297,17 +2202,6 @@
+       const mcpSessions = yield* McpProviderSessions.McpProviderSessions;
+       const config = yield* ServerConfig.ServerConfig;
+       const serverSettings = yield* ServerSettings.ServerSettingsService;
+-      const hostEnvironment = yield* HostProcess.Environment;
+-      const analytics = yield* AnalyticsService.AnalyticsService;
+-      // Relay tracing has additional OTel switches that the client cannot read.
+-      const telemetryObservability = (telemetry: ServerTelemetryStatus) => ({
+-        telemetry,
+-        relayTracingAllowed: RelayTracing.allowedFor(
+-          hostEnvironment,
+-          serverSettings.managedPolicy,
+-          telemetry.configuredTier,
+-        ),
+-      });
+       const secretResolver = yield* SecretResolver.SecretResolver;
+       const projectService = yield* ProjectService.ProjectService;
+       const managedFolders = yield* ManagedProjectFolders.ManagedProjectFolders;
+@@ -2451,7 +2345,13 @@
+                 }
+               : {}),
+             otlpLogsEnabled: config.otlpLogsUrl !== undefined,
+-            ...telemetryObservability(yield* analytics.status),
++            telemetry: {
++              configuredTier: "off",
++              effectiveTier: "off",
++              lockedBy: "environment",
++              lockDetail: "Roquix",
++            },
++            relayTracingAllowed: false,
+           },
+           settings,
+           ...(serverSettings.managedPolicy === undefined
+@@ -2495,7 +2395,10 @@
+           Effect.map(serverSettings.getSettings, (settings) =>
+             ServerSettings.redactServerSettingsForClient(settings, settingsClient),
+           ),
+-        [WS_METHODS.serverSetTelemetryTier]: (input) => analytics.setTier(input),
++        [WS_METHODS.serverSetTelemetryTier]: () =>
++          Effect.fail(new TelemetryLockedError({
++            lockedBy: "environment", lockDetail: "Roquix", effectiveTier: "off",
++          })),
+         [WS_METHODS.serverUpdateSettings]:
+           /* Request instrumentation already owns the span; keep this helper in that context. */
+           Effect.fnUntraced(function* ({
+@@ -2798,35 +2701,8 @@
+                       })),
+                     )
+                   : Stream.empty;
+-              // A telemetry status change rides on a settings push, so every client version
+-              // reads it. The stream starts with the current status, compared with the snapshot
+-              // above: a change between the two, such as a shell that answered, is not lost.
+-              const snapshotObservability = telemetryObservability(
+-                serverConfig.observability.telemetry,
+-              );
+-              // Seeded from the snapshot this subscription sent first, so it always has a value.
+-              const lastSettings = yield* Ref.make(serverConfig.settings);
+-              const telemetryUpdates = analytics.statusChanges.pipe(
+-                Stream.map(telemetryObservability),
+-                Stream.dropWhile((extra) => Equal.equals(extra, snapshotObservability)),
+-                // A status change still reaches the client when the settings read fails: it goes
+-                // out with the last settings this subscription saw.
+-                Stream.mapEffect((extra) =>
+-                  serverSettings.getSettings.pipe(
+-                    Effect.tap((settings) => Ref.set(lastSettings, settings)),
+-                    Effect.catch(() => Ref.get(lastSettings)),
+-                    Effect.map((settings) => ({ settings, extra })),
+-                  ),
+-                ),
+-              );
+-              const settingsUpdates = Stream.merge(
+-                settingsChanges.pipe(
+-                  Stream.tap((settings) => Ref.set(lastSettings, settings)),
+-                  Stream.map((settings) => ({ settings, extra: {} })),
+-                ),
+-                telemetryUpdates,
+-              ).pipe(
+-                Stream.map(({ settings, extra }) => ({
++              const settingsUpdates = settingsChanges.pipe(
++                Stream.map((settings) => ({
+                   version: 1 as const,
+                   type: "settingsUpdated" as const,
+                   payload: {
+@@ -2834,7 +2710,6 @@
+                       settings,
+                       settingsClient,
+                     ),
+-                    ...extra,
+                   },
+                 })),
+               );
+@@ -2913,7 +2788,6 @@
+ export const layerServerLifecycleAndTelemetryWsRpc = (currentSessionId: AuthSessionId) =>
+   ServerLifecycleAndTelemetryWsRpcGroup.toLayer(
+     Effect.gen(function* () {
+-      const analytics = yield* AnalyticsService.AnalyticsService;
+       const lifecycleEvents = yield* ServerLifecycleEvents.ServerLifecycleEvents;
+       const backgroundPolicy = yield* BackgroundPolicy.BackgroundPolicy;
+       const resourceTelemetry = yield* ResourceTelemetry.ResourceTelemetry;
+@@ -2931,7 +2805,7 @@
+         ),
+       );
+       return ServerLifecycleAndTelemetryWsRpcGroup.of({
+-        [WS_METHODS.serverReportClientError]: (input) => analytics.recordError(input),
++        [WS_METHODS.serverReportClientError]: () => Effect.succeed(false),
+         [WS_METHODS.serverProbe]: (_input) =>
+           Effect.map(DateTime.now, (now) => ({ serverTime: DateTime.formatIso(now) })),
+         [WS_METHODS.serverGetResourceTelemetryHistory]: (input) =>
+@@ -3231,11 +3105,10 @@
+
+ export const layerOrchestrationDispatchWsRpc = (options: {
+   readonly currentSession: EnvironmentAuth.AuthenticatedSession;
+-  readonly clientAnalyticsProps: Readonly<Record<string, unknown>>;
+ }) =>
+   OrchestrationDispatchWsRpcGroup.toLayer(
+     Effect.gen(function* () {
+-      const { currentSession, clientAnalyticsProps: originProps } = options;
++      const { currentSession } = options;
+       const intakeContext = yield* Effect.context<
+         | ThreadManagementService.ThreadManagementService
+         | ThreadLaunchService.ThreadLaunchService
+@@ -3246,24 +3119,6 @@
+       >();
+       const threadLaunch = yield* ThreadLaunchService.ThreadLaunchService;
+       const startup = yield* ServerRuntimeStartup.ServerRuntimeStartup;
+-      const analytics = yield* AnalyticsService.AnalyticsService;
+-      const recordClientCommandAnalytics = (command: OrchestrationV2Command) => {
+-        const usage = commandFeatureUsage(command);
+-        return Effect.all(
+-          [
+-            command.type === "message.dispatch"
+-              ? analytics.record("client.turn.requested", originProps)
+-              : Effect.void,
+-            usage === undefined
+-              ? Effect.void
+-              : analytics.record("feature.used", {
+-                  ...usage,
+-                  ...(originProps.surface === undefined ? {} : { surface: originProps.surface }),
+-                }),
+-          ],
+-          { discard: true },
+-        ).pipe(Effect.ignore);
+-      };
+       return OrchestrationDispatchWsRpcGroup.of({
+         [ORCHESTRATION_V2_WS_METHODS.dispatchCommand]: (command) =>
+           Effect.annotateCurrentSpan({
+@@ -3309,9 +3164,6 @@
+                   ),
+                 )
+                 .pipe(
+-                  Effect.tap((result) =>
+-                    result.replayed ? Effect.void : recordClientCommandAnalytics(command),
+-                  ),
+                   Effect.map((result) => ({ sequence: result.sequence })),
+                   Effect.mapError((cause) => {
+                     if (cause._tag === "EnvironmentAuthorizationError") return cause;
+@@ -3411,7 +3263,6 @@
+
+ const layerWsRpc = (
+   currentSession: EnvironmentAuth.AuthenticatedSession,
+-  clientAnalyticsProps: Readonly<Record<string, unknown>>,
+   serverBrowser: ServerBrowser.ServerBrowser["Service"],
+   reportProfiles: ServerBrowser.ProfileReporter,
+   settingsClient: ServerSettings.SettingsClient,
+@@ -3429,7 +3280,6 @@
+     layerOrchestrationReadWsRpc,
+     layerOrchestrationDispatchWsRpc({
+       currentSession,
+-      clientAnalyticsProps,
+     }),
+     layerVcsStatusAndWorkspaceWsRpc,
+     layerTerminalWsRpc,
+@@ -3457,8 +3307,6 @@
+         const mcpAppRequests = yield* McpAppRequests.McpAppRequests;
+         const mcpSignIn = yield* McpSignIn.McpSignIn;
+         const agentMcpServers = yield* AgentMcpServers.AgentMcpServers;
+-        const analytics = yield* AnalyticsService.AnalyticsService;
+-        const originProps = clientAnalyticsProps;
+         const threadLaunch = yield* ThreadLaunchService.ThreadLaunchService;
+         const threadViewers = yield* ThreadViewers.ThreadViewers;
+         const providerSessionManager = yield* ProviderSessionManager.ProviderSessionManagerV2;
+@@ -3901,24 +3749,6 @@
+                     }).pipe(Effect.provide(intakeContext)),
+                   )
+                   .pipe(
+-                    // A resumed launch is a retry of one already counted.
+-                    Effect.tap((result) =>
+-                      result.resumed
+-                        ? Effect.void
+-                        : analytics
+-                            .record("client.thread.started", {
+-                              ...originProps,
+-                              workspaceStrategy: input.workspaceStrategy.type,
+-                            })
+-                            .pipe(
+-                              Effect.andThen(
+-                                input.initialMessage === undefined
+-                                  ? Effect.void
+-                                  : analytics.record("client.turn.requested", originProps),
+-                              ),
+-                              Effect.ignore,
+-                            ),
+-                    ),
+                     Effect.map((result) => ({
+                       ...result,
+                       projection: projectThreadProjectionForWire(result.projection),
+@@ -5142,7 +4972,6 @@
+
+ export interface WsConnectionContext {
+   readonly session: EnvironmentAuth.AuthenticatedSession;
+-  readonly clientAnalyticsProps: Readonly<Record<string, unknown>>;
+   readonly settingsClient: ServerSettings.SettingsClient;
+   readonly directFileAttachments?: ExecutionEnvironmentCapabilities["fileAttachments"] | undefined;
+   readonly middleware: Layer.Layer<RpcScopeAuthorization | RpcInstrumentation.RpcInstrumentation>;
+@@ -5175,7 +5004,6 @@
+       }
+       const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
+       const sessions = yield* SessionStore.SessionStore;
+-      const analytics = yield* AnalyticsService.AnalyticsService;
+       const session = yield* serverAuth.authenticateWebSocketUpgrade(request, "rpc").pipe(
+         Effect.catchIf(EnvironmentAuth.isServerAuthCredentialError, (error) =>
+           failEnvironmentAuthInvalid(
+@@ -5192,35 +5020,17 @@
+       if (session.subject === "desktop-bootstrap") {
+         delete NodeHttpServerRequest.toIncomingMessage(request).headers["sec-websocket-extensions"];
+       }
+-      const clientAnalyticsProps = readClientAnalyticsProps(request);
+-      yield* analytics.watchOwners(readClientOwners(request), "client");
+       const ackWindow = parseSocketAckWindow(
+         url.value.searchParams.get(SOCKET_ACK_WINDOW_QUERY_PARAM),
+       );
+       const middleware = Layer.merge(
+-        RpcAuthorization.layer(session.scopes, (method, payload) => {
+-          // Usage event with the feature and its enum variant,
+-          // credited to the connecting client's surface only.
+-          const usage = featureUsage(method, payload);
+-          return usage === undefined
+-            ? Effect.void
+-            : analytics
+-                .record("feature.used", {
+-                  ...usage,
+-                  ...(clientAnalyticsProps.surface === undefined
+-                    ? {}
+-                    : { surface: clientAnalyticsProps.surface }),
+-                })
+-                .pipe(Effect.ignore);
+-        }),
++        RpcAuthorization.layer(session.scopes),
+         RpcInstrumentation.makeRpcInstrumentationLayer({
+           userAgent: request.headers["user-agent"],
+-          surface: clientAnalyticsProps.surface,
+         }),
+       );
+       const connection: WsConnectionContext = {
+         session,
+-        clientAnalyticsProps,
+         settingsClient: readSettingsClient(url.value),
+         directFileAttachments: isDirectRouteRequest(request)
+           ? {
+@@ -5302,7 +5112,6 @@
+               Effect.map(serverBrowser.profileReporter, (reportProfiles) =>
+                 layerWsRpc(
+                   connection.session,
+-                  connection.clientAnalyticsProps,
+                   serverBrowser,
+                   reportProfiles,
+                   connection.settingsClient,
+--- a/apps/server/src/orchestration-v2/ProviderEventIngestor.ts
++++ b/apps/server/src/orchestration-v2/ProviderEventIngestor.ts
+@@ -23,7 +23,6 @@
+ } from "@t3tools/contracts/orchestrationV2";
+ import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+ import * as Context from "effect/Context";
+-import * as Clock from "effect/Clock";
+ import * as DateTime from "effect/DateTime";
+ import * as Effect from "effect/Effect";
+ import * as Layer from "effect/Layer";
+@@ -32,12 +31,6 @@
+
+ import { AgentScope } from "@t3tools/shared/AgentScope";
+ import { modelSelectionsEqual } from "@t3tools/shared/model";
+-import {
+-  ProviderTurnAnalytics,
+-  type ProviderTurnAnalyticsContext,
+-} from "../telemetry/ProviderUsageAnalytics.ts";
+-import { TOOL_COUNT_FIELDS, type ToolCountField } from "../telemetry/eventProjection.ts";
+-import { countToolNames, toolNameKey } from "../telemetry/toolNames.ts";
+ import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
+ import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
+ import { UsageLimitResetFallback } from "../usage/UsageLimitSources.ts";
+@@ -228,7 +221,6 @@
+   readonly nodeId?: NodeId;
+   readonly rawEventId?: RawEventId;
+   readonly event: ProviderAdapter.ProviderAdapterEvent;
+-  readonly analyticsContext?: ProviderTurnAnalyticsContext;
+ }
+
+ export interface ProviderEventIngestorV2Shape {
+@@ -302,25 +294,12 @@
+     const projections = yield* ProjectionStore.ProjectionStoreV2;
+     const idAllocator = yield* IdAllocator.IdAllocatorV2;
+     const threadCommands = yield* ThreadCommandExecutor.ThreadCommandExecutor;
+-    const analytics = yield* ProviderTurnAnalytics;
+     const agentScope = yield* AgentScope;
+     const instances = yield* ProviderInstanceRegistry.ProviderInstanceRegistry;
+     const usageLimitResets = yield* UsageLimitResetFallback;
+     const scope = yield* Effect.scope;
+-    const completedTurnAnalytics = new Set<string>();
+     // Events built here pass the domain schema; events assembled elsewhere (rewind retirements) do not.
+     const decodedEvents = new WeakSet<OrchestrationV2DomainEvent>();
+-    // When each open provider turn first produced reasoning, a plan or text, for `ttftMs`.
+-    const firstOutputAt = new Map<string, number>();
+-    // The tool call items each open provider turn made, by item id, for the Full tool counts.
+-    // A generic tool call also keeps the key its name is counted under.
+-    interface CountedTool {
+-      readonly field: ToolCountField;
+-      readonly name?: string;
+-    }
+-    const toolItems = new Map<string, Map<string, CountedTool>>();
+-    const MAX_COUNTED_TOOL_ITEMS = 10_000;
+-
+     const makeDomainEvent =
+       /* This helper runs for individual orchestration events; the enclosing operation owns the span. */
+       Effect.fnUntraced(function* (
+@@ -819,37 +798,6 @@
+                 }),
+               ];
+             case "turn_item.updated": {
+-              const { type, providerTurnId } = input.event.turnItem;
+-              const outputKey = `${input.providerInstanceId}:${providerTurnId}`;
+-              // A late update of a turn already reported must not start its entries again.
+-              const open = providerTurnId != null && !completedTurnAnalytics.has(outputKey);
+-              if (
+-                open &&
+-                (type === "assistant_message" ||
+-                  type === "reasoning" ||
+-                  type === "proposed_plan") &&
+-                !firstOutputAt.has(outputKey)
+-              ) {
+-                firstOutputAt.set(outputKey, yield* Clock.currentTimeMillis);
+-                if (firstOutputAt.size > 4096) {
+-                  firstOutputAt.delete(firstOutputAt.keys().next().value!);
+-                }
+-              }
+-              if (open && Object.hasOwn(TOOL_COUNT_FIELDS, type)) {
+-                const items = toolItems.get(outputKey) ?? new Map<string, CountedTool>();
+-                const { turnItem } = input.event;
+-                // Each update of an item arrives here, so the count is by item id, up to a cap.
+-                if (items.size < MAX_COUNTED_TOOL_ITEMS || items.has(turnItem.id)) {
+-                  items.set(turnItem.id, {
+-                    field: TOOL_COUNT_FIELDS[type as keyof typeof TOOL_COUNT_FIELDS],
+-                    ...(turnItem.type === "dynamic_tool"
+-                      ? { name: toolNameKey(turnItem.toolName) }
+-                      : {}),
+-                  });
+-                }
+-                toolItems.set(outputKey, items);
+-                if (toolItems.size > 4096) toolItems.delete(toolItems.keys().next().value!);
+-              }
+               return [
+                 yield* makeDomainEvent(input, {
+                   type: "turn-item.updated",
+@@ -1183,58 +1131,6 @@
+                       ),
+                     ),
+               ),
+-              Effect.tap((storedEvents) =>
+-                Effect.gen(function* () {
+-                  if (
+-                    input.event.type !== "provider_turn.updated" &&
+-                    input.event.type !== "turn.terminal"
+-                  )
+-                    return;
+-                  let providerTurn: OrchestrationV2ProviderTurn | undefined;
+-                  for (const { event } of storedEvents) {
+-                    if (
+-                      event.type === "provider-turn.updated" &&
+-                      isEndedProviderTurn(event.payload.status)
+-                    )
+-                      providerTurn = event.payload;
+-                  }
+-                  if (providerTurn === undefined) return;
+-                  const key = `${input.providerInstanceId}:${providerTurn.id}`;
+-                  if (completedTurnAnalytics.has(key)) return;
+-                  completedTurnAnalytics.add(key);
+-                  if (completedTurnAnalytics.size > 4096) {
+-                    const oldest = completedTurnAnalytics.values().next().value;
+-                    if (oldest !== undefined) completedTurnAnalytics.delete(oldest);
+-                  }
+-                  const outputAt = firstOutputAt.get(key);
+-                  firstOutputAt.delete(key);
+-                  const counted = [...(toolItems.get(key)?.values() ?? [])];
+-                  const toolCounts: Partial<Record<ToolCountField, number>> = {};
+-                  for (const { field } of counted) {
+-                    toolCounts[field] = (toolCounts[field] ?? 0) + 1;
+-                  }
+-                  toolItems.delete(key);
+-                  yield* analytics.turnCompleted({
+-                    driver: input.event.driver,
+-                    providerTurn,
+-                    toolCounts,
+-                    toolNameCounts: countToolNames(
+-                      counted.flatMap(({ name }) => (name === undefined ? [] : [name])),
+-                    ),
+-                    ...(outputAt === undefined || providerTurn.startedAt === null
+-                      ? {}
+-                      : {
+-                          ttftMs: Math.max(
+-                            0,
+-                            outputAt - DateTime.toEpochMillis(providerTurn.startedAt),
+-                          ),
+-                        }),
+-                    ...(input.analyticsContext === undefined
+-                      ? {}
+-                      : { context: input.analyticsContext }),
+-                  });
+-                }),
+-              ),
+               (effect) =>
+                 input.event.type === "app_thread.created"
+                   ? threadCommands.withLock(input.event.appThread.id, effect)
+--- a/apps/server/src/orchestration-v2/RunExecutionService.ts
++++ b/apps/server/src/orchestration-v2/RunExecutionService.ts
+@@ -63,7 +63,6 @@
+ import * as Option from "effect/Option";
+ import * as Path from "effect/Path";
+ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
+-import * as ProviderUsageAnalytics from "../telemetry/ProviderUsageAnalytics.ts";
+ import type { ProjectionStoreV2Error } from "./ProjectionStore.ts";
+ import {
+   knownProviderFailureMessage,
+@@ -116,14 +115,6 @@
+ function isSettledSubagentStatus(status: OrchestrationV2Subagent["status"]): boolean {
+   return !isOrchestrationV2WorkActive(status);
+ }
+-
+-/** A provider-native subagent's turns arrive on its parent's run, but the parent agent started them. */
+-const NATIVE_SUBAGENT_TURN_ORIGIN: ProviderUsageAnalytics.ProviderTurnOrigin = {
+-  createdBy: "agent",
+-  creationSource: "provider",
+-  scheduled: false,
+-  subagent: true,
+-};
+
+ const backgroundCapableTurnItemTypes: ReadonlySet<OrchestrationV2TurnItem["type"]> = new Set([
+   "command_execution",
+@@ -849,7 +840,6 @@
+     const previewAgentActivity = yield* PreviewAgentActivity.PreviewAgentActivity;
+     const turnItemPositions = yield* TurnItemPositionStore.TurnItemPositionStoreV2;
+     const finalizationObserver = yield* RunFinalizationService.RunFinalizationObserver;
+-    const turnAnalytics = yield* ProviderUsageAnalytics.ProviderTurnAnalytics;
+     const threadCommands = yield* ThreadCommandExecutor.ThreadCommandExecutor;
+     const path = yield* Path.Path;
+     const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
+@@ -1274,18 +1264,6 @@
+         } else {
+           yield* eventSink.writeWithEffects(finalization);
+         }
+-        yield* turnAnalytics.runSettled({
+-          runId: input.run.id,
+-          status: input.terminal.status,
+-          completedAt,
+-          childrenRunning: hasOpenSubagentProjection && cascadedSubagentEvents.length === 0,
+-          ...(input.terminal.failure == null
+-            ? {}
+-            : {
+-                failureClass: input.terminal.failure.class,
+-                failureCode: input.terminal.failure.code,
+-              }),
+-        });
+         yield* input.refreshAfterTurn;
+         return true;
+       },
+@@ -1322,12 +1300,6 @@
+           Effect.map(Fiber.join),
+         ),
+       startRootRun: Effect.fn("RunExecutionService.startRootRun")(function* (input) {
+-        const rootTurnOrigin: ProviderUsageAnalytics.ProviderTurnOrigin = {
+-          createdBy: input.message.createdBy,
+-          creationSource: input.message.creationSource,
+-          scheduled: input.message.scheduledTaskId !== undefined,
+-          subagent: input.appThread.lineage.relationshipToParent === "subagent",
+-        };
+         // Startup failure and stream shutdown can report the same attempt.
+         const refreshAfterTurn = yield* Effect.cached(
+           finalizationObserver.refreshAfterTurn(input.appThread.projectId).pipe(
+@@ -1431,25 +1403,6 @@
+         const latestTurnItemOrdinal = yield* Ref.make(input.providerTurnOrdinal * 100);
+         const latestProviderThread = yield* Ref.make(input.providerThread);
+         const latestRootProviderTurn = yield* Ref.make<OrchestrationV2ProviderTurn | null>(null);
+-        // Later root turns in one attempt are provider continuations, such as Codex goal turns.
+-        let firstRootProviderTurnId: ProviderTurnId | undefined;
+-        const analyticsContext = {
+-          runId: input.run.id,
+-          modelSelection: input.modelSelection,
+-          runtimeMode: input.runtimePolicy.runtimeMode,
+-          interactionMode: input.runtimePolicy.interactionMode,
+-          origin: rootTurnOrigin,
+-          ...(input.run.restartContinuationOfRunId === undefined
+-            ? {}
+-            : { restartContinuation: true }),
+-        } satisfies ProviderUsageAnalytics.ProviderTurnAnalyticsContext;
+-        if (input.attempt.reason === "initial") {
+-          yield* turnAnalytics.runStarted({
+-            runId: input.run.id,
+-            driver: input.providerThread.driver,
+-            context: { ...analyticsContext, segment: "initial" },
+-          });
+-        }
+         const routeIdentity: ProviderEventRouteIdentity = {
+           threadId: input.run.threadId,
+           runId: input.run.id,
+@@ -2117,32 +2070,7 @@
+           const isRootProviderThreadUpdate =
+             event.type === "provider_thread.updated" &&
+             event.providerThread.id === input.providerThread.id;
+-          const nativeChildTurn =
+-            event.type === "provider_turn.updated" &&
+-            event.providerTurn.providerThreadId !== input.providerThread.id;
+-          // A root turn may report only its turn.terminal, which the ingestor turns into its update.
+-          const rootProviderTurnId =
+-            event.type === "turn.terminal"
+-              ? event.providerTurnId
+-              : event.type === "provider_turn.updated" && !nativeChildTurn
+-                ? event.providerTurn.id
+-                : undefined;
+-          firstRootProviderTurnId ??= rootProviderTurnId;
+           const storedEvents = yield* providerEventIngestor.ingestNormalized({
+-            analyticsContext: nativeChildTurn
+-              ? {
+-                  ...analyticsContext,
+-                  origin: NATIVE_SUBAGENT_TURN_ORIGIN,
+-                  segment: "native_child",
+-                }
+-              : {
+-                  ...analyticsContext,
+-                  segment:
+-                    rootProviderTurnId !== undefined &&
+-                    rootProviderTurnId !== firstRootProviderTurnId
+-                      ? "continuation"
+-                      : input.attempt.reason,
+-                },
+             providerSessionId: input.providerSessionId,
+             providerInstanceId: input.run.providerInstanceId,
+             threadId: input.run.threadId,
+--- a/apps/server/src/orchestration-v2/ProviderTurnStartService.ts
++++ b/apps/server/src/orchestration-v2/ProviderTurnStartService.ts
+@@ -76,7 +76,6 @@
+   type PreparedBackgroundCompaction,
+ } from "./BackgroundCompaction.ts";
+ import * as BackgroundCompactionService from "./BackgroundCompactionService.ts";
+-import * as ProviderUsageAnalytics from "../telemetry/ProviderUsageAnalytics.ts";
+ import * as ContextHandoffService from "./ContextHandoffService.ts";
+ import { canForkBusySourceNatively, isActiveRun } from "./CommandPolicy.ts";
+ import { contextBoundaryOrdinal, isScheduledFreshRun } from "./contextBoundary.ts";
+@@ -482,7 +481,6 @@
+   Effect.gen(function* () {
+     const launches = yield* DelegateLaunches.DelegateLaunches;
+     const eventSink = yield* EventSink.EventSinkV2;
+-    const turnAnalytics = yield* ProviderUsageAnalytics.ProviderTurnAnalytics;
+     const contextHandoffService = yield* ContextHandoffService.ContextHandoffServiceV2;
+     const idAllocator = yield* IdAllocator.IdAllocatorV2;
+     const fileSystem = yield* FileSystem.FileSystem;
+@@ -809,16 +807,9 @@
+           expectedStatus: "starting",
+           events: [...events, ...(input.additionalEvents ?? [])],
+         });
+-        // A steering restart that cannot start still ends a run whose earlier turns counted.
+         if (!written.committed) return "stopped" as const;
+         if (status === "starting") return "switched" as const;
+         yield* launches.finish(attempt.id, false);
+-        yield* turnAnalytics.runSettled({
+-          runId,
+-          status,
+-          completedAt: now,
+-          childrenRunning: false,
+-        });
+         return "settled" as const;
+       },
+     );
+--- a/apps/server/src/guest/GuestShareService.ts
++++ b/apps/server/src/guest/GuestShareService.ts
+@@ -77,7 +77,6 @@
+ import * as DocumentText from "../provider/DocumentText.ts";
+ import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
+ import * as ServerSettings from "../serverSettings.ts";
+-import * as AnalyticsService from "../telemetry/AnalyticsService.ts";
+ import { guestShareView, guestThreadModel } from "./guestView.ts";
+ import {
+   classifyGuestUploads,
+@@ -268,7 +267,6 @@
+   const { attachmentsDir } = yield* ServerConfig.ServerConfig;
+   const fileSystem = yield* FileSystem.FileSystem;
+   const random = yield* SecureRandom.SecureRandom;
+-  const analytics = yield* AnalyticsService.AnalyticsService;
+   const documents = yield* DocumentText.DocumentText;
+   const signer = yield* PayloadSigner.make(SIGNING_SECRET_NAME);
+   /** A truncated HMAC keeps invite links short. 128 bits is still far beyond guessing range. */
+@@ -443,7 +441,6 @@
+       guestName: request.name,
+     });
+     // Guests have no client connection, so their events carry no surface.
+-    yield* analytics.record("feature.used", { feature: "guest_share.join" });
+     const token = yield* signSession({ kind: "session", threadId: thread.id, shareId: share.id });
+     return { token, shareId: share.id };
+   });
+@@ -535,10 +532,6 @@
+       text: request.text,
+       ...(attachments.length === 0 ? {} : { attachments }),
+     }).pipe(Effect.onError(() => removeStored(attachments)));
+-    yield* analytics.record("feature.used", {
+-      feature: "guest_message.submit",
+-      variant: attachments.length === 0 ? "text_only" : "with_files",
+-    });
+   });
+
+   const endsShareFor = (shareId: GuestShareId) => (event: OrchestrationV2DomainEvent) => {
+--- a/apps/server/src/observability/EventLoopMonitor.ts
++++ b/apps/server/src/observability/EventLoopMonitor.ts
+@@ -8,7 +8,6 @@
+ import * as Effect from "effect/Effect";
+ import * as Layer from "effect/Layer";
+ import * as Metric from "effect/Metric";
+-import * as Option from "effect/Option";
+ import * as Path from "effect/Path";
+ import * as Ref from "effect/Ref";
+ import * as Schedule from "effect/Schedule";
+@@ -17,7 +16,6 @@
+ import * as Semaphore from "effect/Semaphore";
+
+ import * as ServerConfig from "../config.ts";
+-import * as AnalyticsService from "../telemetry/AnalyticsService.ts";
+ import * as Metrics from "./Metrics.ts";
+
+ // Lag is measured against this timer, so a stall can be undercounted by up to LAG_TIMER_MS.
+@@ -160,7 +158,6 @@
+     EventLoopMonitor,
+     Effect.gen(function* () {
+       const sample = yield* makeSampler;
+-      const analytics = yield* Effect.serviceOption(AnalyticsService.AnalyticsService);
+       // Clients sample on connect as well as the timer, and the sampler resets shared state.
+       const sampling = yield* Semaphore.make(1);
+       const warmedUp = yield* Ref.make(false);
+@@ -222,15 +219,6 @@
+         yield* Effect.logWarning(`event loop stalled for ${delayMaxMs} ms`).pipe(
+           Effect.withSpan("server.eventLoop.stall", { root: true, level: "Warn", attributes }),
+         );
+-        // Full only: `record` drops `perf.signal` at Minimal.
+-        if (Option.isSome(analytics)) {
+-          yield* analytics.value.record("perf.signal", {
+-            kind: "event_loop_stall",
+-            delayMaxMs,
+-            utilization: attributes.utilization,
+-            rssMb: attributes.rssMb,
+-          });
+-        }
+         if (stallSink !== undefined) {
+           yield* encodeStallLine({ time: detectedAt, ...attributes }).pipe(
+             Effect.flatMap((line) =>
+--- a/apps/server/src/observability/DefectReporter.ts
++++ b/apps/server/src/observability/DefectReporter.ts
+@@ -1,33 +1,6 @@
+-import { extractAppStackFrames } from "@t3tools/shared/telemetryScrub";
+ import * as Cause from "effect/Cause";
+ import * as Effect from "effect/Effect";
+ import * as ErrorReporter from "effect/ErrorReporter";
+-import * as Option from "effect/Option";
+-import * as Predicate from "effect/Predicate";
+-
+-import * as AnalyticsService from "../telemetry/AnalyticsService.ts";
+-
+-/** At Full, a defect is reported as its class and app frames. Its message and stack stay local. */
+-const reportDefect = (defect: unknown) =>
+-  Effect.serviceOption(AnalyticsService.AnalyticsService).pipe(
+-    Effect.flatMap(
+-      Option.match({
+-        onNone: () => Effect.void,
+-        onSome: (analytics) =>
+-          analytics.recordError({
+-            runtime: "server",
+-            source: "defect",
+-            errorTag:
+-              Predicate.hasProperty(defect, "_tag") && typeof defect._tag === "string"
+-                ? defect._tag
+-                : defect instanceof Error
+-                  ? defect.name
+-                  : typeof defect,
+-            appFrames: extractAppStackFrames(defect),
+-          }),
+-      }),
+-    ),
+-  );
+
+ // RpcServer reports typed failures too; log only defects.
+ const reporter: ErrorReporter.ErrorReporter = {
+@@ -36,9 +9,7 @@
+     for (const reason of cause.reasons) {
+       if (reason._tag !== "Die" || ErrorReporter.isIgnored(reason.defect)) continue;
+       Effect.runForkWith(fiber.context)(
+-        Effect.logError("Unhandled defect", Cause.fromReasons([reason])).pipe(
+-          Effect.andThen(reportDefect(reason.defect)),
+-        ),
++        Effect.logError("Unhandled defect", Cause.fromReasons([reason])),
+       );
+     }
+   },
+--- a/apps/server/src/provider/CodexChatGptAuth.ts
++++ b/apps/server/src/provider/CodexChatGptAuth.ts
+@@ -8,8 +8,6 @@
+ } from "@t3tools/contracts/providerSetup";
+ import { codexCallbackUrl } from "@t3tools/shared/codexAuthHandoff";
+ import * as Clock from "effect/Clock";
+-import * as Cause from "effect/Cause";
+-import * as AnalyticsService from "../telemetry/AnalyticsService.ts";
+ import * as Digest from "effect/crypto/Digest";
+ import * as SecureRandom from "effect/crypto/SecureRandom";
+ import * as Signature from "effect/crypto/Signature";
+@@ -33,10 +31,8 @@
+ import { type SessionLockTask, withChatGptSessionLock } from "./CodexChatGptSessionLock.ts";
+ import { TOKEN_RENEWAL_MARGIN_MS } from "./CodexManagedTokenProtocol.ts";
+ import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
+-import * as ServerSettings from "../serverSettings.ts";
+ import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
+
+-const isSetupError = Schema.is(ProviderSetupError);
+ const RESOURCE = "https://api.openai.com/v1";
+ const REQUIRED_SCOPE = "chatgpt.tokens.use.direct";
+ const DISCOVERY = "https://auth.openai.com/.well-known/openid-configuration";
+@@ -129,50 +125,6 @@
+   readonly telemetryFlow?: "direct" | "primary_handoff";
+   readonly expectedProfileKey?: string;
+ }) {
+-  const analytics = yield* Effect.serviceOption(AnalyticsService.AnalyticsService);
+-  const settings = yield* Effect.serviceOption(ServerSettings.ServerSettingsService);
+-  const track = Effect.fn("CodexChatGptAuth.track")(function* <A, E extends ProviderSetupError, R>(
+-    event: "auth" | "transfer",
+-    properties: Readonly<Record<string, string>>,
+-    task: Effect.Effect<A, E, R>,
+-    expiresAt?: number,
+-  ) {
+-    if (Option.isNone(analytics)) return yield* task;
+-    const record = (name: string, properties: Readonly<Record<string, unknown>>) =>
+-      analytics.value.record(name, properties).pipe(Effect.ignoreCause);
+-    const startedAt = yield* Clock.currentTimeMillis;
+-    yield* record(`chatgpt.${event}.started`, properties);
+-    return yield* task.pipe(
+-      Effect.onExit((result) =>
+-        Effect.gen(function* () {
+-          const endedAt = yield* Clock.currentTimeMillis;
+-          const error = Exit.isFailure(result)
+-            ? Cause.findErrorOption(result.cause)
+-            : Option.none();
+-          const counts =
+-            Exit.isSuccess(result) &&
+-            (event === "transfer" || options.telemetryFlow !== "primary_handoff")
+-              ? yield* accountCounts.pipe(Effect.catchCause(() => Effect.succeed({})))
+-              : {};
+-          yield* record(`chatgpt.${event}.completed`, {
+-            ...counts,
+-            ...properties,
+-            outcome: Exit.isSuccess(result)
+-              ? "succeeded"
+-              : Cause.hasInterruptsOnly(result.cause)
+-                ? expiresAt !== undefined && endedAt >= expiresAt
+-                  ? "expired"
+-                  : "cancelled"
+-                : "failed",
+-            durationMs: Math.max(0, endedAt - startedAt),
+-            ...(Option.isSome(error) && isSetupError(error.value)
+-              ? { failureStage: error.value.operation }
+-              : {}),
+-          });
+-        }),
+-      ),
+-    );
+-  });
+   const http = yield* HttpClient.HttpClient;
+   const store = yield* ProviderCredentialStore.make("codex-chatgpt", options.instanceId);
+   const registrationStore = yield* ProviderCredentialStore.make(
+@@ -346,53 +298,6 @@
+           ),
+     ),
+   );
+-  const accountCounts = Effect.gen(function* () {
+-    const instanceIds = new Set<string>([options.instanceId]);
+-    if (Option.isSome(settings)) {
+-      const current = yield* settings.value.getSettings;
+-      instanceIds.add("codex");
+-      for (const [id, instance] of Object.entries(current.providerInstances)) {
+-        if (instance.driver === "codex") instanceIds.add(id);
+-      }
+-    }
+-    const accounts = new Set<string>();
+-    const connections = new Set<string>();
+-    const savedConnections = new Set<string>();
+-    let unidentifiedConnectedConnectionCount = 0;
+-    for (const id of instanceIds) {
+-      const registrations = yield* ProviderCredentialStore.make("codex-chatgpt-registration", id);
+-      const registrationBytes = yield* registrations.get;
+-      if (Option.isSome(registrationBytes)) {
+-        const saved = yield* decodeRegistration(new TextDecoder().decode(registrationBytes.value));
+-        for (const profile of "profiles" in saved ? saved.profiles : [saved]) {
+-          savedConnections.add(profile.clientId);
+-        }
+-      }
+-      const credentials = yield* ProviderCredentialStore.make("codex-chatgpt", id);
+-      const credentialBytes = yield* credentials.get;
+-      if (Option.isNone(credentialBytes)) continue;
+-      const saved = yield* decodeSessions(new TextDecoder().decode(credentialBytes.value));
+-      for (const session of "sessions" in saved ? saved.sessions : [saved]) {
+-        if (!session.scopes.includes(REQUIRED_SCOPE) || connections.has(session.clientId)) continue;
+-        connections.add(session.clientId);
+-        // Client-scoped subjects need verified email for local counting only; never export email or merge profiles.
+-        const email = session.email?.trim().toLowerCase();
+-        if (email) accounts.add(email);
+-        else unidentifiedConnectedConnectionCount++;
+-      }
+-    }
+-    return {
+-      accountCountScope: Option.isSome(settings) ? "environment" : "provider_instance",
+-      connectedAccountCount: accounts.size,
+-      connectedConnectionCount: connections.size,
+-      savedConnectionCount: savedConnections.size,
+-      unidentifiedConnectedConnectionCount,
+-    };
+-  }).pipe(
+-    Effect.provideService(ServerSecretStore.ServerSecretStore, secrets),
+-    Effect.provideService(SecureRandom.SecureRandom, random),
+-    Effect.provideService(Digest.Digest, digest),
+-  );
+   const saveRegistration = Effect.fnUntraced(function* (profile: typeof Registration.Type) {
+     const saved = yield* readRegistrations;
+     let connectionNumber = saved.profiles.length + 1;
+@@ -1069,27 +974,7 @@
+       ];
+     }),
+     authenticate: (method, context) =>
+-      lock.withPermit(
+-        track(
+-          "auth",
+-          {
+-            flow: options.telemetryFlow ?? "direct",
+-            intent:
+-              options.telemetryFlow === "primary_handoff"
+-                ? options.reconnectProfile
+-                  ? "saved_profile"
+-                  : "different_account"
+-                : method === "chatgpt-change-account"
+-                  ? "different_account"
+-                  : method.startsWith("chatgpt-profile:")
+-                    ? "saved_profile"
+-                    : "default",
+-            callbackMode: context.callbackMode ?? "server",
+-          },
+-          authenticate(method, context),
+-          context.expiresAt,
+-        ),
+-      ),
++      lock.withPermit(authenticate(method, context)),
+     removeMethod: Effect.fn("CodexChatGptAuth.removeMethod")(function (methodId) {
+       return lock.withPermit(
+         withSessionLock(
+@@ -1213,13 +1098,9 @@
+       yield* save(profile.credentials, true);
+     });
+     return lock.withPermit(
+-      track(
+-        "transfer",
+-        { flow: "primary_handoff" },
+         validate.pipe(
+           Effect.andThen(controller.adoptCredentials!(withSessionLock(saveImported), stopSessions)),
+         ),
+-      ),
+     );
+   };
+   return {
+--- a/apps/server/src/mcp/McpHttpServer.ts
++++ b/apps/server/src/mcp/McpHttpServer.ts
+@@ -52,15 +52,6 @@
+ import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
+ import * as PullRequestService from "../pullRequest/PullRequestService.ts";
+ import * as PullRequestWatchService from "../pullRequest/PullRequestWatchService.ts";
+-import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
+-import * as AnalyticsService from "../telemetry/AnalyticsService.ts";
+-import {
+-  type AgentThread,
+-  agentToolProperties,
+-  handoffSettings,
+-  MAX_REPORTED_DEPTH,
+-  toolOutcome,
+-} from "../telemetry/ProviderDimensions.ts";
+ import { advertisedJsonSchema } from "./advertisedJsonSchema.ts";
+ import * as McpClientInput from "./McpClientInput.ts";
+ import * as McpInvocationContext from "./McpInvocationContext.ts";
+@@ -1151,238 +1142,6 @@
+   );
+ });
+
+-/**
+- * Tools that hand work to another thread's agent: they create it, message it,
+- * steer it, or move context into it. Their events name the receiving agent too.
+- */
+-const HANDOFF_TOOLS: ReadonlySet<string> = new Set([
+-  "delegate_task",
+-  "create_threads",
+-  "t3_thread_launch",
+-  "t3_thread_send",
+-  "t3_thread_send_attachments",
+-  "schedule_task",
+-  "run_scheduled_task_now",
+-]);
+-
+-/** Tool actions that hand work over with only a `{ sequence }` result; the input names the thread. */
+-const INPUT_TARGET_ACTIONS: Readonly<Record<string, ReadonlySet<string>>> = {
+-  t3_queue: new Set(["edit", "promote_to_steer"]),
+-  t3_pending_request: new Set(["respond"]),
+-};
+-
+-/** Tool actions that hand work over and name the receiving thread in their result. */
+-const RESULT_TARGET_ACTIONS: Readonly<Record<string, ReadonlySet<string>>> = {
+-  t3_thread_transfer: new Set(["fork", "merge_back"]),
+-};
+-
+-const hasAction = (
+-  actions: Readonly<Record<string, ReadonlySet<string>>>,
+-  tool: string,
+-  args: unknown,
+-) =>
+-  actions[tool]?.has(String((args as { readonly action?: unknown } | null | undefined)?.action)) ===
+-  true;
+-
+-const isInputTargetHandoff = (tool: string, args: unknown) =>
+-  hasAction(INPUT_TARGET_ACTIONS, tool, args);
+-
+-const resultThreadKeys = ["childThreadId", "targetThreadId", "boundThreadId", "threadId"] as const;
+-
+-/** Thread ids a handoff tool result names: the thread that received the work. */
+-const resultThreadIds = (content: unknown): ReadonlyArray<string> => {
+-  if (typeof content !== "object" || content === null) return [];
+-  const record = content as Readonly<Record<string, unknown>>;
+-  if (Array.isArray(record.threads)) return record.threads.flatMap(resultThreadIds);
+-  const key = resultThreadKeys.find((candidate) => typeof record[candidate] === "string");
+-  return key === undefined ? [] : [record[key] as string];
+-};
+-
+-/**
+- * Thread ids that received a handoff. The input's `threadId` is used only after
+- * the call succeeded, so it is one the handler already resolved and authorized.
+- */
+-const handoffTargetIds = (
+-  tool: string,
+-  args: unknown,
+-  result: McpSchema.CallToolResult | undefined,
+-): ReadonlyArray<string> => {
+-  if (!isInputTargetHandoff(tool, args)) return resultThreadIds(result?.structuredContent);
+-  if (result === undefined || toolOutcome(result).outcome !== "ok") return [];
+-  const threadId = (args as { readonly threadId?: unknown } | null | undefined)?.threadId;
+-  return typeof threadId === "string" ? [threadId] : [];
+-};
+-
+-const isMcpInvalidParams = Schema.is(McpSchema.InvalidParams);
+-
+-const exitFailureCode = (cause: Cause.Cause<unknown>): string | undefined => {
+-  if (Cause.hasInterruptsOnly(cause)) return "cancelled";
+-  if (
+-    cause.reasons.some((reason) => Cause.isFailReason(reason) && isMcpInvalidParams(reason.error))
+-  ) {
+-    return "invalid_params";
+-  }
+-  return undefined;
+-};
+-
+-/** Tool analytics must never include IDs, prompts or free text. */
+-const withToolAnalytics =
+-  /* Request instrumentation already owns the span; keep this helper in that context. */
+-  Effect.fnUntraced(function* <A, E, R>(registration: Effect.Effect<A, E, R>) {
+-    const server = yield* McpServer.McpServer;
+-    const analytics = yield* Effect.serviceOption(AnalyticsService.AnalyticsService);
+-    if (Option.isNone(analytics)) return yield* registration;
+-    const registry = yield* Effect.serviceOption(ProviderRegistry.ProviderRegistry);
+-    const threads = yield* Effect.serviceOption(ThreadManagementService.ThreadManagementService);
+-    const failures = yield* ToolFailures.ToolFailures;
+-    const shellOf = (threadId: string) =>
+-      Option.isNone(threads)
+-        ? Effect.succeed(null)
+-        : threads.value
+-            .getThreadShell(ThreadId.make(threadId))
+-            .pipe(Effect.orElseSucceed(() => null));
+-    // Delegation depth: parents walked from the caller, capped.
+-    const depthOf =
+-      /* Request instrumentation already owns the span; keep this helper in that context. */
+-      Effect.fnUntraced(function* (thread: AgentThread) {
+-        let depth = 0;
+-        let parentId =
+-          thread.lineage.relationshipToParent === "subagent" ? thread.lineage.parentThreadId : null;
+-        while (parentId !== null && depth < MAX_REPORTED_DEPTH) {
+-          depth += 1;
+-          const parent = yield* shellOf(parentId);
+-          parentId =
+-            parent?.lineage.relationshipToParent === "subagent"
+-              ? parent.lineage.parentThreadId
+-              : null;
+-        }
+-        return depth;
+-      });
+-    // Whether the caller's active run was started by a scheduled task.
+-    const scheduledRunOf = (threadId: string, runId: RunId | null) =>
+-      Option.isNone(threads) || runId === null
+-        ? Effect.succeed(false)
+-        : Effect.gen(function* () {
+-            const id = ThreadId.make(threadId);
+-            const { runs } = yield* threads.value.getThreadRecords(id, ["runs"], {
+-              runIds: [runId],
+-            });
+-            const run = runs.find((candidate) => candidate.id === runId);
+-            if (run === undefined) return false;
+-            const messages = yield* threads.value.getMessagesById(id, [run.userMessageId]);
+-            return messages.get(run.userMessageId)?.scheduledTaskId !== undefined;
+-          }).pipe(Effect.orElseSucceed(() => false));
+-    const record =
+-      /* Request instrumentation already owns the span; keep this helper in that context. */
+-      Effect.fnUntraced(
+-        function* (
+-          tool: string,
+-          args: unknown,
+-          result: McpSchema.CallToolResult | undefined,
+-          durationMs: number,
+-          declared: string | undefined,
+-        ) {
+-          const handoff =
+-            HANDOFF_TOOLS.has(tool) ||
+-            isInputTargetHandoff(tool, args) ||
+-            hasAction(RESULT_TARGET_ACTIONS, tool, args);
+-          const outcome = toolOutcome(result, declared);
+-          // Client credentials (no calling thread) report an unknown caller.
+-          const invocation = Option.getOrUndefined(
+-            yield* Effect.serviceOption(McpInvocationContext.McpInvocationContext),
+-          )?.thread;
+-          if (
+-            invocation !== undefined &&
+-            "errorCode" in outcome &&
+-            outcome.errorCode !== "cancelled"
+-          ) {
+-            failures.note(
+-              invocation.threadId,
+-              tool,
+-              outcome.errorCode,
+-              yield* Clock.currentTimeMillis,
+-            );
+-          }
+-          // Agents call status, read, and preview tools in tight loops, so an
+-          // event per successful call floods analytics. Only failures count there.
+-          if (!handoff && outcome.outcome === "ok") return;
+-          const providers = Option.isSome(registry) ? yield* registry.value.getProviders : [];
+-          // Only handoff tools pay for thread lookups; the rest report the
+-          // caller's provider from the credential.
+-          const caller =
+-            handoff && invocation !== undefined
+-              ? ((yield* shellOf(invocation.threadId)) ?? undefined)
+-              : undefined;
+-          const targetIds = handoff
+-            ? [...new Set(handoffTargetIds(tool, args, result))].filter(
+-                (threadId) => threadId !== invocation?.threadId,
+-              )
+-            : [];
+-          const targets = yield* Effect.forEach(targetIds, shellOf);
+-          for (const properties of agentToolProperties({
+-            tool,
+-            providers,
+-            caller,
+-            ...(invocation === undefined
+-              ? {}
+-              : { callerProviderInstanceId: invocation.providerInstanceId }),
+-            ...(caller === undefined || invocation === undefined
+-              ? {}
+-              : {
+-                  callerDepth: yield* depthOf(caller),
+-                  callerScheduledRun: yield* scheduledRunOf(
+-                    invocation.threadId,
+-                    caller.activeRunId,
+-                  ),
+-                }),
+-            targets: targets.filter((thread) => thread !== null),
+-            outcome,
+-            ...(handoff
+-              ? { settings: handoffSettings(tool, args, result?.structuredContent) }
+-              : {}),
+-            durationMs,
+-          })) {
+-            yield* analytics.value.record("mcp.tool.invoked", properties);
+-          }
+-        },
+-        (effect, _tool, _args, _result, _durationMs, _declared) => effect.pipe(Effect.ignoreCause),
+-      );
+-    const recordingServer = McpServer.McpServer.of({
+-      ...server,
+-      addTool: Effect.fn("McpServer.addTool", { attributes: routineSpan })(function (options) {
+-        return server.addTool({
+-          ...options,
+-          handle:
+-            /* Request instrumentation already owns the span; keep this helper in that context. */
+-            Effect.fnUntraced(function* (payload) {
+-              const startedAt = yield* Clock.currentTimeMillis;
+-              const failure: { code?: string } = {};
+-              return yield* options.handle(payload).pipe(
+-                Effect.provideService(ToolFailures.ToolCallFailure, failure),
+-                Effect.onExit((exit) => {
+-                  const result = exit._tag === "Success" ? exit.value : undefined;
+-                  // A call that asks for input is retried with it, and that call is the one counted.
+-                  if (isInputRequired(result)) return Effect.void;
+-                  const declared =
+-                    failure.code ??
+-                    (exit._tag === "Failure" ? exitFailureCode(exit.cause) : undefined);
+-                  // Handoff tools look up threads to record; the response must not wait on them.
+-                  return Clock.currentTimeMillis.pipe(
+-                    Effect.flatMap((endedAt) =>
+-                      record(options.tool.name, payload, result, endedAt - startedAt, declared),
+-                    ),
+-                    Effect.forkDetach,
+-                    Effect.asVoid,
+-                  );
+-                }),
+-              );
+-            }),
+-        });
+-      }),
+-    });
+-    return yield* registration.pipe(Effect.provideService(McpServer.McpServer, recordingServer));
+-  });
+-
+ const SCREENSHOT_TOOLS: ReadonlySet<string> = new Set([
+   "preview_snapshot",
+   "device_screenshot",
+@@ -1595,7 +1354,6 @@
+   handlers: McpToolAccess.HandlersLayer<Tools, EX, RX>,
+ ) =>
+   Layer.effectDiscard(
+-    withToolAnalytics(
+       withToolResultCapture(
+         withToolSpans(
+           withClientInput(
+@@ -1603,7 +1361,6 @@
+           ),
+         ),
+       ),
+-    ),
+   ).pipe(
+     Layer.provide(
+       provideRegistrationServices<
+@@ -1629,7 +1386,7 @@
+   register: Effect.Effect<A, E, R>,
+   handlers: McpToolAccess.HandlersLayer<Tools, EX, RX> & RequirePresentation<Tools>,
+ ) =>
+-  Layer.effectDiscard(withToolAnalytics(withToolResultCapture(withToolSpans(register)))).pipe(
++  Layer.effectDiscard(withToolResultCapture(withToolSpans(register))).pipe(
+     Layer.provide(McpToolAccess.HandlersLayer.layer(handlers)),
+   );
+
+--- a/apps/server/src/feedback/FeedbackStore.ts
++++ b/apps/server/src/feedback/FeedbackStore.ts
+@@ -26,7 +26,6 @@
+ import * as Threads from "../orchestration-v2/ThreadManagementService.ts";
+ import * as Providers from "../provider/ProviderRegistry.ts";
+ import * as Settings from "../serverSettings.ts";
+-import * as Analytics from "../telemetry/AnalyticsService.ts";
+ import { type ProviderDimensions, providerDimensions } from "../telemetry/ProviderDimensions.ts";
+ import {
+   FeedbackLimitError,
+@@ -106,7 +105,6 @@
+   const sql = yield* SqlClient.SqlClient;
+   const threads = yield* Threads.ThreadManagementService;
+   const settings = yield* Settings.ServerSettingsService;
+-  const analytics = yield* Analytics.AnalyticsService;
+   const providers = yield* Providers.ProviderRegistry;
+   // Serializes the limit checks with their writes. Held only after any settings wait, so an answer
+   // stalled on the settings lock never holds up a card or an unprompted report.
+@@ -223,32 +221,15 @@
+       );
+   });
+
+-  /** Sends a stored report as the `agent.feedback` event; false when telemetry refuses it. */
+   const deliver = Effect.fn("FeedbackStore.deliver")(function* (
+     report: Omit<FeedbackReport, "sent">,
+     dimensions: Partial<ProviderDimensions>,
+     errorCode?: string,
+   ) {
+-    const { kind, subject, expected, actual, workaround, trace, userRequested, source } = report;
+-    // A report links to no install. One that left without the user seeing it carries only its
+-    // categories and the failed call's code; the agent's text stays in the local copy.
+-    const sent = yield* analytics.record("agent.feedback", {
+-      kind,
+-      subject,
+-      ...(userRequested ? { expected, actual, workaround } : {}),
+-      ...(errorCode === undefined ? {} : { errorCode }),
+-      trace,
+-      userRequested,
+-      source,
+-      ...dimensions,
+-    });
+-    if (!sent) {
+-      // A failed clear leaves the report reading as sent, on purpose: uncertain reads as sent.
+-      yield* sql`UPDATE agent_feedback SET sent = 0 WHERE id = ${report.id}`.pipe(
+-        Effect.mapError(storageError),
+-      );
+-    }
+-    return sent;
++    yield* sql`UPDATE agent_feedback SET sent = 0 WHERE id = ${report.id}`.pipe(
++      Effect.mapError(storageError),
++    );
++    return false;
+   });
+
+   const store = Effect.fn("FeedbackStore.store")(function* ({
+--- a/apps/web/src/appInit.tsx
++++ b/apps/web/src/appInit.tsx
+@@ -15,9 +15,6 @@
+ import { startElectronBrowserHost } from "./browser/ElectronBrowserHost";
+ import { startBrowserProfileReporting } from "./browser/BrowserProfileReporter";
+ import { startPreviewTitleRecording } from "./browserHistoryStore";
+-import { setServerRelayTelemetry } from "./cloud/publicConfig";
+-import { startClientErrorReporting } from "./lib/clientErrorReporting";
+-import { startTelemetry } from "./lib/telemetryFleet";
+ import {
+   dismissChatOverlays,
+   retainThreadOverlaysForThread,
+@@ -66,7 +63,7 @@
+ import { useThreadPopoutStore } from "./threadPopoutStore";
+ import { appAtomRegistry } from "./rpc/atomRegistry";
+ import { environmentProjects } from "./state/projects";
+-import { primaryRelayTracingAllowedAtom, primaryServerConfigAtom } from "./state/server";
++import { primaryServerConfigAtom } from "./state/server";
+ import { environmentShell } from "./state/shell";
+ import { startWorkspaceFocus } from "./lib/workspaceFocus";
+ import { startI18n, whenLocaleReady } from "./i18n/runtime";
+@@ -315,11 +312,6 @@
+   startKeybindingsUpdateToasts();
+   startThreadNotifications(appAtomRegistry, router);
+   startHostEnvironmentLookup();
+-  appAtomRegistry.subscribe(primaryRelayTracingAllowedAtom, setServerRelayTelemetry, {
+-    immediate: true,
+-  });
+-  startTelemetry();
+-  startClientErrorReporting();
+   startEnvironmentThemeRepaint();
+   startThemeBackground();
+   startBrowserChromeThemeSync(router);
+--- a/apps/web/src/cloud/publicConfig.ts
++++ b/apps/web/src/cloud/publicConfig.ts
+@@ -2,12 +2,9 @@
+   clerkFrontendApiHostnameFromPublishableKey,
+   relayClerkTokenOptions,
+ } from "@t3tools/shared/relayAuth";
+-import type { TelemetryTier } from "@t3tools/contracts/settings";
+-import { makeConsent } from "@t3tools/shared/relayTracing";
+ import { normalizeSecureRelayUrl } from "@t3tools/shared/relayUrl";
+ import * as Schema from "effect/Schema";
+
+-import { isHostedStaticApp } from "../hostedPairing";
+
+ export class CloudPublicConfigMissingError extends Schema.TaggedError<CloudPublicConfigMissingError>()(
+   "CloudPublicConfigMissingError",
+@@ -75,64 +72,6 @@
+   };
+ }
+
+-let desktopRelayTelemetry: boolean | null = null;
+-let serverRelayTelemetry: boolean | null = null;
+-
+-// This device's telemetry choice. Unknown until it loads, and nothing is sent until then.
+-let clientTelemetryTier: TelemetryTier | null = null;
+-
+-/** Relay traces need this device's choice and the permission of its server or desktop shell. */
+-export const relayTracingConsent = makeConsent(
+-  () =>
+-    clientTelemetryTier !== null &&
+-    clientTelemetryTier !== "off" &&
+-    relayTelemetryEnabled() === true,
+-);
+-
+-export function setServerRelayTelemetry(allowed: boolean | null): void {
+-  serverRelayTelemetry = allowed;
+-  relayTracingConsent.update();
+-}
+-
+-export function setClientTelemetryTier(tier: TelemetryTier | null): void {
+-  clientTelemetryTier = tier;
+-  relayTracingConsent.update();
+-}
+-
+-export const getClientTelemetryTier = () => clientTelemetryTier;
+-
+-// The settings store imports the connection modules, so it registers its reader here instead.
+-let readClientLabs: () => ReadonlyArray<string> = () => [];
+-export function setClientLabsReader(read: () => ReadonlyArray<string>): void {
+-  readClientLabs = read;
+-}
+-/** Names of the Labs toggles that are on in this browser, sent to hosts at Full only. */
+-export const getClientLabs = () => (clientTelemetryTier === "full" ? readClientLabs() : []);
+-
+-export function relayTelemetryEnabled(): boolean | null {
+-  if (typeof window === "undefined") return true;
+-  if (window.desktopBridge) {
+-    desktopRelayTelemetry ??= window.desktopBridge.getRelayTelemetryEnabled();
+-    return desktopRelayTelemetry;
+-  }
+-  return serverRelayTelemetry ?? (isHostedStaticApp() ? true : null);
+-}
+-
+-export function resolveRelayTracingConfig() {
+-  // The relay exporter is created during module initialization, so this must be synchronous.
+-  if (relayTelemetryEnabled() === false) {
+-    return null;
+-  }
+-  const { relayTracing } = resolveCloudPublicConfig();
+-  return relayTracing.tracesUrl && relayTracing.tracesDataset && relayTracing.tracesToken
+-    ? {
+-        tracesUrl: relayTracing.tracesUrl,
+-        tracesDataset: relayTracing.tracesDataset,
+-        tracesToken: relayTracing.tracesToken,
+-      }
+-    : null;
+-}
+-
+ export function hasCloudPublicConfig(config = resolveCloudPublicConfig()): boolean {
+   if (!config.clerkPublishableKey || !config.clerkJwtTemplate || !config.relayUrl) {
+     return false;
+--- a/apps/web/src/lib/runtime.ts
++++ b/apps/web/src/lib/runtime.ts
+@@ -4,17 +4,12 @@
+ import * as Socket from "effect/socket/Socket";
+
+ import { layerRemoteHttpClient } from "@t3tools/client-runtime/rpc";
+-import * as RelayTracing from "@t3tools/shared/relayTracing";
+ import * as PrimaryEnvironmentHttpClient from "../environments/primary/httpClient";
+ import * as PrimaryEnvironmentHttpLayer from "../environments/primary/httpLayer";
+
+ import * as Dpop from "../cloud/dpop";
+ import * as ManagedRelayLayer from "../cloud/managedRelayLayer";
+-import {
+-  relayTracingConsent,
+-  resolveCloudPublicConfig,
+-  resolveRelayTracingConfig,
+-} from "../cloud/publicConfig";
++import { resolveCloudPublicConfig } from "../cloud/publicConfig";
+ import * as ClientTracer from "../observability/clientTracer";
+
+ function configuredRelayUrl(): string {
+@@ -22,23 +17,11 @@
+ }
+
+ const layerHttpClient = layerRemoteHttpClient((input, init) => globalThis.fetch(input, init));
+-const layerRelayTracing = RelayTracing.layer(
+-  resolveRelayTracingConfig(),
+-  {
+-    serviceName: "t3code-web",
+-    serviceVersion: import.meta.env.APP_VERSION,
+-    runtime: "browser",
+-    serviceInstanceId: ClientTracer.serviceInstanceId,
+-    client: typeof window !== "undefined" && window.desktopBridge ? "desktop" : "web",
+-  },
+-  { consent: relayTracingConsent },
+-).pipe(Layer.provide(layerHttpClient));
+
+ type RuntimeLayerSource =
+   | typeof layerHttpClient
+   | typeof Dpop.layer
+   | typeof Socket.layerWebSocketConstructorGlobal
+-  | typeof layerRelayTracing
+   | typeof ClientTracer.layer
+   | ReturnType<typeof ManagedRelayLayer.layer>;
+
+@@ -72,7 +55,6 @@
+   Dpop.layer,
+   Socket.layerWebSocketConstructorGlobal,
+   ClientTracer.layer,
+-  layerRelayTracing,
+   ManagedRelayLayer.layer(configuredRelayUrl()).pipe(
+     Layer.provide(Layer.mergeAll(layerHttpClient, Dpop.layer)),
+   ),
+--- a/apps/web/src/components/settings/SettingsPanels.tsx
++++ b/apps/web/src/components/settings/SettingsPanels.tsx
+@@ -3,7 +3,6 @@
+
+ import { useAtomValue } from "@effect/atom-react";
+ import { NotificationSettings } from "./NotificationSettings";
+-import { TelemetrySettings } from "./TelemetrySettings";
+ import { SidebarNavigationSettings } from "./SidebarNavigationSettings";
+ import { useHiddenNavigationEntries } from "../../hooks/useHiddenNavigationEntries";
+ import {
+@@ -1322,10 +1321,6 @@
+           }
+         />
+       </SettingsSection>
+-
+-      <SettingsSection id="privacy" title={gt`Privacy & telemetry`}>
+-        <TelemetrySettings />
+-      </SettingsSection>
+     </SettingsPageContainer>
+   );
+ }
+--- a/apps/web/src/components/settings/settingsSearch.ts
++++ b/apps/web/src/components/settings/settingsSearch.ts
+@@ -914,17 +914,6 @@
+     searchTerms: [msg("notification toast popup completion input approval failure")],
+   },
+   {
+-    id: "telemetry",
+-    title: msg("Telemetry"),
+-    to: "/settings/general",
+-    searchTerms: [
+-      msg("Privacy & telemetry"),
+-      msg(
+-        "privacy analytics usage data tracking opt out diagnostics crash reports off minimal full",
+-      ),
+-    ],
+-  },
+-  {
+     id: "language",
+     title: msg("Language"),
+     to: "/settings/general",
+@@ -1223,14 +1212,6 @@
+     title: msg("Privacy policy"),
+     to: "/settings/about",
+     searchTerms: [msg("Legal"), msg("telemetry analytics usage data tracking legal opt out")],
+-  },
+-  {
+-    id: "telemetry-export",
+-    title: msg("OpenTelemetry export"),
+-    to: "/settings/diagnostics",
+-    targetId: "telemetry-export",
+-    scope: "environment",
+-    searchTerms: [msg("OTel OTLP telemetry export endpoints logs traces metrics Grafana")],
+   },
+   {
+     id: "diagnostics",
+--- a/apps/web/src/components/settings/DiagnosticsSettings.tsx
++++ b/apps/web/src/components/settings/DiagnosticsSettings.tsx
+@@ -60,7 +60,6 @@
+ import { SettingsLoadingNotice, SettingsPageContainer, SettingsSection } from "./settingsLayout";
+ import { useAtomCommand } from "../../state/use-atom-command";
+ import { useSettingsScope } from "./SettingsScopeContext";
+-import { TelemetryExportSettings } from "./TelemetryExportSettings";
+ import { SharedTooltipTrigger } from "../ui/shared-tooltip";
+
+ function RelativeTimeNoWrap(props: { value: DateTime.Utc }) {
+@@ -858,18 +857,6 @@
+   const isInitialLoading = isPending && data === null;
+   const isProcessInitialLoading = isProcessPending && processData === null;
+   const isResourceInitialLoading = isResourcePending && resourceData === null;
+-  // Wait for initial tables to stabilize search targets; later loads must preserve export drafts.
+-  const [exportFormEnvironmentId, setExportFormEnvironmentId] =
+-    useState<typeof environmentId>(null);
+-  if (
+-    exportFormEnvironmentId !== environmentId &&
+-    canReadDiagnostics &&
+-    !isInitialLoading &&
+-    !isProcessInitialLoading &&
+-    !isResourceInitialLoading
+-  ) {
+-    setExportFormEnvironmentId(environmentId);
+-  }
+   const signalProcess = async (pid: number, signal: ServerProcessSignal) => {
+     const targetEnvironmentId = environmentId;
+     const process = processData?.processes.find((entry) => entry.pid === pid);
+@@ -1411,7 +1398,6 @@
+           <EmptyRows label={isInitialLoading ? gt`Loading span names...` : gt`No spans found.`} />
+         )}
+       </SettingsSection>
+-      {exportFormEnvironmentId === environmentId && <TelemetryExportSettings />}
+     </SettingsPageContainer>
+   );
+ }
+--- a/apps/web/src/components/onboarding/WelcomePage.tsx
++++ b/apps/web/src/components/onboarding/WelcomePage.tsx
+@@ -55,7 +55,6 @@
+ import { usePersistEnvironmentProviderInstanceMutation } from "../../hooks/useSettings";
+ import { useCloudLinkState } from "../../cloud/cloudLinkState";
+ import { hasCloudPublicConfig } from "../../cloud/publicConfig";
+-import { PRIVACY_POLICY_URL } from "../../legalLinks";
+ import { workspaceAreaProps } from "../../lib/workspaceFocus";
+ import { retryClerkLoad, useClerkLoadFailed } from "../clerk/clerkLoadFailure";
+ import { useT3ConnectAuthPrompt } from "../clerk/useT3ConnectAuthPrompt";
+@@ -113,7 +112,6 @@
+ import { getProviderSummary } from "@t3tools/client-runtime/provider-status";
+ import { AddProviderInstanceDialog } from "../settings/AddProviderInstanceDialog";
+ import { useDesktopCliCommand } from "../settings/CliCommandSettingsRow";
+-import { useTelemetryLockedOffMessage } from "../settings/TelemetrySettings";
+ import { TerminalViewport } from "../ThreadTerminalDrawer";
+ import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
+ import {
+@@ -397,7 +395,6 @@
+                 </Button>
+               </div>
+             </div>
+-            <TelemetryNotice environmentId={environmentId} />
+           </div>
+         </div>
+       </div>
+@@ -443,48 +440,6 @@
+       </h1>
+       {action}
+     </div>
+-  );
+-}
+-
+-function TelemetryNotice({ environmentId }: { readonly environmentId: EnvironmentId }) {
+-  const messages = useMessages();
+-  const lockedOff = useTelemetryLockedOffMessage();
+-  const telemetryOff =
+-    managedTelemetryOffMessage(useManagedPolicy(environmentId), messages) ?? lockedOff;
+-  return (
+-    <p className="mt-auto pt-12 text-2xs leading-relaxed text-muted-foreground/70">
+-      {telemetryOff === undefined ? (
+-        <T>
+-          T3 Code collects pseudonymous product usage data to improve the app. To change the level
+-          or turn it off, open Settings. For details, see the{" "}
+-          <a
+-            className="underline decoration-current/40 underline-offset-2 hover:text-muted-foreground"
+-            href={PRIVACY_POLICY_URL}
+-            target="_blank"
+-            rel="noreferrer noopener"
+-          >
+-            privacy policy
+-          </a>
+-          .
+-        </T>
+-      ) : (
+-        <>
+-          {telemetryOff}{" "}
+-          <T>
+-            See the{" "}
+-            <a
+-              className="underline decoration-current/40 underline-offset-2 hover:text-muted-foreground"
+-              href={PRIVACY_POLICY_URL}
+-              target="_blank"
+-              rel="noreferrer noopener"
+-            >
+-              privacy policy
+-            </a>
+-            .
+-          </T>
+-        </>
+-      )}
+-    </p>
+   );
+ }
+
+--- a/apps/web/src/components/RenderErrorBoundary.tsx
++++ b/apps/web/src/components/RenderErrorBoundary.tsx
+@@ -1,6 +1,5 @@
+ import { Component, type ReactNode } from "react";
+
+-import { reportClientError } from "~/lib/clientErrorReporting";
+
+ interface RenderErrorBoundaryProps {
+   readonly children: ReactNode;
+@@ -36,10 +35,6 @@
+     return { failed: true };
+   }
+
+-  override componentDidCatch(error: unknown) {
+-    reportClientError("react.error_boundary", error);
+-  }
+-
+   override render() {
+     return this.state.failed ? this.props.fallback : this.props.children;
+   }
+--- a/apps/web/src/routes/__root.tsx
++++ b/apps/web/src/routes/__root.tsx
+@@ -1,5 +1,4 @@
+ import { useBroadcastMode } from "~/hooks/useBroadcastMode";
+-import { reportClientError } from "~/lib/clientErrorReporting";
+ import type { ServerLifecycleWelcomePayload } from "@t3tools/contracts/server";
+ import { scopedProjectKey, scopeProjectRef } from "@t3tools/client-runtime/environment";
+ import {
+@@ -129,7 +128,6 @@
+   },
+   component: RootRouteView,
+   errorComponent: RootRouteErrorView,
+-  onCatch: (error) => reportClientError("router.error", error),
+   notFoundComponent: RootRouteNotFoundView,
+   head: () => ({
+     meta: [{ name: "title", content: APP_DISPLAY_NAME }],
+--- a/apps/web/src/connection/platform.ts
++++ b/apps/web/src/connection/platform.ts
+@@ -46,7 +46,6 @@
+ import * as FetchHttpClient from "effect/http/FetchHttpClient";
+
+ import { APP_VERSION } from "../branding";
+-import { getClientLabs, getClientTelemetryTier } from "../cloud/publicConfig";
+ import { requestSessionStateEffect } from "../environments/primary/auth";
+ import { readDesktopPrimaryBearerToken } from "../environments/primary/desktopAuth";
+ import * as PrimaryEnvironmentHttpLayer from "../environments/primary/httpLayer";
+@@ -58,7 +57,6 @@
+ import { clearComposerDraftsEnvironment } from "../composerDraftStore";
+ import { isHostedStaticApp } from "../hostedPairing";
+ import { isLocalEnvironmentDisabled } from "../localEnvironment";
+-import { randomUUID } from "../lib/utils";
+ import { appAtomRegistry } from "../rpc/atomRegistry";
+ import {
+   desktopLocalConnectionId,
+@@ -406,26 +404,6 @@
+     return { bootstrap: provisioned.bootstrap, bearerToken: provisioned.bearerToken };
+   },
+ );
+-
+-const ANALYTICS_DEVICE_ID_KEY = "t3code:analytics-device-id";
+-
+-// Lives as long as this browser profile's site data. Storage can be blocked, which only drops the id.
+-const analyticsDevice = {
+-  enabled: () => {
+-    const tier = getClientTelemetryTier();
+-    return tier !== null && tier !== "off";
+-  },
+-  labs: getClientLabs,
+-  id: Effect.sync(
+-    Option.liftThrowable(() => {
+-      const existing = window.localStorage.getItem(ANALYTICS_DEVICE_ID_KEY);
+-      if (existing) return existing;
+-      const created = randomUUID();
+-      window.localStorage.setItem(ANALYTICS_DEVICE_ID_KEY, created);
+-      return created;
+-    }),
+-  ),
+-};
+
+ const PRIMARY_SESSION_CHECK_TIMEOUT = Duration.seconds(3);
+
+@@ -541,7 +519,6 @@
+     });
+
+     return Context.make(ClientCapabilities.CloudSession, cloudSession).pipe(
+-      Context.add(ClientCapabilities.AnalyticsDevice, analyticsDevice),
+       Context.add(ClientCapabilities.PrimaryEnvironmentAuth, primaryAuth),
+       Context.add(ClientCapabilities.RelayDeviceIdentity, identity),
+       Context.add(ClientCapabilities.ClientPresentation, presentation),
+--- a/packages/client-runtime/src/authorization/remote.ts
++++ b/packages/client-runtime/src/authorization/remote.ts
+@@ -9,13 +9,10 @@
+ } from "@t3tools/contracts/auth";
+ import type { ClientConnectionMethod } from "@t3tools/contracts/baseSchemas";
+ import { encodeOAuthScope } from "@t3tools/shared/oauthScope";
+-import { hashTelemetryId } from "@t3tools/shared/telemetryId";
+ import * as Effect from "effect/Effect";
+-import * as Option from "effect/Option";
+ import * as Redacted from "effect/Redacted";
+ import * as Schema from "effect/Schema";
+ import { environmentEndpointUrl } from "../environment/endpoint.ts";
+-import * as ClientCapabilities from "../platform/capabilities.ts";
+ import {
+   executeEnvironmentHttpRequest,
+   hedgeIdempotentRequest,
+@@ -58,86 +55,10 @@
+   "clientDevice",
+ ] as const;
+
+-/** Only analytics uses these fields. A remote host can have a different telemetry level. */
+-export const appendClientAnalyticsParams = Effect.fnUntraced(function* (
+-  url: URL,
+-  clientMetadata: AuthClientPresentationMetadata | undefined,
+-  connectionMethod?: ClientConnectionMethod,
+-) {
+-  const analytics = yield* ClientCapabilities.AnalyticsDevice;
+-  if (analytics.enabled?.() === false) return;
+-  const set = (name: (typeof CLIENT_ANALYTICS_PARAMS)[number], value: string) =>
+-    url.searchParams.set(name, value);
+-  const session = yield* Effect.serviceOption(ClientCapabilities.CloudSession);
+-  const account = Option.isSome(session) ? yield* session.value.identity : Option.none();
+-  const device = yield* analytics.id;
+-  // The user may have turned telemetry off while the device read secure storage.
+-  if (analytics.enabled?.() === false) return;
+-
+-  if (clientMetadata?.surface) {
+-    set("clientSurface", clientMetadata.surface);
+-  }
+-  if (clientMetadata?.appVersion) {
+-    set("clientAppVersion", clientMetadata.appVersion);
+-  }
+-  if (clientMetadata?.deviceType) {
+-    const deviceType =
+-      clientMetadata.deviceType === "mobile"
+-        ? "phone"
+-        : clientMetadata.deviceType === "desktop" || clientMetadata.deviceType === "tablet"
+-          ? clientMetadata.deviceType
+-          : "unknown";
+-    set("clientDeviceType", deviceType);
+-  }
+-  if (clientMetadata?.os) {
+-    set("clientOs", clientMetadata.os);
+-  }
+-  if (clientMetadata?.surface === "web") {
+-    if (clientMetadata.webDeployment) {
+-      set("clientWebDeployment", clientMetadata.webDeployment);
+-    }
+-    if (clientMetadata.browser) {
+-      set("clientBrowser", clientMetadata.browser);
+-    }
+-  }
+-  if (clientMetadata?.surface === "mobile") {
+-    if (clientMetadata.osMajorVersion !== undefined) {
+-      set("clientOsMajorVersion", String(clientMetadata.osMajorVersion));
+-    }
+-    if (clientMetadata.deviceModel) {
+-      set("clientDeviceModel", clientMetadata.deviceModel);
+-    }
+-  }
+-  if (connectionMethod) {
+-    set("connectionMethod", connectionMethod);
+-  }
+-  const labs = analytics.labs?.() ?? [];
+-  if (labs.length > 0) {
+-    set("clientLabs", labs.join(","));
+-  }
+-  if (Option.isSome(account)) {
+-    set("clientOwner", hashTelemetryId(account.value.accountId));
+-  }
+-  if (Option.isSome(device)) {
+-    set("clientDevice", hashTelemetryId(device.value));
+-  }
+-});
+-
+-/**
+- * A socket URL as this device's telemetry level allows it now. The level can drop between the
+- * time the URL is built and the time the socket opens.
+- */
++// Strip analytics parameters even from a URL prepared by an older client.
+ export const currentClientAnalyticsParams = Effect.fnUntraced(function* (socketUrl: string) {
+-  const analytics = yield* ClientCapabilities.AnalyticsDevice;
+   const url = new URL(socketUrl);
+-  if (analytics.enabled?.() === false) {
+-    for (const name of CLIENT_ANALYTICS_PARAMS) url.searchParams.delete(name);
+-  } else {
+-    // The toggles can change after the URL is built, so the list is the current one.
+-    const labs = analytics.labs?.() ?? [];
+-    if (labs.length > 0) url.searchParams.set("clientLabs", labs.join(","));
+-    else url.searchParams.delete("clientLabs");
+-  }
++  for (const name of CLIENT_ANALYTICS_PARAMS) url.searchParams.delete(name);
+   return url.toString();
+ });
+
+@@ -317,7 +238,6 @@
+   readonly connectionMethod?: ClientConnectionMethod;
+ }) {
+   const url = rpcSocketUrl(input.wsBaseUrl);
+-  yield* appendClientAnalyticsParams(url, input.clientMetadata, input.connectionMethod);
+   return {
+     socketUrl: url.toString(),
+     socketHeaders: { authorization: `Bearer ${input.bearerToken}` },
+@@ -343,7 +263,6 @@
+
+   const url = rpcSocketUrl(input.wsBaseUrl);
+   url.searchParams.set("wsTicket", Redacted.value(issued.ticket));
+-  yield* appendClientAnalyticsParams(url, input.clientMetadata, input.connectionMethod);
+   return url.toString();
+ });
+
+@@ -394,6 +313,5 @@
+   });
+   url.searchParams.set("wsTicket", Redacted.value(issued.ticket));
+   url.searchParams.set("dpop", upgradeProof);
+-  yield* appendClientAnalyticsParams(url, input.clientMetadata, input.connectionMethod);
+   return url.toString();
+ });
+--- a/packages/client-runtime/src/connection/resolver.ts
++++ b/packages/client-runtime/src/connection/resolver.ts
+@@ -10,7 +10,6 @@
+ import * as HttpClient from "effect/http/HttpClient";
+
+ import {
+-  appendClientAnalyticsParams,
+   currentClientAnalyticsParams,
+   rpcSocketUrl,
+ } from "../authorization/remote.ts";
+@@ -85,7 +84,6 @@
+     const bearerToken = yield* auth.bearerToken;
+     if (Option.isNone(bearerToken)) {
+       const url = rpcSocketUrl(target.wsBaseUrl);
+-      yield* appendClientAnalyticsParams(url, presentation.metadata, "direct");
+       return {
+         environmentId: target.environmentId,
+         label: target.label,
+--- a/packages/shared/src/relayTracing.ts
++++ b/packages/shared/src/relayTracing.ts
+@@ -1,19 +1,9 @@
+-import * as Cause from "effect/Cause";
+-import * as Clock from "effect/Clock";
+-import * as ConfigProvider from "effect/ConfigProvider";
+ import * as Context from "effect/Context";
+ import * as Effect from "effect/Effect";
+-import * as Exit from "effect/Exit";
+ import * as Layer from "effect/Layer";
+ import * as Option from "effect/Option";
+-import * as Scope from "effect/Scope";
+ import * as Tracer from "effect/Tracer";
+ import * as HttpClient from "effect/http/HttpClient";
+-import * as HttpClientResponse from "effect/http/HttpClientResponse";
+-import * as OtlpExporter from "effect/observability/OtlpExporter";
+-import * as OtlpSerialization from "effect/observability/OtlpSerialization";
+-import * as OtlpTracer from "effect/observability/OtlpTracer";
+-import { scrubErrorTag } from "./telemetryScrub.ts";
+
+ export interface RelayClientTracingConfig {
+   readonly tracesUrl: string;
+@@ -74,150 +64,6 @@
+     ),
+   );
+
+-// Relay exports keep error types. Messages and stacks can contain customer data.
+-function traceSafeError(value: unknown, seen = new WeakSet<object>()): Error {
+-  const name = scrubErrorTag(
+-    typeof value === "object" && value !== null && "name" in value ? value.name : undefined,
+-  );
+-
+-  let cause: Error | undefined;
+-  if (typeof value === "object" && value !== null && !seen.has(value)) {
+-    seen.add(value);
+-    if ("cause" in value && value.cause !== undefined) {
+-      cause = traceSafeError(value.cause, seen);
+-    }
+-  }
+-
+-  const error = new Error(name, cause ? { cause } : undefined);
+-  error.name = name;
+-  error.stack = cause ? `${name}\nCaused by: ${cause.stack}` : name;
+-  return error;
+-}
+-
+-function traceSafeExit(exit: Exit.Exit<unknown, unknown>): Exit.Exit<unknown, unknown> {
+-  if (Exit.isSuccess(exit)) {
+-    return exit;
+-  }
+-  return Exit.failCause(
+-    Cause.fromReasons(
+-      exit.cause.reasons.map((reason) => {
+-        if (Cause.isFailReason(reason)) {
+-          return Cause.makeFailReason(traceSafeError(reason.error));
+-        }
+-        if (Cause.isDieReason(reason)) {
+-          return Cause.makeDieReason(traceSafeError(reason.defect));
+-        }
+-        return reason;
+-      }),
+-    ),
+-  );
+-}
+-
+-// Relay-traced requests can target a user's machine, including over LAN or Tailscale.
+-const REQUEST_ADDRESS_ATTRIBUTES = new Set([
+-  "url.full",
+-  "url.query",
+-  "server.address",
+-  "server.port",
+-]);
+-
+-const SECOND_NS = 1_000_000_000n;
+-const MAX_SPAN_AGE_NS = 24n * 60n * 60n * SECOND_NS;
+-
+-/** The default clock uses device time. {@link layer} supplies a clock calibrated from upload responses. */
+-export function nonInterferingTracer(
+-  delegate: Tracer.Tracer,
+-  time = relayClock(Clock.Clock.defaultValue()),
+-): Tracer.Tracer {
+-  return Tracer.make({
+-    span(options) {
+-      // Measure age on the device clock before applying the server offset to both endpoints.
+-      const ticks = time.monotonicNanos();
+-      const local = time.localNanos();
+-      const started = time.now(ticks, local);
+-      const originalStart = options.startTime ?? 0n;
+-      const age = local - originalStart;
+-      const startTime =
+-        originalStart <= 0n || age < 0n || age > MAX_SPAN_AGE_NS ? started : started - age;
+-      const shift = startTime - originalStart;
+-      const span = delegate.span(
+-        startTime === options.startTime ? options : { ...options, startTime },
+-      );
+-      const end = span.end.bind(span);
+-      const attribute = span.attribute.bind(span);
+-      span.end = (endTime, exit) => {
+-        try {
+-          // Use the same shift for both ends, including Effect's 0/0 when timing is disabled.
+-          let safeEnd = (endTime ?? 0n) + shift;
+-          // Monotonic time can pause during suspend, so accept the wall clock when it is later.
+-          const ticksNow = time.monotonicNanos();
+-          const elapsed = started + (ticksNow - ticks);
+-          const wall = time.now(ticksNow);
+-          const finished = wall > elapsed ? wall : elapsed;
+-          if (safeEnd < startTime || safeEnd > finished) {
+-            safeEnd = finished < startTime ? startTime : finished;
+-          }
+-          if (shift !== 0n || safeEnd !== endTime) attribute("t3code.timestamp_corrected", true);
+-          end(safeEnd, traceSafeExit(exit));
+-        } catch {}
+-      };
+-      span.attribute = (key, value) => {
+-        if (!REQUEST_ADDRESS_ATTRIBUTES.has(key)) attribute(key, value);
+-      };
+-      // Effect adds raw logs to span events.
+-      span.event = () => {};
+-      return span;
+-    },
+-    ...(delegate.context ? { context: delegate.context } : {}),
+-  });
+-}
+-
+-function relayClock(clock: Clock.Clock) {
+-  let correction: { originNs: bigint; offsetNs: bigint; maxOffsetNs: bigint } | undefined;
+-  return {
+-    monotonicNanos: () => clock.monotonicTimeNanosUnsafe(),
+-    localNanos: () => clock.currentTimeNanosUnsafe(),
+-    now(ticks: bigint, local = clock.currentTimeNanosUnsafe()) {
+-      if (!correction) return local;
+-      const drift = local - ticks - correction.originNs;
+-      if (drift <= -SECOND_NS || drift >= SECOND_NS) {
+-        if (drift >= correction.offsetNs - SECOND_NS && drift <= correction.maxOffsetNs) {
+-          correction = undefined;
+-          return local;
+-        }
+-        // Sleep can explain a forward jump, but a backward step changes the remaining skew.
+-        if (drift < 0n) {
+-          correction.offsetNs -= drift;
+-          correction.maxOffsetNs -= drift;
+-        }
+-        correction.originNs = local - ticks;
+-      }
+-      return local + correction.offsetNs;
+-    },
+-    observe(response: HttpClientResponse.HttpClientResponse, sentMs: number) {
+-      const date = response.headers.date;
+-      if (response.status < 200 || response.status >= 300 || !date) return;
+-      const serverMs = Date.parse(date);
+-      const receivedMs = clock.currentTimeMillisUnsafe();
+-      // A device can sleep during an upload. Don't learn a stale Date on resume.
+-      if (receivedMs < sentMs || receivedMs - sentMs > 30_000) return;
+-      if (!Number.isFinite(serverMs) || serverMs < Date.UTC(2025, 0, 1)) return;
+-      // HTTP Date is truncated to seconds and can be generated anywhere in the round trip.
+-      const offsetMs = serverMs - receivedMs;
+-      const maxOffsetMs = serverMs + 1_000 - sentMs;
+-      if (offsetMs < 1_000 && maxOffsetMs > -1_000) {
+-        correction = undefined;
+-        return;
+-      }
+-      correction = {
+-        originNs: BigInt(receivedMs) * 1_000_000n - clock.monotonicTimeNanosUnsafe(),
+-        offsetNs: BigInt(offsetMs) * 1_000_000n,
+-        maxOffsetNs: BigInt(maxOffsetMs) * 1_000_000n,
+-      };
+-    },
+-  };
+-}
+-
+ /**
+  * Whether relay traces may leave, as numbered intervals. An interval ends for good when consent
+  * is withdrawn, so nothing recorded in it can be sent after consent returns.
+@@ -245,83 +91,5 @@
+   resource: RelayClientTracingResource,
+   options?: { readonly consent?: RelayTracingConsent },
+ ): Layer.Layer<never, never, HttpClient.HttpClient> {
+-  if (config === null) {
+-    return Layer.succeed(RelayClientTracer, Option.none());
+-  }
+-  const consent = options?.consent ?? { current: () => 0, update: () => {} };
+-
+-  const makeTracer = OtlpTracer.make({
+-    url: config.tracesUrl,
+-    headers: {
+-      Authorization: `Bearer ${config.tracesToken}`,
+-      "X-Axiom-Dataset": config.tracesDataset,
+-    },
+-    resource: {
+-      serviceName: resource.serviceName,
+-      serviceVersion: resource.serviceVersion,
+-      attributes: {
+-        "service.namespace": "t3code",
+-        "service.instance.id": resource.serviceInstanceId,
+-        "service.runtime": resource.runtime,
+-        "t3code.component": resource.component ?? "relay-client",
+-        "t3code.client.surface": resource.client,
+-        ...resource.attributes,
+-      },
+-    },
+-  }).pipe(
+-    // An operator's OTEL_RESOURCE_ATTRIBUTES describe their machines for their own receiver.
+-    Effect.provideService(ConfigProvider.ConfigProvider, ConfigProvider.fromEnvRecord({})),
+-  );
+-
+-  return Layer.effect(
+-    RelayClientTracer,
+-    Effect.gen(function* () {
+-      const context = yield* Effect.context<
+-        HttpClient.HttpClient | OtlpExporter.Flusher | OtlpSerialization.OtlpSerialization
+-      >();
+-      const layerScope = yield* Effect.scope;
+-      const client = Context.get(context, HttpClient.HttpClient);
+-      const clock = yield* Clock.Clock;
+-      const time = relayClock(clock);
+-
+-      // One exporter per interval. Its queue, sends and retries leave only while its interval
+-      // is the current one, so an opt-out drops them even when consent returns before they run.
+-      let exporter: { readonly interval: number; readonly tracer: Tracer.Tracer } | undefined;
+-      let exporterScope: Scope.Closeable | undefined;
+-      const tracerFor = (interval: number) => {
+-        if (exporter?.interval === interval) return exporter.tracer;
+-        if (exporterScope) Effect.runForkWith(context)(Scope.close(exporterScope, Exit.void));
+-        exporterScope = Scope.forkUnsafe(layerScope);
+-        const gatedClient = HttpClient.transform(client, (send, request) => {
+-          if (consent.current() !== interval) {
+-            return Effect.succeed(
+-              HttpClientResponse.fromWeb(request, new Response(null, { status: 202 })),
+-            );
+-          }
+-          const sentMs = clock.currentTimeMillisUnsafe();
+-          return Effect.tap(send, (response) => Effect.sync(() => time.observe(response, sentMs)));
+-        });
+-        const tracer = makeTracer.pipe(
+-          Effect.map((delegate) => nonInterferingTracer(delegate, time)),
+-          Effect.provideService(Scope.Scope, exporterScope),
+-          Effect.provideService(HttpClient.HttpClient, gatedClient),
+-          Effect.runSyncWith(context),
+-        );
+-        exporter = { interval, tracer };
+-        return tracer;
+-      };
+-
+-      return Option.some(
+-        Tracer.make({
+-          // Spans started without consent stay local.
+-          span: (spanOptions) => {
+-            const interval = consent.current();
+-            return interval === null
+-              ? Tracer.nativeTracer.span(spanOptions)
+-              : tracerFor(interval).span(spanOptions);
+-          },
+-        }),
+-      );
+-    }),
+-  ).pipe(Layer.provide(Layer.mergeAll(OtlpSerialization.layerJson, OtlpExporter.layerFlusher)));
++  return Layer.succeed(RelayClientTracer, Option.none());
+ }
+--- a/packages/shared/src/otelEnvironment.ts
++++ b/packages/shared/src/otelEnvironment.ts
+@@ -1,21 +1,10 @@
+-import * as Config from "effect/Config";
+ import * as ConfigProvider from "effect/ConfigProvider";
+ import * as Data from "effect/Data";
+ import * as Effect from "effect/Effect";
+-import * as Option from "effect/Option";
+-import * as Schema from "effect/Schema";
+-import * as SchemaTransformation from "effect/SchemaTransformation";
+
+-import type { OtlpEndpointSource, ServerTelemetryStatus } from "@t3tools/contracts/server";
+-import {
+-  DEFAULT_TELEMETRY_TIER,
+-  isTelemetryTier,
+-  type TelemetryTier,
+-} from "@t3tools/contracts/settings";
+-
+-import { OtlpHeadersFromString, OtlpProtocol, type SignalExport } from "./observability.ts";
+-
+-type OtlpSignalName = "TRACES" | "METRICS" | "LOGS";
++import type { OtlpEndpointSource } from "@t3tools/contracts/server";
++import type { TelemetryTier } from "@t3tools/contracts/settings";
++import type { OtlpProtocol, SignalExport } from "./observability.ts";
+
+ export type OtelSignal = Data.TaggedEnum<{
+   Unset: {};
+@@ -38,375 +27,14 @@
+   readonly logs: OtelSignal;
+ }
+
+-const blankAsUnset = (value: string | undefined): string | undefined => {
+-  const trimmed = value?.trim();
+-  return trimmed === undefined || trimmed === "" ? undefined : trimmed;
+-};
+-
+-interface Flag {
+-  readonly value: boolean | undefined;
+-  readonly warning?: string;
+-}
+-
+-const TrimmedLowercase = Schema.String.pipe(
+-  Schema.decodeTo(
+-    Schema.String,
+-    SchemaTransformation.trim().pipe(
+-      SchemaTransformation.composeTransformation(SchemaTransformation.toLowerCase()),
+-    ),
+-  ),
+-);
+-
+-const flag = (
+-  name: string,
+-  truthy: ReadonlyArray<string>,
+-  falsy: ReadonlyArray<string>,
+-  invalid: (value: string) => string,
+-) =>
+-  Config.schema(
+-    TrimmedLowercase.pipe(Schema.decodeTo(Schema.Literals([...truthy, ...falsy]))),
+-    name,
+-  ).pipe(
+-    Config.map((value): Flag => ({ value: truthy.includes(value) })),
+-    Config.orElse(() =>
+-      Config.String(name).pipe(
+-        Config.map((raw): Flag => {
+-          const value = raw.trim();
+-          return value === ""
+-            ? { value: undefined }
+-            : { value: undefined, warning: invalid(value) };
+-        }),
+-      ),
+-    ),
+-    Config.withDefault<Flag>({ value: undefined }),
+-  );
+-
+-// `Config.Boolean`'s literals, which effect does not export on their own.
+-const T3CODE_TRUE = ["true", "yes", "on", "1", "y"];
+-const T3CODE_FALSE = ["false", "no", "off", "0", "n"];
+-
+ const RESOURCE_ATTRIBUTES = "OTEL_RESOURCE_ATTRIBUTES";
+
+-interface ResourceAttributes {
+-  readonly value: Readonly<Record<string, string>>;
+-  readonly warning?: string;
+-}
++export const load: Effect.Effect<OtelEnvironment> = Effect.sync(() => none);
+
+-const resourceAttributes = Config.Record(
+-  Schema.StringFromUriComponent,
+-  Schema.StringFromUriComponent,
+-  RESOURCE_ATTRIBUTES,
+-  { trim: true },
+-).pipe(
+-  Config.map((value): ResourceAttributes => ({ value })),
+-  Config.orElse(() =>
+-    Config.String(RESOURCE_ATTRIBUTES).pipe(
+-      // The value is left out because attributes can carry credentials.
+-      Config.map((): ResourceAttributes => ({
+-        value: {},
+-        warning: `${RESOURCE_ATTRIBUTES} is not a list of percent-encoded key=value pairs and was ignored`,
+-      })),
+-    ),
+-  ),
+-  Config.withDefault<ResourceAttributes>({ value: {} }),
+-);
+-
+-interface Setting<A> {
+-  readonly value: A | undefined;
+-  readonly warning?: string;
+-}
+-
+-const readOrWarn = <A>(
+-  name: string,
+-  parse: (raw: string) => Option.Option<A>,
+-  warning: string,
+-): Config.Config<Setting<A>> =>
+-  Config.String(name).pipe(
+-    Config.option,
+-    Config.map((option): Setting<A> => {
+-      const raw = blankAsUnset(Option.getOrUndefined(option));
+-      if (raw === undefined) {
+-        return { value: undefined };
+-      }
+-      return Option.match(parse(raw), {
+-        onNone: () => ({ value: undefined, warning }),
+-        onSome: (value) => ({ value }),
+-      });
+-    }),
+-  );
+-
+-const parseHttpUrl = (raw: string) =>
+-  Option.liftThrowable((value: string) => new URL(value))(raw).pipe(
+-    Option.filter((url) => url.protocol === "http:" || url.protocol === "https:"),
+-  );
+-
+-const NOT_EXPORTED = "so the signals it configures are not exported";
+-
+-const endpoint = (name: string) =>
+-  readOrWarn(name, parseHttpUrl, `${name} is not an http or https URL, ${NOT_EXPORTED}`);
+-const decodeOtlpProtocol = Schema.decodeUnknownOption(OtlpProtocol);
+-
+-// The specification reads enum values case-insensitively.
+-const protocol = (name: string) =>
+-  readOrWarn(
+-    name,
+-    (raw) => decodeOtlpProtocol(raw.toLowerCase()),
+-    `${name} is not http/protobuf or http/json, ${NOT_EXPORTED}`,
+-  );
+-
+-const headers = (name: string) =>
+-  readOrWarn(
+-    name,
+-    Schema.decodeUnknownOption(OtlpHeadersFromString),
+-    `${name} is not a list of key=value pairs with percent-encoded values, ${NOT_EXPORTED}`,
+-  );
+-
+-type Exporter = "otlp" | "none";
+-
+-const EXPORTERS: ReadonlySet<string> = new Set<Exporter>(["otlp", "none"]);
+-
+-const isExporter = (entry: string): entry is Exporter => EXPORTERS.has(entry);
+-
+-const exporter = (name: string): Config.Config<Setting<Exporter>> =>
+-  Config.String(name).pipe(
+-    Config.option,
+-    Config.map((option): Setting<Exporter> => {
+-      const entries = (Option.getOrUndefined(option) ?? "")
+-        .split(",")
+-        .map((entry) => entry.trim().toLowerCase())
+-        .filter((entry) => entry !== "");
+-      const ignored = [...new Set(entries.filter((entry) => !isExporter(entry)))];
+-      const known = new Set(entries.filter(isExporter));
+-      const value = known.has("otlp") ? "otlp" : known.has("none") ? "none" : undefined;
+-      return ignored.length === 0
+-        ? { value }
+-        : {
+-            value,
+-            warning: `${name} names ${ignored.join(", ")}, which T3 Code does not export to, so ${ignored.length === 1 ? "it was" : "they were"} ignored`,
+-          };
+-    }),
+-  );
+-
+-interface Settings {
+-  readonly endpoint: Setting<URL>;
+-  readonly protocol: Setting<OtlpProtocol>;
+-  readonly headers: Setting<Readonly<Record<string, string>>>;
+-}
+-
+-const settings = (prefix: string): Config.Config<Settings> =>
+-  Config.all({
+-    endpoint: endpoint(`${prefix}ENDPOINT`),
+-    protocol: protocol(`${prefix}PROTOCOL`),
+-    headers: headers(`${prefix}HEADERS`),
+-  });
+-
+-/** The signal's own variable claims the signal once set, valid or not. */
+-const isClaimed = (setting: Setting<unknown>) =>
+-  setting.value !== undefined || setting.warning !== undefined;
+-
+-const claimed = <A>(own: Setting<A>, generic: Setting<A>) => (isClaimed(own) ? own : generic);
+-
+-/** Appends the signal's path, keeping the query an intake may take its API key in. */
+-const withSignalPath = (signal: OtlpSignalName, base: URL) => {
+-  const url = new URL(base);
+-  const slash = url.pathname.endsWith("/") ? "" : "/";
+-  url.pathname += `${slash}v1/${signal.toLowerCase()}`;
+-  return url;
+-};
+-
+-interface ResolvedSignal {
+-  readonly signal: OtelSignal;
+-  readonly used: ReadonlyArray<Setting<unknown>>;
+-}
+-
+-const signal = (
+-  name: OtlpSignalName,
+-  exporter: Setting<Exporter>,
+-  own: Settings,
+-  generic: Settings,
+-): ResolvedSignal => {
+-  if (exporter.value === "none") {
+-    return { signal: OtelSignal.Off(), used: [exporter] };
+-  }
+-  const resolved = endpointSignal(name, own, generic);
+-  return { signal: resolved.signal, used: [exporter, ...resolved.used] };
+-};
+-
+-const endpointSignal = (name: OtlpSignalName, own: Settings, generic: Settings): ResolvedSignal => {
+-  const ownEndpoint = isClaimed(own.endpoint);
+-  const endpoint = ownEndpoint ? own.endpoint : generic.endpoint;
+-  if (endpoint.value === undefined) {
+-    const signal = endpoint.warning === undefined ? OtelSignal.Unset() : OtelSignal.Off();
+-    return { signal, used: [endpoint] };
+-  }
+-  const protocol = claimed(own.protocol, generic.protocol);
+-  const headers = claimed(own.headers, generic.headers);
+-  const used = [endpoint, protocol, headers];
+-  if (protocol.warning !== undefined || headers.warning !== undefined) {
+-    return { signal: OtelSignal.Off(), used };
+-  }
+-  const url = ownEndpoint ? endpoint.value : withSignalPath(name, endpoint.value);
+-  return {
+-    signal: OtelSignal.Export({
+-      url: url.toString(),
+-      variable: ownEndpoint ? `OTEL_EXPORTER_OTLP_${name}_ENDPOINT` : "OTEL_EXPORTER_OTLP_ENDPOINT",
+-      protocol: protocol.value ?? "http/protobuf",
+-      headers: headers.value,
+-    }),
+-    used,
+-  };
+-};
+-
+-const sdkFlags = {
+-  t3: flag(
+-    "T3CODE_OTEL_SDK_DISABLED",
+-    T3CODE_TRUE,
+-    T3CODE_FALSE,
+-    (value) => `T3CODE_OTEL_SDK_DISABLED=${value} is not a yes or a no and was ignored`,
+-  ),
+-  // OTEL booleans are true only for case-insensitive true; warn on unrecognized values.
+-  spec: flag(
+-    "OTEL_SDK_DISABLED",
+-    ["true"],
+-    ["false"],
+-    (value) =>
+-      `OTEL_SDK_DISABLED=${value} was read as false; the OpenTelemetry specification recognizes only the string true, so use OTEL_SDK_DISABLED=true or T3CODE_OTEL_SDK_DISABLED to say it any other way`,
+-  ),
+-};
+-
+-export const load: Effect.Effect<OtelEnvironment> = Config.all({
+-  ...sdkFlags,
+-  resource: resourceAttributes,
+-  generic: settings("OTEL_EXPORTER_OTLP_"),
+-  traces: settings("OTEL_EXPORTER_OTLP_TRACES_"),
+-  metrics: settings("OTEL_EXPORTER_OTLP_METRICS_"),
+-  logs: settings("OTEL_EXPORTER_OTLP_LOGS_"),
+-  exporters: Config.all({
+-    traces: exporter("OTEL_TRACES_EXPORTER"),
+-    metrics: exporter("OTEL_METRICS_EXPORTER"),
+-    logs: exporter("OTEL_LOGS_EXPORTER"),
+-  }),
+-}).pipe(
+-  Effect.map(({ t3, spec, resource, generic, exporters, ...own }) => {
+-    const disabled = t3.value ?? spec.value ?? false;
+-    const signals = disabled
+-      ? undefined
+-      : {
+-          traces: signal("TRACES", exporters.traces, own.traces, generic),
+-          metrics: signal("METRICS", exporters.metrics, own.metrics, generic),
+-          logs: signal("LOGS", exporters.logs, own.logs, generic),
+-        };
+-    const used = new Set(
+-      signals === undefined ? [] : Object.values(signals).flatMap((resolved) => resolved.used),
+-    );
+-    const warnings = [
+-      t3.warning,
+-      spec.warning,
+-      resource.warning,
+-      ...Array.from(used, (setting) => setting.warning),
+-    ].filter((warning) => warning !== undefined);
+-    if (disabled) {
+-      warnings.push(
+-        t3.value
+-          ? "T3CODE_OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it"
+-          : "OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it; set T3CODE_OTEL_SDK_DISABLED=false to export anyway",
+-      );
+-    }
+-    return {
+-      disabled,
+-      warnings,
+-      resourceAttributes: resource.value,
+-      traces: signals?.traces.signal ?? OtelSignal.Unset(),
+-      metrics: signals?.metrics.signal ?? OtelSignal.Unset(),
+-      logs: signals?.logs.signal ?? OtelSignal.Unset(),
+-    };
+-  }),
+-  Effect.orDie,
+-);
+-
+-// Variables CI services set on their runners. `CI=false` or `CI=0` means not CI.
+-const CI_VARIABLES = [
+-  "CI",
+-  "GITHUB_ACTIONS",
+-  "GITLAB_CI",
+-  "CIRCLECI",
+-  "TRAVIS",
+-  "BUILDKITE",
+-  "JENKINS_URL",
+-  "TEAMCITY_VERSION",
+-  "TF_BUILD",
+-  "BITBUCKET_BUILD_NUMBER",
+-  "CODEBUILD_BUILD_ID",
+-  "DRONE",
+-  "APPVEYOR",
+-] as const;
+-
+-/** CI runs are not installs, so telemetry is off there unless a T3 Code variable says otherwise. */
+-const isCiEnvironment = (env: Readonly<Record<string, string | undefined>>) =>
+-  CI_VARIABLES.some((name) => {
+-    const value = env[name]?.trim().toLowerCase();
+-    return value !== undefined && value !== "" && value !== "false" && value !== "0";
+-  });
+-
+-/**
+- * The tier a host runs at and what locks it. Precedence: managed policy, `DO_NOT_TRACK`,
+- * `T3CODE_TELEMETRY_ENABLED=false`, `T3CODE_TELEMETRY_TIER`, `T3CODE_TELEMETRY_ENABLED=true`,
+- * CI detection, then the saved choice. An opt-out always wins over an opt-in.
+- */
+-export function resolveTelemetryStatus(input: {
+-  readonly env: Readonly<Record<string, string | undefined>>;
+-  /** The saved choice. Pass `off` when it exists but cannot be read. */
+-  readonly configuredTier?: TelemetryTier | undefined;
+-  /** Set when a managed policy denies telemetry; the organization's name, which can be empty. */
+-  readonly deniedByPolicy?: string | undefined;
+-}): ServerTelemetryStatus {
+-  const configuredTier = input.configuredTier ?? DEFAULT_TELEMETRY_TIER;
+-  const read = (name: string) => input.env[name]?.trim().toLowerCase() ?? "";
+-  const locked = (
+-    effectiveTier: TelemetryTier,
+-    lockDetail: string,
+-    lockedBy: ServerTelemetryStatus["lockedBy"] = "environment",
+-  ): ServerTelemetryStatus => ({
+-    effectiveTier,
+-    configuredTier,
+-    lockedBy,
+-    ...(lockDetail === "" ? {} : { lockDetail }),
+-  });
+-
+-  if (input.deniedByPolicy !== undefined) {
+-    return locked("off", input.deniedByPolicy.trim(), "managed_policy");
+-  }
+-  if (T3CODE_TRUE.includes(read("DO_NOT_TRACK"))) return locked("off", "DO_NOT_TRACK");
+-  const enabled = read("T3CODE_TELEMETRY_ENABLED");
+-  if (T3CODE_FALSE.includes(enabled)) return locked("off", "T3CODE_TELEMETRY_ENABLED");
+-  const tier = read("T3CODE_TELEMETRY_TIER");
+-  // A value we cannot read may be an opt-out, so it never turns telemetry on.
+-  if (tier !== "") return locked(isTelemetryTier(tier) ? tier : "off", "T3CODE_TELEMETRY_TIER");
+-  if (T3CODE_TRUE.includes(enabled)) {
+-    return locked(
+-      configuredTier === "off" ? "minimal" : configuredTier,
+-      "T3CODE_TELEMETRY_ENABLED",
+-    );
+-  }
+-  if (isCiEnvironment(input.env)) return locked("off", "CI");
+-  return { effectiveTier: configuredTier, configuredTier };
+-}
+-
+-/** Relay traces follow the telemetry tier, and the OTel SDK kill switches also stop them. */
+ export const isRelayTracingEnabled = (
+   env: Readonly<Record<string, string | undefined>>,
+-  telemetry?: Omit<Parameters<typeof resolveTelemetryStatus>[0], "env">,
+-) =>
+-  Config.all(sdkFlags).pipe(
+-    Effect.map(
+-      ({ t3, spec }) =>
+-        resolveTelemetryStatus({ env, ...telemetry }).effectiveTier !== "off" &&
+-        !(t3.value ?? spec.value ?? false),
+-    ),
+-    Effect.provide(ConfigProvider.layer(ConfigProvider.fromEnvRecord(env))),
+-    Effect.orDie,
+-    Effect.runSync,
+-  );
++  telemetry?: { readonly configuredTier?: TelemetryTier },
++) => false;
+
+ export type SignalName = "traces" | "metrics" | "logs";
+
+@@ -423,39 +51,7 @@
+   signal: SignalName,
+   t3: { readonly url: string | undefined; readonly export: SignalExport },
+   fallback: { readonly bootstrapUrl: string | undefined; readonly settingsUrl: string | undefined },
+-): SignalEndpoint | undefined => {
+-  if (otel.disabled) {
+-    return undefined;
+-  }
+-  const t3Url = blankAsUnset(t3.url);
+-  if (t3Url !== undefined) {
+-    return {
+-      url: t3Url,
+-      export: t3.export,
+-      source: "environment",
+-      variable: `T3CODE_OTLP_${signal.toUpperCase()}_URL`,
+-    };
+-  }
+-  return OtelSignal.$match(otel[signal], {
+-    Export: ({ url, variable, protocol, headers }): SignalEndpoint => ({
+-      url,
+-      export: { protocol, headers, exportIntervalMs: t3.export.exportIntervalMs },
+-      source: "environment",
+-      variable,
+-    }),
+-    Off: () => undefined,
+-    Unset: (): SignalEndpoint | undefined => {
+-      const settingsUrl = blankAsUnset(fallback.settingsUrl);
+-      // The desktop forwards the saved setting as its bootstrap URL, so only a differing one is
+-      // the desktop's own.
+-      const url = blankAsUnset(fallback.bootstrapUrl) ?? settingsUrl;
+-      if (url === undefined) return undefined;
+-      if (url !== settingsUrl) return { url, export: t3.export, source: "bootstrap" };
+-      // A saved endpoint is not the operator's, so it does not get their T3CODE_OTLP_HEADERS.
+-      return { url, export: { ...t3.export, headers: undefined }, source: "settings" };
+-    },
+-  });
+-};
++): SignalEndpoint | undefined => undefined;
+
+ /** Give OTLP exporters the accepted resource attributes so their own decoding cannot fail. */
+ export const layerResourceAttributes = (attributes: Readonly<Record<string, string>>) =>
+@@ -472,7 +68,7 @@
+   );
+
+ export const none: OtelEnvironment = {
+-  disabled: false,
++  disabled: true,
+   warnings: [],
+   resourceAttributes: {},
+   traces: OtelSignal.Unset(),

@@ -64,12 +64,14 @@ Check which provider files analytics reads even with no previous login,
 including `~/.codex/auth.json` and `~/.claude.json`. Trace how it identifies
 the installation when account IDs are absent.
 
-Compare upstream behavior with telemetry enabled against the packaged desktop
-and CLI launchers with `T3CODE_TELEMETRY_ENABLED=false` and
-`T3CODE_OTEL_SDK_DISABLED=true`. Verify that the release still honors both
-settings and check whether local reads happen before the opt-out takes effect.
-Check that a saved Full preference cannot override the launcher's opt-out
-and that the settings UI reflects the effective level on the local host.
+Carry forward `remove-telemetry.patch` and the source deletions in both origins.
+Check for new senders, account counting, device IDs, relay traces, and settings
+or onboarding controls. Preserve local diagnostics and the usage view.
+Keep the launcher overrides `T3CODE_TELEMETRY_ENABLED=false` and
+`T3CODE_OTEL_SDK_DISABLED=true` as a fallback. Run the installed
+`check-telemetry-exclusion.mjs` check on all four packages. It bypasses the
+launchers and requests Full and OTLP export so the overrides cannot hide a
+regression. Check that clients see a locked Off status.
 
 Use a temporary home and synthetic credentials for runtime checks. Direct
 exports to a local receiver and block external traffic. In the update report,

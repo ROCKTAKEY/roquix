@@ -41,7 +41,14 @@
                               " excludes proprietary providers in its source origin")
      (any (lambda (patch)
             (string=? (local-file-name patch) "exclude-proprietary-providers.patch"))
-          (origin-patches (package-source package)))))
+          (origin-patches (package-source package))))
+   (test-assert (string-append (package-name package)
+                              " removes product telemetry before building")
+     (let ((source (package-source package)))
+       (and (origin-snippet source)
+            (any (lambda (patch)
+                   (string=? (local-file-name patch) "remove-telemetry.patch"))
+                 (origin-patches source))))))
  (list t3code t3code-cli t3code-rocktakey t3code-cli-rocktakey))
 
 (for-each

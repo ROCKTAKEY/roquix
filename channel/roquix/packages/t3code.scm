@@ -71,6 +71,28 @@
   (local-file (canonicalize-path (search-path %load-path
                   "roquix/packages/t3code/disable-agent-feedback.patch"))))
 
+(define %t3code-remove-telemetry-patch
+  (local-file (canonicalize-path (search-path %load-path
+                  "roquix/packages/t3code/remove-telemetry.patch"))))
+
+;; Remove the senders after disconnecting their callers.  ProviderDimensions
+;; also supplies model names for the local usage view.
+(define %t3code-remove-telemetry
+  #~(for-each delete-file
+              '("apps/server/src/telemetry/AnalyticsService.ts"
+                "apps/server/src/telemetry/DelegatedTaskAnalytics.ts"
+                "apps/server/src/telemetry/FeatureUsage.ts"
+                "apps/server/src/telemetry/HealthTelemetry.ts"
+                "apps/server/src/telemetry/Identify.ts"
+                "apps/server/src/telemetry/ProviderUsageAnalytics.ts"
+                "apps/server/src/telemetry/eventProjection.ts"
+                "apps/server/src/telemetry/toolNames.ts"
+                "apps/web/src/components/settings/TelemetrySettings.tsx"
+                "apps/web/src/components/settings/TelemetryExportSettings.tsx"
+                "apps/web/src/lib/clientErrorReporting.ts"
+                "apps/web/src/lib/telemetryFleet.ts"
+                "apps/web/src/lib/telemetryFleet.logic.ts")))
+
 ;; BetterOffice's TypeScript sources use single quotes and spaces where
 ;; the published JavaScript has compact URL expressions.
 (define %t3code-office-engine-urls-patch
@@ -80,8 +102,10 @@
 (define %t3code-source
   (origin
     (inherit %t3code-upstream-source)
+    (snippet %t3code-remove-telemetry)
     (patches (list %t3code-exclude-proprietary-providers-patch
                    %t3code-disable-agent-feedback-patch
+                   %t3code-remove-telemetry-patch
                    %t3code-undici-lock-patch
                    %t3code-office-engine-urls-patch))
     (patch-flags #~("-p1" "--fuzz=0"))))
@@ -620,6 +644,17 @@
                         #$(file-append %t3code-installed-tests
                                        "/check-proprietary-provider-exclusion.mjs")
                         (assoc-ref outputs "out")))))
+          (add-after 'validate-runpath 'check-telemetry-exclusion
+            (lambda* (#:key tests? outputs #:allow-other-keys)
+              (when tests?
+                (invoke "node"
+                        #$(file-append %t3code-installed-tests
+                                       "/check-telemetry-exclusion.mjs")
+                        (string-append (assoc-ref outputs "out")
+                                       (if #$desktop?
+                                           "/lib/t3code/resources/app"
+                                           "/lib/t3code-cli")
+                                       "/apps/server/dist")))))
           (add-after 'validate-runpath 'check-installed
             (lambda* (#:key tests? inputs outputs #:allow-other-keys)
               (when tests?
@@ -831,8 +866,10 @@ Web interface, terminal WASM, and native addons from source and runs on Node.js.
     (file-name (string-append "t3code-rocktakey-" %t3code-rocktakey-version
                               ".tar.gz"))
     (sha256 (base32 "190zhn7lrsvfdc3j32nb5xgplbvlv5w1lzfgzmb3ya84dh7nmh72"))
+    (snippet %t3code-remove-telemetry)
     (patches (list %t3code-exclude-proprietary-providers-patch
                    %t3code-disable-agent-feedback-patch
+                   %t3code-remove-telemetry-patch
                    %t3code-undici-lock-patch
                    %t3code-office-engine-urls-patch))
     (patch-flags #~("-p1" "--fuzz=0"))))
