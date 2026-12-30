@@ -14,6 +14,62 @@ Write to =.config/guix/channels.scm=:
 
 Run =guix pull= and use the resulting =guix=.
 
+* Guix Home
+** Docker CLI plugins
+Docker does not search Guix profiles for CLI plugins automatically.
+To register Docker Compose, import =(roquix home services docker)= and
+=(roquix packages docker)=, then add this service to your =home-environment=.
+
+#+BEGIN_SRC scheme
+(service home-docker-cli-plugins-service-type
+         (home-docker-cli-plugins-configuration
+          (plugins (list docker-compose))))
+#+END_SRC
+
+The =plugins= field accepts a list of packages, defaulting to an empty list.
+Each package must provide executable =docker-*= files under
+=lib/docker/cli-plugins/=. The service collects those files during the build.
+Duplicate plugin names and packages without plugins cause a build error.
+Other files in that directory are ignored.
+
+Running =guix home reconfigure= installs the selected packages in the Home
+profile and manages the entire =~/.docker/cli-plugins= directory for the
+existing Docker CLI. Include every plugin you want managed in =plugins=.
+Updates and removals follow the Home configuration. The service uses Docker's
+default =~/.docker= configuration directory, so =DOCKER_CONFIG= must be unset
+or point there. It does not start a Docker daemon.
+
+** Extra profile definitions
+Guix Home can manage the definitions and XDG directories used by
+=guix extra-profile=.  The following example defines a profile named
+=codex= without updating its packages during Home activation.
+
+#+BEGIN_SRC scheme
+(use-modules (gnu services)
+             (gnu home services)
+             (gnu home services xdg)
+             (guix gexp))
+
+(services
+ (list
+  (simple-service
+   'extra-profile-xdg-directories
+   home-xdg-base-directories-service-type
+   (home-xdg-base-directories-configuration
+    (config-home "$HOME/.config")
+    (cache-home "$HOME/.cache")))
+  (simple-service
+   'extra-profile-definitions
+   home-files-service-type
+   `((".config/guix/extra-profiles/codex/manifest.scm"
+      ,(local-file "./codex-manifest.scm"))
+     (".config/guix/extra-profiles/codex/shell.scm"
+      ,(local-file "./codex-shell.scm"))))))
+#+END_SRC
+
+Run =guix home reconfigure= to deploy the definitions and
+=guix extra-profile reconfigure codex= when you want to update the packages.
+
 * VOICEVOX
 On x86_64 Linux with Wayland, =guix shell voicevox -- voicevox= starts the
 editor and its CPU synthesis engine together in a Guix desktop container.
@@ -48,33 +104,9 @@ See the [[https://github.com/VOICEVOX/onnxruntime-builder/releases/tag/voicevox_
 and [[https://voicevox.hiroshiba.jp/term/][VOICEVOX software terms]].
 
 * Docker Compose
-Docker does not search Guix profiles for CLI plugins automatically. Register
-=docker-compose= using Guix Home or manually as described below.
-
-With Guix Home, import =(roquix home services docker)= and
-=(roquix packages docker)=, then add this service to the =services= field of
-your =home-environment=:
-
-#+BEGIN_SRC scheme
-(service home-docker-cli-plugins-service-type
-         (home-docker-cli-plugins-configuration
-          (plugins (list docker-compose))))
-#+END_SRC
-
-The =plugins= field accepts a list of packages, defaulting to an empty list.
-Each package must provide executable =docker-*= files under
-=lib/docker/cli-plugins/=. The service collects those files during the build;
-duplicate plugin names and packages without plugins cause a build error.
-Other files in that directory are ignored.
-
-Running =guix home reconfigure= installs the selected packages in the Home
-profile and manages the entire =~/.docker/cli-plugins= directory for the
-existing Docker CLI. Include every plugin you want managed in =plugins=;
-updates and removals follow the Home configuration. The service uses Docker's
-default =~/.docker= configuration directory, so =DOCKER_CONFIG= must be unset
-or point there. It does not start a Docker daemon.
-
-Without Guix Home, install =docker-compose= and register it manually:
+Docker does not search Guix profiles for CLI plugins automatically.
+Register =docker-compose= with [[*Docker CLI plugins][Guix Home]] or run the following commands
+to register it manually.
 
 #+BEGIN_SRC sh
 guix install docker-compose
@@ -235,86 +267,6 @@ Registry tarballs and their Guix hashes are shared in
 Bun bootstrap groups live in [[file:channel/roquix/packages/bun-bootstrap/lock-inputs.scm][bun-bootstrap/lock-inputs.scm]] and include installation paths. Import those groups
 with =--bootstrap-layout= so that [[file:channel/roquix/packages/bun-bootstrap/stages.scm][bun-bootstrap/stages.scm]] can construct
 =node_modules= with =bun-node-modules-from-layout= before Bun is available.
-
-* lllmmm Home service
-The =(roquix home services lllmmm)= module runs lllmmm as a user Shepherd
-service and installs it in the Home profile:
-
-#+BEGIN_SRC scheme
-(use-modules (gnu home)
-             (gnu services)
-             (roquix home services lllmmm))
-
-(home-environment
- (services (list (service home-lllmmm-service-type))))
-#+END_SRC
-
-Before activating the service, prepare =lllmmm/lllmmm.toml= under
-=$XDG_CONFIG_HOME=, or =~/.config= when that variable is unset, empty, or
-relative.  The file must configure at least one model with an existing model
-file.  Backend executables such as =llama-server= must be available on the
-service's =PATH= or named by absolute path in the TOML configuration.
-Backend-specific environment variables can be set in =models.env=.
-
-Use =home-lllmmm-configuration= to select another =lllmmm= package, an
-absolute =config-file= path, or an absolute =log-file= path.  The log defaults
-to =lllmmm.log= in Shepherd's user log directory.  For example:
-
-#+BEGIN_SRC scheme
-(service home-lllmmm-service-type
-         (home-lllmmm-configuration
-          (config-file "/home/alice/config/lllmmm.toml")))
-#+END_SRC
-
-=config-file= also accepts a Guix file-like object such as =plain-file= or
-=local-file=.  Relative paths in TOML resolve against the configuration
-file's directory.  A configuration stored in =/gnu/store= therefore needs
-an absolute writable =state_dir= and absolute model paths.
-
-The =stop-timeout= field defaults to 30 seconds.  It must exceed the TOML
-=shutdown_timeout_secs= plus the server's five-second HTTP drain margin, so
-lllmmm can reap its backend processes before Shepherd sends =SIGKILL=.
-
-The service starts automatically.  Use =herd status lllmmm=,
-=herd stop lllmmm=, and =herd start lllmmm= to manage it.
-
-* procshelf Home service
-The =(roquix home services procshelf)= module runs procshelf as a user
-Shepherd service and installs its command in the Home profile:
-
-#+BEGIN_SRC scheme
-(use-modules (gnu home)
-             (gnu services)
-             (roquix home services procshelf))
-
-(home-environment
- (services (list (service home-procshelf-service-type))))
-#+END_SRC
-
-Home activation initializes =$XDG_CONFIG_HOME/procshelf/config.toml=, using
-=~/.config= when =XDG_CONFIG_HOME= is unset, empty, or relative.  Existing
-configuration is preserved.  The initial configuration listens on
-=127.0.0.1:8787= and has no registered commands.  Add =[processes.NAME]=
-entries to this writable TOML file; procshelf reloads changes automatically.
-A configuration example is installed under =share/doc/procshelf=.
-
-Open =http://127.0.0.1:8787= and log in with the access key from
-=config.procshelf.key= beside the configuration file.  Procshelf generates
-this private file at first startup.  Configuration must resolve to a file
-in a writable directory: procshelf places its key and lock beside the
-canonical path, so a symlink to a Guix store file is unsuitable.
-
-Use =home-procshelf-configuration= to select the =procshelf= package, an
-existing absolute =config-file= path, or an absolute =log-file= path.
-A custom configuration is managed by the user; activation does not create
-or overwrite it.  Logs default to =procshelf.log= in Shepherd's user log
-directory.  =stop-timeout= defaults to 30 seconds; set it above the largest
-=stop_timeout_seconds= in the TOML file with a margin for child-process
-reaping.  Commands run with the service user's permissions and environment.
-
-The service starts automatically.  Use =herd status procshelf=,
-=herd stop procshelf=, and =herd start procshelf= to manage it.  Stopping the
-service also stops its managed processes.
 
 * Named extra profiles
 Install the extension in your profile.  When installing it for the first
@@ -499,37 +451,7 @@ guix extra-profile roll-back codex
 definition manifests or start builds.  =roll-back= changes the mutable profile
 symlink; the next shell launch consequently receives a different cache key.
 
-** Guix Home
-Guix Home can own definition files and XDG locations without performing an
-implicit update.  For example:
-
-#+BEGIN_SRC scheme
-(use-modules (gnu services)
-             (gnu home services)
-             (gnu home services xdg)
-             (guix gexp))
-
-(services
- (list
-  (simple-service
-   'extra-profile-xdg-directories
-   home-xdg-base-directories-service-type
-   (home-xdg-base-directories-configuration
-    (config-home "$HOME/.config")
-    (cache-home "$HOME/.cache")))
-  (simple-service
-   'extra-profile-definitions
-   home-files-service-type
-   `((".config/guix/extra-profiles/codex/manifest.scm"
-      ,(local-file "./codex-manifest.scm"))
-     (".config/guix/extra-profiles/codex/shell.scm"
-      ,(local-file "./codex-shell.scm"))))))
-#+END_SRC
-
-The XDG service exports the base-directory environment variables honored by
-=guix extra-profile=.  Do not attach =guix extra-profile reconfigure --all= to
-Home activation: a =guix home reconfigure= changes definitions, while the
-separate extra-profile command intentionally decides when packages advance.
+See [[*Extra profile definitions][Guix Home]] to manage profile definitions separately from package updates.
 
 ** Migration
 An existing profile already located at
