@@ -1,0 +1,57 @@
+* xremap Home service
+The =(roquix home services xremap)= module starts xremap under the user
+Shepherd once [[https://codeberg.org/hako/rosenthal][Rosenthal]] detects the graphical session.  Before starting it,
+make sure your user can read the configuration, access the input devices
+and write to =/dev/uinput=.  Device permissions are managed by the system.
+
+This [[file:../examples/xremap.scm][Niri example]] uses an existing configuration managed by Stow.
+
+#+BEGIN_SRC scheme
+(use-modules (gnu home)
+             (gnu packages rust-apps)
+             (gnu services)
+             (guix gexp)
+             (roquix home services xremap))
+
+(home-environment
+ (services
+  (list (service home-xremap-service-type
+                 (home-xremap-configuration
+                  (xremap xremap-niri)
+                  (session 'wayland)
+                  (config-file ".config/xremap/config.yml"))))))
+#+END_SRC
+
+All three fields are required.  Choose the package and session together.
+
+| Desktop | xremap package   | Session    |
+|---------+------------------+------------|
+| Niri    | =xremap-niri=    | ='wayland= |
+| wlroots | =xremap-wlroots= | ='wayland= |
+| X11     | =xremap-x11=     | ='x11=     |
+
+Shepherd resolves relative file names against =$HOME= at startup and
+uses absolute paths as given.  To copy a file into the Guix store, use
+=(config-file (local-file "config.yml"))=.  Here the path is relative to
+the Scheme file containing the =local-file= form.
+
+Check =herd status xremap= and =xremap.log= in Shepherd's user log
+directory.  The service watches for devices.  After editing an external
+configuration, run =herd restart xremap=.  For a =local-file=, reconfigure
+Guix Home to import the updated file.
+
+** Niri session
+Application-specific mappings need Niri's IPC socket.  Selecting
+=xremap-niri= automatically enables =niri-session=, which waits for
+=graphical-session= and sets =NIRI_SOCKET= in Shepherd before xremap
+starts.  Start Niri as usual.  No Niri startup hook is required.
+
+If xremap fails to start, check =herd status graphical-session= and
+=herd status niri-session=.  The latter looks in =$XDG_RUNTIME_DIR= for
+a socket named =niri.<WAYLAND_DISPLAY>.<pid>.sock=.  It waits up to five
+seconds for a matching socket and fails if more than one matches.
+
+To use this session service independently, import =(roquix home services niri)=
+and add =(service home-niri-session-service-type #t)= to your Home services.
+Other Shepherd services can wait for the socket with
+=(requirement '(niri-session))= and inherit =(environ)= at startup.

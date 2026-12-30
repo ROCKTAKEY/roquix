@@ -15,6 +15,12 @@ Write to =.config/guix/channels.scm=:
 Run =guix pull= and use the resulting =guix=.
 
 * Guix Home
+** xremap
+The [[file:examples/xremap.scm][xremap example]] uses an existing keymap and starts xremap after the
+graphical session is ready.  On Niri, the service sets =NIRI_SOCKET= in
+Shepherd automatically.  See the [[file:docs/xremap.org][xremap Home service guide]] for device
+permissions, package selection for Niri, wlroots and X11, and troubleshooting.
+
 ** Docker CLI plugins
 Docker does not search Guix profiles for CLI plugins automatically.
 To register Docker Compose, import =(roquix home services docker)= and
