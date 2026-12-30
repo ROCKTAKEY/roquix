@@ -52,6 +52,31 @@ for channel verification.
    the package update complete. Report any unresolved publication constraint
    explicitly, together with the local SHA and remaining work.
 
+## Review privacy changes
+
+For every update, compare the packaged and target releases and inspect the
+rebased fork for changes to analytics, OpenTelemetry, and credential access.
+Trace startup through identity creation and event export. Record which files,
+environment variables, and account identifiers each path reads, what it stores,
+and which event fields it sends to which destinations.
+
+Check which provider files analytics reads even with no previous login,
+including `~/.codex/auth.json` and `~/.claude.json`. Trace how it identifies
+the installation when account IDs are absent.
+
+Compare upstream behavior with telemetry enabled against the packaged desktop
+and CLI launchers with `T3CODE_TELEMETRY_ENABLED=false` and
+`T3CODE_OTEL_SDK_DISABLED=true`. Verify that the release still honors both
+settings and check whether local reads happen before the opt-out takes effect.
+Check that a saved Full preference cannot override the launcher's opt-out
+and that the settings UI reflects the effective level on the local host.
+
+Use a temporary home and synthetic credentials for runtime checks. Direct
+exports to a local receiver and block external traffic. In the update report,
+cite the reviewed revisions and summarize changed behavior, remaining reads,
+outbound data, and anything verified only by source inspection. Distinguish
+code removed by packaging from features disabled at runtime.
+
 ## Source and dependency identities
 
 - Update the release version, release archive hash, fork commit, fork archive
