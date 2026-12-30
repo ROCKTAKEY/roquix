@@ -5,7 +5,7 @@
  
  def handler(raise_this, answer_started=False):
 -    svc = SimpleNamespace(begin_request=lambda path, req: None, drop_embeddings=lambda: None, reserve_inference=lambda: True, release_inference=lambda: None)
-+    svc = SimpleNamespace(check_model=lambda req: None, begin_request=lambda path, req: None, drop_embeddings=lambda: None, reserve_inference=lambda: True, release_inference=lambda: None)
++    svc = SimpleNamespace(request_trace=SimpleNamespace(), check_model=lambda req: None, begin_request=lambda path, req: None, drop_embeddings=lambda: None, reserve_inference=lambda: True, release_inference=lambda: None)
      H = server.make_handler(svc)
      h = H.__new__(H)
      h.path = "/v1/chat/completions"
@@ -88,3 +88,26 @@
  def _make_model_and_pack(root: Path, build: str = "IQ2_CH") -> tuple[Path, Path]:
      m1 = root / f"Hy4.1-flash-{build}-00001-of-00002.gguf"
      m2 = root / f"Hy4.1-flash-{build}-00002-of-00002.gguf"
+--- a/terminal/serve/test_caller.py
++++ b/terminal/serve/test_caller.py
+@@ -170,3 +170,3 @@
+         ]
+-        fake_proc.cwd.return_value = r"C:\work\secret-ws"
++        fake_proc.cwd.return_value = os.path.join("work", "secret-ws")
+         fake_proc.parent.return_value = fake_parent
+--- a/terminal/serve/test_server.py
++++ b/terminal/serve/test_server.py
+@@ -282,2 +282,2 @@
+         self.assertEqual(self.post("/v1/completions", body)[0], 200)
+-        self.assertEqual(self.svc.admission_reserved, 0)
++        self.assertEqual(self.svc.wait_for_drain(5), 0)
+--- a/terminal/serve/web/app.js
++++ b/terminal/serve/web/app.js
+@@ -102,2 +102,3 @@
+ tipBox.addEventListener("keydown", (e) => {
++  if (composerIme(e)) return;
+   if (e.key !== "Enter" && e.key !== " ") return;
+@@ -141,2 +142,3 @@
+ document.addEventListener("keydown", (e) => {
++  if (composerIme(e)) return;
+   if (e.key === "Escape" && tipOn) { hideTip(); return; }
