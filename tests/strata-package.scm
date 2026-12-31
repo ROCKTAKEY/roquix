@@ -6,10 +6,10 @@
 (test-begin "strata-package")
 
 (test-equal "Strata packages the checked upstream release"
-  "0.2.47" (package-version strata-hip))
+  "0.2.48" (package-version strata-hip))
 
 (test-equal "ROCKTAKEY's fork is based on the checked release"
-  "0.2.47-1.7830ea6" (package-version strata-hip-rocktakey))
+  "0.2.48-1.2e1071f" (package-version strata-hip-rocktakey))
 
 (test-equal "The fork uses the same HIP and server patches"
   (origin-patches (package-source strata-hip))

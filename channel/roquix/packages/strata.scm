@@ -21,7 +21,7 @@
   #:use-module (srfi srfi-13))
 
 (define %strata-commit
-  "03bfd7fa6b43cb5cde8f060b01ffb526eda0d7b3")
+  "0ad1f3d24c201765f14a0946cff9b4547b2c0daf")
 
 (define (strata-resource-path name)
   (canonicalize-path
@@ -47,7 +47,7 @@
 (define-public strata-hip
   (package
     (name "strata-hip")
-    (version "0.2.47")
+    (version "0.2.48")
     (source
      (origin
        (method url-fetch)
@@ -56,12 +56,13 @@
              %strata-commit))
        (file-name (string-append "strata-" version ".tar.gz"))
        (sha256
-        (base32 "125qidbrp3g12b71h8x3n9qcwvd9wyhh88z10k5pjqqqjacmafmi"))
+        (base32 "0i2xkbfsq12f1lxfcz00pwsjhjwmwg1nyd5qaqx2130bc9fxkxqj"))
        (patches (list (strata-resource-path "strata-hip-setup.patch")
                       (strata-resource-path "strata-parser-timing.patch")
                       (strata-resource-path "strata-server-tests.patch")
                       (strata-resource-path "strata-shape-engines.patch")
-                      (strata-resource-path "strata-gfx11-wave.patch")))
+                      (strata-resource-path "strata-gfx11-wave.patch")
+                      (strata-resource-path "strata-0.2.48-server-tests.patch")))
        (modules '((guix build utils)))
        (snippet
         #~(begin
@@ -70,6 +71,7 @@
             ;; The desktop card renderer bundles GT Walsheim Pro fonts.
             (delete-file-recursively "app/cards")))))
     (build-system cmake-build-system)
+    (properties `((strata-commit . ,%strata-commit)))
     (arguments
      (list
       #:build-type "Release"
@@ -81,7 +83,9 @@
          "-DSTRATA_BUILD_TESTS=OFF"
          "-DSTRATA_BUILD_CONVERSATION_TESTS=ON"
          #$(string-append "-DSTRATA_BUILD_ID="
-                          (string-take %strata-commit 9))
+                          (string-take (assq-ref (package-properties this-package)
+                                                 'strata-commit)
+                                       9))
          #$(string-append "-DCMAKE_HIP_ARCHITECTURES="
                           (string-join %strata-hip-architectures ";"))
          (string-append "-DCMAKE_C_COMPILER="
@@ -288,7 +292,7 @@
                          "'vision':'gpu', 'lib_dirs':sys.argv[4:]},"
                          "open(sys.argv[1], 'w'))")
                         (string-append engine "/BUILD.json")
-                        "0.1.99"
+                        "0.1.100"
                         #$(string-join %strata-hip-architectures ";")
                         #$(file-append rocm-hip-runtime "/lib")
                         #$(file-append hipblas "/lib")
@@ -354,7 +358,7 @@ APIs.  Model weights are downloaded separately into user-selected storage.")
     (license (list license:expat license:silofl1.1))))
 
 (define-public strata-hip-rocktakey
-  (let ((commit "7830ea62e01153cf3eef09c27f35b8289922944e"))
+  (let ((commit "2e1071fe59650fc3db76e00fc7aa9db6c689a014"))
     (package
       (inherit strata-hip)
       (name "strata-hip-rocktakey")
@@ -366,12 +370,15 @@ APIs.  Model weights are downloaded separately into user-selected storage.")
                              commit))
          (file-name (string-append name "-" version ".tar.gz"))
          (sha256
-          (base32 "12xwl397h6bsha2k9agdvwcrh6bj2ffxjdbbl4cn4arlzk8rq4rn"))))
+          (base32 "1qx2g4n5qfridrs5syfzy9lkh84vpa3nd68ydkryxsjagqdx532y"))))
+      (properties `((strata-commit . ,commit)))
       (home-page "https://github.com/ROCKTAKEY/Strata")
-      (synopsis "AMD HIP inference with NemoChonk optimizations for RDNA 3")
+      (synopsis "AMD HIP inference with NemoChonk and Qwen optimizations")
       (description
        "Strata runs language models locally using AMD HIP, system RAM, and
 SSD storage.  ROCKTAKEY's fork optimizes prompt processing, token generation,
-and attention selection for NemoChonk Compact on AMD RDNA 3 GPUs.  It includes
-model preparation tools, image encoders, and a local server with OpenAI- and
-Anthropic-compatible APIs.  Model weights are downloaded separately."))))
+and attention selection for NemoChonk Compact on AMD RDNA 3 GPUs.  For Qwen
+it adds optional direct reads of packed experts, optimized IQ3_S rows, and
+reuse of long document prefixes.  It includes model preparation tools, image
+encoders, and a local server with OpenAI- and Anthropic-compatible APIs.
+Model weights are downloaded separately."))))
