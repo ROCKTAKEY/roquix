@@ -5,6 +5,12 @@ Linux with AVX2 and compiles GPU code for =gfx1030=, =gfx1100=, =gfx1101=, =gfx1
 =gfx1201=.  This includes the RX 7800 XT (=gfx1101=).  Upstream considers
 =gfx1030= support experimental.
 
+=strata-hip-rocktakey= uses [[https://github.com/ROCKTAKEY/Strata/compare/03bfd7fa6b43cb5cde8f060b01ffb526eda0d7b3...7830ea62e01153cf3eef09c27f35b8289922944e][ROCKTAKEY's changes on top of v0.2.47]].
+It optimizes NemoChonk Compact prefill, decoding, and attention selection
+on RDNA 3.  Both packages install the same commands.  To try the fork
+without changing your profile, run
+=guix shell -L channel strata-hip-rocktakey -- strata-device --selftest=.
+
 For Qwen4-35B-A3B, select =--family qwen4-35b-a3b= in =strata-setup=.
 New setups use the =strata= binary compiled for =q4_lite= geometry for
 both =.strata= and GGUF models.  Upstream removed the standalone

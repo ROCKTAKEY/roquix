@@ -2,6 +2,7 @@
   #:use-module (guix build-system cmake)
   #:use-module (guix download)
   #:use-module (guix gexp)
+  #:use-module (guix git-download)
   #:use-module ((guix licenses) #:prefix license:)
   #:use-module (guix packages)
   #:use-module (gnu packages bash)
@@ -351,3 +352,26 @@ This package provides AMD HIP engines, CPU and HIP image encoders, model
 preparation tools, and a local web server with OpenAI- and Anthropic-compatible
 APIs.  Model weights are downloaded separately into user-selected storage.")
     (license (list license:expat license:silofl1.1))))
+
+(define-public strata-hip-rocktakey
+  (let ((commit "7830ea62e01153cf3eef09c27f35b8289922944e"))
+    (package
+      (inherit strata-hip)
+      (name "strata-hip-rocktakey")
+      (version (git-version (package-version strata-hip) "1" commit))
+      (source
+       (origin
+         (inherit (package-source strata-hip))
+         (uri (string-append "https://codeload.github.com/ROCKTAKEY/Strata/tar.gz/"
+                             commit))
+         (file-name (string-append name "-" version ".tar.gz"))
+         (sha256
+          (base32 "12xwl397h6bsha2k9agdvwcrh6bj2ffxjdbbl4cn4arlzk8rq4rn"))))
+      (home-page "https://github.com/ROCKTAKEY/Strata")
+      (synopsis "AMD HIP inference with NemoChonk optimizations for RDNA 3")
+      (description
+       "Strata runs language models locally using AMD HIP, system RAM, and
+SSD storage.  ROCKTAKEY's fork optimizes prompt processing, token generation,
+and attention selection for NemoChonk Compact on AMD RDNA 3 GPUs.  It includes
+model preparation tools, image encoders, and a local server with OpenAI- and
+Anthropic-compatible APIs.  Model weights are downloaded separately."))))

@@ -8,6 +8,13 @@
 (test-equal "Strata packages the checked upstream release"
   "0.2.47" (package-version strata-hip))
 
+(test-equal "ROCKTAKEY's fork is based on the checked release"
+  "0.2.47-1.7830ea6" (package-version strata-hip-rocktakey))
+
+(test-equal "The fork uses the same HIP and server patches"
+  (origin-patches (package-source strata-hip))
+  (origin-patches (package-source strata-hip-rocktakey)))
+
 (test-eq "Strata uses the CMake build system"
   cmake-build-system (package-build-system strata-hip))
 
