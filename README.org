@@ -76,6 +76,15 @@ Guix Home can manage the definitions and XDG directories used by
 Run =guix home reconfigure= to deploy the definitions and
 =guix extra-profile reconfigure codex= when you want to update the packages.
 
+** XDG autostart with dex
+Use =home-dex-service-type= if your desktop does not already run XDG
+Autostart entries.  Choose the [[file:examples/dex-home-minimal.scm][Wayland example]] if your login session
+provides D-Bus or the [[file:examples/dex-home.scm][Guix Home D-Bus example]] if you use =home-dbus-service-type=.
+For X11, set =(session 'x11)= in =home-dex-configuration=.
+
+Remove any separate dex startup command to avoid duplicate launches.
+If the user Shepherd survives logout, dex will not run again at next login.
+
 * VOICEVOX
 On x86_64 Linux with Wayland, =guix shell voicevox -- voicevox= starts the
 editor and its CPU synthesis engine together in a Guix desktop container.
