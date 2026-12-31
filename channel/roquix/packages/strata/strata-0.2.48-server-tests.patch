@@ -1,0 +1,53 @@
+Match the queued keepalive and process wait timeout in v0.2.48 server.py.
+Bound socket buffering, allow handler cleanup and queueing to finish,
+and use a fixed RAM reading when comparing repeated engine arguments.
+
+--- a/terminal/serve/test_queue_keepalive.py
++++ b/terminal/serve/test_queue_keepalive.py
+@@ -58,5 +58,5 @@
+         run = self.svc.run(ids, False, None, 8, {}, cancel)
+         first = next(run)
+-        self.assertEqual(first, ("ping", None))
++        self.assertEqual(first, ("ping", "queued"))
+         self.assertEqual(self.svc.status["queued"], 1)
+         cancel.set()
+--- a/terminal/serve/test_track5a_serve_fixes.py
++++ b/terminal/serve/test_track5a_serve_fixes.py
+@@ -50,5 +50,5 @@
+             e = self._make_engine(proc, log_path=log)
+             err = e._engine_died()
+-            self.assertEqual(proc.waited, [0.25])
++            self.assertEqual(proc.waited, [1.0])
+             self.assertEqual(e.exit_code(), 0xC000001D)
+             self.assertNotIn("exit code None", str(err))
+--- a/terminal/serve/test_connection_deadline.py
++++ b/terminal/serve/test_connection_deadline.py
+@@ -45,2 +45,3 @@
+             httpd = serve(svc, port=0)
++            httpd.socket.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 16384)
+         self.addCleanup(httpd.server_close)
+--- a/terminal/serve/test_ling32_images.py
++++ b/terminal/serve/test_ling32_images.py
+@@ -79,2 +79,7 @@
+             path = Path(urllib.parse.unquote(image_keys(h)[0]))
++            # The handler removes the file after sending the response.
++            import time
++            deadline = time.monotonic() + 5
++            while path.exists() and time.monotonic() < deadline:
++                time.sleep(0.01)
+             self.assertFalse(path.exists(), "the picture file of a finished request is deleted")
+--- a/terminal/serve/test_monitor.py
++++ b/terminal/serve/test_monitor.py
+@@ -224,3 +224,3 @@
+             self.assertTrue(history["auto_load"])
+-            time.sleep(0.03)
++            time.sleep(0.2)
+             release.set()
+--- a/terminal/serve/test_nemochonk_kind.py
++++ b/terminal/serve/test_nemochonk_kind.py
+@@ -291,3 +291,4 @@
+         cfg = {"args": list(self.PACK_ARGS)}
+-        with mock.patch.object(K, "_lead_card", return_value=self.RTX5090), mock.patch.object(K, "_card_gib", return_value=31.4), mock.patch("builtins.print") as said:
++        with mock.patch.object(K, "_lead_card", return_value=self.RTX5090), mock.patch.object(K, "_card_gib", return_value=31.4), \
++                mock.patch.object(K, "_ram_now", return_value=(64.0, 32.0)), mock.patch("builtins.print") as said:
+             self.assertEqual(K.engine_args(cfg, announce=False), K.engine_args(cfg, announce=False))
