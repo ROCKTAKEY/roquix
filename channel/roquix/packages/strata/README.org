@@ -5,11 +5,30 @@ Linux with AVX2 and compiles GPU code for =gfx1030=, =gfx1100=, =gfx1101=, =gfx1
 =gfx1201=.  This includes the RX 7800 XT (=gfx1101=).  Upstream considers
 =gfx1030= support experimental.
 
-=strata-hip-rocktakey= uses [[https://github.com/ROCKTAKEY/Strata/compare/03bfd7fa6b43cb5cde8f060b01ffb526eda0d7b3...7830ea62e01153cf3eef09c27f35b8289922944e][ROCKTAKEY's changes on top of v0.2.47]].
+=strata-hip-rocktakey= uses [[https://github.com/ROCKTAKEY/Strata/compare/03bfd7fa6b43cb5cde8f060b01ffb526eda0d7b3...466d384138ec317e1b04368cb8a9ab88967fc07e][ROCKTAKEY's changes on top of v0.2.47]].
 It optimizes NemoChonk Compact prefill, decoding, and attention selection
-on RDNA 3.  Both packages install the same commands.  To try the fork
-without changing your profile, run
-=guix shell -L channel strata-hip-rocktakey -- strata-device --selftest=.
+on RDNA 3.  It also includes Qwen3.8 Flash Next optimizations.  Both packages
+install the same commands.  To try the fork without changing your profile,
+run =guix shell -L channel strata-hip-rocktakey -- strata-device --selftest=.
+
+For lllmmm, run =guix shell lllmmm strata-hip-rocktakey= after updating the
+channel.  Set the =executable= field to ="strata-server"= in the model entry and use the
+engine name in the JSON =exe= field.  Qwen3.8 uses =strata=, NemoChonk uses
+=strata-nemochonk=, and Muse Glimmer uses =strata-glimmer=.
+
+For Qwen3.8 IQ3_S, set the following options in the model JSON =env= field
+as needed.  Each switch is optional.  Set its value to the string ="1"=.
+
+- =STRATA_PACKED_READ= reads =experts.bin= directly into pageable RAM on
+  Linux.  Use =--resident-experts= with =STRATA_RESIDENT_PIN= set to ="0"=.
+  If a direct read fails, the engine retries that layer through the mapping.
+- =STRATA_CPU_IQ3S_EXACT1= uses exact single-token IQ3_S rows on AVX2 CPUs
+  without AVX-512.
+- =STRATA_STAGER_OFF_HOST= moves prompt copy threads away from the host
+  thread's CPU when the CPU affinity policy permits it.
+- =STRATA_DOCUMENT_PREFIX= keeps a checkpoint for repeated questions about
+  the same long document.  It can increase the time to the first answer.
+  An explicit client prefix takes priority.
 
 For Qwen4-35B-A3B, select =--family qwen4-35b-a3b= in =strata-setup=.
 New setups use the =strata= binary compiled for =q4_lite= geometry for

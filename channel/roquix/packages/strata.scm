@@ -354,11 +354,11 @@ APIs.  Model weights are downloaded separately into user-selected storage.")
     (license (list license:expat license:silofl1.1))))
 
 (define-public strata-hip-rocktakey
-  (let ((commit "7830ea62e01153cf3eef09c27f35b8289922944e"))
+  (let ((commit "466d384138ec317e1b04368cb8a9ab88967fc07e"))
     (package
       (inherit strata-hip)
       (name "strata-hip-rocktakey")
-      (version (git-version (package-version strata-hip) "1" commit))
+      (version (git-version (package-version strata-hip) "2" commit))
       (source
        (origin
          (inherit (package-source strata-hip))
@@ -366,12 +366,14 @@ APIs.  Model weights are downloaded separately into user-selected storage.")
                              commit))
          (file-name (string-append name "-" version ".tar.gz"))
          (sha256
-          (base32 "12xwl397h6bsha2k9agdvwcrh6bj2ffxjdbbl4cn4arlzk8rq4rn"))))
+          (base32 "1p83mnnc6hlk045sx0p8z43xp97ya2x6yblm2a7h141yqr7d5hdr"))))
       (home-page "https://github.com/ROCKTAKEY/Strata")
-      (synopsis "AMD HIP inference with NemoChonk optimizations for RDNA 3")
+      (synopsis "AMD HIP inference with NemoChonk and Qwen optimizations")
       (description
        "Strata runs language models locally using AMD HIP, system RAM, and
 SSD storage.  ROCKTAKEY's fork optimizes prompt processing, token generation,
-and attention selection for NemoChonk Compact on AMD RDNA 3 GPUs.  It includes
-model preparation tools, image encoders, and a local server with OpenAI- and
-Anthropic-compatible APIs.  Model weights are downloaded separately."))))
+and attention selection for NemoChonk Compact on AMD RDNA 3 GPUs.  For Qwen
+it adds optional direct reads of packed experts, optimized IQ3_S rows, and
+reuse of long document prefixes.  It includes model preparation tools, image
+encoders, and a local server with OpenAI- and Anthropic-compatible APIs.
+Model weights are downloaded separately."))))

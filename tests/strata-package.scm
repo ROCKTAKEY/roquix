@@ -9,7 +9,7 @@
   "0.2.47" (package-version strata-hip))
 
 (test-equal "ROCKTAKEY's fork is based on the checked release"
-  "0.2.47-1.7830ea6" (package-version strata-hip-rocktakey))
+  "0.2.47-2.466d384" (package-version strata-hip-rocktakey))
 
 (test-equal "The fork uses the same HIP and server patches"
   (origin-patches (package-source strata-hip))
