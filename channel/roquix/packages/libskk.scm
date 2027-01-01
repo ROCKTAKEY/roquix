@@ -30,14 +30,16 @@
                      (string-append directory "/roquix/packages/patches"))
                    %load-path)))
           (search-patches
-           "libskk-sticky-shift-during-conversion.patch")))))
+           "libskk-sticky-shift-during-conversion.patch"
+           "libskk-sticky-shift-empty-okuri.patch")))))
     (synopsis "Japanese kana-to-kanji conversion library with sticky-shift fix")
     (description
      "This is libskk with a fix for sticky shift during conversion.
 With a typing rule that maps a non-printable key such as Henkan or
 Hiragana_Katakana to @code{start-preedit-no-delete}, pressing that key
 while a conversion candidate is displayed now commits the candidate
-and starts a new preedit, instead of swallowing the key press.  Drop
+and starts a new preedit.  Backspace cancels an empty okuri boundary
+without deleting the preceding kana.  Drop
 this package and the patch when the fix reaches upstream libskk.")))
 
 (define-public fcitx5-skk-sticky-shift

@@ -1,0 +1,29 @@
+libskk: Let BackSpace cancel an empty okuri boundary
+
+Sticky shift can start okuri before the converter has any text to
+delete.  Consume BackSpace in that state to preserve the reading.
+
+diff --git a/libskk/state.vala b/libskk/state.vala
+index b9c66be..c61f1da 100644
+--- a/libskk/state.vala
++++ b/libskk/state.vala
+@@ -895,5 +895,6 @@ namespace Skk {
+             }
+             else if (command == "delete") {
+-                if (state.okuri_rom_kana_converter.delete ()) {
++                if (state.okuri) {
++                    state.okuri_rom_kana_converter.delete ();
+                     if (state.okuri_rom_kana_converter.preedit.length == 0) {
+                         state.okuri = false;
+diff --git a/tests/basic.c b/tests/basic.c
+index a24888d..2d99174 100644
+--- a/tests/basic.c
++++ b/tests/basic.c
+@@ -525,4 +525,7 @@ start_preedit_no_delete (void) {
+     { SKK_INPUT_MODE_HIRAGANA, "Hiragana_Katakana a i SPC Hiragana_Katakana k a", "▽か", "愛", SKK_INPUT_MODE_HIRAGANA },
+     { SKK_INPUT_MODE_HIRAGANA, "Henkan h a Henkan z u", "▼恥ず", "", SKK_INPUT_MODE_HIRAGANA },
++    { SKK_INPUT_MODE_HIRAGANA, "Henkan k a n a Henkan", "▽かな*", "", SKK_INPUT_MODE_HIRAGANA },
++    { SKK_INPUT_MODE_HIRAGANA, "Henkan k a n a Henkan k \b", "▽かな", "", SKK_INPUT_MODE_HIRAGANA },
++    { SKK_INPUT_MODE_HIRAGANA, "Henkan k a n a Henkan \b", "▽かな", "", SKK_INPUT_MODE_HIRAGANA },
+     { 0, NULL }
+   };
