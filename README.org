@@ -4,13 +4,19 @@ Note that this channel depends on [[https://gitlab.com/nonguix/nonguix][nonguix]
 and it might include non-free software.
 
 * How to Use?
-Write to =.config/guix/channels.scm=:
+Add Roquix to =~/.config/guix/channels.scm=.
+
 #+BEGIN_SRC scheme -n
   (cons* (channel
           (name 'roquix)
-          (url "https://github.com/ROCKTAKEY/roquix"))
+          (url "https://github.com/ROCKTAKEY/roquix")
+          (introduction
+           (make-channel-introduction
+            "7b57670de5a7a87865f04e0a6e64f914555af1ef"
+            (openpgp-fingerprint
+             "03FB E296 FA1A 3BD4 96D2  54A3 9EE1 4034 3FB4 91CD"))))
          %default-channels)
-         #+END_SRC
+#+END_SRC
 
 Run =guix pull= and use the resulting =guix=.
 
