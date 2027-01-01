@@ -1,0 +1,46 @@
+libskk: Inherit egg-like newline handling in dictionary edits
+
+Return must stop at the inner candidate when egg-like newline is
+enabled.  Otherwise the same key also registers the unfinished entry.
+
+diff --git a/libskk/context.vala b/libskk/context.vala
+index 29356d1..9eb3527 100644
+--- a/libskk/context.vala
++++ b/libskk/context.vala
+@@ -378,4 +378,5 @@ namespace Skk {
+             var state = new State (_dictionaries);
+             state.typing_rule = typing_rule;
++            state.egg_like_newline = egg_like_newline;
+             state.yomi = yomi;
+             push_state (state);
+diff --git a/tests/basic.c b/tests/basic.c
+index 2d99174..c2bdc37 100644
+--- a/tests/basic.c
++++ b/tests/basic.c
+@@ -541,4 +541,20 @@ start_preedit_no_delete (void) {
+ }
+
++static void
++egg_like_newline_for_dict_edit (void)
++{
++  SkkContext *context = create_context (TRUE, TRUE);
++  SkkTransition transitions[] = {
++    { SKK_INPUT_MODE_HIRAGANA, "K a p a SPC K a SPC RET", "▼かぱ【下】", "", SKK_INPUT_MODE_HIRAGANA },
++    { SKK_INPUT_MODE_HIRAGANA, "K a p a SPC K a SPC RET a RET", "", "下あ", SKK_INPUT_MODE_HIRAGANA },
++    { SKK_INPUT_MODE_HIRAGANA, "K a p a SPC", "▼下あ", "", SKK_INPUT_MODE_HIRAGANA },
++    { 0, NULL }
++  };
++
++  skk_context_set_egg_like_newline (context, TRUE);
++  check_transitions (context, transitions);
++  destroy_context (context);
++}
++
+ static void
+ inherit_typing_rule_for_dict_edit (void) {
+@@ -713,4 +729,5 @@ main (int argc, char **argv) {
+   g_test_add_func ("/libskk/selection", selection);
+   g_test_add_func ("/libskk/start_preedit_no_delete", start_preedit_no_delete);
++  g_test_add_func ("/libskk/egg_like_newline_for_dict_edit", egg_like_newline_for_dict_edit);
+   g_test_add_func ("/libskk/inherit_typing_rule_for_dict_edit", inherit_typing_rule_for_dict_edit);
+   g_test_add_func ("/libskk/abort_to_latin_commands", abort_to_latin_commands);
