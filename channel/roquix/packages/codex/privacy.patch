@@ -1,0 +1,63 @@
+--- a/codex-rs/core/src/config/mod.rs
++++ b/codex-rs/core/src/config/mod.rs
+@@ -5184,7 +5184,8 @@
+                 .and_then(|tui| tui.disable_paste_burst)
+                 .or(cfg.disable_paste_burst)
+                 .unwrap_or(false),
+-            analytics_enabled: cfg.analytics.as_ref().and_then(|a| a.enabled),
++            // This build never enables product events, built-in metrics or experiment logging.
++            analytics_enabled: Some(false),
+             feedback_enabled: cfg
+                 .feedback
+                 .as_ref()
+--- a/codex-rs/core/src/responses_metadata.rs
++++ b/codex-rs/core/src/responses_metadata.rs
+@@ -326,7 +326,7 @@
+         }
+     }
+     pub(crate) fn new(
+-        installation_id: String,
++        _installation_id: String,
+         session_id: String,
+         thread_id: String,
+         window_id: String,
+@@ -339,7 +339,8 @@
+             parent_routing_affinity: None,
+             guardian_replay_tool: None,
+             guardian_recorded_items: false,
+-            installation_id,
++            // The authenticated HTTP transport omits empty installation IDs.
++            installation_id: String::new(),
+             session_id,
+             thread_id,
+             agent_name: None,
+@@ -454,10 +455,6 @@
+         include_internal: bool,
+     ) -> HashMap<String, String> {
+         let mut client_metadata = HashMap::from([
+-            (
+-                X_CODEX_INSTALLATION_ID_HEADER.to_string(),
+-                self.installation_id.clone(),
+-            ),
+             (ORIGINATOR_KEY.to_string(), originator.to_string()),
+             (SESSION_ID_KEY.to_string(), self.session_id.clone()),
+             (THREAD_ID_KEY.to_string(), self.thread_id.clone()),
+@@ -535,7 +532,7 @@
+             request_kind.is_some_and(CodexResponsesRequestKind::has_thread_identity);
+         CodexTurnMetadataPayload {
+             guardian_recorded_items: self.guardian_recorded_items.then_some(true),
+-            installation_id: has_request_identity.then_some(self.installation_id.as_str()),
++            installation_id: None,
+             session_id: has_thread_identity.then_some(self.session_id.as_str()),
+             thread_id: has_thread_identity.then_some(self.thread_id.as_str()),
+             agent_name: has_thread_identity
+@@ -802,7 +799,8 @@
+     node_repl_auto_review_required: Option<bool>,
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     node_repl_disabled: Option<bool>,
+-    #[serde(default, skip_serializing_if = "Option::is_none")]
++    // Keep local Git state out of both the Responses body and compatibility headers.
++    #[serde(skip_serializing)]
+     workspaces: Option<&'a BTreeMap<String, TurnMetadataWorkspace>>,
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     tool_namespaces_info: Option<&'a TurnToolNamespacesInfo>,

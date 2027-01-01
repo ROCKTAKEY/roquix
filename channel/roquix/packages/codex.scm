@@ -117,6 +117,13 @@ sandbox-enabled rusty_v8 static library used by Codex code mode.")
 (define %codex-release-version
   "0.180.0")
 
+;; The Responses metadata is duplicated in the JSON body and HTTP headers.
+;; https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/responses_metadata.rs
+(define %codex-privacy-patch
+  (local-file
+   (canonicalize-path
+    (search-path %load-path "roquix/packages/codex/privacy.patch"))))
+
 (define-public codex
   (package
     (name "codex")
@@ -130,6 +137,7 @@ sandbox-enabled rusty_v8 static library used by Codex code mode.")
              (url "https://github.com/openai/codex/")
              (commit (string-append "rust-v" %codex-release-version))))
        (file-name (git-file-name name version))
+       (patches (list %codex-privacy-patch))
        (sha256
         (base32 "1khlmqrw77i3k3kzy8jlg73lr8gjwr27n5czmc96d4493a3r1fi2"))))
     (build-system cargo-build-system)
