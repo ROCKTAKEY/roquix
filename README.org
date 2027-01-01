@@ -91,6 +91,32 @@ For X11, set =(session 'x11)= in =home-dex-configuration=.
 Remove any separate dex startup command to avoid duplicate launches.
 If the user Shepherd survives logout, dex will not run again at next login.
 
+** Removable media with udiskie
+For niri or Sway, add =(service home-udiskie-service-type)= as in the
+[[file:examples/udiskie-home.scm][Guix Home example]].  Include =home-dbus-service-type= once and enable
+UDisks2 on the system.  Configure GVfs separately if needed.  Remove
+=spawn-at-startup "udiskie"= from niri to avoid starting a second instance.
+
+The service installs udiskie and starts it when D-Bus and the graphical
+session are ready.  The default is =(session 'wayland)=.  For X11, set
+=(session 'x11)= in =home-udiskie-configuration=.  Rosenthal waits for
+all displays requested by services sharing =graphical-session=.  On an
+X11-only desktop, omit Wayland-only services such as =home-swayidle-service-type=.
+
+Automounting and notifications are enabled by default,
+and the tray icon is hidden.  To keep automounting and show a tray icon
+instead of notifications, use the following service definition.
+
+#+BEGIN_SRC scheme
+(service home-udiskie-service-type
+         (home-udiskie-configuration
+          (notify? #f)
+          (tray? #t)))
+#+END_SRC
+
+Set =(automount? #f)= to disable automatic mounting.  The =udiskie= field
+selects the package for both the Home profile and Shepherd.
+
 * VOICEVOX
 On x86_64 Linux with Wayland, =guix shell voicevox -- voicevox= starts the
 editor and its CPU synthesis engine together in a Guix desktop container.
